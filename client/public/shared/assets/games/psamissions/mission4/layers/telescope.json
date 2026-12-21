@@ -1,0 +1,2372 @@
+{
+    "textures": [
+        {
+            "image": "telescope0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 2972,
+                "h": 2970
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "mountain1",
+                    "frame": {
+                        "x": 1840,
+                        "y": 0,
+                        "w": 891,
+                        "h": 1721
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 891,
+                        "h": 1721
+                    },
+                    "sourceSize": {
+                        "w": 891,
+                        "h": 1721
+                    }
+                },
+                {
+                    "filename": "mountain2",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 923,
+                        "h": 1721
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 923,
+                        "h": 1721
+                    },
+                    "sourceSize": {
+                        "w": 923,
+                        "h": 1721
+                    }
+                },
+                {
+                    "filename": "mountain3",
+                    "frame": {
+                        "x": 925,
+                        "y": 0,
+                        "w": 913,
+                        "h": 1721
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 913,
+                        "h": 1721
+                    },
+                    "sourceSize": {
+                        "w": 913,
+                        "h": 1721
+                    }
+                },
+                {
+                    "filename": "penguin1/0001",
+                    "frame": {
+                        "x": 2788,
+                        "y": 0,
+                        "w": 51,
+                        "h": 37
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 4,
+                        "w": 51,
+                        "h": 37
+                    },
+                    "sourceSize": {
+                        "w": 53,
+                        "h": 41
+                    }
+                },
+                {
+                    "filename": "penguin1/0002",
+                    "frame": {
+                        "x": 2788,
+                        "y": 0,
+                        "w": 51,
+                        "h": 37
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 4,
+                        "w": 51,
+                        "h": 37
+                    },
+                    "sourceSize": {
+                        "w": 53,
+                        "h": 41
+                    }
+                },
+                {
+                    "filename": "penguin1/0003",
+                    "frame": {
+                        "x": 2733,
+                        "y": 45,
+                        "w": 43,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 0,
+                        "w": 43,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 53,
+                        "h": 41
+                    }
+                },
+                {
+                    "filename": "penguin1/0004",
+                    "frame": {
+                        "x": 2733,
+                        "y": 45,
+                        "w": 43,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 0,
+                        "w": 43,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 53,
+                        "h": 41
+                    }
+                },
+                {
+                    "filename": "penguin1/0005",
+                    "frame": {
+                        "x": 2733,
+                        "y": 45,
+                        "w": 43,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 0,
+                        "w": 43,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 53,
+                        "h": 41
+                    }
+                },
+                {
+                    "filename": "penguin1/0006",
+                    "frame": {
+                        "x": 2733,
+                        "y": 45,
+                        "w": 43,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 0,
+                        "w": 43,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 53,
+                        "h": 41
+                    }
+                },
+                {
+                    "filename": "penguin1/0007",
+                    "frame": {
+                        "x": 2788,
+                        "y": 0,
+                        "w": 51,
+                        "h": 37
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 4,
+                        "w": 51,
+                        "h": 37
+                    },
+                    "sourceSize": {
+                        "w": 53,
+                        "h": 41
+                    }
+                },
+                {
+                    "filename": "penguin1/0008",
+                    "frame": {
+                        "x": 2788,
+                        "y": 0,
+                        "w": 51,
+                        "h": 37
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 4,
+                        "w": 51,
+                        "h": 37
+                    },
+                    "sourceSize": {
+                        "w": 53,
+                        "h": 41
+                    }
+                },
+                {
+                    "filename": "penguin2/0001",
+                    "frame": {
+                        "x": 2832,
+                        "y": 46,
+                        "w": 31,
+                        "h": 48
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 0,
+                        "w": 31,
+                        "h": 48
+                    },
+                    "sourceSize": {
+                        "w": 42,
+                        "h": 48
+                    }
+                },
+                {
+                    "filename": "penguin2/0002",
+                    "frame": {
+                        "x": 2832,
+                        "y": 46,
+                        "w": 31,
+                        "h": 48
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 0,
+                        "w": 31,
+                        "h": 48
+                    },
+                    "sourceSize": {
+                        "w": 42,
+                        "h": 48
+                    }
+                },
+                {
+                    "filename": "penguin2/0003",
+                    "frame": {
+                        "x": 2832,
+                        "y": 46,
+                        "w": 31,
+                        "h": 48
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 0,
+                        "w": 31,
+                        "h": 48
+                    },
+                    "sourceSize": {
+                        "w": 42,
+                        "h": 48
+                    }
+                },
+                {
+                    "filename": "penguin2/0004",
+                    "frame": {
+                        "x": 2832,
+                        "y": 46,
+                        "w": 31,
+                        "h": 48
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 0,
+                        "w": 31,
+                        "h": 48
+                    },
+                    "sourceSize": {
+                        "w": 42,
+                        "h": 48
+                    }
+                },
+                {
+                    "filename": "penguin2/0005",
+                    "frame": {
+                        "x": 2841,
+                        "y": 0,
+                        "w": 42,
+                        "h": 44
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 4,
+                        "w": 42,
+                        "h": 44
+                    },
+                    "sourceSize": {
+                        "w": 42,
+                        "h": 48
+                    }
+                },
+                {
+                    "filename": "penguin2/0006",
+                    "frame": {
+                        "x": 2841,
+                        "y": 0,
+                        "w": 42,
+                        "h": 44
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 4,
+                        "w": 42,
+                        "h": 44
+                    },
+                    "sourceSize": {
+                        "w": 42,
+                        "h": 48
+                    }
+                },
+                {
+                    "filename": "penguin2/0007",
+                    "frame": {
+                        "x": 2841,
+                        "y": 0,
+                        "w": 42,
+                        "h": 44
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 4,
+                        "w": 42,
+                        "h": 44
+                    },
+                    "sourceSize": {
+                        "w": 42,
+                        "h": 48
+                    }
+                },
+                {
+                    "filename": "penguin2/0008",
+                    "frame": {
+                        "x": 2841,
+                        "y": 0,
+                        "w": 42,
+                        "h": 44
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 4,
+                        "w": 42,
+                        "h": 44
+                    },
+                    "sourceSize": {
+                        "w": 42,
+                        "h": 48
+                    }
+                },
+                {
+                    "filename": "penguin3/0001",
+                    "frame": {
+                        "x": 2788,
+                        "y": 84,
+                        "w": 31,
+                        "h": 48
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 0,
+                        "w": 31,
+                        "h": 48
+                    },
+                    "sourceSize": {
+                        "w": 42,
+                        "h": 48
+                    }
+                },
+                {
+                    "filename": "penguin3/0002",
+                    "frame": {
+                        "x": 2788,
+                        "y": 84,
+                        "w": 31,
+                        "h": 48
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 0,
+                        "w": 31,
+                        "h": 48
+                    },
+                    "sourceSize": {
+                        "w": 42,
+                        "h": 48
+                    }
+                },
+                {
+                    "filename": "penguin3/0003",
+                    "frame": {
+                        "x": 2788,
+                        "y": 39,
+                        "w": 42,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 5,
+                        "w": 42,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 42,
+                        "h": 48
+                    }
+                },
+                {
+                    "filename": "penguin3/0004",
+                    "frame": {
+                        "x": 2788,
+                        "y": 39,
+                        "w": 42,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 5,
+                        "w": 42,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 42,
+                        "h": 48
+                    }
+                },
+                {
+                    "filename": "penguin3/0005",
+                    "frame": {
+                        "x": 2788,
+                        "y": 39,
+                        "w": 42,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 5,
+                        "w": 42,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 42,
+                        "h": 48
+                    }
+                },
+                {
+                    "filename": "penguin3/0006",
+                    "frame": {
+                        "x": 2788,
+                        "y": 39,
+                        "w": 42,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 5,
+                        "w": 42,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 42,
+                        "h": 48
+                    }
+                },
+                {
+                    "filename": "penguin3/0007",
+                    "frame": {
+                        "x": 2788,
+                        "y": 84,
+                        "w": 31,
+                        "h": 48
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 0,
+                        "w": 31,
+                        "h": 48
+                    },
+                    "sourceSize": {
+                        "w": 42,
+                        "h": 48
+                    }
+                },
+                {
+                    "filename": "penguin3/0008",
+                    "frame": {
+                        "x": 2788,
+                        "y": 84,
+                        "w": 31,
+                        "h": 48
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 0,
+                        "w": 31,
+                        "h": 48
+                    },
+                    "sourceSize": {
+                        "w": 42,
+                        "h": 48
+                    }
+                },
+                {
+                    "filename": "penguin4/0001",
+                    "frame": {
+                        "x": 2885,
+                        "y": 0,
+                        "w": 31,
+                        "h": 49
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 0,
+                        "w": 31,
+                        "h": 49
+                    },
+                    "sourceSize": {
+                        "w": 43,
+                        "h": 49
+                    }
+                },
+                {
+                    "filename": "penguin4/0002",
+                    "frame": {
+                        "x": 2885,
+                        "y": 0,
+                        "w": 31,
+                        "h": 49
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 0,
+                        "w": 31,
+                        "h": 49
+                    },
+                    "sourceSize": {
+                        "w": 43,
+                        "h": 49
+                    }
+                },
+                {
+                    "filename": "penguin4/0003",
+                    "frame": {
+                        "x": 2885,
+                        "y": 0,
+                        "w": 31,
+                        "h": 49
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 0,
+                        "w": 31,
+                        "h": 49
+                    },
+                    "sourceSize": {
+                        "w": 43,
+                        "h": 49
+                    }
+                },
+                {
+                    "filename": "penguin4/0004",
+                    "frame": {
+                        "x": 2733,
+                        "y": 0,
+                        "w": 43,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 5,
+                        "w": 43,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 43,
+                        "h": 49
+                    }
+                },
+                {
+                    "filename": "penguin4/0005",
+                    "frame": {
+                        "x": 2733,
+                        "y": 0,
+                        "w": 43,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 5,
+                        "w": 43,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 43,
+                        "h": 49
+                    }
+                },
+                {
+                    "filename": "penguin4/0006",
+                    "frame": {
+                        "x": 2733,
+                        "y": 0,
+                        "w": 43,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 5,
+                        "w": 43,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 43,
+                        "h": 49
+                    }
+                },
+                {
+                    "filename": "penguin4/0007",
+                    "frame": {
+                        "x": 2733,
+                        "y": 0,
+                        "w": 43,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 5,
+                        "w": 43,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 43,
+                        "h": 49
+                    }
+                },
+                {
+                    "filename": "penguin4/0008",
+                    "frame": {
+                        "x": 2885,
+                        "y": 0,
+                        "w": 31,
+                        "h": 49
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 0,
+                        "w": 31,
+                        "h": 49
+                    },
+                    "sourceSize": {
+                        "w": 43,
+                        "h": 49
+                    }
+                },
+                {
+                    "filename": "sea",
+                    "frame": {
+                        "x": 1522,
+                        "y": 1723,
+                        "w": 814,
+                        "h": 814
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 814,
+                        "h": 814
+                    },
+                    "sourceSize": {
+                        "w": 814,
+                        "h": 814
+                    }
+                },
+                {
+                    "filename": "seaGlints/0001",
+                    "frame": {
+                        "x": 1522,
+                        "y": 2551,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0002",
+                    "frame": {
+                        "x": 1522,
+                        "y": 2587,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0003",
+                    "frame": {
+                        "x": 1522,
+                        "y": 2623,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0004",
+                    "frame": {
+                        "x": 1885,
+                        "y": 2539,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0005",
+                    "frame": {
+                        "x": 1350,
+                        "y": 2720,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0006",
+                    "frame": {
+                        "x": 1350,
+                        "y": 2756,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0007",
+                    "frame": {
+                        "x": 1350,
+                        "y": 2792,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0008",
+                    "frame": {
+                        "x": 1350,
+                        "y": 2828,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0009",
+                    "frame": {
+                        "x": 1350,
+                        "y": 2864,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0010",
+                    "frame": {
+                        "x": 1350,
+                        "y": 2900,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0011",
+                    "frame": {
+                        "x": 1350,
+                        "y": 2936,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0012",
+                    "frame": {
+                        "x": 1713,
+                        "y": 2720,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0013",
+                    "frame": {
+                        "x": 1800,
+                        "y": 2659,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0014",
+                    "frame": {
+                        "x": 1885,
+                        "y": 2575,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0015",
+                    "frame": {
+                        "x": 1885,
+                        "y": 2611,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0016",
+                    "frame": {
+                        "x": 1713,
+                        "y": 2756,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0017",
+                    "frame": {
+                        "x": 1713,
+                        "y": 2792,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0018",
+                    "frame": {
+                        "x": 1713,
+                        "y": 2828,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0019",
+                    "frame": {
+                        "x": 1713,
+                        "y": 2864,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0020",
+                    "frame": {
+                        "x": 1713,
+                        "y": 2900,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0021",
+                    "frame": {
+                        "x": 1713,
+                        "y": 2936,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0022",
+                    "frame": {
+                        "x": 2076,
+                        "y": 2695,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0023",
+                    "frame": {
+                        "x": 2248,
+                        "y": 2551,
+                        "w": 361,
+                        "h": 31
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 31
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0024",
+                    "frame": {
+                        "x": 2611,
+                        "y": 2551,
+                        "w": 361,
+                        "h": 31
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 31
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0025",
+                    "frame": {
+                        "x": 2248,
+                        "y": 2584,
+                        "w": 361,
+                        "h": 31
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 31
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0026",
+                    "frame": {
+                        "x": 2611,
+                        "y": 2584,
+                        "w": 361,
+                        "h": 31
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 31
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0027",
+                    "frame": {
+                        "x": 0,
+                        "y": 2757,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0028",
+                    "frame": {
+                        "x": 0,
+                        "y": 2792,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0029",
+                    "frame": {
+                        "x": 0,
+                        "y": 2827,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0030",
+                    "frame": {
+                        "x": 0,
+                        "y": 2862,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0031",
+                    "frame": {
+                        "x": 0,
+                        "y": 2897,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0032",
+                    "frame": {
+                        "x": 0,
+                        "y": 2932,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0033",
+                    "frame": {
+                        "x": 450,
+                        "y": 2685,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0034",
+                    "frame": {
+                        "x": 450,
+                        "y": 2720,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0035",
+                    "frame": {
+                        "x": 450,
+                        "y": 2755,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0036",
+                    "frame": {
+                        "x": 450,
+                        "y": 2790,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0037",
+                    "frame": {
+                        "x": 450,
+                        "y": 2825,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0038",
+                    "frame": {
+                        "x": 450,
+                        "y": 2860,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0039",
+                    "frame": {
+                        "x": 450,
+                        "y": 2895,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0040",
+                    "frame": {
+                        "x": 450,
+                        "y": 2930,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0041",
+                    "frame": {
+                        "x": 900,
+                        "y": 2685,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0042",
+                    "frame": {
+                        "x": 900,
+                        "y": 2720,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0043",
+                    "frame": {
+                        "x": 900,
+                        "y": 2755,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0044",
+                    "frame": {
+                        "x": 900,
+                        "y": 2790,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0045",
+                    "frame": {
+                        "x": 900,
+                        "y": 2825,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0046",
+                    "frame": {
+                        "x": 900,
+                        "y": 2860,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0047",
+                    "frame": {
+                        "x": 900,
+                        "y": 2895,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0048",
+                    "frame": {
+                        "x": 900,
+                        "y": 2930,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0049",
+                    "frame": {
+                        "x": 1350,
+                        "y": 2685,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 33
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0050",
+                    "frame": {
+                        "x": 2338,
+                        "y": 1723,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0051",
+                    "frame": {
+                        "x": 2338,
+                        "y": 1759,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0052",
+                    "frame": {
+                        "x": 2338,
+                        "y": 1795,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0053",
+                    "frame": {
+                        "x": 2338,
+                        "y": 1831,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0054",
+                    "frame": {
+                        "x": 2338,
+                        "y": 1867,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0055",
+                    "frame": {
+                        "x": 2338,
+                        "y": 1903,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0056",
+                    "frame": {
+                        "x": 2338,
+                        "y": 1939,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0057",
+                    "frame": {
+                        "x": 2338,
+                        "y": 1975,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0058",
+                    "frame": {
+                        "x": 2338,
+                        "y": 2011,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0059",
+                    "frame": {
+                        "x": 2338,
+                        "y": 2047,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0060",
+                    "frame": {
+                        "x": 2338,
+                        "y": 2083,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0061",
+                    "frame": {
+                        "x": 2338,
+                        "y": 2119,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0062",
+                    "frame": {
+                        "x": 2338,
+                        "y": 2155,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0063",
+                    "frame": {
+                        "x": 2338,
+                        "y": 2191,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0064",
+                    "frame": {
+                        "x": 2338,
+                        "y": 2227,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0065",
+                    "frame": {
+                        "x": 2338,
+                        "y": 2263,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0066",
+                    "frame": {
+                        "x": 2338,
+                        "y": 2299,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0067",
+                    "frame": {
+                        "x": 2338,
+                        "y": 2335,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0068",
+                    "frame": {
+                        "x": 2338,
+                        "y": 2371,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0069",
+                    "frame": {
+                        "x": 2338,
+                        "y": 2407,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0070",
+                    "frame": {
+                        "x": 2338,
+                        "y": 2443,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0071",
+                    "frame": {
+                        "x": 2338,
+                        "y": 2479,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0072",
+                    "frame": {
+                        "x": 2338,
+                        "y": 2515,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0073",
+                    "frame": {
+                        "x": 0,
+                        "y": 2685,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0074",
+                    "frame": {
+                        "x": 0,
+                        "y": 2721,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 448,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "seaGlints/0075",
+                    "frame": {
+                        "x": 2163,
+                        "y": 2647,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 47,
+                        "y": 0,
+                        "w": 361,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 448,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "viewfinder",
+                    "frame": {
+                        "x": 0,
+                        "y": 1723,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

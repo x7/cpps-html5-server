@@ -1,78 +1,83 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "cardjitsu-icon_670.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 362,
+        "h": 300
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "cardjitsu-icon_67-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 467,
-                "h": 201
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "IBOs2/0",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 176,
-                        "h": 201
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 176,
-                        "h": 201
-                    },
-                    "sourceSize": {
-                        "w": 176,
-                        "h": 201
-                    }
-                },
-                {
-                    "filename": "IBOs1/0",
-                    "frame": {
-                        "x": 178,
-                        "y": 0,
-                        "w": 184,
-                        "h": 200
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 184,
-                        "h": 200
-                    },
-                    "sourceSize": {
-                        "w": 184,
-                        "h": 200
-                    }
-                },
-                {
-                    "filename": "IBOs4/0",
-                    "frame": {
-                        "x": 364,
-                        "y": 0,
-                        "w": 103,
-                        "h": 97
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 103,
-                        "h": 97
-                    },
-                    "sourceSize": {
-                        "w": 103,
-                        "h": 97
-                    }
-                }
-            ]
+          "filename": "IBOs1/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 184,
+            "h": 200
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 184,
+            "h": 200
+          },
+          "sourceSize": {
+            "w": 184,
+            "h": 200
+          }
+        },
+        {
+          "filename": "IBOs2/0",
+          "frame": {
+            "x": 186,
+            "y": 0,
+            "w": 176,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 176,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 176,
+            "h": 201
+          }
+        },
+        {
+          "filename": "IBOs4/0",
+          "frame": {
+            "x": 0,
+            "y": 203,
+            "w": 103,
+            "h": 97
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 103,
+            "h": 97
+          },
+          "sourceSize": {
+            "w": 103,
+            "h": 97
+          }
         }
-    ]
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
 }

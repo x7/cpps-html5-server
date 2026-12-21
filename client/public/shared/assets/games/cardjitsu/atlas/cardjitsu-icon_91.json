@@ -1,57 +1,62 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "cardjitsu-icon_910.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 218,
+        "h": 398
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "cardjitsu-icon_91-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 417,
-                "h": 226
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "ICMs1/0",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 218,
-                        "h": 226
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 218,
-                        "h": 226
-                    },
-                    "sourceSize": {
-                        "w": 218,
-                        "h": 226
-                    }
-                },
-                {
-                    "filename": "ICMs2/0",
-                    "frame": {
-                        "x": 220,
-                        "y": 0,
-                        "w": 197,
-                        "h": 170
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 197,
-                        "h": 170
-                    },
-                    "sourceSize": {
-                        "w": 197,
-                        "h": 170
-                    }
-                }
-            ]
+          "filename": "ICMs1/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 218,
+            "h": 226
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 218,
+            "h": 226
+          },
+          "sourceSize": {
+            "w": 218,
+            "h": 226
+          }
+        },
+        {
+          "filename": "ICMs2/0",
+          "frame": {
+            "x": 0,
+            "y": 228,
+            "w": 197,
+            "h": 170
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 197,
+            "h": 170
+          },
+          "sourceSize": {
+            "w": 197,
+            "h": 170
+          }
         }
-    ]
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
 }

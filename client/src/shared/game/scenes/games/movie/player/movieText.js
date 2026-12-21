@@ -74,7 +74,7 @@ function getFontFamily(field) {
     return (current.options.fontKey ?? "") + field.font;
 }
 
-function getFieldText(clip) {
+export function getFieldText(clip) {
     if(clip.field.var == null) {
         return String(clip.text);
     }

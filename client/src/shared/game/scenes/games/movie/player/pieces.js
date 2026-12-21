@@ -10,6 +10,10 @@ export function getPieceKey(clip) {
     return `${clip.key}_${clip.ratio}`;
 }
 
+export function drawFrame(context, frame) {
+    context.drawImage(frame.source.image, frame.cutX, frame.cutY, frame.cutWidth, frame.cutHeight, frame.x, frame.y, frame.cutWidth, frame.cutHeight);
+}
+
 export function pickBand(piece, scale) {
     const wanted = Math.max(0, Math.floor(2 * Math.log2(piece.max / scale) + 1e-6));
     const closest = [wanted, wanted - 1, wanted + 1, wanted - 2].find((band) => piece.bands[band] != null);

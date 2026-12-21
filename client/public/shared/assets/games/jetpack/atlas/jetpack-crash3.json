@@ -1,78 +1,83 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "jetpack-crash30.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1167,
+        "h": 1671
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "jetpack-crash3-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 1793,
-                "h": 898
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "s409/0",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 574,
-                        "h": 898
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 574,
-                        "h": 898
-                    },
-                    "sourceSize": {
-                        "w": 574,
-                        "h": 898
-                    }
-                },
-                {
-                    "filename": "s405/0",
-                    "frame": {
-                        "x": 576,
-                        "y": 0,
-                        "w": 591,
-                        "h": 893
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 591,
-                        "h": 893
-                    },
-                    "sourceSize": {
-                        "w": 591,
-                        "h": 893
-                    }
-                },
-                {
-                    "filename": "s410/0",
-                    "frame": {
-                        "x": 1169,
-                        "y": 0,
-                        "w": 624,
-                        "h": 771
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 624,
-                        "h": 771
-                    },
-                    "sourceSize": {
-                        "w": 624,
-                        "h": 771
-                    }
-                }
-            ]
+          "filename": "s405/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 591,
+            "h": 893
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 591,
+            "h": 893
+          },
+          "sourceSize": {
+            "w": 591,
+            "h": 893
+          }
+        },
+        {
+          "filename": "s409/0",
+          "frame": {
+            "x": 593,
+            "y": 0,
+            "w": 574,
+            "h": 898
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 574,
+            "h": 898
+          },
+          "sourceSize": {
+            "w": 574,
+            "h": 898
+          }
+        },
+        {
+          "filename": "s410/0",
+          "frame": {
+            "x": 0,
+            "y": 900,
+            "w": 624,
+            "h": 771
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 624,
+            "h": 771
+          },
+          "sourceSize": {
+            "w": 624,
+            "h": 771
+          }
         }
-    ]
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
 }

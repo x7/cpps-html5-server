@@ -1,0 +1,692 @@
+{
+  "textures": [
+    {
+      "image": "psamissions0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2978,
+        "h": 3423
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "psamissions/arrow",
+          "frame": {
+            "x": 1220,
+            "y": 1500,
+            "w": 20,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 5,
+            "y": 8,
+            "w": 20,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 25,
+            "h": 60
+          }
+        },
+        {
+          "filename": "psamissions/arrowDown",
+          "frame": {
+            "x": 1242,
+            "y": 1500,
+            "w": 20,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 5,
+            "y": 8,
+            "w": 20,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 25,
+            "h": 60
+          }
+        },
+        {
+          "filename": "psamissions/arrowOver",
+          "frame": {
+            "x": 1242,
+            "y": 1500,
+            "w": 20,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 5,
+            "y": 8,
+            "w": 20,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 25,
+            "h": 60
+          }
+        },
+        {
+          "filename": "psamissions/back",
+          "frame": {
+            "x": 0,
+            "y": 674,
+            "w": 1270,
+            "h": 824
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 130,
+            "y": 44,
+            "w": 1270,
+            "h": 824
+          },
+          "sourceSize": {
+            "w": 1400,
+            "h": 868
+          }
+        },
+        {
+          "filename": "psamissions/close",
+          "frame": {
+            "x": 2477,
+            "y": 3345,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "psamissions/closeDown",
+          "frame": {
+            "x": 2593,
+            "y": 3345,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "psamissions/closeOver",
+          "frame": {
+            "x": 2535,
+            "y": 3345,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "psamissions/flash2",
+          "frame": {
+            "x": 1272,
+            "y": 841,
+            "w": 608,
+            "h": 741
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 608,
+            "h": 741
+          },
+          "sourceSize": {
+            "w": 608,
+            "h": 741
+          }
+        },
+        {
+          "filename": "psamissions/flash3",
+          "frame": {
+            "x": 1882,
+            "y": 841,
+            "w": 608,
+            "h": 741
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 608,
+            "h": 741
+          },
+          "sourceSize": {
+            "w": 608,
+            "h": 741
+          }
+        },
+        {
+          "filename": "psamissions/flash4",
+          "frame": {
+            "x": 0,
+            "y": 1500,
+            "w": 608,
+            "h": 741
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 608,
+            "h": 741
+          },
+          "sourceSize": {
+            "w": 608,
+            "h": 741
+          }
+        },
+        {
+          "filename": "psamissions/flash5",
+          "frame": {
+            "x": 0,
+            "y": 1500,
+            "w": 608,
+            "h": 741
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 608,
+            "h": 741
+          },
+          "sourceSize": {
+            "w": 608,
+            "h": 741
+          }
+        },
+        {
+          "filename": "psamissions/flash6",
+          "frame": {
+            "x": 610,
+            "y": 1500,
+            "w": 608,
+            "h": 741
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 608,
+            "h": 741
+          },
+          "sourceSize": {
+            "w": 608,
+            "h": 741
+          }
+        },
+        {
+          "filename": "psamissions/front",
+          "frame": {
+            "x": 1479,
+            "y": 0,
+            "w": 1292,
+            "h": 839
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 119,
+            "y": 35,
+            "w": 1292,
+            "h": 839
+          },
+          "sourceSize": {
+            "w": 1411,
+            "h": 874
+          }
+        },
+        {
+          "filename": "psamissions/highlight",
+          "frame": {
+            "x": 0,
+            "y": 3345,
+            "w": 562,
+            "h": 60
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 562,
+            "h": 60
+          },
+          "sourceSize": {
+            "w": 562,
+            "h": 60
+          }
+        },
+        {
+          "filename": "psamissions/highlightOver",
+          "frame": {
+            "x": 564,
+            "y": 3345,
+            "w": 562,
+            "h": 60
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 562,
+            "h": 60
+          },
+          "sourceSize": {
+            "w": 562,
+            "h": 60
+          }
+        },
+        {
+          "filename": "psamissions/info",
+          "frame": {
+            "x": 1128,
+            "y": 3345,
+            "w": 417,
+            "h": 75
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 37,
+            "y": 27,
+            "w": 417,
+            "h": 75
+          },
+          "sourceSize": {
+            "w": 454,
+            "h": 102
+          }
+        },
+        {
+          "filename": "psamissions/launch",
+          "frame": {
+            "x": 1547,
+            "y": 3345,
+            "w": 308,
+            "h": 78
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 308,
+            "h": 78
+          },
+          "sourceSize": {
+            "w": 308,
+            "h": 78
+          }
+        },
+        {
+          "filename": "psamissions/launchDown",
+          "frame": {
+            "x": 2167,
+            "y": 3345,
+            "w": 308,
+            "h": 78
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 308,
+            "h": 78
+          },
+          "sourceSize": {
+            "w": 308,
+            "h": 78
+          }
+        },
+        {
+          "filename": "psamissions/launchOver",
+          "frame": {
+            "x": 1857,
+            "y": 3345,
+            "w": 308,
+            "h": 78
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 308,
+            "h": 78
+          },
+          "sourceSize": {
+            "w": 308,
+            "h": 78
+          }
+        },
+        {
+          "filename": "psamissions/line",
+          "frame": {
+            "x": 0,
+            "y": 3407,
+            "w": 515,
+            "h": 2
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 3,
+            "y": 0,
+            "w": 515,
+            "h": 2
+          },
+          "sourceSize": {
+            "w": 518,
+            "h": 2
+          }
+        },
+        {
+          "filename": "psamissions/middle",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1477,
+            "h": 672
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 25,
+            "y": 113,
+            "w": 1477,
+            "h": 672
+          },
+          "sourceSize": {
+            "w": 1502,
+            "h": 785
+          }
+        },
+        {
+          "filename": "psamissions/mission1",
+          "frame": {
+            "x": 0,
+            "y": 2243,
+            "w": 499,
+            "h": 624
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 35,
+            "y": 28,
+            "w": 499,
+            "h": 624
+          },
+          "sourceSize": {
+            "w": 534,
+            "h": 652
+          }
+        },
+        {
+          "filename": "psamissions/mission2",
+          "frame": {
+            "x": 2492,
+            "y": 841,
+            "w": 485,
+            "h": 624
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 35,
+            "y": 28,
+            "w": 485,
+            "h": 624
+          },
+          "sourceSize": {
+            "w": 520,
+            "h": 652
+          }
+        },
+        {
+          "filename": "psamissions/mission3",
+          "frame": {
+            "x": 2492,
+            "y": 1467,
+            "w": 486,
+            "h": 624
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 35,
+            "y": 28,
+            "w": 486,
+            "h": 624
+          },
+          "sourceSize": {
+            "w": 521,
+            "h": 652
+          }
+        },
+        {
+          "filename": "psamissions/mission4",
+          "frame": {
+            "x": 501,
+            "y": 2243,
+            "w": 500,
+            "h": 624
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 35,
+            "y": 28,
+            "w": 500,
+            "h": 624
+          },
+          "sourceSize": {
+            "w": 535,
+            "h": 652
+          }
+        },
+        {
+          "filename": "psamissions/mission5",
+          "frame": {
+            "x": 1003,
+            "y": 2243,
+            "w": 464,
+            "h": 624
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 35,
+            "y": 28,
+            "w": 464,
+            "h": 624
+          },
+          "sourceSize": {
+            "w": 499,
+            "h": 652
+          }
+        },
+        {
+          "filename": "psamissions/mission6",
+          "frame": {
+            "x": 1220,
+            "y": 1584,
+            "w": 484,
+            "h": 624
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 35,
+            "y": 28,
+            "w": 484,
+            "h": 624
+          },
+          "sourceSize": {
+            "w": 519,
+            "h": 652
+          }
+        },
+        {
+          "filename": "psamissions/mission7",
+          "frame": {
+            "x": 1706,
+            "y": 1584,
+            "w": 505,
+            "h": 624
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 35,
+            "y": 28,
+            "w": 505,
+            "h": 624
+          },
+          "sourceSize": {
+            "w": 540,
+            "h": 652
+          }
+        },
+        {
+          "filename": "psamissions/mission8",
+          "frame": {
+            "x": 2213,
+            "y": 2093,
+            "w": 442,
+            "h": 624
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 35,
+            "y": 28,
+            "w": 442,
+            "h": 624
+          },
+          "sourceSize": {
+            "w": 477,
+            "h": 652
+          }
+        },
+        {
+          "filename": "psamissions/mission9",
+          "frame": {
+            "x": 1469,
+            "y": 2719,
+            "w": 509,
+            "h": 624
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 35,
+            "y": 28,
+            "w": 509,
+            "h": 624
+          },
+          "sourceSize": {
+            "w": 544,
+            "h": 652
+          }
+        },
+        {
+          "filename": "psamissions/mission10",
+          "frame": {
+            "x": 1980,
+            "y": 2719,
+            "w": 476,
+            "h": 624
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 35,
+            "y": 28,
+            "w": 476,
+            "h": 624
+          },
+          "sourceSize": {
+            "w": 511,
+            "h": 652
+          }
+        },
+        {
+          "filename": "psamissions/mission11",
+          "frame": {
+            "x": 2458,
+            "y": 2719,
+            "w": 473,
+            "h": 624
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 35,
+            "y": 28,
+            "w": 473,
+            "h": 624
+          },
+          "sourceSize": {
+            "w": 508,
+            "h": 652
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

@@ -1,729 +1,734 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "cardjitsu-icon_6480.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 358,
+        "h": 412
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "cardjitsu-icon_648-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 1245,
-                "h": 202
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "IOMs17/0",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 178,
-                        "h": 202
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 178,
-                        "h": 202
-                    },
-                    "sourceSize": {
-                        "w": 178,
-                        "h": 202
-                    }
-                },
-                {
-                    "filename": "IOMs1/0",
-                    "frame": {
-                        "x": 180,
-                        "y": 0,
-                        "w": 178,
-                        "h": 202
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 178,
-                        "h": 202
-                    },
-                    "sourceSize": {
-                        "w": 178,
-                        "h": 202
-                    }
-                },
-                {
-                    "filename": "IOMs16/0",
-                    "frame": {
-                        "x": 360,
-                        "y": 0,
-                        "w": 66,
-                        "h": 166
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 66,
-                        "h": 166
-                    },
-                    "sourceSize": {
-                        "w": 66,
-                        "h": 166
-                    }
-                },
-                {
-                    "filename": "IOMs2/0",
-                    "frame": {
-                        "x": 428,
-                        "y": 0,
-                        "w": 110,
-                        "h": 162
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 110,
-                        "h": 162
-                    },
-                    "sourceSize": {
-                        "w": 110,
-                        "h": 162
-                    }
-                },
-                {
-                    "filename": "IOMs18/0",
-                    "frame": {
-                        "x": 540,
-                        "y": 0,
-                        "w": 129,
-                        "h": 160
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 129,
-                        "h": 160
-                    },
-                    "sourceSize": {
-                        "w": 129,
-                        "h": 160
-                    }
-                },
-                {
-                    "filename": "IOMs26/0",
-                    "frame": {
-                        "x": 671,
-                        "y": 0,
-                        "w": 101,
-                        "h": 82
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 101,
-                        "h": 82
-                    },
-                    "sourceSize": {
-                        "w": 101,
-                        "h": 82
-                    }
-                },
-                {
-                    "filename": "IOMs35/0",
-                    "frame": {
-                        "x": 774,
-                        "y": 0,
-                        "w": 53,
-                        "h": 49
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 53,
-                        "h": 49
-                    },
-                    "sourceSize": {
-                        "w": 53,
-                        "h": 49
-                    }
-                },
-                {
-                    "filename": "IOMs38/0",
-                    "frame": {
-                        "x": 829,
-                        "y": 0,
-                        "w": 43,
-                        "h": 43
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 43,
-                        "h": 43
-                    },
-                    "sourceSize": {
-                        "w": 43,
-                        "h": 43
-                    }
-                },
-                {
-                    "filename": "IOMs39/0",
-                    "frame": {
-                        "x": 874,
-                        "y": 0,
-                        "w": 43,
-                        "h": 43
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 43,
-                        "h": 43
-                    },
-                    "sourceSize": {
-                        "w": 43,
-                        "h": 43
-                    }
-                },
-                {
-                    "filename": "IOMs29/0",
-                    "frame": {
-                        "x": 919,
-                        "y": 0,
-                        "w": 36,
-                        "h": 34
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 36,
-                        "h": 34
-                    },
-                    "sourceSize": {
-                        "w": 36,
-                        "h": 34
-                    }
-                },
-                {
-                    "filename": "IOMs28/0",
-                    "frame": {
-                        "x": 957,
-                        "y": 0,
-                        "w": 36,
-                        "h": 26
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 36,
-                        "h": 26
-                    },
-                    "sourceSize": {
-                        "w": 36,
-                        "h": 26
-                    }
-                },
-                {
-                    "filename": "IOMs23/0",
-                    "frame": {
-                        "x": 995,
-                        "y": 0,
-                        "w": 28,
-                        "h": 17
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 28,
-                        "h": 17
-                    },
-                    "sourceSize": {
-                        "w": 28,
-                        "h": 17
-                    }
-                },
-                {
-                    "filename": "IOMs33/0",
-                    "frame": {
-                        "x": 1025,
-                        "y": 0,
-                        "w": 15,
-                        "h": 9
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 15,
-                        "h": 9
-                    },
-                    "sourceSize": {
-                        "w": 15,
-                        "h": 9
-                    }
-                },
-                {
-                    "filename": "IOMs19/0",
-                    "frame": {
-                        "x": 1042,
-                        "y": 0,
-                        "w": 6,
-                        "h": 8
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 6,
-                        "h": 8
-                    },
-                    "sourceSize": {
-                        "w": 6,
-                        "h": 8
-                    }
-                },
-                {
-                    "filename": "IOMs31/0",
-                    "frame": {
-                        "x": 1050,
-                        "y": 0,
-                        "w": 5,
-                        "h": 8
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 5,
-                        "h": 8
-                    },
-                    "sourceSize": {
-                        "w": 5,
-                        "h": 8
-                    }
-                },
-                {
-                    "filename": "IOMs21/0",
-                    "frame": {
-                        "x": 1057,
-                        "y": 0,
-                        "w": 5,
-                        "h": 5
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 5,
-                        "h": 5
-                    },
-                    "sourceSize": {
-                        "w": 5,
-                        "h": 5
-                    }
-                },
-                {
-                    "filename": "IOMs19/1",
-                    "frame": {
-                        "x": 1064,
-                        "y": 0,
-                        "w": 4,
-                        "h": 5
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 4,
-                        "h": 5
-                    },
-                    "sourceSize": {
-                        "w": 4,
-                        "h": 5
-                    }
-                },
-                {
-                    "filename": "IOMs3/0",
-                    "frame": {
-                        "x": 1070,
-                        "y": 0,
-                        "w": 4,
-                        "h": 5
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 4,
-                        "h": 5
-                    },
-                    "sourceSize": {
-                        "w": 4,
-                        "h": 5
-                    }
-                },
-                {
-                    "filename": "IOMs14/0",
-                    "frame": {
-                        "x": 1076,
-                        "y": 0,
-                        "w": 24,
-                        "h": 3
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 24,
-                        "h": 3
-                    },
-                    "sourceSize": {
-                        "w": 24,
-                        "h": 3
-                    }
-                },
-                {
-                    "filename": "IOMs15/0",
-                    "frame": {
-                        "x": 1102,
-                        "y": 0,
-                        "w": 17,
-                        "h": 2
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 17,
-                        "h": 2
-                    },
-                    "sourceSize": {
-                        "w": 17,
-                        "h": 2
-                    }
-                },
-                {
-                    "filename": "IOMs10/0",
-                    "frame": {
-                        "x": 1121,
-                        "y": 0,
-                        "w": 13,
-                        "h": 2
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 13,
-                        "h": 2
-                    },
-                    "sourceSize": {
-                        "w": 13,
-                        "h": 2
-                    }
-                },
-                {
-                    "filename": "IOMs8/0",
-                    "frame": {
-                        "x": 1136,
-                        "y": 0,
-                        "w": 11,
-                        "h": 2
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 11,
-                        "h": 2
-                    },
-                    "sourceSize": {
-                        "w": 11,
-                        "h": 2
-                    }
-                },
-                {
-                    "filename": "IOMs13/0",
-                    "frame": {
-                        "x": 1149,
-                        "y": 0,
-                        "w": 9,
-                        "h": 2
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 9,
-                        "h": 2
-                    },
-                    "sourceSize": {
-                        "w": 9,
-                        "h": 2
-                    }
-                },
-                {
-                    "filename": "IOMs11/0",
-                    "frame": {
-                        "x": 1160,
-                        "y": 0,
-                        "w": 8,
-                        "h": 2
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 8,
-                        "h": 2
-                    },
-                    "sourceSize": {
-                        "w": 8,
-                        "h": 2
-                    }
-                },
-                {
-                    "filename": "IOMs8/1",
-                    "frame": {
-                        "x": 1170,
-                        "y": 0,
-                        "w": 8,
-                        "h": 2
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 8,
-                        "h": 2
-                    },
-                    "sourceSize": {
-                        "w": 8,
-                        "h": 2
-                    }
-                },
-                {
-                    "filename": "IOMs7/0",
-                    "frame": {
-                        "x": 1180,
-                        "y": 0,
-                        "w": 7,
-                        "h": 2
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 7,
-                        "h": 2
-                    },
-                    "sourceSize": {
-                        "w": 7,
-                        "h": 2
-                    }
-                },
-                {
-                    "filename": "IOMs11/1",
-                    "frame": {
-                        "x": 1189,
-                        "y": 0,
-                        "w": 6,
-                        "h": 2
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 6,
-                        "h": 2
-                    },
-                    "sourceSize": {
-                        "w": 6,
-                        "h": 2
-                    }
-                },
-                {
-                    "filename": "IOMs12/0",
-                    "frame": {
-                        "x": 1197,
-                        "y": 0,
-                        "w": 6,
-                        "h": 2
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 6,
-                        "h": 2
-                    },
-                    "sourceSize": {
-                        "w": 6,
-                        "h": 2
-                    }
-                },
-                {
-                    "filename": "IOMs4/0",
-                    "frame": {
-                        "x": 1205,
-                        "y": 0,
-                        "w": 6,
-                        "h": 2
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 6,
-                        "h": 2
-                    },
-                    "sourceSize": {
-                        "w": 6,
-                        "h": 2
-                    }
-                },
-                {
-                    "filename": "IOMs6/0",
-                    "frame": {
-                        "x": 1213,
-                        "y": 0,
-                        "w": 6,
-                        "h": 2
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 6,
-                        "h": 2
-                    },
-                    "sourceSize": {
-                        "w": 6,
-                        "h": 2
-                    }
-                },
-                {
-                    "filename": "IOMs12/1",
-                    "frame": {
-                        "x": 1221,
-                        "y": 0,
-                        "w": 5,
-                        "h": 2
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 5,
-                        "h": 2
-                    },
-                    "sourceSize": {
-                        "w": 5,
-                        "h": 2
-                    }
-                },
-                {
-                    "filename": "IOMs7/1",
-                    "frame": {
-                        "x": 1228,
-                        "y": 0,
-                        "w": 5,
-                        "h": 2
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 5,
-                        "h": 2
-                    },
-                    "sourceSize": {
-                        "w": 5,
-                        "h": 2
-                    }
-                },
-                {
-                    "filename": "IOMs9/0",
-                    "frame": {
-                        "x": 1235,
-                        "y": 0,
-                        "w": 5,
-                        "h": 2
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 5,
-                        "h": 2
-                    },
-                    "sourceSize": {
-                        "w": 5,
-                        "h": 2
-                    }
-                },
-                {
-                    "filename": "IOMs5/0",
-                    "frame": {
-                        "x": 1242,
-                        "y": 0,
-                        "w": 3,
-                        "h": 2
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 3,
-                        "h": 2
-                    },
-                    "sourceSize": {
-                        "w": 3,
-                        "h": 2
-                    }
-                }
-            ]
+          "filename": "IOMs1/0",
+          "frame": {
+            "x": 0,
+            "y": 204,
+            "w": 178,
+            "h": 202
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 178,
+            "h": 202
+          },
+          "sourceSize": {
+            "w": 178,
+            "h": 202
+          }
+        },
+        {
+          "filename": "IOMs2/0",
+          "frame": {
+            "x": 180,
+            "y": 162,
+            "w": 110,
+            "h": 162
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 110,
+            "h": 162
+          },
+          "sourceSize": {
+            "w": 110,
+            "h": 162
+          }
+        },
+        {
+          "filename": "IOMs3/0",
+          "frame": {
+            "x": 301,
+            "y": 407,
+            "w": 4,
+            "h": 5
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 4,
+            "h": 5
+          },
+          "sourceSize": {
+            "w": 4,
+            "h": 5
+          }
+        },
+        {
+          "filename": "IOMs4/0",
+          "frame": {
+            "x": 344,
+            "y": 401,
+            "w": 6,
+            "h": 2
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 2
+          },
+          "sourceSize": {
+            "w": 6,
+            "h": 2
+          }
+        },
+        {
+          "filename": "IOMs5/0",
+          "frame": {
+            "x": 340,
+            "y": 405,
+            "w": 3,
+            "h": 2
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 3,
+            "h": 2
+          },
+          "sourceSize": {
+            "w": 3,
+            "h": 2
+          }
+        },
+        {
+          "filename": "IOMs6/0",
+          "frame": {
+            "x": 318,
+            "y": 405,
+            "w": 6,
+            "h": 2
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 2
+          },
+          "sourceSize": {
+            "w": 6,
+            "h": 2
+          }
+        },
+        {
+          "filename": "IOMs7/0",
+          "frame": {
+            "x": 283,
+            "y": 326,
+            "w": 7,
+            "h": 2
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 7,
+            "h": 2
+          },
+          "sourceSize": {
+            "w": 7,
+            "h": 2
+          }
+        },
+        {
+          "filename": "IOMs7/1",
+          "frame": {
+            "x": 326,
+            "y": 405,
+            "w": 5,
+            "h": 2
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 5,
+            "h": 2
+          },
+          "sourceSize": {
+            "w": 5,
+            "h": 2
+          }
+        },
+        {
+          "filename": "IOMs8/0",
+          "frame": {
+            "x": 332,
+            "y": 397,
+            "w": 11,
+            "h": 2
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 11,
+            "h": 2
+          },
+          "sourceSize": {
+            "w": 11,
+            "h": 2
+          }
+        },
+        {
+          "filename": "IOMs8/1",
+          "frame": {
+            "x": 318,
+            "y": 401,
+            "w": 8,
+            "h": 2
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 8,
+            "h": 2
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 2
+          }
+        },
+        {
+          "filename": "IOMs9/0",
+          "frame": {
+            "x": 333,
+            "y": 405,
+            "w": 5,
+            "h": 2
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 5,
+            "h": 2
+          },
+          "sourceSize": {
+            "w": 5,
+            "h": 2
+          }
+        },
+        {
+          "filename": "IOMs10/0",
+          "frame": {
+            "x": 290,
+            "y": 400,
+            "w": 13,
+            "h": 2
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 13,
+            "h": 2
+          },
+          "sourceSize": {
+            "w": 13,
+            "h": 2
+          }
+        },
+        {
+          "filename": "IOMs11/0",
+          "frame": {
+            "x": 290,
+            "y": 408,
+            "w": 8,
+            "h": 2
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 8,
+            "h": 2
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 2
+          }
+        },
+        {
+          "filename": "IOMs11/1",
+          "frame": {
+            "x": 328,
+            "y": 401,
+            "w": 6,
+            "h": 2
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 2
+          },
+          "sourceSize": {
+            "w": 6,
+            "h": 2
+          }
+        },
+        {
+          "filename": "IOMs12/0",
+          "frame": {
+            "x": 336,
+            "y": 401,
+            "w": 6,
+            "h": 2
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 2
+          },
+          "sourceSize": {
+            "w": 6,
+            "h": 2
+          }
+        },
+        {
+          "filename": "IOMs12/1",
+          "frame": {
+            "x": 307,
+            "y": 408,
+            "w": 5,
+            "h": 2
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 5,
+            "h": 2
+          },
+          "sourceSize": {
+            "w": 5,
+            "h": 2
+          }
+        },
+        {
+          "filename": "IOMs13/0",
+          "frame": {
+            "x": 290,
+            "y": 404,
+            "w": 9,
+            "h": 2
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 2
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 2
+          }
+        },
+        {
+          "filename": "IOMs14/0",
+          "frame": {
+            "x": 313,
+            "y": 392,
+            "w": 24,
+            "h": 3
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 24,
+            "h": 3
+          },
+          "sourceSize": {
+            "w": 24,
+            "h": 3
+          }
+        },
+        {
+          "filename": "IOMs15/0",
+          "frame": {
+            "x": 313,
+            "y": 397,
+            "w": 17,
+            "h": 2
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 17,
+            "h": 2
+          },
+          "sourceSize": {
+            "w": 17,
+            "h": 2
+          }
+        },
+        {
+          "filename": "IOMs16/0",
+          "frame": {
+            "x": 292,
+            "y": 162,
+            "w": 66,
+            "h": 166
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 66,
+            "h": 166
+          },
+          "sourceSize": {
+            "w": 66,
+            "h": 166
+          }
+        },
+        {
+          "filename": "IOMs17/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 178,
+            "h": 202
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 178,
+            "h": 202
+          },
+          "sourceSize": {
+            "w": 178,
+            "h": 202
+          }
+        },
+        {
+          "filename": "IOMs18/0",
+          "frame": {
+            "x": 180,
+            "y": 0,
+            "w": 129,
+            "h": 160
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 129,
+            "h": 160
+          },
+          "sourceSize": {
+            "w": 129,
+            "h": 160
+          }
+        },
+        {
+          "filename": "IOMs19/0",
+          "frame": {
+            "x": 330,
+            "y": 381,
+            "w": 6,
+            "h": 8
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 8
+          },
+          "sourceSize": {
+            "w": 6,
+            "h": 8
+          }
+        },
+        {
+          "filename": "IOMs19/1",
+          "frame": {
+            "x": 312,
+            "y": 401,
+            "w": 4,
+            "h": 5
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 4,
+            "h": 5
+          },
+          "sourceSize": {
+            "w": 4,
+            "h": 5
+          }
+        },
+        {
+          "filename": "IOMs21/0",
+          "frame": {
+            "x": 305,
+            "y": 400,
+            "w": 5,
+            "h": 5
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 5,
+            "h": 5
+          },
+          "sourceSize": {
+            "w": 5,
+            "h": 5
+          }
+        },
+        {
+          "filename": "IOMs23/0",
+          "frame": {
+            "x": 283,
+            "y": 381,
+            "w": 28,
+            "h": 17
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 28,
+            "h": 17
+          },
+          "sourceSize": {
+            "w": 28,
+            "h": 17
+          }
+        },
+        {
+          "filename": "IOMs26/0",
+          "frame": {
+            "x": 180,
+            "y": 326,
+            "w": 101,
+            "h": 82
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 101,
+            "h": 82
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 82
+          }
+        },
+        {
+          "filename": "IOMs28/0",
+          "frame": {
+            "x": 311,
+            "y": 126,
+            "w": 36,
+            "h": 26
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 36,
+            "h": 26
+          },
+          "sourceSize": {
+            "w": 36,
+            "h": 26
+          }
+        },
+        {
+          "filename": "IOMs29/0",
+          "frame": {
+            "x": 311,
+            "y": 90,
+            "w": 36,
+            "h": 34
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 36,
+            "h": 34
+          },
+          "sourceSize": {
+            "w": 36,
+            "h": 34
+          }
+        },
+        {
+          "filename": "IOMs31/0",
+          "frame": {
+            "x": 283,
+            "y": 400,
+            "w": 5,
+            "h": 8
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 5,
+            "h": 8
+          },
+          "sourceSize": {
+            "w": 5,
+            "h": 8
+          }
+        },
+        {
+          "filename": "IOMs33/0",
+          "frame": {
+            "x": 313,
+            "y": 381,
+            "w": 15,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 15,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 15,
+            "h": 9
+          }
+        },
+        {
+          "filename": "IOMs35/0",
+          "frame": {
+            "x": 283,
+            "y": 330,
+            "w": 53,
+            "h": 49
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 53,
+            "h": 49
+          },
+          "sourceSize": {
+            "w": 53,
+            "h": 49
+          }
+        },
+        {
+          "filename": "IOMs38/0",
+          "frame": {
+            "x": 311,
+            "y": 0,
+            "w": 43,
+            "h": 43
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 43,
+            "h": 43
+          },
+          "sourceSize": {
+            "w": 43,
+            "h": 43
+          }
+        },
+        {
+          "filename": "IOMs39/0",
+          "frame": {
+            "x": 311,
+            "y": 45,
+            "w": 43,
+            "h": 43
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 43,
+            "h": 43
+          },
+          "sourceSize": {
+            "w": 43,
+            "h": 43
+          }
         }
-    ]
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
 }

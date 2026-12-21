@@ -1,99 +1,104 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "cardjitsu-icon_5710.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 279,
+        "h": 201
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "cardjitsu-icon_571-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 351,
-                "h": 194
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "ILSs1/0",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 170,
-                        "h": 194
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 170,
-                        "h": 194
-                    },
-                    "sourceSize": {
-                        "w": 170,
-                        "h": 194
-                    }
-                },
-                {
-                    "filename": "ILSs5/0",
-                    "frame": {
-                        "x": 172,
-                        "y": 0,
-                        "w": 107,
-                        "h": 120
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 107,
-                        "h": 120
-                    },
-                    "sourceSize": {
-                        "w": 107,
-                        "h": 120
-                    }
-                },
-                {
-                    "filename": "ILSs3/0",
-                    "frame": {
-                        "x": 281,
-                        "y": 0,
-                        "w": 65,
-                        "h": 77
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 65,
-                        "h": 77
-                    },
-                    "sourceSize": {
-                        "w": 65,
-                        "h": 77
-                    }
-                },
-                {
-                    "filename": "ILSs6/0",
-                    "frame": {
-                        "x": 348,
-                        "y": 0,
-                        "w": 3,
-                        "h": 5
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 3,
-                        "h": 5
-                    },
-                    "sourceSize": {
-                        "w": 3,
-                        "h": 5
-                    }
-                }
-            ]
+          "filename": "ILSs1/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 170,
+            "h": 194
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 170,
+            "h": 194
+          },
+          "sourceSize": {
+            "w": 170,
+            "h": 194
+          }
+        },
+        {
+          "filename": "ILSs3/0",
+          "frame": {
+            "x": 172,
+            "y": 122,
+            "w": 65,
+            "h": 77
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 65,
+            "h": 77
+          },
+          "sourceSize": {
+            "w": 65,
+            "h": 77
+          }
+        },
+        {
+          "filename": "ILSs5/0",
+          "frame": {
+            "x": 172,
+            "y": 0,
+            "w": 107,
+            "h": 120
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 107,
+            "h": 120
+          },
+          "sourceSize": {
+            "w": 107,
+            "h": 120
+          }
+        },
+        {
+          "filename": "ILSs6/0",
+          "frame": {
+            "x": 0,
+            "y": 196,
+            "w": 3,
+            "h": 5
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 3,
+            "h": 5
+          },
+          "sourceSize": {
+            "w": 3,
+            "h": 5
+          }
         }
-    ]
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
 }

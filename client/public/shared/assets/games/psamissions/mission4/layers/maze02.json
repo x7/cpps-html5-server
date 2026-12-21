@@ -1,0 +1,104 @@
+{
+    "textures": [
+        {
+            "image": "maze020.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1559,
+                "h": 1182
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "maze02Background",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1559,
+                        "h": 898
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1559,
+                        "h": 898
+                    },
+                    "sourceSize": {
+                        "w": 1559,
+                        "h": 898
+                    }
+                },
+                {
+                    "filename": "rightTrailHit",
+                    "frame": {
+                        "x": 262,
+                        "y": 900,
+                        "w": 244,
+                        "h": 282
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 244,
+                        "h": 282
+                    },
+                    "sourceSize": {
+                        "w": 244,
+                        "h": 282
+                    }
+                },
+                {
+                    "filename": "wrongTrail2Hit",
+                    "frame": {
+                        "x": 0,
+                        "y": 900,
+                        "w": 260,
+                        "h": 266
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 260,
+                        "h": 266
+                    },
+                    "sourceSize": {
+                        "w": 260,
+                        "h": 266
+                    }
+                },
+                {
+                    "filename": "wrongTrailHit",
+                    "frame": {
+                        "x": 508,
+                        "y": 900,
+                        "w": 228,
+                        "h": 266
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 228,
+                        "h": 266
+                    },
+                    "sourceSize": {
+                        "w": 228,
+                        "h": 266
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

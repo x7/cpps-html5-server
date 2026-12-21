@@ -1,1 +1,41 @@
-{"textures": [{"image": "28_floor.webp", "format": "RGBA8888", "size": {"w": 1296, "h": 346}, "scale": 1, "frames": [{"filename": "mask/1", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 93, "y": 474, "w": 1296, "h": 344}, "frame": {"x": 0, "y": 0, "w": 1296, "h": 344}}]}]}
+{
+  "textures": [
+    {
+      "image": "28_floor0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1296,
+        "h": 344
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "mask/1",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1296,
+            "h": 344
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 93,
+            "y": 474,
+            "w": 1296,
+            "h": 344
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

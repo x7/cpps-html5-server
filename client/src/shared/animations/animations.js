@@ -20,6 +20,10 @@ export function createAnimation({
         return;
     }
 
+    if(scene.anims.exists(phaserAnimationKey) && animationKeys[logicalAnimationKey]?.includes(phaserAnimationKey)) {
+        return;
+    }
+
     if(frameRanges) {
         const frameNumber = frames[0];
         frames = [];

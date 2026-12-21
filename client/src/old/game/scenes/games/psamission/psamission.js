@@ -1,0 +1,74 @@
+import { MISSION_1 } from '../../../../../shared/game/scenes/games/psamission/mission1/mission.js';
+import { MISSION_2 } from '../../../../../shared/game/scenes/games/psamission/mission2/mission.js';
+import { MISSION_3 } from '../../../../../shared/game/scenes/games/psamission/mission3/mission.js';
+import { MISSION_4 } from '../../../../../shared/game/scenes/games/psamission/mission4/mission.js';
+import { PsaMissionScene } from '../../../../../shared/game/scenes/games/psamission/psaMission.js';
+import { sendPsaRewardPacket } from '../../../../network/packets/world/epfPacket.js';
+import { ClientPenguin } from '../../../penguin/clientPenguin.js';
+import { getColorTint } from '../../../penguin/penguin.js';
+import { buyItem } from '../../prompt/buyItemHelper.js';
+import { hideRoom, showRoom } from '../gameHelper.js';
+import { SCENE_GAME_PSA_MISSION_1, SCENE_GAME_PSA_MISSION_2, SCENE_GAME_PSA_MISSION_3, SCENE_GAME_PSA_MISSION_4, SCENE_INTERFACE_EPF_PHONE, SCENE_INTERFACE_PSA_MISSIONS } from '../../sceneNames.js';
+
+class OldPsaMissionScene extends PsaMissionScene {
+	hideWorld() {
+		hideRoom(this);
+	}
+
+	showWorld() {
+		showRoom(this);
+	}
+
+	ownsItem(itemId) {
+		return ClientPenguin.getClient().ownsItem(itemId);
+	}
+
+	getPlayerColor() {
+		return getColorTint(ClientPenguin.getClient().getColor());
+	}
+
+	buyItem(itemId) {
+		buyItem(itemId);
+	}
+
+	finish(medals) {
+		const client = ClientPenguin.getClient();
+		sendPsaRewardPacket(medals > 30);
+		client.setEpfMedals(client.getEpfMedals() + medals, client.getEpfCareerMedals() + medals);
+	}
+
+	openCatalog() {
+		this.sceneManager.launch(SCENE_INTERFACE_EPF_PHONE);
+	}
+
+	leave(showMissions) {
+		this.closeGame();
+		if(showMissions) {
+			this.sceneManager.launch(SCENE_INTERFACE_PSA_MISSIONS);
+		}
+	}
+}
+
+export class PsaMission1Scene extends OldPsaMissionScene {
+	constructor() {
+		super(SCENE_GAME_PSA_MISSION_1, MISSION_1);
+	}
+}
+
+export class PsaMission2Scene extends OldPsaMissionScene {
+	constructor() {
+		super(SCENE_GAME_PSA_MISSION_2, MISSION_2);
+	}
+}
+
+export class PsaMission3Scene extends OldPsaMissionScene {
+	constructor() {
+		super(SCENE_GAME_PSA_MISSION_3, MISSION_3);
+	}
+}
+
+export class PsaMission4Scene extends OldPsaMissionScene {
+	constructor() {
+		super(SCENE_GAME_PSA_MISSION_4, MISSION_4);
+	}
+}

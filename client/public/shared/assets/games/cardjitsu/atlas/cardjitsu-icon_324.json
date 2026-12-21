@@ -1,57 +1,62 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "cardjitsu-icon_3240.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 314,
+        "h": 196
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "cardjitsu-icon_324-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 314,
-                "h": 196
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "IGOs1/0",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 178,
-                        "h": 196
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 178,
-                        "h": 196
-                    },
-                    "sourceSize": {
-                        "w": 178,
-                        "h": 196
-                    }
-                },
-                {
-                    "filename": "IGOs2/0",
-                    "frame": {
-                        "x": 180,
-                        "y": 0,
-                        "w": 134,
-                        "h": 144
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 134,
-                        "h": 144
-                    },
-                    "sourceSize": {
-                        "w": 134,
-                        "h": 144
-                    }
-                }
-            ]
+          "filename": "IGOs1/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 178,
+            "h": 196
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 178,
+            "h": 196
+          },
+          "sourceSize": {
+            "w": 178,
+            "h": 196
+          }
+        },
+        {
+          "filename": "IGOs2/0",
+          "frame": {
+            "x": 180,
+            "y": 0,
+            "w": 134,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 134,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 134,
+            "h": 144
+          }
         }
-    ]
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
 }

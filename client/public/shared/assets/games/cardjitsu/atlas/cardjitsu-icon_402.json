@@ -1,141 +1,146 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "cardjitsu-icon_4020.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 286,
+        "h": 408
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "cardjitsu-icon_402-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 722,
-                "h": 203
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "IIAs1/0",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 179,
-                        "h": 203
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 179,
-                        "h": 203
-                    },
-                    "sourceSize": {
-                        "w": 179,
-                        "h": 203
-                    }
-                },
-                {
-                    "filename": "IIAs2/0",
-                    "frame": {
-                        "x": 181,
-                        "y": 0,
-                        "w": 179,
-                        "h": 203
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 179,
-                        "h": 203
-                    },
-                    "sourceSize": {
-                        "w": 179,
-                        "h": 203
-                    }
-                },
-                {
-                    "filename": "IIAs8/0",
-                    "frame": {
-                        "x": 362,
-                        "y": 0,
-                        "w": 96,
-                        "h": 192
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 96,
-                        "h": 192
-                    },
-                    "sourceSize": {
-                        "w": 96,
-                        "h": 192
-                    }
-                },
-                {
-                    "filename": "IIAs5/0",
-                    "frame": {
-                        "x": 460,
-                        "y": 0,
-                        "w": 90,
-                        "h": 109
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 90,
-                        "h": 109
-                    },
-                    "sourceSize": {
-                        "w": 90,
-                        "h": 109
-                    }
-                },
-                {
-                    "filename": "IIAs6/0",
-                    "frame": {
-                        "x": 552,
-                        "y": 0,
-                        "w": 105,
-                        "h": 35
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 105,
-                        "h": 35
-                    },
-                    "sourceSize": {
-                        "w": 105,
-                        "h": 35
-                    }
-                },
-                {
-                    "filename": "IIAs3/0",
-                    "frame": {
-                        "x": 659,
-                        "y": 0,
-                        "w": 63,
-                        "h": 20
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 63,
-                        "h": 20
-                    },
-                    "sourceSize": {
-                        "w": 63,
-                        "h": 20
-                    }
-                }
-            ]
+          "filename": "IIAs1/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 179,
+            "h": 203
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 179,
+            "h": 203
+          },
+          "sourceSize": {
+            "w": 179,
+            "h": 203
+          }
+        },
+        {
+          "filename": "IIAs2/0",
+          "frame": {
+            "x": 0,
+            "y": 205,
+            "w": 179,
+            "h": 203
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 179,
+            "h": 203
+          },
+          "sourceSize": {
+            "w": 179,
+            "h": 203
+          }
+        },
+        {
+          "filename": "IIAs3/0",
+          "frame": {
+            "x": 181,
+            "y": 342,
+            "w": 63,
+            "h": 20
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 63,
+            "h": 20
+          },
+          "sourceSize": {
+            "w": 63,
+            "h": 20
+          }
+        },
+        {
+          "filename": "IIAs5/0",
+          "frame": {
+            "x": 181,
+            "y": 194,
+            "w": 90,
+            "h": 109
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 90,
+            "h": 109
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 109
+          }
+        },
+        {
+          "filename": "IIAs6/0",
+          "frame": {
+            "x": 181,
+            "y": 305,
+            "w": 105,
+            "h": 35
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 35
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 35
+          }
+        },
+        {
+          "filename": "IIAs8/0",
+          "frame": {
+            "x": 181,
+            "y": 0,
+            "w": 96,
+            "h": 192
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 96,
+            "h": 192
+          },
+          "sourceSize": {
+            "w": 96,
+            "h": 192
+          }
         }
-    ]
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
 }

@@ -1,1 +1,629 @@
-{"textures": [{"image": "lightcatalog-0.webp", "format": "RGBA8888", "size": {"w": 2042, "h": 960}, "scale": 1, "frames": [{"filename": "lightcatalog/page1Art1", "frame": {"x": 0, "y": 0, "w": 1520, "h": 960}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 1520, "h": 960}, "sourceSize": {"w": 1520, "h": 960}}, {"filename": "lightcatalog/page1Buy1", "frame": {"x": 1522, "y": 0, "w": 156, "h": 52}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 156, "h": 52}, "sourceSize": {"w": 156, "h": 52}}, {"filename": "lightcatalog/page1Buy1Over", "frame": {"x": 1680, "y": 0, "w": 156, "h": 52}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 156, "h": 52}, "sourceSize": {"w": 156, "h": 52}}, {"filename": "lightcatalog/page1Buy1Down", "frame": {"x": 1838, "y": 0, "w": 156, "h": 52}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 156, "h": 52}, "sourceSize": {"w": 156, "h": 52}}, {"filename": "lightcatalog/page1Art2", "frame": {"x": 1522, "y": 216, "w": 86, "h": 34}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 86, "h": 34}, "sourceSize": {"w": 86, "h": 34}}, {"filename": "lightcatalog/page1Buy2", "frame": {"x": 1522, "y": 0, "w": 156, "h": 52}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 156, "h": 52}, "sourceSize": {"w": 156, "h": 52}}, {"filename": "lightcatalog/page1Buy2Over", "frame": {"x": 1680, "y": 0, "w": 156, "h": 52}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 156, "h": 52}, "sourceSize": {"w": 156, "h": 52}}, {"filename": "lightcatalog/page1Buy2Down", "frame": {"x": 1838, "y": 0, "w": 156, "h": 52}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 156, "h": 52}, "sourceSize": {"w": 156, "h": 52}}, {"filename": "lightcatalog/page1Art3", "frame": {"x": 1874, "y": 216, "w": 85, "h": 32}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 85, "h": 32}, "sourceSize": {"w": 85, "h": 32}}, {"filename": "lightcatalog/page1Buy3", "frame": {"x": 1522, "y": 0, "w": 156, "h": 52}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 156, "h": 52}, "sourceSize": {"w": 156, "h": 52}}, {"filename": "lightcatalog/page1Buy3Over", "frame": {"x": 1680, "y": 0, "w": 156, "h": 52}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 156, "h": 52}, "sourceSize": {"w": 156, "h": 52}}, {"filename": "lightcatalog/page1Buy3Down", "frame": {"x": 1838, "y": 0, "w": 156, "h": 52}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 156, "h": 52}, "sourceSize": {"w": 156, "h": 52}}, {"filename": "lightcatalog/page1Art4", "frame": {"x": 1610, "y": 216, "w": 86, "h": 33}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 86, "h": 33}, "sourceSize": {"w": 86, "h": 33}}, {"filename": "lightcatalog/page1Buy4", "frame": {"x": 1522, "y": 54, "w": 156, "h": 52}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 156, "h": 52}, "sourceSize": {"w": 156, "h": 52}}, {"filename": "lightcatalog/page1Buy4Over", "frame": {"x": 1680, "y": 54, "w": 156, "h": 52}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 156, "h": 52}, "sourceSize": {"w": 156, "h": 52}}, {"filename": "lightcatalog/page1Buy4Down", "frame": {"x": 1838, "y": 54, "w": 156, "h": 52}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 156, "h": 52}, "sourceSize": {"w": 156, "h": 52}}, {"filename": "lightcatalog/page1Art5", "frame": {"x": 1698, "y": 216, "w": 86, "h": 32}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 86, "h": 32}, "sourceSize": {"w": 86, "h": 32}}, {"filename": "lightcatalog/page1Buy5", "frame": {"x": 1522, "y": 108, "w": 156, "h": 52}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 156, "h": 52}, "sourceSize": {"w": 156, "h": 52}}, {"filename": "lightcatalog/page1Buy5Over", "frame": {"x": 1680, "y": 108, "w": 156, "h": 52}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 156, "h": 52}, "sourceSize": {"w": 156, "h": 52}}, {"filename": "lightcatalog/page1Buy5Down", "frame": {"x": 1838, "y": 108, "w": 156, "h": 52}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 156, "h": 52}, "sourceSize": {"w": 156, "h": 52}}, {"filename": "lightcatalog/page1Art6", "frame": {"x": 1961, "y": 216, "w": 81, "h": 32}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 81, "h": 32}, "sourceSize": {"w": 81, "h": 32}}, {"filename": "lightcatalog/page1Buy6", "frame": {"x": 1522, "y": 162, "w": 156, "h": 52}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 156, "h": 52}, "sourceSize": {"w": 156, "h": 52}}, {"filename": "lightcatalog/page1Buy6Over", "frame": {"x": 1680, "y": 162, "w": 156, "h": 52}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 156, "h": 52}, "sourceSize": {"w": 156, "h": 52}}, {"filename": "lightcatalog/page1Buy6Down", "frame": {"x": 1838, "y": 162, "w": 156, "h": 52}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 156, "h": 52}, "sourceSize": {"w": 156, "h": 52}}, {"filename": "lightcatalog/page1Art7", "frame": {"x": 1786, "y": 216, "w": 86, "h": 32}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 86, "h": 32}, "sourceSize": {"w": 86, "h": 32}}, {"filename": "lightcatalog/page1Close", "frame": {"x": 1698, "y": 250, "w": 57, "h": 56}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 57, "h": 56}, "sourceSize": {"w": 57, "h": 56}}, {"filename": "lightcatalog/page1CloseOver", "frame": {"x": 1610, "y": 251, "w": 57, "h": 56}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 57, "h": 56}, "sourceSize": {"w": 57, "h": 56}}, {"filename": "lightcatalog/page1CloseDown", "frame": {"x": 1522, "y": 252, "w": 57, "h": 56}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 57, "h": 56}, "sourceSize": {"w": 57, "h": 56}}, {"filename": "lightcatalog/page1CloseHit", "frame": {"x": 1581, "y": 252, "w": 15, "h": 14}, "rotated": false, "trimmed": false, "spriteSourceSize": {"x": 0, "y": 0, "w": 15, "h": 14}, "sourceSize": {"w": 15, "h": 14}}]}]}
+{
+  "textures": [
+    {
+      "image": "lightcatalog0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1520,
+        "h": 1112
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "lightcatalog/page1Art1",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Art2",
+          "frame": {
+            "x": 0,
+            "y": 1078,
+            "w": 86,
+            "h": 34
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 86,
+            "h": 34
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 34
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Art3",
+          "frame": {
+            "x": 352,
+            "y": 1078,
+            "w": 85,
+            "h": 32
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 85,
+            "h": 32
+          },
+          "sourceSize": {
+            "w": 85,
+            "h": 32
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Art4",
+          "frame": {
+            "x": 88,
+            "y": 1078,
+            "w": 86,
+            "h": 33
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 86,
+            "h": 33
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 33
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Art5",
+          "frame": {
+            "x": 176,
+            "y": 1078,
+            "w": 86,
+            "h": 32
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 86,
+            "h": 32
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 32
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Art6",
+          "frame": {
+            "x": 439,
+            "y": 1078,
+            "w": 81,
+            "h": 32
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 81,
+            "h": 32
+          },
+          "sourceSize": {
+            "w": 81,
+            "h": 32
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Art7",
+          "frame": {
+            "x": 264,
+            "y": 1078,
+            "w": 86,
+            "h": 32
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 86,
+            "h": 32
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 32
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Buy1",
+          "frame": {
+            "x": 0,
+            "y": 962,
+            "w": 156,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 52
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Buy1Down",
+          "frame": {
+            "x": 158,
+            "y": 962,
+            "w": 156,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 52
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Buy1Over",
+          "frame": {
+            "x": 0,
+            "y": 1016,
+            "w": 156,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 52
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Buy2",
+          "frame": {
+            "x": 0,
+            "y": 962,
+            "w": 156,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 52
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Buy2Down",
+          "frame": {
+            "x": 158,
+            "y": 962,
+            "w": 156,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 52
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Buy2Over",
+          "frame": {
+            "x": 0,
+            "y": 1016,
+            "w": 156,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 52
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Buy3",
+          "frame": {
+            "x": 0,
+            "y": 962,
+            "w": 156,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 52
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Buy3Down",
+          "frame": {
+            "x": 158,
+            "y": 962,
+            "w": 156,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 52
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Buy3Over",
+          "frame": {
+            "x": 0,
+            "y": 1016,
+            "w": 156,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 52
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Buy4",
+          "frame": {
+            "x": 158,
+            "y": 1016,
+            "w": 156,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 52
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Buy4Down",
+          "frame": {
+            "x": 316,
+            "y": 1016,
+            "w": 156,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 52
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Buy4Over",
+          "frame": {
+            "x": 316,
+            "y": 962,
+            "w": 156,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 52
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Buy5",
+          "frame": {
+            "x": 474,
+            "y": 962,
+            "w": 156,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 52
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Buy5Down",
+          "frame": {
+            "x": 632,
+            "y": 962,
+            "w": 156,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 52
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Buy5Over",
+          "frame": {
+            "x": 474,
+            "y": 1016,
+            "w": 156,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 52
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Buy6",
+          "frame": {
+            "x": 632,
+            "y": 1016,
+            "w": 156,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 52
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Buy6Down",
+          "frame": {
+            "x": 790,
+            "y": 1016,
+            "w": 156,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 52
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Buy6Over",
+          "frame": {
+            "x": 790,
+            "y": 962,
+            "w": 156,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 52
+          }
+        },
+        {
+          "filename": "lightcatalog/page1Close",
+          "frame": {
+            "x": 948,
+            "y": 962,
+            "w": 57,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 56
+          }
+        },
+        {
+          "filename": "lightcatalog/page1CloseDown",
+          "frame": {
+            "x": 1007,
+            "y": 962,
+            "w": 57,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 56
+          }
+        },
+        {
+          "filename": "lightcatalog/page1CloseHit",
+          "frame": {
+            "x": 522,
+            "y": 1078,
+            "w": 15,
+            "h": 14
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 15,
+            "h": 14
+          },
+          "sourceSize": {
+            "w": 15,
+            "h": 14
+          }
+        },
+        {
+          "filename": "lightcatalog/page1CloseOver",
+          "frame": {
+            "x": 948,
+            "y": 1020,
+            "w": 57,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 56
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

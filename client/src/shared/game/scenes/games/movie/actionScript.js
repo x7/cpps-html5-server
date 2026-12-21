@@ -1,4 +1,4 @@
-import { callClipMethod, callMethod, deleteMember, readMember, writeMember } from "./scriptClips.js";
+import { callClipMethod, callMethod, deleteMember, isClip, listMembers, readMember, writeMember } from "./scriptClips.js";
 
 const BREAK = { type: "break" };
 
@@ -7,12 +7,20 @@ const OPERATORS = {
     "-": (left, right) => left - right,
     "*": (left, right) => left * right,
     "/": (left, right) => left / right,
+    "%": (left, right) => left % right,
     "<": (left, right) => left < right,
     ">": (left, right) => left > right,
     "<=": (left, right) => left <= right,
     ">=": (left, right) => left >= right,
     "==": (left, right) => left == right,
     "!=": (left, right) => left != right
+};
+
+const UNARY = {
+    "!": (value) => !value,
+    "-": (value) => -value,
+    "+": (value) => Number(value),
+    typeof: (value) => isClip(value) ? "movieclip" : typeof value
 };
 
 const EXPRESSIONS = {
@@ -26,7 +34,7 @@ const EXPRESSIONS = {
     call: callFunction,
     new: (scope, name, args) => new scope.clip.movie.scripts.globals[name](...evaluateAll(scope, args)),
     op: calculate,
-    un: (scope, operator, value) => operator === "!" ? !evaluate(scope, value) : -evaluate(scope, value),
+    un: (scope, operator, value) => UNARY[operator](evaluate(scope, value)),
     post: (scope, target, operator) => assign(scope, target, operator, ["val", 1]) + (operator === "+" ? -1 : 1),
     "?": (scope, test, yes, no) => evaluate(scope, evaluate(scope, test) ? yes : no),
     list: evaluateAll,
@@ -182,7 +190,8 @@ function runLoop(scope, shouldRun, body) {
 }
 
 function runForIn(scope, name, source, body) {
-    const keys = Object.keys(evaluate(scope, source) ?? {});
+    const target = evaluate(scope, source);
+    const keys = isClip(target) ? listMembers(target) : Object.keys(target ?? {});
     const takeNextKey = () => {
         const hasNext = keys.length > 0;
         if(hasNext) {

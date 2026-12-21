@@ -52,7 +52,7 @@ function listenToInput(scene) {
 function queueSounds(scene, group) {
     for(const [name, file] of Object.entries(scene.ui.groupSounds[group] ?? {})) {
         if(!scene.cache.audio.exists(scene.assetKey + name)) {
-            scene.load.audio(scene.assetKey + name, `${scene.assetPath}/snd/${file}`);
+            scene.load.audio(scene.assetKey + name, `${scene.assetPath}/sound/${file}`);
         }
     }
 }

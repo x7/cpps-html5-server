@@ -1,120 +1,125 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "cardjitsu-icon_4060.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 361,
+        "h": 312
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "cardjitsu-icon_406-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 504,
-                "h": 205
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "IIEs2/0",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 180,
-                        "h": 205
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 180,
-                        "h": 205
-                    },
-                    "sourceSize": {
-                        "w": 180,
-                        "h": 205
-                    }
-                },
-                {
-                    "filename": "IIEs1/0",
-                    "frame": {
-                        "x": 182,
-                        "y": 0,
-                        "w": 179,
-                        "h": 203
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 179,
-                        "h": 203
-                    },
-                    "sourceSize": {
-                        "w": 179,
-                        "h": 203
-                    }
-                },
-                {
-                    "filename": "IIEs5/0",
-                    "frame": {
-                        "x": 363,
-                        "y": 0,
-                        "w": 84,
-                        "h": 105
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 84,
-                        "h": 105
-                    },
-                    "sourceSize": {
-                        "w": 84,
-                        "h": 105
-                    }
-                },
-                {
-                    "filename": "IIEs3/0",
-                    "frame": {
-                        "x": 449,
-                        "y": 0,
-                        "w": 50,
-                        "h": 73
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 50,
-                        "h": 73
-                    },
-                    "sourceSize": {
-                        "w": 50,
-                        "h": 73
-                    }
-                },
-                {
-                    "filename": "IIEs6/0",
-                    "frame": {
-                        "x": 501,
-                        "y": 0,
-                        "w": 3,
-                        "h": 5
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 3,
-                        "h": 5
-                    },
-                    "sourceSize": {
-                        "w": 3,
-                        "h": 5
-                    }
-                }
-            ]
+          "filename": "IIEs1/0",
+          "frame": {
+            "x": 182,
+            "y": 0,
+            "w": 179,
+            "h": 203
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 179,
+            "h": 203
+          },
+          "sourceSize": {
+            "w": 179,
+            "h": 203
+          }
+        },
+        {
+          "filename": "IIEs2/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 180,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 180,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 180,
+            "h": 205
+          }
+        },
+        {
+          "filename": "IIEs3/0",
+          "frame": {
+            "x": 86,
+            "y": 207,
+            "w": 50,
+            "h": 73
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 50,
+            "h": 73
+          },
+          "sourceSize": {
+            "w": 50,
+            "h": 73
+          }
+        },
+        {
+          "filename": "IIEs5/0",
+          "frame": {
+            "x": 0,
+            "y": 207,
+            "w": 84,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 84,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 84,
+            "h": 105
+          }
+        },
+        {
+          "filename": "IIEs6/0",
+          "frame": {
+            "x": 86,
+            "y": 282,
+            "w": 3,
+            "h": 5
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 3,
+            "h": 5
+          },
+          "sourceSize": {
+            "w": 3,
+            "h": 5
+          }
         }
-    ]
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
 }

@@ -261,9 +261,9 @@ export class InterfaceEpfPhoneScene extends BaseScene {
 		});
 
 		// agentTotal
-		const agentTotal = this.add.text(828, 760, "0", {
+		const agentTotal = this.add.text(831, 769, "0", {
 			fontFamily: "cpRasterGothTwentyEightCnd",
-			fontSize: "71px",
+			fontSize: "65px",
 			fontStyle: "bold",
 			color: "#ffffff"
 		});

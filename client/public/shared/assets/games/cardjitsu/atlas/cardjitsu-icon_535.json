@@ -1,57 +1,62 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "cardjitsu-icon_5350.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 304,
+        "h": 241
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "cardjitsu-icon_535-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 304,
-                "h": 241
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "IKIs1/0",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 172,
-                        "h": 241
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 172,
-                        "h": 241
-                    },
-                    "sourceSize": {
-                        "w": 172,
-                        "h": 241
-                    }
-                },
-                {
-                    "filename": "IKIs2/0",
-                    "frame": {
-                        "x": 174,
-                        "y": 0,
-                        "w": 130,
-                        "h": 152
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 130,
-                        "h": 152
-                    },
-                    "sourceSize": {
-                        "w": 130,
-                        "h": 152
-                    }
-                }
-            ]
+          "filename": "IKIs1/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 172,
+            "h": 241
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 172,
+            "h": 241
+          },
+          "sourceSize": {
+            "w": 172,
+            "h": 241
+          }
+        },
+        {
+          "filename": "IKIs2/0",
+          "frame": {
+            "x": 174,
+            "y": 0,
+            "w": 130,
+            "h": 152
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 130,
+            "h": 152
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 152
+          }
         }
-    ]
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
 }

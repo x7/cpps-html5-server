@@ -1,5 +1,5 @@
 import { findNamedChild, jumpTo } from "./clips.js";
-import { getLocaleText } from "./movieData.js";
+import { current, getLocaleText } from "./movieData.js";
 import { localizeText } from "./movieText.js";
 
 const SCRIPT_PROPERTIES = {
@@ -18,7 +18,7 @@ const PATH_STEPS = {
     "": (clip) => clip,
     this: (clip) => clip,
     _parent: (clip) => clip.parent,
-    _root: (clip) => clip.movie.root
+    _root: (clip) => current.options.shellRoot ? clip.movie.scripts.globals._root : clip.movie.root
 };
 
 const OPS = {
@@ -63,6 +63,10 @@ const OPS = {
 };
 
 export function findMember(clip, name) {
+    if(clip.vars == null) {
+        return clip[name]?.movie == null ? null : clip[name];
+    }
+
     const member = findNamedChild(clip, name) ?? clip.vars[name];
 
     return member?.movie == null ? null : member;

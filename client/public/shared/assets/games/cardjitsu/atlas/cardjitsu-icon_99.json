@@ -1,78 +1,83 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "cardjitsu-icon_990.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 306,
+        "h": 253
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "cardjitsu-icon_99-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 382,
-                "h": 204
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "ICUs1/0",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 178,
-                        "h": 204
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 178,
-                        "h": 204
-                    },
-                    "sourceSize": {
-                        "w": 178,
-                        "h": 204
-                    }
-                },
-                {
-                    "filename": "ICUs3/0",
-                    "frame": {
-                        "x": 180,
-                        "y": 0,
-                        "w": 126,
-                        "h": 155
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 126,
-                        "h": 155
-                    },
-                    "sourceSize": {
-                        "w": 126,
-                        "h": 155
-                    }
-                },
-                {
-                    "filename": "ICUs5/0",
-                    "frame": {
-                        "x": 308,
-                        "y": 0,
-                        "w": 74,
-                        "h": 96
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 74,
-                        "h": 96
-                    },
-                    "sourceSize": {
-                        "w": 74,
-                        "h": 96
-                    }
-                }
-            ]
+          "filename": "ICUs1/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 178,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 178,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 178,
+            "h": 204
+          }
+        },
+        {
+          "filename": "ICUs3/0",
+          "frame": {
+            "x": 180,
+            "y": 0,
+            "w": 126,
+            "h": 155
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 126,
+            "h": 155
+          },
+          "sourceSize": {
+            "w": 126,
+            "h": 155
+          }
+        },
+        {
+          "filename": "ICUs5/0",
+          "frame": {
+            "x": 180,
+            "y": 157,
+            "w": 74,
+            "h": 96
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 74,
+            "h": 96
+          },
+          "sourceSize": {
+            "w": 74,
+            "h": 96
+          }
         }
-    ]
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
 }

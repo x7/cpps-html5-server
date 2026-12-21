@@ -1,7 +1,7 @@
 import { runQueue } from "./clips.js";
 import { IDENTITY, growBox, invert, multiply, scaleMatrix, transformBox, transformPoint } from "./matrix.js";
 import { alphaMaps, current, getGroupKey } from "./movieData.js";
-import { getPieceKey, pickBand } from "./pieces.js";
+import { drawFrame, getPieceKey, pickBand } from "./pieces.js";
 
 const SOLID_ALPHA = 64;
 
@@ -114,13 +114,13 @@ function getAlphaMap(textures, textureKey, frameName) {
 }
 
 function readAlpha(frame) {
-    const { width, height } = frame;
+    const { realWidth: width, realHeight: height } = frame;
     const canvas = document.createElement("canvas");
     canvas.width = width;
     canvas.height = height;
 
     const context = canvas.getContext("2d", { willReadFrequently: true });
-    context.drawImage(frame.source.image, frame.cutX, frame.cutY, width, height, 0, 0, width, height);
+    drawFrame(context, frame);
 
     const pixels = context.getImageData(0, 0, width, height).data;
 
@@ -130,9 +130,12 @@ function readAlpha(frame) {
 export function pointerMove(movie, x, y) {
     movie.mouse.x = x / current.ui.stageScale;
     movie.mouse.y = y / current.ui.stageScale;
+    if(current.options.clipMouseEvents) {
+        sendMouseEvent(movie.root, "mouseMove");
+    }
 
     const target = findButton(movie, x, y);
-    const hasHand = target != null && target.useHandCursor !== false;
+    const hasHand = target != null && (target.useHandCursor ?? target.vars.useHandCursor) !== false;
     setHandCursor(movie, hasHand);
     if(target === movie.hover) {
         return;
@@ -208,6 +211,10 @@ function findButton(movie, x, y) {
 }
 
 function isEnabled(clip) {
+    if(clip.vars.enabled === false) {
+        return false;
+    }
+
     const check = clip.movie.scripts.buttons[clip.key]?.enabled;
 
     return check == null || check(clip);
@@ -226,12 +233,16 @@ function fireButton(clip, type) {
     clip.movie.scripts.buttons[clip.key]?.[type]?.(clip);
 }
 
-function sendMouseEvent(clip, type) {
+export function sendMouseEvent(clip, type) {
     if(clip.removed) {
         return;
     }
 
     clip.events[type]?.(clip);
+    if(current.options.clipMouseEvents) {
+        clip.vars["on" + type[0].toUpperCase() + type.slice(1)]?.call(clip);
+    }
+
     for(const child of clip.children.slice()) {
         sendMouseEvent(child, type);
     }

@@ -1,3 +1,4 @@
+import { resolvePath } from "./scripts.js";
 import { addChild, drop, duplicate, getChild, jumpTo, loadSprite, swapDepths, swapToDepth } from "./clips.js";
 import { getSize, toLocal } from "./hitTests.js";
 import { current, DYNAMIC_DEPTH, findExport, getTimeline } from "./movieData.js";
@@ -136,7 +137,7 @@ export class Clip {
     setText(value) {
         this.text = value;
         if(current.options.keepFieldText && this.field?.var != null) {
-            this.parent.vars[this.field.var] = value;
+            setFieldVar(this, value);
         }
     }
 
@@ -261,4 +262,13 @@ function wrapAngle(value) {
     }
 
     return angle < -180 ? angle + 360 : angle;
+}
+
+function setFieldVar(clip, value) {
+    const path = clip.field.var.split(".");
+    const name = path.pop();
+    const owner = path.length === 0 ? clip.parent : resolvePath(clip.parent, path.join("."));
+    if(owner?.vars != null) {
+        owner.vars[name] = value;
+    }
 }

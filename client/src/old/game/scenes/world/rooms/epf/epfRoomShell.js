@@ -5,7 +5,7 @@ import { ClientPenguin } from '../../../../penguin/clientPenguin.js';
 import { getColorTint } from '../../../../penguin/penguin.js';
 import epfRooms from '../../../../gamedata/world/epfRooms.json';
 import { closeHint, showHint } from '../../../hintHelper.js';
-import { SCENE_CLOSEUP_EPF_WELCOME } from '../../../sceneNames.js';
+import { SCENE_CLOSEUP_EPF_WELCOME, SCENE_INTERFACE_PSA_MISSIONS } from '../../../sceneNames.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
@@ -97,6 +97,11 @@ function showContent(scene, name) {
 
     if(name === "field_ops") {
         onGameTrigger(scene, "spydrills");
+        return;
+    }
+
+    if(name === "missions") {
+        scene.sceneManager.launch(SCENE_INTERFACE_PSA_MISSIONS);
         return;
     }
 

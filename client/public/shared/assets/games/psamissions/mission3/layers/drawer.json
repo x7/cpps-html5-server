@@ -1,0 +1,272 @@
+{
+    "textures": [
+        {
+            "image": "drawer0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1952,
+                "h": 1665
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "bottomExitHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 986,
+                        "w": 1524,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 1524,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 1525,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "drawerBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1538,
+                        "h": 984
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1538,
+                        "h": 984
+                    },
+                    "sourceSize": {
+                        "w": 1538,
+                        "h": 984
+                    }
+                },
+                {
+                    "filename": "drawerButtonHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 1073,
+                        "w": 1081,
+                        "h": 585
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1081,
+                        "h": 585
+                    },
+                    "sourceSize": {
+                        "w": 1081,
+                        "h": 586
+                    }
+                },
+                {
+                    "filename": "key14/0001",
+                    "frame": {
+                        "x": 1653,
+                        "y": 392,
+                        "w": 282,
+                        "h": 371
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 24,
+                        "w": 282,
+                        "h": 371
+                    },
+                    "sourceSize": {
+                        "w": 324,
+                        "h": 424
+                    }
+                },
+                {
+                    "filename": "key15/0001",
+                    "frame": {
+                        "x": 1653,
+                        "y": 765,
+                        "w": 277,
+                        "h": 341
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 34,
+                        "y": 36,
+                        "w": 277,
+                        "h": 341
+                    },
+                    "sourceSize": {
+                        "w": 344,
+                        "h": 411
+                    }
+                },
+                {
+                    "filename": "key16/0001",
+                    "frame": {
+                        "x": 1083,
+                        "y": 1368,
+                        "w": 381,
+                        "h": 265
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 17,
+                        "w": 381,
+                        "h": 265
+                    },
+                    "sourceSize": {
+                        "w": 424,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "key17/0001",
+                    "frame": {
+                        "x": 1650,
+                        "y": 1108,
+                        "w": 302,
+                        "h": 319
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 37,
+                        "y": 37,
+                        "w": 302,
+                        "h": 319
+                    },
+                    "sourceSize": {
+                        "w": 375,
+                        "h": 403
+                    }
+                },
+                {
+                    "filename": "key18/0001",
+                    "frame": {
+                        "x": 1653,
+                        "y": 0,
+                        "w": 249,
+                        "h": 390
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 20,
+                        "y": 20,
+                        "w": 249,
+                        "h": 390
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 433
+                    }
+                },
+                {
+                    "filename": "key19/0001",
+                    "frame": {
+                        "x": 1083,
+                        "y": 1073,
+                        "w": 389,
+                        "h": 293
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 29,
+                        "w": 389,
+                        "h": 293
+                    },
+                    "sourceSize": {
+                        "w": 449,
+                        "h": 352
+                    }
+                },
+                {
+                    "filename": "leftExitHit",
+                    "frame": {
+                        "x": 1540,
+                        "y": 0,
+                        "w": 111,
+                        "h": 832
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 111,
+                        "h": 832
+                    },
+                    "sourceSize": {
+                        "w": 112,
+                        "h": 832
+                    }
+                },
+                {
+                    "filename": "rightExitHit",
+                    "frame": {
+                        "x": 1540,
+                        "y": 834,
+                        "w": 108,
+                        "h": 831
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 108,
+                        "h": 831
+                    },
+                    "sourceSize": {
+                        "w": 108,
+                        "h": 832
+                    }
+                },
+                {
+                    "filename": "topExitHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 986,
+                        "w": 1524,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 1524,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 1525,
+                        "h": 86
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

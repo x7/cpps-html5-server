@@ -1,1 +1,62 @@
-{"textures": [{"image": "39_floor.webp", "format": "RGBA8888", "size": {"w": 1498, "h": 1056}, "scale": 1, "frames": [{"filename": "above", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 11, "y": 0, "w": 1498, "h": 796}, "frame": {"x": 0, "y": 0, "w": 1498, "h": 796}}, {"filename": "mask/1", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 169, "y": 621, "w": 1176, "h": 256}, "frame": {"x": 0, "y": 798, "w": 1176, "h": 256}}]}]}
+{
+  "textures": [
+    {
+      "image": "39_floor0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1498,
+        "h": 1054
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "above",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1498,
+            "h": 796
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 11,
+            "y": 0,
+            "w": 1498,
+            "h": 796
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "mask/1",
+          "frame": {
+            "x": 0,
+            "y": 798,
+            "w": 1176,
+            "h": 256
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 169,
+            "y": 621,
+            "w": 1176,
+            "h": 256
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

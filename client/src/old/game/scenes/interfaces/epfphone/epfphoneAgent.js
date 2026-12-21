@@ -113,7 +113,7 @@ function createGearRow(scene, item) {
 
 function pressGear(scene, item) {
     const client = ClientPenguin.getClient();
-    if(client.getInventory().some((owned) => Number(owned.id) === item.id)) {
+    if(client.ownsItem(item.id)) {
         setDialog(scene, "exists", true);
         return;
     }

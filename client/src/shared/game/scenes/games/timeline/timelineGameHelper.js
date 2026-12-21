@@ -43,7 +43,7 @@ function queueSounds(scene, sounds) {
     for(const sound of sounds) {
         const key = scene.assetKey + sound;
         if(!scene.cache.audio.exists(key)) {
-            scene.load.audio(key, `${scene.assetPath}/snd/${sound}.mp3`);
+            scene.load.audio(key, `${scene.assetPath}/sound/${sound}.mp3`);
         }
     }
 }

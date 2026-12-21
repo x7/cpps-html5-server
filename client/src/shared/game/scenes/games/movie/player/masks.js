@@ -2,7 +2,7 @@ import { getBoundsIn, getScreenMatrix } from "./hitTests.js";
 import { decompose, intersectBox, invert, multiply, scaleMatrix, transformBox } from "./matrix.js";
 import { current, getGroupKey } from "./movieData.js";
 import { collectClip, drawLeaf } from "./movieRenderer.js";
-import { getPieceKey, createHiddenSlot, placePiece, createSlot, pickBand } from "./pieces.js";
+import { getPieceKey, createHiddenSlot, placePiece, createSlot, pickBand, drawFrame } from "./pieces.js";
 
 const MAX_STILL_MASKS = 12;
 const stillMasks = new Map();
@@ -79,7 +79,7 @@ export function cropToMask(image, leaf, art) {
     }
 
     const pixels = transformBox(leaf.mask, multiply(getPixelMatrix(art), invert(leaf.matrix)));
-    const [left, top, right, bottom] = intersectBox(pixels, [0, 0, image.frame.width, image.frame.height]);
+    const [left, top, right, bottom] = intersectBox(pixels, [0, 0, image.frame.realWidth, image.frame.realHeight]);
     if(right <= left || bottom <= top) {
         return false;
     }
@@ -249,8 +249,8 @@ function getMaskPixels(art, offset, maskArt) {
 }
 
 function drawMasked(canvas, frame, maskFrame, maskMatrix) {
-    canvas.width = frame.width;
-    canvas.height = frame.height;
+    canvas.width = frame.realWidth;
+    canvas.height = frame.realHeight;
 
     const context = canvas.getContext("2d");
     drawFrame(context, frame);
@@ -259,9 +259,4 @@ function drawMasked(canvas, frame, maskFrame, maskMatrix) {
     drawFrame(context, maskFrame);
 
     return canvas;
-}
-
-function drawFrame(context, frame) {
-    const { width, height } = frame;
-    context.drawImage(frame.source.image, frame.cutX, frame.cutY, width, height, 0, 0, width, height);
 }

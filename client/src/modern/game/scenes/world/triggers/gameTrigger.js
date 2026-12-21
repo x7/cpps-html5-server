@@ -23,5 +23,9 @@ export function onGamePromptTrigger(scene, trigger, message, game) {
         return;
     }
 
+    showGamePrompt(scene, message, game);
+}
+
+export function showGamePrompt(scene, message, game) {
     scene.sceneManager.launch(SCENE_GAME_PROMPT, { message: message, targetScene: game });
 }

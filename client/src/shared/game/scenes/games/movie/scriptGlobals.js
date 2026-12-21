@@ -16,6 +16,14 @@ class ClipColor {
         const isPlain = percents.every((value) => value === 100) && added.every((value) => value === 0);
         this.clip.tint = isPlain ? null : { mult: percents.map((value) => value / 100), add: added };
     }
+
+    setRGB(color) {
+        if(!isClip(this.clip)) {
+            return;
+        }
+
+        this.clip.tint = { mult: [0, 0, 0], add: [(color >> 16) & 255, (color >> 8) & 255, color & 255] };
+    }
 }
 
 function createSoundClass(playSound) {

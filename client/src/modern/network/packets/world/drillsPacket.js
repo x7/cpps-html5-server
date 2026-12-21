@@ -1,4 +1,4 @@
-import { PACKET_BUY_EPF_ITEM, PACKET_COMPLETE_DRILLS, PACKET_GET_EPF_PHONE, PACKET_ROLL_DRILLS } from "../../packetTypes.js";
+import { PACKET_BUY_EPF_ITEM, PACKET_COMPLETE_DRILLS, PACKET_GET_EPF_PHONE, PACKET_PSA_REWARD, PACKET_ROLL_DRILLS } from "../../packetTypes.js";
 import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
 import { getSceneManager } from "../../../main.js";
 import { SCENE_CATALOG_EPF, SCENE_GAME_SPY_DRILLS } from "../../../game/scenes/sceneNames.js";
@@ -6,6 +6,10 @@ import { receiveGearPurchase } from "../../../game/scenes/catalogs/epf/epfcatalo
 
 export function sendGetPhonePacket() {
     sendGatewayPacket(PACKET_GET_EPF_PHONE);
+}
+
+export function sendPsaRewardPacket(extraTask) {
+    sendGatewayPacket(PACKET_PSA_REWARD, { "extra": extraTask });
 }
 
 export function sendBuyEpfItemPacket(itemId, confirm) {

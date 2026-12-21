@@ -33,6 +33,7 @@ import { TreasureHuntScene } from "./games/treasurehunt/treasurehunt.js";
 import { AquaGrabberScene } from "./games/aquagrabber/aquagrabber.js";
 import { SystemDefenderScene } from "./games/systemdefender/systemdefender.js";
 import { SpyDrillsScene } from "./games/spydrills/spydrills.js";
+import { PsaMission1Scene, PsaMission2Scene, PsaMission3Scene, PsaMission4Scene } from "./games/psamission/psamission.js";
 import { PuffleRoundupScene } from "./games/roundup/roundup.js";
 import { ServerSelectionScene } from "./servers/servers.js";
 import { RedemptionScene } from "./redemption/redemption.js";
@@ -41,6 +42,7 @@ import { InterfaceEmojiScene } from "./interfaces/emoji/emoji.js";
 import { InterfaceDanceScene } from "./interfaces/dance/dance.js";
 import { InterfaceMapScene } from "./interfaces/map/map.js";
 import { InterfaceEpfPhoneScene } from "./interfaces/epfphone/epfphone.js";
+import { InterfacePsaMissionsScene } from "./interfaces/psamissions/psamissions.js";
 import { InterfaceSafeScene } from "./interfaces/safe/safe.js";
 import { InterfacePlayerCardScene } from "./interfaces/playercard/playerCard.js";
 import { InterfacePuffleScene } from "./interfaces/puffle/puffleWidget.js";
@@ -160,6 +162,7 @@ export const classScenes = {
     "interfacedancescene": InterfaceDanceScene,
     "interfacemapscene": InterfaceMapScene,
     "interfaceepfphonescene": InterfaceEpfPhoneScene,
+    "interfacepsamissionsscene": InterfacePsaMissionsScene,
     "interfaceigloomapscene": InterfaceIglooMapScene,
     "interfaceigloomusicscene": InterfaceIglooMusicScene,
     "interfacegridviewscene": InterfaceGridviewScene,
@@ -291,6 +294,10 @@ export const classScenes = {
     "aquagrabberscene": AquaGrabberScene,
     "systemdefenderscene": SystemDefenderScene,
     "spydrillsscene": SpyDrillsScene,
+    "psamission1scene": PsaMission1Scene,
+    "psamission2scene": PsaMission2Scene,
+    "psamission3scene": PsaMission3Scene,
+    "psamission4scene": PsaMission4Scene,
     "membershipscene": MembershipScene,
     "reportscene": ReportScene
 };

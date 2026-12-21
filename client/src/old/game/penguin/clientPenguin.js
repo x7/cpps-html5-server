@@ -97,6 +97,10 @@ export class ClientPenguin extends Penguin {
         this.inventory = inventory;
     }
 
+    ownsItem(itemId) {
+        return this.inventory.some((item) => Number(item.id) === itemId);
+    }
+
     getCareItems() {
         return this.careItems;
     }

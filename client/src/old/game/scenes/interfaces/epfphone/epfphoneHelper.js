@@ -153,7 +153,7 @@ export function showMenu(scene) {
 
 export function pressIcon(scene, name) {
     showTooltip(scene, "");
-    if(name === "puffle" && !ownsItem(5060)) {
+    if(name === "puffle" && !ClientPenguin.getClient().ownsItem(5060)) {
         showPrompt("warn", "You need the Elite Puffle Whistle to use this.");
         return;
     }
@@ -177,10 +177,6 @@ export function iconTitle(name) {
 
 export function showTooltip(scene, text) {
     scene.epfphone_tooltip.setText(text);
-}
-
-function ownsItem(itemId) {
-    return ClientPenguin.getClient().getInventory().some((item) => Number(item.id) === itemId);
 }
 
 export function pressHome(scene) {

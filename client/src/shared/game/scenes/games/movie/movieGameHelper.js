@@ -97,7 +97,7 @@ function queueAssets(scene, ui) {
 
     for(const [name, file] of Object.entries(ui.sounds)) {
         if(!scene.cache.audio.exists(scene.assetKey + name)) {
-            scene.load.audio(scene.assetKey + name, `${scene.assetPath}/snd/${file}`);
+            scene.load.audio(scene.assetKey + name, `${scene.assetPath}/sound/${file}`);
         }
     }
 

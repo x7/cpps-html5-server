@@ -1,1 +1,188 @@
-{"textures": [{"image": "7.webp", "format": "RGBA8888", "size": {"w": 1520, "h": 3312}, "scale": 1, "frames": [{"filename": "lights/1", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 0, "y": 430, "w": 1520, "h": 412}, "frame": {"x": 0, "y": 0, "w": 1520, "h": 412}}, {"filename": "lights/2", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 0, "y": 430, "w": 1520, "h": 412}, "frame": {"x": 0, "y": 414, "w": 1520, "h": 412}}, {"filename": "lights/3", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 0, "y": 430, "w": 1520, "h": 412}, "frame": {"x": 0, "y": 828, "w": 1520, "h": 412}}, {"filename": "lights/4", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 0, "y": 430, "w": 1520, "h": 412}, "frame": {"x": 0, "y": 1242, "w": 1520, "h": 412}}, {"filename": "lights/5", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 0, "y": 430, "w": 1520, "h": 412}, "frame": {"x": 0, "y": 1656, "w": 1520, "h": 412}}, {"filename": "lights/6", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 0, "y": 430, "w": 1520, "h": 412}, "frame": {"x": 0, "y": 2070, "w": 1520, "h": 412}}, {"filename": "lights/7", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 0, "y": 430, "w": 1520, "h": 412}, "frame": {"x": 0, "y": 2484, "w": 1520, "h": 412}}, {"filename": "lights/8", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 0, "y": 430, "w": 1520, "h": 412}, "frame": {"x": 0, "y": 2898, "w": 1520, "h": 412}}]}]}
+{
+  "textures": [
+    {
+      "image": "70.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1520,
+        "h": 3310
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "lights/1",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 412
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 430,
+            "w": 1520,
+            "h": 412
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "lights/2",
+          "frame": {
+            "x": 0,
+            "y": 414,
+            "w": 1520,
+            "h": 412
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 430,
+            "w": 1520,
+            "h": 412
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "lights/3",
+          "frame": {
+            "x": 0,
+            "y": 828,
+            "w": 1520,
+            "h": 412
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 430,
+            "w": 1520,
+            "h": 412
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "lights/4",
+          "frame": {
+            "x": 0,
+            "y": 1242,
+            "w": 1520,
+            "h": 412
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 430,
+            "w": 1520,
+            "h": 412
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "lights/5",
+          "frame": {
+            "x": 0,
+            "y": 1656,
+            "w": 1520,
+            "h": 412
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 430,
+            "w": 1520,
+            "h": 412
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "lights/6",
+          "frame": {
+            "x": 0,
+            "y": 2070,
+            "w": 1520,
+            "h": 412
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 430,
+            "w": 1520,
+            "h": 412
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "lights/7",
+          "frame": {
+            "x": 0,
+            "y": 2484,
+            "w": 1520,
+            "h": 412
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 430,
+            "w": 1520,
+            "h": 412
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "lights/8",
+          "frame": {
+            "x": 0,
+            "y": 2898,
+            "w": 1520,
+            "h": 412
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 430,
+            "w": 1520,
+            "h": 412
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

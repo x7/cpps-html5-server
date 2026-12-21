@@ -35,7 +35,7 @@ export function preloadGame(scene) {
 
     scene.load.json(`${ASSET_KEY}config`, `${ASSET_PATH}/data/config.json`);
     for(const sound of SOUNDS) {
-        scene.load.audio(ASSET_KEY + sound, `${ASSET_PATH}/snd/${sound}.mp3`);
+        scene.load.audio(ASSET_KEY + sound, `${ASSET_PATH}/sound/${sound}.mp3`);
     }
 
     for(const font of FONTS) {

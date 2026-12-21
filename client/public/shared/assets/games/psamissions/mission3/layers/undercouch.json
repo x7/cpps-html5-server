@@ -1,0 +1,167 @@
+{
+    "textures": [
+        {
+            "image": "undercouch0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1663,
+                "h": 1664
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "diskMc/0001",
+                    "frame": {
+                        "x": 0,
+                        "y": 1063,
+                        "w": 356,
+                        "h": 106
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 356,
+                        "h": 106
+                    },
+                    "sourceSize": {
+                        "w": 358,
+                        "h": 108
+                    }
+                },
+                {
+                    "filename": "leftExitHit",
+                    "frame": {
+                        "x": 1576,
+                        "y": 0,
+                        "w": 87,
+                        "h": 831
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 87,
+                        "h": 831
+                    },
+                    "sourceSize": {
+                        "w": 87,
+                        "h": 832
+                    }
+                },
+                {
+                    "filename": "paperClipButtonHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 1171,
+                        "w": 146,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 146,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 147,
+                        "h": 89
+                    }
+                },
+                {
+                    "filename": "paperClipMc/0001",
+                    "frame": {
+                        "x": 0,
+                        "y": 1261,
+                        "w": 139,
+                        "h": 77
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 139,
+                        "h": 77
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 83
+                    }
+                },
+                {
+                    "filename": "rightExitHit",
+                    "frame": {
+                        "x": 1576,
+                        "y": 833,
+                        "w": 87,
+                        "h": 831
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 87,
+                        "h": 831
+                    },
+                    "sourceSize": {
+                        "w": 88,
+                        "h": 833
+                    }
+                },
+                {
+                    "filename": "topExitHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 978,
+                        "w": 1524,
+                        "h": 83
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 1524,
+                        "h": 83
+                    },
+                    "sourceSize": {
+                        "w": 1524,
+                        "h": 84
+                    }
+                },
+                {
+                    "filename": "undercouchBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1574,
+                        "h": 976
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1574,
+                        "h": 976
+                    },
+                    "sourceSize": {
+                        "w": 1574,
+                        "h": 976
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

@@ -3,13 +3,15 @@ import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { createCollisionMap } from "../roomSceneHelper.js";
-import { SCENE_CATALOG_EPF, SCENE_CLOSEUP_EPF_HANDBOOK, SCENE_GAME_SPY_DRILLS, SCENE_GAME_SYSTEM_DEFENDER, SCENE_ROOM_AGENT_LOBBY, SCENE_ROOM_EVERYDAY_PHONING_FACILITY } from "../../../sceneNames";
-import { onGamePromptTrigger } from "../../triggers/gameTrigger";
+import { SCENE_CATALOG_EPF, SCENE_CLOSEUP_EPF_HANDBOOK, SCENE_GAME_SPY_DRILLS, SCENE_GAME_SYSTEM_DEFENDER, SCENE_INTERFACE_PSA_MISSIONS, SCENE_ROOM_AGENT_LOBBY, SCENE_ROOM_EVERYDAY_PHONING_FACILITY } from "../../../sceneNames";
+import { onGamePromptTrigger, showGamePrompt } from "../../triggers/gameTrigger";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { isNewTriggerEntry } from "../../triggers/triggerHelper";
-import { showFeatureNotAdded } from "../../../error/errorHelper";
-import { walkToPoint } from "../../walkHelper";
+import { walkToPoint, walkToTrigger } from "../../walkHelper";
+
+const SPY_DRILLS_PROMPT = "Would you like to play\nSpy Drills?";
+const SYSTEM_DEFENDER_PROMPT = "Would you like to play\nSystem Defender?";
 
 const ROOM_SOUNDS = [
 	"agentlobby_sfx_PSA.mp3",
@@ -36,6 +38,13 @@ export class AgentLobbyScene extends RoomScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "agentlobby",
 			paths: ["assets/world/rooms/agentlobby/agentlobby.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "psamissions",
+			paths: ["assets/interfaces/psamissions/psamissions.json"]
 		});
 
 		this.assetManager.load({
@@ -1819,16 +1828,16 @@ export class AgentLobbyScene extends RoomScene {
 		}]);
 
 		this.triggers.push([agentlobbySpyDrills2, () => {
-			onGamePromptTrigger(this, "agentlobby_spy_drills_game_trigger", "Would you like to play\nSpy Drills?", SCENE_GAME_SPY_DRILLS);
+			onGamePromptTrigger(this, "agentlobby_spy_drills_game_trigger", SPY_DRILLS_PROMPT, SCENE_GAME_SPY_DRILLS);
 		}]);
 
 		this.triggers.push([agentlobbySystemDefender, () => {
-			onGamePromptTrigger(this, "agentlobby_system_defender_game_trigger", "Would you like to play\nSystem Defender?", SCENE_GAME_SYSTEM_DEFENDER);
+			onGamePromptTrigger(this, "agentlobby_system_defender_game_trigger", SYSTEM_DEFENDER_PROMPT, SCENE_GAME_SYSTEM_DEFENDER);
 		}]);
 
 		this.triggers.push([agentlobbyMissionsTrigger, () => {
 			if(isNewTriggerEntry(this, "agentlobby_missions")) {
-				showFeatureNotAdded();
+				this.sceneManager.launch(SCENE_INTERFACE_PSA_MISSIONS);
 			}
 		}]);
 
@@ -1905,6 +1914,10 @@ export class AgentLobbyScene extends RoomScene {
 			agentlobbySpyDrills4.chain({ key: "agentlobby_spy_drills_4_idle_play", startFrame: 10 });
 		});
 
+		agentlobbySpyDrillsBtn.on("pointerup", () => {
+			walkToTrigger(this, agentlobbySpyDrills2, 180, 360, () => showGamePrompt(this, SPY_DRILLS_PROMPT, SCENE_GAME_SPY_DRILLS));
+		});
+
 		agentlobbySysDefBtn.on("pointerover", () => {
 			agentlobbySysDef4.chain();
 			agentlobbySysDef4.play("agentlobby_sys_def_4_sys_def_btn_over_in_play");
@@ -1915,6 +1928,10 @@ export class AgentLobbyScene extends RoomScene {
 			agentlobbySysDef4.chain();
 			agentlobbySysDef4.play("agentlobby_sys_def_4_sys_def_btn_out_play");
 			agentlobbySysDef4.chain({ key: "agentlobby_sys_def_4_idle_play", startFrame: 10 });
+		});
+
+		agentlobbySysDefBtn.on("pointerup", () => {
+			walkToTrigger(this, agentlobbySystemDefender, 360, 300, () => showGamePrompt(this, SYSTEM_DEFENDER_PROMPT, SCENE_GAME_SYSTEM_DEFENDER));
 		});
 
 		agentlobbyMissionsBtn.on("pointerout", () => {

@@ -1,57 +1,62 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "cardjitsu-icon_2570.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 179,
+        "h": 201
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "cardjitsu-icon_257-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 179,
-                "h": 201
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "IFNs2/0",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 174,
-                        "h": 201
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 174,
-                        "h": 201
-                    },
-                    "sourceSize": {
-                        "w": 174,
-                        "h": 201
-                    }
-                },
-                {
-                    "filename": "IFNs1/0",
-                    "frame": {
-                        "x": 176,
-                        "y": 0,
-                        "w": 3,
-                        "h": 3
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 3,
-                        "h": 3
-                    },
-                    "sourceSize": {
-                        "w": 3,
-                        "h": 3
-                    }
-                }
-            ]
+          "filename": "IFNs1/0",
+          "frame": {
+            "x": 176,
+            "y": 0,
+            "w": 3,
+            "h": 3
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 3,
+            "h": 3
+          },
+          "sourceSize": {
+            "w": 3,
+            "h": 3
+          }
+        },
+        {
+          "filename": "IFNs2/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 174,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 174,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 174,
+            "h": 201
+          }
         }
-    ]
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
 }

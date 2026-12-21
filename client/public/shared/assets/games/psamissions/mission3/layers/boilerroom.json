@@ -1,0 +1,1238 @@
+{
+    "textures": [
+        {
+            "image": "boilerroom0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4000,
+                "h": 3952
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "boilerroomBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1057
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1057
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 1057
+                    }
+                },
+                {
+                    "filename": "boilerroomBackgroundPart2",
+                    "frame": {
+                        "x": 0,
+                        "y": 1059,
+                        "w": 3166,
+                        "h": 1057
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 3166,
+                        "h": 1057
+                    },
+                    "sourceSize": {
+                        "w": 3166,
+                        "h": 1057
+                    }
+                },
+                {
+                    "filename": "cabinet",
+                    "frame": {
+                        "x": 0,
+                        "y": 2118,
+                        "w": 1405,
+                        "h": 793
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1405,
+                        "h": 793
+                    },
+                    "sourceSize": {
+                        "w": 1405,
+                        "h": 793
+                    }
+                },
+                {
+                    "filename": "caveDoorButtonHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 2913,
+                        "w": 281,
+                        "h": 488
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 281,
+                        "h": 488
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 488
+                    }
+                },
+                {
+                    "filename": "drawersButton2Hit",
+                    "frame": {
+                        "x": 3829,
+                        "y": 2411,
+                        "w": 152,
+                        "h": 287
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 152,
+                        "h": 287
+                    },
+                    "sourceSize": {
+                        "w": 152,
+                        "h": 287
+                    }
+                },
+                {
+                    "filename": "drawersButtonHit",
+                    "frame": {
+                        "x": 2809,
+                        "y": 2986,
+                        "w": 207,
+                        "h": 328
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 207,
+                        "h": 328
+                    },
+                    "sourceSize": {
+                        "w": 207,
+                        "h": 328
+                    }
+                },
+                {
+                    "filename": "fuseBoxDoor",
+                    "frame": {
+                        "x": 1599,
+                        "y": 3617,
+                        "w": 278,
+                        "h": 248
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 278,
+                        "h": 248
+                    },
+                    "sourceSize": {
+                        "w": 278,
+                        "h": 248
+                    }
+                },
+                {
+                    "filename": "fuseBoxDoorDown",
+                    "frame": {
+                        "x": 3251,
+                        "y": 2661,
+                        "w": 277,
+                        "h": 270
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 277,
+                        "h": 270
+                    },
+                    "sourceSize": {
+                        "w": 277,
+                        "h": 270
+                    }
+                },
+                {
+                    "filename": "fuseBoxDoorHit",
+                    "frame": {
+                        "x": 1879,
+                        "y": 3556,
+                        "w": 275,
+                        "h": 244
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 275,
+                        "h": 244
+                    },
+                    "sourceSize": {
+                        "w": 275,
+                        "h": 244
+                    }
+                },
+                {
+                    "filename": "fuseBoxDoorOver",
+                    "frame": {
+                        "x": 3251,
+                        "y": 2661,
+                        "w": 277,
+                        "h": 270
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 277,
+                        "h": 270
+                    },
+                    "sourceSize": {
+                        "w": 277,
+                        "h": 270
+                    }
+                },
+                {
+                    "filename": "hammerButtonHit",
+                    "frame": {
+                        "x": 798,
+                        "y": 3830,
+                        "w": 59,
+                        "h": 121
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 59,
+                        "h": 121
+                    },
+                    "sourceSize": {
+                        "w": 59,
+                        "h": 121
+                    }
+                },
+                {
+                    "filename": "ladderButtonHit",
+                    "frame": {
+                        "x": 3799,
+                        "y": 1619,
+                        "w": 127,
+                        "h": 790
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 127,
+                        "h": 790
+                    },
+                    "sourceSize": {
+                        "w": 127,
+                        "h": 790
+                    }
+                },
+                {
+                    "filename": "lightSwitch/0001",
+                    "frame": {
+                        "x": 3168,
+                        "y": 1059,
+                        "w": 724,
+                        "h": 558
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 724,
+                        "h": 558
+                    },
+                    "sourceSize": {
+                        "w": 724,
+                        "h": 558
+                    }
+                },
+                {
+                    "filename": "lightSwitch/0002",
+                    "frame": {
+                        "x": 3168,
+                        "y": 1059,
+                        "w": 724,
+                        "h": 558
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 724,
+                        "h": 558
+                    },
+                    "sourceSize": {
+                        "w": 724,
+                        "h": 558
+                    }
+                },
+                {
+                    "filename": "lightSwitchOffButtonHit",
+                    "frame": {
+                        "x": 2708,
+                        "y": 2552,
+                        "w": 80,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 80,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 93
+                    }
+                },
+                {
+                    "filename": "lightSwitchOnButtonHit",
+                    "frame": {
+                        "x": 2626,
+                        "y": 2552,
+                        "w": 80,
+                        "h": 94
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 80,
+                        "h": 94
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 94
+                    }
+                },
+                {
+                    "filename": "mopBucket/0001",
+                    "frame": {
+                        "x": 2083,
+                        "y": 3122,
+                        "w": 243,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 58,
+                        "y": 61,
+                        "w": 243,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0002",
+                    "frame": {
+                        "x": 1053,
+                        "y": 3400,
+                        "w": 272,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 29,
+                        "y": 61,
+                        "w": 272,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0003",
+                    "frame": {
+                        "x": 283,
+                        "y": 2913,
+                        "w": 301,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 61,
+                        "w": 301,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0004",
+                    "frame": {
+                        "x": 1327,
+                        "y": 3396,
+                        "w": 270,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 61,
+                        "w": 270,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0005",
+                    "frame": {
+                        "x": 2561,
+                        "y": 2661,
+                        "w": 239,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 62,
+                        "y": 61,
+                        "w": 239,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0006",
+                    "frame": {
+                        "x": 3041,
+                        "y": 2661,
+                        "w": 208,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 93,
+                        "y": 61,
+                        "w": 208,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0007",
+                    "frame": {
+                        "x": 3580,
+                        "y": 2411,
+                        "w": 219,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 82,
+                        "y": 61,
+                        "w": 219,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0008",
+                    "frame": {
+                        "x": 3116,
+                        "y": 2227,
+                        "w": 231,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 70,
+                        "y": 61,
+                        "w": 231,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0009",
+                    "frame": {
+                        "x": 2316,
+                        "y": 2661,
+                        "w": 243,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 58,
+                        "y": 61,
+                        "w": 243,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0010",
+                    "frame": {
+                        "x": 1652,
+                        "y": 2227,
+                        "w": 243,
+                        "h": 459
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 58,
+                        "y": 34,
+                        "w": 243,
+                        "h": 459
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0011",
+                    "frame": {
+                        "x": 1407,
+                        "y": 2227,
+                        "w": 243,
+                        "h": 476
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 58,
+                        "y": 17,
+                        "w": 243,
+                        "h": 476
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0012",
+                    "frame": {
+                        "x": 1298,
+                        "y": 2913,
+                        "w": 243,
+                        "h": 481
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 58,
+                        "y": 12,
+                        "w": 243,
+                        "h": 481
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0013",
+                    "frame": {
+                        "x": 1053,
+                        "y": 2913,
+                        "w": 243,
+                        "h": 485
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 58,
+                        "y": 8,
+                        "w": 243,
+                        "h": 485
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0014",
+                    "frame": {
+                        "x": 543,
+                        "y": 3347,
+                        "w": 253,
+                        "h": 489
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 4,
+                        "w": 253,
+                        "h": 489
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0015",
+                    "frame": {
+                        "x": 277,
+                        "y": 3403,
+                        "w": 264,
+                        "h": 493
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 37,
+                        "y": 0,
+                        "w": 264,
+                        "h": 493
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0016",
+                    "frame": {
+                        "x": 0,
+                        "y": 3403,
+                        "w": 275,
+                        "h": 487
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 26,
+                        "y": 6,
+                        "w": 275,
+                        "h": 487
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0017",
+                    "frame": {
+                        "x": 798,
+                        "y": 3347,
+                        "w": 253,
+                        "h": 481
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 12,
+                        "w": 253,
+                        "h": 481
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0018",
+                    "frame": {
+                        "x": 1599,
+                        "y": 3139,
+                        "w": 232,
+                        "h": 476
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 69,
+                        "y": 17,
+                        "w": 232,
+                        "h": 476
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0019",
+                    "frame": {
+                        "x": 1897,
+                        "y": 2227,
+                        "w": 235,
+                        "h": 459
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 66,
+                        "y": 34,
+                        "w": 235,
+                        "h": 459
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0020",
+                    "frame": {
+                        "x": 2570,
+                        "y": 3095,
+                        "w": 237,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 64,
+                        "y": 61,
+                        "w": 237,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0021",
+                    "frame": {
+                        "x": 2328,
+                        "y": 3095,
+                        "w": 240,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 61,
+                        "y": 61,
+                        "w": 240,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0022",
+                    "frame": {
+                        "x": 2381,
+                        "y": 2227,
+                        "w": 243,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 58,
+                        "y": 61,
+                        "w": 243,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0023",
+                    "frame": {
+                        "x": 2626,
+                        "y": 2118,
+                        "w": 243,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 58,
+                        "y": 61,
+                        "w": 243,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0024",
+                    "frame": {
+                        "x": 2871,
+                        "y": 2118,
+                        "w": 243,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 58,
+                        "y": 61,
+                        "w": 243,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0025",
+                    "frame": {
+                        "x": 586,
+                        "y": 2913,
+                        "w": 285,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 16,
+                        "y": 61,
+                        "w": 285,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0026",
+                    "frame": {
+                        "x": 1543,
+                        "y": 2705,
+                        "w": 266,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 35,
+                        "y": 61,
+                        "w": 266,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0027",
+                    "frame": {
+                        "x": 1833,
+                        "y": 3122,
+                        "w": 248,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 53,
+                        "y": 61,
+                        "w": 248,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0028",
+                    "frame": {
+                        "x": 3349,
+                        "y": 2227,
+                        "w": 229,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 72,
+                        "y": 61,
+                        "w": 229,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0029",
+                    "frame": {
+                        "x": 2802,
+                        "y": 2552,
+                        "w": 237,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 64,
+                        "y": 61,
+                        "w": 237,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0030",
+                    "frame": {
+                        "x": 2134,
+                        "y": 2227,
+                        "w": 245,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 56,
+                        "y": 61,
+                        "w": 245,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0031",
+                    "frame": {
+                        "x": 1811,
+                        "y": 2688,
+                        "w": 253,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 61,
+                        "w": 253,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0032",
+                    "frame": {
+                        "x": 2066,
+                        "y": 2688,
+                        "w": 248,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 53,
+                        "y": 61,
+                        "w": 248,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0033",
+                    "frame": {
+                        "x": 2083,
+                        "y": 3122,
+                        "w": 243,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 58,
+                        "y": 61,
+                        "w": 243,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0034",
+                    "frame": {
+                        "x": 2083,
+                        "y": 3122,
+                        "w": 243,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 58,
+                        "y": 61,
+                        "w": 243,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucket/0035",
+                    "frame": {
+                        "x": 2083,
+                        "y": 3122,
+                        "w": 243,
+                        "h": 432
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 58,
+                        "y": 61,
+                        "w": 243,
+                        "h": 432
+                    },
+                    "sourceSize": {
+                        "w": 301,
+                        "h": 493
+                    }
+                },
+                {
+                    "filename": "mopBucketButtonHit",
+                    "frame": {
+                        "x": 2122,
+                        "y": 3802,
+                        "w": 151,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 151,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 151,
+                        "h": 150
+                    }
+                },
+                {
+                    "filename": "toolBox",
+                    "frame": {
+                        "x": 3168,
+                        "y": 1619,
+                        "w": 629,
+                        "h": 606
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 629,
+                        "h": 606
+                    },
+                    "sourceSize": {
+                        "w": 629,
+                        "h": 606
+                    }
+                },
+                {
+                    "filename": "toolBoxButton2Hit",
+                    "frame": {
+                        "x": 3530,
+                        "y": 2845,
+                        "w": 297,
+                        "h": 209
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 297,
+                        "h": 209
+                    },
+                    "sourceSize": {
+                        "w": 297,
+                        "h": 209
+                    }
+                },
+                {
+                    "filename": "toolBoxButtonHit",
+                    "frame": {
+                        "x": 1879,
+                        "y": 3802,
+                        "w": 241,
+                        "h": 134
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 241,
+                        "h": 134
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 134
+                    }
+                },
+                {
+                    "filename": "umbrellaButtonHit",
+                    "frame": {
+                        "x": 1543,
+                        "y": 3139,
+                        "w": 49,
+                        "h": 248
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 49,
+                        "h": 248
+                    },
+                    "sourceSize": {
+                        "w": 49,
+                        "h": 248
+                    }
+                },
+                {
+                    "filename": "valveButtonHit",
+                    "frame": {
+                        "x": 543,
+                        "y": 3838,
+                        "w": 95,
+                        "h": 110
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 95,
+                        "h": 110
+                    },
+                    "sourceSize": {
+                        "w": 95,
+                        "h": 110
+                    }
+                },
+                {
+                    "filename": "wrenchButtonHit",
+                    "frame": {
+                        "x": 3801,
+                        "y": 2700,
+                        "w": 49,
+                        "h": 134
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 49,
+                        "h": 134
+                    },
+                    "sourceSize": {
+                        "w": 49,
+                        "h": 134
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

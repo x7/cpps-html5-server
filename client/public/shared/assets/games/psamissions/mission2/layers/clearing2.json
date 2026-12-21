@@ -1,0 +1,188 @@
+{
+    "textures": [
+        {
+            "image": "clearing20.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4000,
+                "h": 1948
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "clearing2Background",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 973
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 973
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 973
+                    }
+                },
+                {
+                    "filename": "clearing2BackgroundPart2",
+                    "frame": {
+                        "x": 1841,
+                        "y": 975,
+                        "w": 37,
+                        "h": 973
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 37,
+                        "h": 973
+                    },
+                    "sourceSize": {
+                        "w": 37,
+                        "h": 973
+                    }
+                },
+                {
+                    "filename": "crashSiteExitHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 1664,
+                        "w": 336,
+                        "h": 245
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 336,
+                        "h": 245
+                    },
+                    "sourceSize": {
+                        "w": 336,
+                        "h": 246
+                    }
+                },
+                {
+                    "filename": "pufflesExitHit",
+                    "frame": {
+                        "x": 338,
+                        "y": 1664,
+                        "w": 335,
+                        "h": 244
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 335,
+                        "h": 244
+                    },
+                    "sourceSize": {
+                        "w": 337,
+                        "h": 246
+                    }
+                },
+                {
+                    "filename": "logButtonHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 1239,
+                        "w": 597,
+                        "h": 216
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 597,
+                        "h": 216
+                    },
+                    "sourceSize": {
+                        "w": 598,
+                        "h": 217
+                    }
+                },
+                {
+                    "filename": "clearing2Layer43",
+                    "frame": {
+                        "x": 0,
+                        "y": 975,
+                        "w": 1839,
+                        "h": 262
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 1839,
+                        "h": 262
+                    },
+                    "sourceSize": {
+                        "w": 1841,
+                        "h": 264
+                    }
+                },
+                {
+                    "filename": "clearing2Layer999",
+                    "frame": {
+                        "x": 0,
+                        "y": 1457,
+                        "w": 589,
+                        "h": 205
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 589,
+                        "h": 205
+                    },
+                    "sourceSize": {
+                        "w": 591,
+                        "h": 206
+                    }
+                },
+                {
+                    "filename": "skiMc/0001",
+                    "frame": {
+                        "x": 599,
+                        "y": 1239,
+                        "w": 160,
+                        "h": 392
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 160,
+                        "h": 392
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 393
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

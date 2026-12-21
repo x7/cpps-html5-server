@@ -1,288 +1,293 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "cardjitsu-icon_6040.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 478,
+        "h": 630
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "cardjitsu-icon_604-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 1670,
-                "h": 240
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "IMUs12/0",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 223,
-                        "h": 240
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 223,
-                        "h": 240
-                    },
-                    "sourceSize": {
-                        "w": 223,
-                        "h": 240
-                    }
-                },
-                {
-                    "filename": "IMUs1/0",
-                    "frame": {
-                        "x": 225,
-                        "y": 0,
-                        "w": 217,
-                        "h": 237
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 217,
-                        "h": 237
-                    },
-                    "sourceSize": {
-                        "w": 217,
-                        "h": 237
-                    }
-                },
-                {
-                    "filename": "IMUs3/0",
-                    "frame": {
-                        "x": 444,
-                        "y": 0,
-                        "w": 241,
-                        "h": 202
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 241,
-                        "h": 202
-                    },
-                    "sourceSize": {
-                        "w": 241,
-                        "h": 202
-                    }
-                },
-                {
-                    "filename": "IMUs7/0",
-                    "frame": {
-                        "x": 687,
-                        "y": 0,
-                        "w": 158,
-                        "h": 194
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 158,
-                        "h": 194
-                    },
-                    "sourceSize": {
-                        "w": 158,
-                        "h": 194
-                    }
-                },
-                {
-                    "filename": "IMUs9/0",
-                    "frame": {
-                        "x": 847,
-                        "y": 0,
-                        "w": 156,
-                        "h": 183
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 156,
-                        "h": 183
-                    },
-                    "sourceSize": {
-                        "w": 156,
-                        "h": 183
-                    }
-                },
-                {
-                    "filename": "IMUs13/0",
-                    "frame": {
-                        "x": 1005,
-                        "y": 0,
-                        "w": 86,
-                        "h": 162
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 86,
-                        "h": 162
-                    },
-                    "sourceSize": {
-                        "w": 86,
-                        "h": 162
-                    }
-                },
-                {
-                    "filename": "IMUs18/0",
-                    "frame": {
-                        "x": 1093,
-                        "y": 0,
-                        "w": 76,
-                        "h": 125
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 76,
-                        "h": 125
-                    },
-                    "sourceSize": {
-                        "w": 76,
-                        "h": 125
-                    }
-                },
-                {
-                    "filename": "IMUs5/0",
-                    "frame": {
-                        "x": 1171,
-                        "y": 0,
-                        "w": 116,
-                        "h": 119
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 116,
-                        "h": 119
-                    },
-                    "sourceSize": {
-                        "w": 116,
-                        "h": 119
-                    }
-                },
-                {
-                    "filename": "IMUs24/0",
-                    "frame": {
-                        "x": 1289,
-                        "y": 0,
-                        "w": 110,
-                        "h": 117
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 110,
-                        "h": 117
-                    },
-                    "sourceSize": {
-                        "w": 110,
-                        "h": 117
-                    }
-                },
-                {
-                    "filename": "IMUs25/0",
-                    "frame": {
-                        "x": 1401,
-                        "y": 0,
-                        "w": 47,
-                        "h": 88
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 47,
-                        "h": 88
-                    },
-                    "sourceSize": {
-                        "w": 47,
-                        "h": 88
-                    }
-                },
-                {
-                    "filename": "IMUs16/0",
-                    "frame": {
-                        "x": 1450,
-                        "y": 0,
-                        "w": 175,
-                        "h": 74
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 175,
-                        "h": 74
-                    },
-                    "sourceSize": {
-                        "w": 175,
-                        "h": 74
-                    }
-                },
-                {
-                    "filename": "IMUs21/0",
-                    "frame": {
-                        "x": 1627,
-                        "y": 0,
-                        "w": 34,
-                        "h": 72
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 34,
-                        "h": 72
-                    },
-                    "sourceSize": {
-                        "w": 34,
-                        "h": 72
-                    }
-                },
-                {
-                    "filename": "IMUs19/0",
-                    "frame": {
-                        "x": 1663,
-                        "y": 0,
-                        "w": 7,
-                        "h": 11
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 7,
-                        "h": 11
-                    },
-                    "sourceSize": {
-                        "w": 7,
-                        "h": 11
-                    }
-                }
-            ]
+          "filename": "IMUs1/0",
+          "frame": {
+            "x": 243,
+            "y": 0,
+            "w": 217,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 217,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 217,
+            "h": 237
+          }
+        },
+        {
+          "filename": "IMUs3/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 241,
+            "h": 202
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 241,
+            "h": 202
+          },
+          "sourceSize": {
+            "w": 241,
+            "h": 202
+          }
+        },
+        {
+          "filename": "IMUs5/0",
+          "frame": {
+            "x": 158,
+            "y": 511,
+            "w": 116,
+            "h": 119
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 116,
+            "h": 119
+          },
+          "sourceSize": {
+            "w": 116,
+            "h": 119
+          }
+        },
+        {
+          "filename": "IMUs7/0",
+          "frame": {
+            "x": 225,
+            "y": 239,
+            "w": 158,
+            "h": 194
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 158,
+            "h": 194
+          },
+          "sourceSize": {
+            "w": 158,
+            "h": 194
+          }
+        },
+        {
+          "filename": "IMUs9/0",
+          "frame": {
+            "x": 0,
+            "y": 446,
+            "w": 156,
+            "h": 183
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 183
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 183
+          }
+        },
+        {
+          "filename": "IMUs12/0",
+          "frame": {
+            "x": 0,
+            "y": 204,
+            "w": 223,
+            "h": 240
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 223,
+            "h": 240
+          },
+          "sourceSize": {
+            "w": 223,
+            "h": 240
+          }
+        },
+        {
+          "filename": "IMUs13/0",
+          "frame": {
+            "x": 385,
+            "y": 239,
+            "w": 86,
+            "h": 162
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 86,
+            "h": 162
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 162
+          }
+        },
+        {
+          "filename": "IMUs16/0",
+          "frame": {
+            "x": 225,
+            "y": 435,
+            "w": 175,
+            "h": 74
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 175,
+            "h": 74
+          },
+          "sourceSize": {
+            "w": 175,
+            "h": 74
+          }
+        },
+        {
+          "filename": "IMUs18/0",
+          "frame": {
+            "x": 402,
+            "y": 403,
+            "w": 76,
+            "h": 125
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 76,
+            "h": 125
+          },
+          "sourceSize": {
+            "w": 76,
+            "h": 125
+          }
+        },
+        {
+          "filename": "IMUs19/0",
+          "frame": {
+            "x": 462,
+            "y": 0,
+            "w": 7,
+            "h": 11
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 7,
+            "h": 11
+          },
+          "sourceSize": {
+            "w": 7,
+            "h": 11
+          }
+        },
+        {
+          "filename": "IMUs21/0",
+          "frame": {
+            "x": 437,
+            "y": 530,
+            "w": 34,
+            "h": 72
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 34,
+            "h": 72
+          },
+          "sourceSize": {
+            "w": 34,
+            "h": 72
+          }
+        },
+        {
+          "filename": "IMUs24/0",
+          "frame": {
+            "x": 276,
+            "y": 511,
+            "w": 110,
+            "h": 117
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 110,
+            "h": 117
+          },
+          "sourceSize": {
+            "w": 110,
+            "h": 117
+          }
+        },
+        {
+          "filename": "IMUs25/0",
+          "frame": {
+            "x": 388,
+            "y": 530,
+            "w": 47,
+            "h": 88
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 47,
+            "h": 88
+          },
+          "sourceSize": {
+            "w": 47,
+            "h": 88
+          }
         }
-    ]
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
 }

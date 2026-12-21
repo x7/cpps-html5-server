@@ -1,78 +1,83 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "cardjitsu-icon_40.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 231,
+        "h": 222
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "cardjitsu-icon_4-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 299,
-                "h": 202
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "IDs1/0",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 178,
-                        "h": 202
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 178,
-                        "h": 202
-                    },
-                    "sourceSize": {
-                        "w": 178,
-                        "h": 202
-                    }
-                },
-                {
-                    "filename": "IDs2/0",
-                    "frame": {
-                        "x": 180,
-                        "y": 0,
-                        "w": 51,
-                        "h": 79
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 51,
-                        "h": 79
-                    },
-                    "sourceSize": {
-                        "w": 51,
-                        "h": 79
-                    }
-                },
-                {
-                    "filename": "IDs4/0",
-                    "frame": {
-                        "x": 233,
-                        "y": 0,
-                        "w": 66,
-                        "h": 18
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 66,
-                        "h": 18
-                    },
-                    "sourceSize": {
-                        "w": 66,
-                        "h": 18
-                    }
-                }
-            ]
+          "filename": "IDs1/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 178,
+            "h": 202
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 178,
+            "h": 202
+          },
+          "sourceSize": {
+            "w": 178,
+            "h": 202
+          }
+        },
+        {
+          "filename": "IDs2/0",
+          "frame": {
+            "x": 180,
+            "y": 0,
+            "w": 51,
+            "h": 79
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 51,
+            "h": 79
+          },
+          "sourceSize": {
+            "w": 51,
+            "h": 79
+          }
+        },
+        {
+          "filename": "IDs4/0",
+          "frame": {
+            "x": 0,
+            "y": 204,
+            "w": 66,
+            "h": 18
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 66,
+            "h": 18
+          },
+          "sourceSize": {
+            "w": 66,
+            "h": 18
+          }
         }
-    ]
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
 }

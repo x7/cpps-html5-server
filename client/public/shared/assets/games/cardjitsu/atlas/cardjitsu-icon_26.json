@@ -1,57 +1,62 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "cardjitsu-icon_260.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 303,
+        "h": 196
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "cardjitsu-icon_26-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 303,
-                "h": 196
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "IZs1/0",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 187,
-                        "h": 196
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 187,
-                        "h": 196
-                    },
-                    "sourceSize": {
-                        "w": 187,
-                        "h": 196
-                    }
-                },
-                {
-                    "filename": "IZs3/0",
-                    "frame": {
-                        "x": 189,
-                        "y": 0,
-                        "w": 114,
-                        "h": 146
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 114,
-                        "h": 146
-                    },
-                    "sourceSize": {
-                        "w": 114,
-                        "h": 146
-                    }
-                }
-            ]
+          "filename": "IZs1/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 187,
+            "h": 196
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 187,
+            "h": 196
+          },
+          "sourceSize": {
+            "w": 187,
+            "h": 196
+          }
+        },
+        {
+          "filename": "IZs3/0",
+          "frame": {
+            "x": 189,
+            "y": 0,
+            "w": 114,
+            "h": 146
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 114,
+            "h": 146
+          },
+          "sourceSize": {
+            "w": 114,
+            "h": 146
+          }
         }
-    ]
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
 }

@@ -60,6 +60,7 @@ export const PACKET_JOIN_MATCH = "old_join_match";
 export const PACKET_LEAVE_MATCH = "old_leave_match";
 export const PACKET_GET_EPF_PHONE = "old_get_epf_phone";
 export const PACKET_BUY_EPF_ITEM = "old_buy_epf_item";
+export const PACKET_PSA_REWARD = "old_psa_reward";
 export const PACKET_ROLL_DRILLS = "old_roll_drills";
 export const PACKET_COMPLETE_DRILLS = "old_complete_drills";
 export const PACKET_VISIT_SENSEI = "old_visit_sensei";

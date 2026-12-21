@@ -16,6 +16,7 @@ import { SmoothieSmashScene } from "./games/smoothiesmash/smoothiesmash.js";
 import { BitsAndBoltsScene } from "./games/bitsandbolts/bitsandbolts.js";
 import { SystemDefenderScene } from "./games/systemdefender/systemdefender.js";
 import { SpyDrillsScene } from "./games/spydrills/spydrills.js";
+import { PsaMission1Scene, PsaMission2Scene, PsaMission3Scene, PsaMission4Scene } from "./games/psamission/psamission.js";
 import { BurntOutBulbsScene, LimeGreenDojoCleanScene, MyPuffleScene } from "./games/paintbyletters/paintbyletters.js";
 import { AquaGrabberScene } from "./games/aquagrabber/aquagrabber.js";
 import { GamePromptScene } from "./prompt/gamePrompt.js";
@@ -96,6 +97,7 @@ import { InterfacePuffleCareScene } from "./interfaces/puffle/care/puffleCare.js
 import { InterfaceSafetyQuizScene } from "./interfaces/safetyquiz/safetyquiz.js";
 import { InterfaceEpfRecruitScene } from "./interfaces/epfrecruit/epfrecruit.js";
 import { InterfaceEpfPhoneScene } from "./interfaces/epfphone/epfphone.js";
+import { InterfacePsaMissionsScene } from "./interfaces/psamissions/psamissions.js";
 import { BinocularsScene } from "./closeups/binoculars/binoculars.js";
 import { TelescopeScene } from "./closeups/telescope/telescope.js";
 import { RockhopperNoteScene } from "./closeups/rockhoppernote/rockhoppernote.js";
@@ -217,6 +219,10 @@ export const classScenes = {
     "bitsandboltsscene": BitsAndBoltsScene,
     "systemdefenderscene": SystemDefenderScene,
     "spydrillsscene": SpyDrillsScene,
+    "psamission1scene": PsaMission1Scene,
+    "psamission2scene": PsaMission2Scene,
+    "psamission3scene": PsaMission3Scene,
+    "psamission4scene": PsaMission4Scene,
     "mypufflescene": MyPuffleScene,
     "burntoutbulbsscene": BurntOutBulbsScene,
     "limegreendojocleanscene": LimeGreenDojoCleanScene,
@@ -298,6 +304,7 @@ export const classScenes = {
     "interfacesafetyquizscene": InterfaceSafetyQuizScene,
     "interfaceepfrecruitscene": InterfaceEpfRecruitScene,
     "interfaceepfphonescene": InterfaceEpfPhoneScene,
+    "interfacepsamissionsscene": InterfacePsaMissionsScene,
     "binocularsscene": BinocularsScene,
     "telescopescene": TelescopeScene,
     "rockhoppernotescene": RockhopperNoteScene,

@@ -99,7 +99,8 @@ public enum PacketTypes {
     ROLL_DRILLS("roll_drills"),
     COMPLETE_DRILLS("complete_drills"),
     GET_EPF_PHONE("get_epf_phone"),
-    BUY_EPF_ITEM("buy_epf_item");
+    BUY_EPF_ITEM("buy_epf_item"),
+    PSA_REWARD("psa_reward");
 
     private final String packetName;
 

@@ -1,6 +1,6 @@
 import { findNamedChild, getMember, hasFrame, hitTest, hitTestPoint, isProperty, setMember } from "./moviePlayer.js";
 
-const CLIP_EVENTS = ["onEnterFrame", "onRelease", "onPress", "onRollOver", "onRollOut"];
+const CLIP_EVENTS = ["onEnterFrame", "onRelease", "onPress", "onRollOver", "onRollOut", "onReleaseOutside", "onDragOut"];
 
 const READ_ONLY = {
     _xmouse: (clip) => clip.mouse.x,
@@ -50,9 +50,20 @@ function removeClip(clip, target = clip) {
     removed?.remove();
 }
 
+export function listMembers(clip) {
+    const names = clip.children.map((child) => child.name).filter((name) => name != null);
+
+    return [...Object.keys(clip.vars), ...names];
+}
+
 export function readMember(target, name) {
     if(!isClip(target)) {
         return target?.[name];
+    }
+
+    const property = target.movie.scripts.properties?.[name];
+    if(property?.get != null) {
+        return property.get(target);
     }
 
     if(READ_ONLY[name] != null) {
@@ -85,6 +96,12 @@ export function writeMember(target, name, value) {
         return;
     }
 
+    const property = target.movie.scripts.properties?.[name];
+    if(property?.set != null) {
+        property.set(target, value);
+        return;
+    }
+
     setMember(target, name, value);
     if(CLIP_EVENTS.includes(name)) {
         target[name] = value == null ? null : () => value.call(target);
@@ -110,5 +127,11 @@ export function callMethod(target, name, values) {
 }
 
 export function callClipMethod(target, name, values) {
-    return isClip(target) ? CLIP_METHODS[name]?.(target, ...values) : undefined;
+    if(!isClip(target)) {
+        return undefined;
+    }
+
+    const method = target.movie.scripts.clipMethods?.[name] ?? CLIP_METHODS[name];
+
+    return method?.(target, ...values);
 }

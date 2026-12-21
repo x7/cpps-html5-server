@@ -1,0 +1,314 @@
+{
+    "textures": [
+        {
+            "image": "fusebox0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 3395,
+                "h": 2877
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "blocker",
+                    "frame": {
+                        "x": 1564,
+                        "y": 994,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1521,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "bottomExitHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 2792,
+                        "w": 1524,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 1524,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 1525,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "closeInstructionsHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 1012,
+                        "w": 1515,
+                        "h": 903
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1515,
+                        "h": 903
+                    },
+                    "sourceSize": {
+                        "w": 1516,
+                        "h": 903
+                    }
+                },
+                {
+                    "filename": "darkMc/0001",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1562,
+                        "h": 1010
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1562,
+                        "h": 1010
+                    },
+                    "sourceSize": {
+                        "w": 1562,
+                        "h": 1010
+                    }
+                },
+                {
+                    "filename": "darkMc/0002",
+                    "frame": {
+                        "x": 0,
+                        "y": 2781,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 1562,
+                        "h": 1010
+                    }
+                },
+                {
+                    "filename": "fuse/0001",
+                    "frame": {
+                        "x": 3232,
+                        "y": 0,
+                        "w": 163,
+                        "h": 163
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 163,
+                        "h": 163
+                    },
+                    "sourceSize": {
+                        "w": 163,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "fuse/0002",
+                    "frame": {
+                        "x": 3232,
+                        "y": 165,
+                        "w": 163,
+                        "h": 163
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 163,
+                        "h": 163
+                    },
+                    "sourceSize": {
+                        "w": 163,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "fuseboxBackground",
+                    "frame": {
+                        "x": 1564,
+                        "y": 0,
+                        "w": 1550,
+                        "h": 992
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1550,
+                        "h": 992
+                    },
+                    "sourceSize": {
+                        "w": 1550,
+                        "h": 992
+                    }
+                },
+                {
+                    "filename": "instructions/0001",
+                    "frame": {
+                        "x": 0,
+                        "y": 2781,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 683,
+                        "h": 825
+                    }
+                },
+                {
+                    "filename": "instructions/0002",
+                    "frame": {
+                        "x": 0,
+                        "y": 1956,
+                        "w": 681,
+                        "h": 823
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 681,
+                        "h": 823
+                    },
+                    "sourceSize": {
+                        "w": 683,
+                        "h": 825
+                    }
+                },
+                {
+                    "filename": "instructionsButtonHit",
+                    "frame": {
+                        "x": 3116,
+                        "y": 0,
+                        "w": 114,
+                        "h": 344
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 114,
+                        "h": 344
+                    },
+                    "sourceSize": {
+                        "w": 116,
+                        "h": 344
+                    }
+                },
+                {
+                    "filename": "leftExitHit",
+                    "frame": {
+                        "x": 683,
+                        "y": 1956,
+                        "w": 357,
+                        "h": 834
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 357,
+                        "h": 834
+                    },
+                    "sourceSize": {
+                        "w": 358,
+                        "h": 834
+                    }
+                },
+                {
+                    "filename": "rightExitHit",
+                    "frame": {
+                        "x": 1042,
+                        "y": 1956,
+                        "w": 152,
+                        "h": 832
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 152,
+                        "h": 832
+                    },
+                    "sourceSize": {
+                        "w": 152,
+                        "h": 832
+                    }
+                },
+                {
+                    "filename": "topExitHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 2792,
+                        "w": 1524,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 1524,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 1525,
+                        "h": 86
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

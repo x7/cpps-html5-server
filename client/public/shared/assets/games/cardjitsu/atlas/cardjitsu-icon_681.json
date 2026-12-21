@@ -1,246 +1,251 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "cardjitsu-icon_6810.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 363,
+        "h": 195
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "cardjitsu-icon_681-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 400,
-                "h": 195
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "IPTs3/0",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 175,
-                        "h": 195
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 175,
-                        "h": 195
-                    },
-                    "sourceSize": {
-                        "w": 175,
-                        "h": 195
-                    }
-                },
-                {
-                    "filename": "IPTs1/0",
-                    "frame": {
-                        "x": 177,
-                        "y": 0,
-                        "w": 171,
-                        "h": 170
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 171,
-                        "h": 170
-                    },
-                    "sourceSize": {
-                        "w": 171,
-                        "h": 170
-                    }
-                },
-                {
-                    "filename": "IPTs8/0",
-                    "frame": {
-                        "x": 350,
-                        "y": 0,
-                        "w": 5,
-                        "h": 7
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 5,
-                        "h": 7
-                    },
-                    "sourceSize": {
-                        "w": 5,
-                        "h": 7
-                    }
-                },
-                {
-                    "filename": "IPTs12/0",
-                    "frame": {
-                        "x": 357,
-                        "y": 0,
-                        "w": 6,
-                        "h": 6
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 6,
-                        "h": 6
-                    },
-                    "sourceSize": {
-                        "w": 6,
-                        "h": 6
-                    }
-                },
-                {
-                    "filename": "IPTs6/0",
-                    "frame": {
-                        "x": 365,
-                        "y": 0,
-                        "w": 5,
-                        "h": 6
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 5,
-                        "h": 6
-                    },
-                    "sourceSize": {
-                        "w": 5,
-                        "h": 6
-                    }
-                },
-                {
-                    "filename": "IPTs10/0",
-                    "frame": {
-                        "x": 372,
-                        "y": 0,
-                        "w": 4,
-                        "h": 5
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 4,
-                        "h": 5
-                    },
-                    "sourceSize": {
-                        "w": 4,
-                        "h": 5
-                    }
-                },
-                {
-                    "filename": "IPTs4/0",
-                    "frame": {
-                        "x": 378,
-                        "y": 0,
-                        "w": 4,
-                        "h": 5
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 4,
-                        "h": 5
-                    },
-                    "sourceSize": {
-                        "w": 4,
-                        "h": 5
-                    }
-                },
-                {
-                    "filename": "IPTs12/1",
-                    "frame": {
-                        "x": 384,
-                        "y": 0,
-                        "w": 4,
-                        "h": 4
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 4,
-                        "h": 4
-                    },
-                    "sourceSize": {
-                        "w": 4,
-                        "h": 4
-                    }
-                },
-                {
-                    "filename": "IPTs12/2",
-                    "frame": {
-                        "x": 390,
-                        "y": 0,
-                        "w": 3,
-                        "h": 3
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 3,
-                        "h": 3
-                    },
-                    "sourceSize": {
-                        "w": 3,
-                        "h": 3
-                    }
-                },
-                {
-                    "filename": "IPTs12/3",
-                    "frame": {
-                        "x": 395,
-                        "y": 0,
-                        "w": 2,
-                        "h": 2
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 2,
-                        "h": 2
-                    },
-                    "sourceSize": {
-                        "w": 2,
-                        "h": 2
-                    }
-                },
-                {
-                    "filename": "IPTs12/5",
-                    "frame": {
-                        "x": 399,
-                        "y": 0,
-                        "w": 1,
-                        "h": 1
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 1,
-                        "h": 1
-                    },
-                    "sourceSize": {
-                        "w": 1,
-                        "h": 1
-                    }
-                }
-            ]
+          "filename": "IPTs1/0",
+          "frame": {
+            "x": 177,
+            "y": 0,
+            "w": 171,
+            "h": 170
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 171,
+            "h": 170
+          },
+          "sourceSize": {
+            "w": 171,
+            "h": 170
+          }
+        },
+        {
+          "filename": "IPTs3/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 175,
+            "h": 195
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 175,
+            "h": 195
+          },
+          "sourceSize": {
+            "w": 175,
+            "h": 195
+          }
+        },
+        {
+          "filename": "IPTs4/0",
+          "frame": {
+            "x": 350,
+            "y": 16,
+            "w": 4,
+            "h": 5
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 4,
+            "h": 5
+          },
+          "sourceSize": {
+            "w": 4,
+            "h": 5
+          }
+        },
+        {
+          "filename": "IPTs6/0",
+          "frame": {
+            "x": 350,
+            "y": 8,
+            "w": 5,
+            "h": 6
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 5,
+            "h": 6
+          },
+          "sourceSize": {
+            "w": 5,
+            "h": 6
+          }
+        },
+        {
+          "filename": "IPTs8/0",
+          "frame": {
+            "x": 358,
+            "y": 0,
+            "w": 5,
+            "h": 7
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 5,
+            "h": 7
+          },
+          "sourceSize": {
+            "w": 5,
+            "h": 7
+          }
+        },
+        {
+          "filename": "IPTs10/0",
+          "frame": {
+            "x": 357,
+            "y": 9,
+            "w": 4,
+            "h": 5
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 4,
+            "h": 5
+          },
+          "sourceSize": {
+            "w": 4,
+            "h": 5
+          }
+        },
+        {
+          "filename": "IPTs12/0",
+          "frame": {
+            "x": 350,
+            "y": 0,
+            "w": 6,
+            "h": 6
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 6,
+            "h": 6
+          },
+          "sourceSize": {
+            "w": 6,
+            "h": 6
+          }
+        },
+        {
+          "filename": "IPTs12/1",
+          "frame": {
+            "x": 356,
+            "y": 16,
+            "w": 4,
+            "h": 4
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 4,
+            "h": 4
+          },
+          "sourceSize": {
+            "w": 4,
+            "h": 4
+          }
+        },
+        {
+          "filename": "IPTs12/2",
+          "frame": {
+            "x": 356,
+            "y": 22,
+            "w": 3,
+            "h": 3
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 3,
+            "h": 3
+          },
+          "sourceSize": {
+            "w": 3,
+            "h": 3
+          }
+        },
+        {
+          "filename": "IPTs12/3",
+          "frame": {
+            "x": 361,
+            "y": 22,
+            "w": 2,
+            "h": 2
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 2,
+            "h": 2
+          },
+          "sourceSize": {
+            "w": 2,
+            "h": 2
+          }
+        },
+        {
+          "filename": "IPTs12/5",
+          "frame": {
+            "x": 362,
+            "y": 16,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1,
+            "h": 1
+          }
         }
-    ]
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
 }

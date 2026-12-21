@@ -1,0 +1,4280 @@
+{
+    "textures": [
+        {
+            "image": "crashsite0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4095,
+                "h": 4080
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "clearing2ExitHit",
+                    "frame": {
+                        "x": 3590,
+                        "y": 3589,
+                        "w": 439,
+                        "h": 273
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 439,
+                        "h": 273
+                    },
+                    "sourceSize": {
+                        "w": 440,
+                        "h": 274
+                    }
+                },
+                {
+                    "filename": "piece1Hit",
+                    "frame": {
+                        "x": 4034,
+                        "y": 0,
+                        "w": 61,
+                        "h": 52
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 61,
+                        "h": 52
+                    },
+                    "sourceSize": {
+                        "w": 61,
+                        "h": 53
+                    }
+                },
+                {
+                    "filename": "piece2Hit",
+                    "frame": {
+                        "x": 4034,
+                        "y": 54,
+                        "w": 60,
+                        "h": 52
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 60,
+                        "h": 52
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 53
+                    }
+                },
+                {
+                    "filename": "piece3Hit",
+                    "frame": {
+                        "x": 3972,
+                        "y": 3954,
+                        "w": 90,
+                        "h": 52
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 90,
+                        "h": 52
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 53
+                    }
+                },
+                {
+                    "filename": "piece4Hit",
+                    "frame": {
+                        "x": 3972,
+                        "y": 4008,
+                        "w": 90,
+                        "h": 52
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 90,
+                        "h": 52
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 53
+                    }
+                },
+                {
+                    "filename": "piece5Hit",
+                    "frame": {
+                        "x": 4034,
+                        "y": 108,
+                        "w": 50,
+                        "h": 52
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 50,
+                        "h": 52
+                    },
+                    "sourceSize": {
+                        "w": 52,
+                        "h": 53
+                    }
+                },
+                {
+                    "filename": "crashsiteLayer102",
+                    "frame": {
+                        "x": 0,
+                        "y": 3589,
+                        "w": 3588,
+                        "h": 263
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 3588,
+                        "h": 263
+                    },
+                    "sourceSize": {
+                        "w": 3590,
+                        "h": 270
+                    }
+                },
+                {
+                    "filename": "guideMc/0002",
+                    "frame": {
+                        "x": 0,
+                        "y": 3854,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 184,
+                        "h": 138
+                    }
+                },
+                {
+                    "filename": "lightMc/0001",
+                    "frame": {
+                        "x": 0,
+                        "y": 3864,
+                        "w": 329,
+                        "h": 216
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 35,
+                        "w": 329,
+                        "h": 216
+                    },
+                    "sourceSize": {
+                        "w": 330,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "lightMc/0002",
+                    "frame": {
+                        "x": 0,
+                        "y": 3864,
+                        "w": 329,
+                        "h": 216
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 35,
+                        "w": 329,
+                        "h": 216
+                    },
+                    "sourceSize": {
+                        "w": 330,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "lightMc/0003",
+                    "frame": {
+                        "x": 0,
+                        "y": 3864,
+                        "w": 329,
+                        "h": 216
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 35,
+                        "w": 329,
+                        "h": 216
+                    },
+                    "sourceSize": {
+                        "w": 330,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "lightMc/0004",
+                    "frame": {
+                        "x": 0,
+                        "y": 3864,
+                        "w": 329,
+                        "h": 216
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 35,
+                        "w": 329,
+                        "h": 216
+                    },
+                    "sourceSize": {
+                        "w": 330,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "lightMc/0005",
+                    "frame": {
+                        "x": 331,
+                        "y": 3864,
+                        "w": 329,
+                        "h": 216
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 35,
+                        "w": 329,
+                        "h": 216
+                    },
+                    "sourceSize": {
+                        "w": 330,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "lightMc/0006",
+                    "frame": {
+                        "x": 662,
+                        "y": 3864,
+                        "w": 329,
+                        "h": 216
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 35,
+                        "w": 329,
+                        "h": 216
+                    },
+                    "sourceSize": {
+                        "w": 330,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "lightMc/0007",
+                    "frame": {
+                        "x": 993,
+                        "y": 3864,
+                        "w": 329,
+                        "h": 216
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 35,
+                        "w": 329,
+                        "h": 216
+                    },
+                    "sourceSize": {
+                        "w": 330,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "lightMc/0008",
+                    "frame": {
+                        "x": 1324,
+                        "y": 3864,
+                        "w": 329,
+                        "h": 216
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 35,
+                        "w": 329,
+                        "h": 216
+                    },
+                    "sourceSize": {
+                        "w": 330,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "lightMc/0009",
+                    "frame": {
+                        "x": 1655,
+                        "y": 3864,
+                        "w": 329,
+                        "h": 215
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 36,
+                        "w": 329,
+                        "h": 215
+                    },
+                    "sourceSize": {
+                        "w": 330,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "lightMc/0010",
+                    "frame": {
+                        "x": 1986,
+                        "y": 3864,
+                        "w": 329,
+                        "h": 213
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 38,
+                        "w": 329,
+                        "h": 213
+                    },
+                    "sourceSize": {
+                        "w": 330,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "lightMc/0011",
+                    "frame": {
+                        "x": 2317,
+                        "y": 3864,
+                        "w": 329,
+                        "h": 209
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 42,
+                        "w": 329,
+                        "h": 209
+                    },
+                    "sourceSize": {
+                        "w": 330,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "lightMc/0012",
+                    "frame": {
+                        "x": 2648,
+                        "y": 3864,
+                        "w": 329,
+                        "h": 204
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 47,
+                        "w": 329,
+                        "h": 204
+                    },
+                    "sourceSize": {
+                        "w": 330,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "lightMc/0015",
+                    "frame": {
+                        "x": 3310,
+                        "y": 3864,
+                        "w": 329,
+                        "h": 198
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 53,
+                        "w": 329,
+                        "h": 198
+                    },
+                    "sourceSize": {
+                        "w": 330,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "lightMc/0016",
+                    "frame": {
+                        "x": 2979,
+                        "y": 3864,
+                        "w": 329,
+                        "h": 200
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 51,
+                        "w": 329,
+                        "h": 200
+                    },
+                    "sourceSize": {
+                        "w": 330,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "lightMc/0017",
+                    "frame": {
+                        "x": 3641,
+                        "y": 3864,
+                        "w": 329,
+                        "h": 198
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 53,
+                        "w": 329,
+                        "h": 198
+                    },
+                    "sourceSize": {
+                        "w": 330,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "stringMc/0001",
+                    "frame": {
+                        "x": 3972,
+                        "y": 3864,
+                        "w": 105,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 105,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 106,
+                        "h": 90
+                    }
+                },
+                {
+                    "filename": "stringMc/0002",
+                    "frame": {
+                        "x": 0,
+                        "y": 3854,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 106,
+                        "h": 90
+                    }
+                },
+                {
+                    "filename": "wakeMc/0078",
+                    "frame": {
+                        "x": 0,
+                        "y": 2408,
+                        "w": 4032,
+                        "h": 1179
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 90,
+                        "w": 4032,
+                        "h": 1179
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0079",
+                    "frame": {
+                        "x": 0,
+                        "y": 1211,
+                        "w": 4032,
+                        "h": 1195
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 82,
+                        "w": 4032,
+                        "h": 1195
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0080",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4032,
+                        "h": 1209
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 75,
+                        "w": 4032,
+                        "h": 1209
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0106",
+                    "frame": {
+                        "x": 0,
+                        "y": 3854,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                }
+            ]
+        },
+        {
+            "image": "crashsite1.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4031,
+                "h": 4060
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "wakeMc/0092",
+                    "frame": {
+                        "x": 0,
+                        "y": 2716,
+                        "w": 4031,
+                        "h": 1344
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 8,
+                        "w": 4031,
+                        "h": 1344
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0093",
+                    "frame": {
+                        "x": 0,
+                        "y": 1362,
+                        "w": 4031,
+                        "h": 1352
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 4,
+                        "w": 4031,
+                        "h": 1352
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0094",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0095",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0096",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0097",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0098",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0099",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0100",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0101",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0102",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0103",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0104",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0105",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1360
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                }
+            ]
+        },
+        {
+            "image": "crashsite2.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4031,
+                "h": 4096
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "brokenSki",
+                    "frame": {
+                        "x": 478,
+                        "y": 3987,
+                        "w": 253,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 253,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 253,
+                        "h": 82
+                    }
+                },
+                {
+                    "filename": "crashsiteLayer60",
+                    "frame": {
+                        "x": 1909,
+                        "y": 3987,
+                        "w": 243,
+                        "h": 44
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 243,
+                        "h": 44
+                    },
+                    "sourceSize": {
+                        "w": 244,
+                        "h": 45
+                    }
+                },
+                {
+                    "filename": "springMc/0003",
+                    "frame": {
+                        "x": 0,
+                        "y": 3987,
+                        "w": 237,
+                        "h": 109
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 53,
+                        "w": 237,
+                        "h": 109
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0004",
+                    "frame": {
+                        "x": 239,
+                        "y": 3987,
+                        "w": 237,
+                        "h": 107
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 55,
+                        "w": 237,
+                        "h": 107
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0010",
+                    "frame": {
+                        "x": 239,
+                        "y": 3987,
+                        "w": 237,
+                        "h": 107
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 55,
+                        "w": 237,
+                        "h": 107
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0011",
+                    "frame": {
+                        "x": 0,
+                        "y": 3987,
+                        "w": 237,
+                        "h": 109
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 53,
+                        "w": 237,
+                        "h": 109
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "teaCupMc/0001",
+                    "frame": {
+                        "x": 733,
+                        "y": 3987,
+                        "w": 145,
+                        "h": 107
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 17,
+                        "w": 145,
+                        "h": 107
+                    },
+                    "sourceSize": {
+                        "w": 146,
+                        "h": 125
+                    }
+                },
+                {
+                    "filename": "teaCupMc/0002",
+                    "frame": {
+                        "x": 880,
+                        "y": 3987,
+                        "w": 145,
+                        "h": 107
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 17,
+                        "w": 145,
+                        "h": 107
+                    },
+                    "sourceSize": {
+                        "w": 146,
+                        "h": 125
+                    }
+                },
+                {
+                    "filename": "teaCupMc/0003",
+                    "frame": {
+                        "x": 1027,
+                        "y": 3987,
+                        "w": 145,
+                        "h": 106
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 18,
+                        "w": 145,
+                        "h": 106
+                    },
+                    "sourceSize": {
+                        "w": 146,
+                        "h": 125
+                    }
+                },
+                {
+                    "filename": "teaCupMc/0004",
+                    "frame": {
+                        "x": 1174,
+                        "y": 3987,
+                        "w": 145,
+                        "h": 106
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 18,
+                        "w": 145,
+                        "h": 106
+                    },
+                    "sourceSize": {
+                        "w": 146,
+                        "h": 125
+                    }
+                },
+                {
+                    "filename": "teaCupMc/0005",
+                    "frame": {
+                        "x": 1321,
+                        "y": 3987,
+                        "w": 145,
+                        "h": 101
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 23,
+                        "w": 145,
+                        "h": 101
+                    },
+                    "sourceSize": {
+                        "w": 146,
+                        "h": 125
+                    }
+                },
+                {
+                    "filename": "teaCupMc/0006",
+                    "frame": {
+                        "x": 1468,
+                        "y": 3987,
+                        "w": 145,
+                        "h": 101
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 23,
+                        "w": 145,
+                        "h": 101
+                    },
+                    "sourceSize": {
+                        "w": 146,
+                        "h": 125
+                    }
+                },
+                {
+                    "filename": "teaCupMc/0007",
+                    "frame": {
+                        "x": 1615,
+                        "y": 3987,
+                        "w": 145,
+                        "h": 101
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 23,
+                        "w": 145,
+                        "h": 101
+                    },
+                    "sourceSize": {
+                        "w": 146,
+                        "h": 125
+                    }
+                },
+                {
+                    "filename": "teaCupMc/0008",
+                    "frame": {
+                        "x": 1762,
+                        "y": 3987,
+                        "w": 145,
+                        "h": 101
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 23,
+                        "w": 145,
+                        "h": 101
+                    },
+                    "sourceSize": {
+                        "w": 146,
+                        "h": 125
+                    }
+                },
+                {
+                    "filename": "teaCupMc/0009",
+                    "frame": {
+                        "x": 1321,
+                        "y": 3987,
+                        "w": 145,
+                        "h": 101
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 23,
+                        "w": 145,
+                        "h": 101
+                    },
+                    "sourceSize": {
+                        "w": 146,
+                        "h": 125
+                    }
+                },
+                {
+                    "filename": "teaCupMc/0010",
+                    "frame": {
+                        "x": 1321,
+                        "y": 3987,
+                        "w": 145,
+                        "h": 101
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 23,
+                        "w": 145,
+                        "h": 101
+                    },
+                    "sourceSize": {
+                        "w": 146,
+                        "h": 125
+                    }
+                },
+                {
+                    "filename": "wakeMc/0089",
+                    "frame": {
+                        "x": 0,
+                        "y": 2667,
+                        "w": 4031,
+                        "h": 1318
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 21,
+                        "w": 4031,
+                        "h": 1318
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0090",
+                    "frame": {
+                        "x": 0,
+                        "y": 1338,
+                        "w": 4031,
+                        "h": 1327
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 16,
+                        "w": 4031,
+                        "h": 1327
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0091",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1336
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 12,
+                        "w": 4031,
+                        "h": 1336
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                }
+            ]
+        },
+        {
+            "image": "crashsite3.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4031,
+                "h": 4094
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "guideMc/0001",
+                    "frame": {
+                        "x": 2997,
+                        "y": 3897,
+                        "w": 183,
+                        "h": 137
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 183,
+                        "h": 137
+                    },
+                    "sourceSize": {
+                        "w": 184,
+                        "h": 138
+                    }
+                },
+                {
+                    "filename": "lightMc/0013",
+                    "frame": {
+                        "x": 993,
+                        "y": 3897,
+                        "w": 329,
+                        "h": 195
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 56,
+                        "w": 329,
+                        "h": 195
+                    },
+                    "sourceSize": {
+                        "w": 330,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "lightMc/0014",
+                    "frame": {
+                        "x": 0,
+                        "y": 3897,
+                        "w": 329,
+                        "h": 197
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 54,
+                        "w": 329,
+                        "h": 197
+                    },
+                    "sourceSize": {
+                        "w": 330,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "lightMc/0018",
+                    "frame": {
+                        "x": 331,
+                        "y": 3897,
+                        "w": 329,
+                        "h": 197
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 54,
+                        "w": 329,
+                        "h": 197
+                    },
+                    "sourceSize": {
+                        "w": 330,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "lightMc/0019",
+                    "frame": {
+                        "x": 662,
+                        "y": 3897,
+                        "w": 329,
+                        "h": 196
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 55,
+                        "w": 329,
+                        "h": 196
+                    },
+                    "sourceSize": {
+                        "w": 330,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "springMc/0001",
+                    "frame": {
+                        "x": 2519,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 33,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0002",
+                    "frame": {
+                        "x": 2758,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 118
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 44,
+                        "w": 237,
+                        "h": 118
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0005",
+                    "frame": {
+                        "x": 2041,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 134
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 28,
+                        "w": 237,
+                        "h": 134
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0006",
+                    "frame": {
+                        "x": 1563,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 4,
+                        "w": 237,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0007",
+                    "frame": {
+                        "x": 1324,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 161
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 237,
+                        "h": 161
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0008",
+                    "frame": {
+                        "x": 1563,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 4,
+                        "w": 237,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0009",
+                    "frame": {
+                        "x": 2041,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 134
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 28,
+                        "w": 237,
+                        "h": 134
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0012",
+                    "frame": {
+                        "x": 2758,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 118
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 44,
+                        "w": 237,
+                        "h": 118
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0013",
+                    "frame": {
+                        "x": 2519,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 33,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0014",
+                    "frame": {
+                        "x": 1802,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 140
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 22,
+                        "w": 237,
+                        "h": 140
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0015",
+                    "frame": {
+                        "x": 2280,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 134
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 28,
+                        "w": 237,
+                        "h": 134
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0016",
+                    "frame": {
+                        "x": 2519,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 33,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0017",
+                    "frame": {
+                        "x": 2519,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 33,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0018",
+                    "frame": {
+                        "x": 2519,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 33,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0019",
+                    "frame": {
+                        "x": 2519,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 33,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0020",
+                    "frame": {
+                        "x": 2519,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 33,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0021",
+                    "frame": {
+                        "x": 2519,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 33,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0022",
+                    "frame": {
+                        "x": 2519,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 33,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0023",
+                    "frame": {
+                        "x": 2519,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 33,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "springMc/0024",
+                    "frame": {
+                        "x": 2519,
+                        "y": 3897,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 33,
+                        "w": 237,
+                        "h": 129
+                    },
+                    "sourceSize": {
+                        "w": 238,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "wakeMc/0086",
+                    "frame": {
+                        "x": 0,
+                        "y": 2609,
+                        "w": 4031,
+                        "h": 1286
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 37,
+                        "w": 4031,
+                        "h": 1286
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0087",
+                    "frame": {
+                        "x": 0,
+                        "y": 1310,
+                        "w": 4031,
+                        "h": 1297
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 31,
+                        "w": 4031,
+                        "h": 1297
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0088",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1308
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 26,
+                        "w": 4031,
+                        "h": 1308
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                }
+            ]
+        },
+        {
+            "image": "crashsite4.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4031,
+                "h": 4081
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "chairMc/0001",
+                    "frame": {
+                        "x": 337,
+                        "y": 3791,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "chairMc/0002",
+                    "frame": {
+                        "x": 337,
+                        "y": 3791,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "chairMc/0006",
+                    "frame": {
+                        "x": 658,
+                        "y": 3791,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "chairMc/0007",
+                    "frame": {
+                        "x": 979,
+                        "y": 3791,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "chairMc/0008",
+                    "frame": {
+                        "x": 1300,
+                        "y": 3791,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "chairMc/0009",
+                    "frame": {
+                        "x": 1621,
+                        "y": 3791,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "chairMc/0010",
+                    "frame": {
+                        "x": 1942,
+                        "y": 3791,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "chairMc/0011",
+                    "frame": {
+                        "x": 2263,
+                        "y": 3791,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "chairMc/0012",
+                    "frame": {
+                        "x": 1621,
+                        "y": 3791,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "chairMc/0013",
+                    "frame": {
+                        "x": 1300,
+                        "y": 3791,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "chairMc/0014",
+                    "frame": {
+                        "x": 1621,
+                        "y": 3791,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "chairMc/0015",
+                    "frame": {
+                        "x": 2263,
+                        "y": 3791,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "chairMc/0016",
+                    "frame": {
+                        "x": 2584,
+                        "y": 3791,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "chairMc/0017",
+                    "frame": {
+                        "x": 2905,
+                        "y": 3791,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "chairMc/0018",
+                    "frame": {
+                        "x": 3226,
+                        "y": 3791,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "chairMc/0019",
+                    "frame": {
+                        "x": 3547,
+                        "y": 3791,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "chairMc/0020",
+                    "frame": {
+                        "x": 3547,
+                        "y": 3791,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 319,
+                        "h": 242
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "clearing1ExitHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 3791,
+                        "w": 335,
+                        "h": 290
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 335,
+                        "h": 290
+                    },
+                    "sourceSize": {
+                        "w": 337,
+                        "h": 290
+                    }
+                },
+                {
+                    "filename": "wakeMc/0083",
+                    "frame": {
+                        "x": 0,
+                        "y": 2540,
+                        "w": 4031,
+                        "h": 1249
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 55,
+                        "w": 4031,
+                        "h": 1249
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0084",
+                    "frame": {
+                        "x": 0,
+                        "y": 1276,
+                        "w": 4031,
+                        "h": 1262
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 49,
+                        "w": 4031,
+                        "h": 1262
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0085",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1274
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 43,
+                        "w": 4031,
+                        "h": 1274
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                }
+            ]
+        },
+        {
+            "image": "crashsite5.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4032,
+                "h": 3961
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "wakeMc/0066",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4032,
+                        "h": 957
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4032,
+                        "h": 957
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0067",
+                    "frame": {
+                        "x": 0,
+                        "y": 959,
+                        "w": 4032,
+                        "h": 979
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 189,
+                        "w": 4032,
+                        "h": 979
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0068",
+                    "frame": {
+                        "x": 0,
+                        "y": 1940,
+                        "w": 4032,
+                        "h": 999
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 179,
+                        "w": 4032,
+                        "h": 999
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0069",
+                    "frame": {
+                        "x": 0,
+                        "y": 2941,
+                        "w": 4032,
+                        "h": 1020
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 169,
+                        "w": 4032,
+                        "h": 1020
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                }
+            ]
+        },
+        {
+            "image": "crashsite6.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4032,
+                "h": 3867
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "chairMc/0003",
+                    "frame": {
+                        "x": 0,
+                        "y": 3629,
+                        "w": 319,
+                        "h": 238
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 4,
+                        "w": 319,
+                        "h": 238
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "chairMc/0004",
+                    "frame": {
+                        "x": 642,
+                        "y": 3629,
+                        "w": 319,
+                        "h": 234
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 8,
+                        "w": 319,
+                        "h": 234
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "chairMc/0005",
+                    "frame": {
+                        "x": 321,
+                        "y": 3629,
+                        "w": 319,
+                        "h": 238
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 4,
+                        "w": 319,
+                        "h": 238
+                    },
+                    "sourceSize": {
+                        "w": 321,
+                        "h": 243
+                    }
+                },
+                {
+                    "filename": "wakeMc/0077",
+                    "frame": {
+                        "x": 0,
+                        "y": 2464,
+                        "w": 4032,
+                        "h": 1163
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 98,
+                        "w": 4032,
+                        "h": 1163
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0081",
+                    "frame": {
+                        "x": 0,
+                        "y": 1239,
+                        "w": 4031,
+                        "h": 1223
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 68,
+                        "w": 4031,
+                        "h": 1223
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0082",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 1237
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 61,
+                        "w": 4031,
+                        "h": 1237
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                }
+            ]
+        },
+        {
+            "image": "crashsite7.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4032,
+                "h": 3395
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "wakeMc/0074",
+                    "frame": {
+                        "x": 0,
+                        "y": 2281,
+                        "w": 4032,
+                        "h": 1114
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 122,
+                        "w": 4032,
+                        "h": 1114
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0075",
+                    "frame": {
+                        "x": 0,
+                        "y": 1149,
+                        "w": 4032,
+                        "h": 1130
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 114,
+                        "w": 4032,
+                        "h": 1130
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0076",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4032,
+                        "h": 1147
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 106,
+                        "w": 4032,
+                        "h": 1147
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                }
+            ]
+        },
+        {
+            "image": "crashsite8.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4032,
+                "h": 3236
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "wakeMc/0071",
+                    "frame": {
+                        "x": 0,
+                        "y": 2178,
+                        "w": 4032,
+                        "h": 1058
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 150,
+                        "w": 4032,
+                        "h": 1058
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0072",
+                    "frame": {
+                        "x": 0,
+                        "y": 1098,
+                        "w": 4032,
+                        "h": 1078
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 140,
+                        "w": 4032,
+                        "h": 1078
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0073",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4032,
+                        "h": 1096
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 131,
+                        "w": 4032,
+                        "h": 1096
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                }
+            ]
+        },
+        {
+            "image": "crashsite9.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4077,
+                "h": 3954
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "crashsiteBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 1042,
+                        "w": 4000,
+                        "h": 988
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 4000,
+                        "h": 988
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 990
+                    }
+                },
+                {
+                    "filename": "crashsiteBackgroundPart2",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1042,
+                        "w": 75,
+                        "h": 988
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 75,
+                        "h": 988
+                    },
+                    "sourceSize": {
+                        "w": 76,
+                        "h": 990
+                    }
+                },
+                {
+                    "filename": "wakeMc/0001",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0002",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0003",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0004",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0005",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0006",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0007",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0008",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0009",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0010",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0011",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0012",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0013",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0014",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0015",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0016",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0017",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0018",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0019",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0020",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0021",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0022",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0023",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0024",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0025",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0026",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0027",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0028",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0029",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0030",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0031",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0032",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0033",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0034",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0035",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0036",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0037",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0038",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0039",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0040",
+                    "frame": {
+                        "x": 0,
+                        "y": 2032,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0041",
+                    "frame": {
+                        "x": 0,
+                        "y": 2994,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0070",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4032,
+                        "h": 1040
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 159,
+                        "w": 4032,
+                        "h": 1040
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                }
+            ]
+        },
+        {
+            "image": "crashsite10.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4031,
+                "h": 3846
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "wakeMc/0042",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0043",
+                    "frame": {
+                        "x": 0,
+                        "y": 962,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0044",
+                    "frame": {
+                        "x": 0,
+                        "y": 1924,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0045",
+                    "frame": {
+                        "x": 0,
+                        "y": 2886,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                }
+            ]
+        },
+        {
+            "image": "crashsite11.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4031,
+                "h": 3845
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "wakeMc/0046",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0047",
+                    "frame": {
+                        "x": 0,
+                        "y": 962,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0048",
+                    "frame": {
+                        "x": 0,
+                        "y": 1924,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0049",
+                    "frame": {
+                        "x": 0,
+                        "y": 2886,
+                        "w": 4031,
+                        "h": 959
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 959
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                }
+            ]
+        },
+        {
+            "image": "crashsite12.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4031,
+                "h": 3842
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "wakeMc/0050",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 959
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 959
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0051",
+                    "frame": {
+                        "x": 0,
+                        "y": 961,
+                        "w": 4031,
+                        "h": 959
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 959
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0052",
+                    "frame": {
+                        "x": 0,
+                        "y": 1922,
+                        "w": 4031,
+                        "h": 959
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 959
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0053",
+                    "frame": {
+                        "x": 0,
+                        "y": 2883,
+                        "w": 4031,
+                        "h": 959
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 959
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                }
+            ]
+        },
+        {
+            "image": "crashsite13.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4031,
+                "h": 3842
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "wakeMc/0054",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 959
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 959
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0055",
+                    "frame": {
+                        "x": 0,
+                        "y": 961,
+                        "w": 4031,
+                        "h": 959
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 959
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0056",
+                    "frame": {
+                        "x": 0,
+                        "y": 1922,
+                        "w": 4031,
+                        "h": 959
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 959
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0057",
+                    "frame": {
+                        "x": 0,
+                        "y": 2883,
+                        "w": 4031,
+                        "h": 959
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 959
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                }
+            ]
+        },
+        {
+            "image": "crashsite14.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4031,
+                "h": 3838
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "wakeMc/0058",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 958
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 958
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0059",
+                    "frame": {
+                        "x": 0,
+                        "y": 960,
+                        "w": 4031,
+                        "h": 958
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 958
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0060",
+                    "frame": {
+                        "x": 0,
+                        "y": 1920,
+                        "w": 4031,
+                        "h": 958
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 958
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0061",
+                    "frame": {
+                        "x": 0,
+                        "y": 2880,
+                        "w": 4031,
+                        "h": 958
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 958
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                }
+            ]
+        },
+        {
+            "image": "crashsite15.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4031,
+                "h": 3836
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "wakeMc/0062",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4031,
+                        "h": 958
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 958
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0063",
+                    "frame": {
+                        "x": 0,
+                        "y": 960,
+                        "w": 4031,
+                        "h": 958
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 958
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0064",
+                    "frame": {
+                        "x": 0,
+                        "y": 1920,
+                        "w": 4031,
+                        "h": 957
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 957
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                },
+                {
+                    "filename": "wakeMc/0065",
+                    "frame": {
+                        "x": 0,
+                        "y": 2879,
+                        "w": 4031,
+                        "h": 957
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 200,
+                        "w": 4031,
+                        "h": 957
+                    },
+                    "sourceSize": {
+                        "w": 4032,
+                        "h": 1360
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

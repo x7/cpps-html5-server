@@ -151,18 +151,21 @@ export function collectClip(movie, clip, parentMatrix, context, items) {
     }
 
     const matrix = multiply(parentMatrix, clip.matrix);
+    const colorTint = getColorTint(clip);
+    clip.colorTint = colorTint;
     const outerContext = clip.maskedBy == null ? context : joinMask(context, createClipMask(movie, clip.maskedBy, context));
     const clipContext = {
         ...outerContext,
         alpha: context.alpha * clip.alpha * (clip.color?.[3] ?? 1),
-        effect: mixEffects(context.effect, clip.color),
+        effect: clip.tint == null && colorTint != null ? context.effect : mixEffects(context.effect, clip.color),
         body: context.body || clip.body,
         bodyColor: clip.bodyColor ?? context.bodyColor,
         textMask: clip.maskedBy == null ? context.textMask : outerContext.mask,
-        tintClip: clip.tint == null ? context.tintClip : clip
+        tintClip: colorTint == null ? context.tintClip : clip,
+        capturesMouse: context.capturesMouse || (current.options.clipMouseEvents && clip.kind !== "button" && isClickable(clip))
     };
 
-    if(clip.kind !== "button" && isClickable(clip)) {
+    if(clip.kind !== "button" && isClickable(clip) && !context.capturesMouse) {
         addHitBox(movie, clip, getHitBox(clip, matrix));
     }
 
@@ -172,6 +175,18 @@ export function collectClip(movie, clip, parentMatrix, context, items) {
     }
 
     collect(movie, clip, matrix, clipContext, items);
+}
+
+function getColorTint(clip) {
+    const { color } = clip;
+    if(clip.tint != null || !current.options.colorFilters || color == null) {
+        return clip.tint;
+    }
+
+    const hasAdd = color.slice(4, 7).some((value) => value !== 0);
+    const isFill = color.slice(0, 3).every((value) => value === 0);
+
+    return hasAdd && !isFill ? { mult: color.slice(0, 3), add: color.slice(4, 7) } : null;
 }
 
 function isClickable(clip) {
@@ -222,7 +237,9 @@ function collectButton(movie, clip, matrix, context, items) {
         }
     }
 
-    addHitBox(movie, clip, hitBox);
+    if(!context.capturesMouse) {
+        addHitBox(movie, clip, hitBox);
+    }
 }
 
 function addHitBox(movie, clip, box) {
@@ -232,6 +249,10 @@ function addHitBox(movie, clip, box) {
 }
 
 function collectText(movie, clip, matrix, context, items) {
+    if(clip.field.box != null && !context.outline) {
+        items.push({ ...context, key: clip.field.box, matrix: matrix });
+    }
+
     if(!context.outline) {
         items.push({ clip: clip, matrix: matrix, alpha: context.alpha, tintClip: context.tintClip, mask: current.options.masksText ? context.mask : context.textMask });
     }
@@ -305,8 +326,9 @@ function resetTintLayers(view) {
 function getTintLayer(view, clip, layers) {
     const layer = view.tintLayers.get(clip) ?? createTintLayer(view, clip);
     if(!layer.used) {
-        const [red, green, blue] = clip.tint.mult;
-        const [redAdd, greenAdd, blueAdd] = clip.tint.add;
+        const tint = clip.tint ?? clip.colorTint;
+        const [red, green, blue] = tint.mult;
+        const [redAdd, greenAdd, blueAdd] = tint.add;
         layer.used = true;
         layer.filter.colorMatrix.set([red, 0, 0, 0, redAdd, 0, green, 0, 0, greenAdd, 0, 0, blue, 0, blueAdd, 0, 0, 0, 1, 0]);
         layer.container.setVisible(true);

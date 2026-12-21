@@ -1,57 +1,62 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "cardjitsu-icon_5120.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 341,
+        "h": 195
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "cardjitsu-icon_512-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 341,
-                "h": 195
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "IJLs1/0",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 170,
-                        "h": 195
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 170,
-                        "h": 195
-                    },
-                    "sourceSize": {
-                        "w": 170,
-                        "h": 195
-                    }
-                },
-                {
-                    "filename": "IJLs2/0",
-                    "frame": {
-                        "x": 172,
-                        "y": 0,
-                        "w": 169,
-                        "h": 168
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 169,
-                        "h": 168
-                    },
-                    "sourceSize": {
-                        "w": 169,
-                        "h": 168
-                    }
-                }
-            ]
+          "filename": "IJLs1/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 170,
+            "h": 195
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 170,
+            "h": 195
+          },
+          "sourceSize": {
+            "w": 170,
+            "h": 195
+          }
+        },
+        {
+          "filename": "IJLs2/0",
+          "frame": {
+            "x": 172,
+            "y": 0,
+            "w": 169,
+            "h": 168
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 169,
+            "h": 168
+          },
+          "sourceSize": {
+            "w": 169,
+            "h": 168
+          }
         }
-    ]
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
 }

@@ -1,0 +1,83 @@
+{
+    "textures": [
+        {
+            "image": "hillsigns0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1669,
+                "h": 1579
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "hillsignsBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 965
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 965
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 966
+                    }
+                },
+                {
+                    "filename": "leftExitHit",
+                    "frame": {
+                        "x": 1522,
+                        "y": 791,
+                        "w": 141,
+                        "h": 788
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 141,
+                        "h": 788
+                    },
+                    "sourceSize": {
+                        "w": 143,
+                        "h": 790
+                    }
+                },
+                {
+                    "filename": "rightExitHit",
+                    "frame": {
+                        "x": 1522,
+                        "y": 0,
+                        "w": 147,
+                        "h": 789
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 147,
+                        "h": 789
+                    },
+                    "sourceSize": {
+                        "w": 149,
+                        "h": 789
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

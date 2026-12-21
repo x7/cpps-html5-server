@@ -1,0 +1,146 @@
+{
+    "textures": [
+        {
+            "image": "cliff0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1520,
+                "h": 1284
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "cliffBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 899
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 899
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 899
+                    }
+                },
+                {
+                    "filename": "cliffButton2Hit",
+                    "frame": {
+                        "x": 0,
+                        "y": 1117,
+                        "w": 194,
+                        "h": 167
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 194,
+                        "h": 167
+                    },
+                    "sourceSize": {
+                        "w": 194,
+                        "h": 167
+                    }
+                },
+                {
+                    "filename": "cliffButtonHit",
+                    "frame": {
+                        "x": 719,
+                        "y": 901,
+                        "w": 281,
+                        "h": 209
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 281,
+                        "h": 209
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 209
+                    }
+                },
+                {
+                    "filename": "ledgeButtonHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 901,
+                        "w": 536,
+                        "h": 214
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 536,
+                        "h": 214
+                    },
+                    "sourceSize": {
+                        "w": 536,
+                        "h": 214
+                    }
+                },
+                {
+                    "filename": "leftExitHit",
+                    "frame": {
+                        "x": 1002,
+                        "y": 901,
+                        "w": 175,
+                        "h": 317
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 175,
+                        "h": 317
+                    },
+                    "sourceSize": {
+                        "w": 175,
+                        "h": 317
+                    }
+                },
+                {
+                    "filename": "rightExitHit",
+                    "frame": {
+                        "x": 538,
+                        "y": 901,
+                        "w": 179,
+                        "h": 334
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 179,
+                        "h": 334
+                    },
+                    "sourceSize": {
+                        "w": 179,
+                        "h": 334
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

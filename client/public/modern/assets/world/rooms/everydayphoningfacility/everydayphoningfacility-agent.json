@@ -1,1 +1,2771 @@
-{"textures": [{"image": "everydayphoningfacility-agent-0.webp", "format": "RGBA8888", "size": {"w": 2048, "h": 3955}, "scale": 1, "frames": [{"filename": "phoneOff", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 984, "y": 125, "w": 184, "h": 310}, "frame": {"x": 0, "y": 0, "w": 184, "h": 310}}, {"filename": "door01/1", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 186, "y": 0, "w": 483, "h": 224}}, {"filename": "door01/2", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 671, "y": 0, "w": 483, "h": 224}}, {"filename": "door01/3", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 1156, "y": 0, "w": 483, "h": 224}}, {"filename": "door01/4", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 0, "y": 312, "w": 483, "h": 224}}, {"filename": "door01/5", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 485, "y": 312, "w": 483, "h": 224}}, {"filename": "door01/6", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 970, "y": 312, "w": 483, "h": 224}}, {"filename": "door01/7", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 1455, "y": 312, "w": 483, "h": 224}}, {"filename": "door01/8", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 0, "y": 538, "w": 483, "h": 224}}, {"filename": "door01/9", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 485, "y": 538, "w": 483, "h": 224}}, {"filename": "door01/10", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 970, "y": 538, "w": 483, "h": 224}}, {"filename": "door01/11", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 1455, "y": 538, "w": 483, "h": 224}}, {"filename": "door01/12", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 0, "y": 764, "w": 483, "h": 224}}, {"filename": "door01/13", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 485, "y": 764, "w": 483, "h": 224}}, {"filename": "door01/14", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 970, "y": 764, "w": 483, "h": 224}}, {"filename": "door01/15", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 1455, "y": 764, "w": 483, "h": 224}}, {"filename": "door01/16", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 0, "y": 990, "w": 483, "h": 224}}, {"filename": "door01/17", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 485, "y": 990, "w": 483, "h": 224}}, {"filename": "door01/18", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 970, "y": 990, "w": 483, "h": 224}}, {"filename": "door01/19", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 1455, "y": 990, "w": 483, "h": 224}}, {"filename": "door01/20", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 0, "y": 1216, "w": 483, "h": 224}}, {"filename": "door01/21", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 485, "y": 1216, "w": 483, "h": 224}}, {"filename": "door01/22", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 970, "y": 1216, "w": 483, "h": 224}}, {"filename": "door01/23", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 1455, "y": 1216, "w": 483, "h": 224}}, {"filename": "door01/24", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 0, "y": 1442, "w": 483, "h": 224}}, {"filename": "door01/25", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 485, "y": 1442, "w": 483, "h": 224}}, {"filename": "door01/26", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 970, "y": 1442, "w": 483, "h": 224}}, {"filename": "door01/27", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 1455, "y": 1442, "w": 483, "h": 224}}, {"filename": "door01/28", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 0, "y": 1668, "w": 483, "h": 224}}, {"filename": "door01/29", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 485, "y": 1668, "w": 483, "h": 224}}, {"filename": "door01/30", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 970, "y": 1668, "w": 483, "h": 224}}, {"filename": "door01/31", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 1455, "y": 1668, "w": 483, "h": 224}}, {"filename": "door01/32", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 0, "y": 1894, "w": 483, "h": 224}}, {"filename": "door01/33", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 485, "y": 1894, "w": 483, "h": 224}}, {"filename": "door01/34", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 970, "y": 1894, "w": 483, "h": 224}}, {"filename": "door01/35", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 1455, "y": 1894, "w": 483, "h": 224}}, {"filename": "door01/36", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 0, "y": 2120, "w": 483, "h": 224}}, {"filename": "door01/37", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 485, "y": 2120, "w": 483, "h": 224}}, {"filename": "door01/38", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 970, "y": 2120, "w": 483, "h": 224}}, {"filename": "door01/39", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 1455, "y": 2120, "w": 483, "h": 224}}, {"filename": "door01/40", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 0, "y": 2346, "w": 483, "h": 224}}, {"filename": "door01/41", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 485, "y": 2346, "w": 483, "h": 224}}, {"filename": "door01/42", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 970, "y": 2346, "w": 483, "h": 224}}, {"filename": "door01/43", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 1455, "y": 2346, "w": 483, "h": 224}}, {"filename": "door01/44", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 0, "y": 2572, "w": 483, "h": 224}}, {"filename": "door01/45", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 485, "y": 2572, "w": 483, "h": 224}}, {"filename": "door01/46", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 970, "y": 2572, "w": 483, "h": 224}}, {"filename": "door01/47", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 1455, "y": 2572, "w": 483, "h": 224}}, {"filename": "door01/48", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 0, "y": 2798, "w": 483, "h": 224}}, {"filename": "door01/49", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 485, "y": 2798, "w": 483, "h": 224}}, {"filename": "door01/50", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 970, "y": 2798, "w": 483, "h": 224}}, {"filename": "door01/51", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 524, "y": 163, "w": 476, "h": 223}, "frame": {"x": 1455, "y": 2798, "w": 476, "h": 223}}, {"filename": "door01/52", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 525, "y": 164, "w": 474, "h": 222}, "frame": {"x": 0, "y": 3024, "w": 474, "h": 222}}, {"filename": "door01/53", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 524, "y": 164, "w": 476, "h": 222}, "frame": {"x": 476, "y": 3024, "w": 476, "h": 222}}, {"filename": "door01/54", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 520, "y": 162, "w": 483, "h": 224}, "frame": {"x": 954, "y": 3024, "w": 483, "h": 224}}, {"filename": "door01/55", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 519, "y": 160, "w": 485, "h": 226}, "frame": {"x": 1439, "y": 3024, "w": 485, "h": 226}}, {"filename": "door01/56", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 518, "y": 158, "w": 487, "h": 228}, "frame": {"x": 0, "y": 3252, "w": 487, "h": 228}}, {"filename": "door01/57", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 518, "y": 156, "w": 487, "h": 230}, "frame": {"x": 489, "y": 3252, "w": 487, "h": 230}}, {"filename": "door01/58", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 518, "y": 155, "w": 487, "h": 231}, "frame": {"x": 978, "y": 3252, "w": 487, "h": 231}}, {"filename": "door01/59", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 518, "y": 155, "w": 487, "h": 231}, "frame": {"x": 1467, "y": 3252, "w": 487, "h": 231}}, {"filename": "door01/60", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 518, "y": 155, "w": 487, "h": 231}, "frame": {"x": 0, "y": 3485, "w": 487, "h": 231}}, {"filename": "door01/61", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 518, "y": 156, "w": 487, "h": 230}, "frame": {"x": 489, "y": 3485, "w": 487, "h": 230}}, {"filename": "door01/62", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 518, "y": 156, "w": 487, "h": 230}, "frame": {"x": 978, "y": 3485, "w": 487, "h": 230}}, {"filename": "door01/63", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 518, "y": 156, "w": 487, "h": 230}, "frame": {"x": 1467, "y": 3485, "w": 487, "h": 230}}, {"filename": "door01/64", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 518, "y": 156, "w": 487, "h": 230}, "frame": {"x": 0, "y": 3718, "w": 487, "h": 230}}, {"filename": "door01/65", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 518, "y": 156, "w": 487, "h": 230}, "frame": {"x": 489, "y": 3718, "w": 487, "h": 230}}, {"filename": "door02/1", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 978, "y": 3718, "w": 449, "h": 237}}, {"filename": "door02/2", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 1429, "y": 3718, "w": 449, "h": 237}}]}, {"image": "everydayphoningfacility-agent-1.webp", "format": "RGBA8888", "size": {"w": 2048, "h": 4080}, "scale": 1, "frames": [{"filename": "door02/3", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 0, "y": 0, "w": 449, "h": 237}}, {"filename": "door02/4", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 451, "y": 0, "w": 449, "h": 237}}, {"filename": "door02/5", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 902, "y": 0, "w": 449, "h": 237}}, {"filename": "door02/6", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 1353, "y": 0, "w": 449, "h": 237}}, {"filename": "door02/7", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 0, "y": 239, "w": 449, "h": 237}}, {"filename": "door02/8", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 451, "y": 239, "w": 449, "h": 237}}, {"filename": "door02/9", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 902, "y": 239, "w": 449, "h": 237}}, {"filename": "door02/10", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 1353, "y": 239, "w": 449, "h": 237}}, {"filename": "door02/11", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 0, "y": 478, "w": 449, "h": 237}}, {"filename": "door02/12", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 451, "y": 478, "w": 449, "h": 237}}, {"filename": "door02/13", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 902, "y": 478, "w": 449, "h": 237}}, {"filename": "door02/14", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 1353, "y": 478, "w": 449, "h": 237}}, {"filename": "door02/15", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 0, "y": 717, "w": 449, "h": 237}}, {"filename": "door02/16", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 451, "y": 717, "w": 449, "h": 237}}, {"filename": "door02/17", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 902, "y": 717, "w": 449, "h": 237}}, {"filename": "door02/18", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 1353, "y": 717, "w": 449, "h": 237}}, {"filename": "door02/19", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 0, "y": 956, "w": 449, "h": 237}}, {"filename": "door02/20", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 451, "y": 956, "w": 449, "h": 237}}, {"filename": "door02/21", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 902, "y": 956, "w": 449, "h": 237}}, {"filename": "door02/22", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 1353, "y": 956, "w": 449, "h": 237}}, {"filename": "door02/23", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 0, "y": 1195, "w": 449, "h": 237}}, {"filename": "door02/24", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 451, "y": 1195, "w": 449, "h": 237}}, {"filename": "door02/25", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 902, "y": 1195, "w": 449, "h": 237}}, {"filename": "door02/26", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 1353, "y": 1195, "w": 449, "h": 237}}, {"filename": "door02/27", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 0, "y": 1434, "w": 449, "h": 237}}, {"filename": "door02/28", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 451, "y": 1434, "w": 449, "h": 237}}, {"filename": "door02/29", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 902, "y": 1434, "w": 449, "h": 237}}, {"filename": "door02/30", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 1353, "y": 1434, "w": 449, "h": 237}}, {"filename": "door02/31", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 0, "y": 1673, "w": 449, "h": 237}}, {"filename": "door02/32", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 451, "y": 1673, "w": 449, "h": 237}}, {"filename": "door02/33", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 902, "y": 1673, "w": 449, "h": 237}}, {"filename": "door02/34", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 1353, "y": 1673, "w": 449, "h": 237}}, {"filename": "door02/35", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 0, "y": 1912, "w": 449, "h": 237}}, {"filename": "door02/36", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 451, "y": 1912, "w": 449, "h": 237}}, {"filename": "door02/37", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 902, "y": 1912, "w": 449, "h": 237}}, {"filename": "door02/38", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 1353, "y": 1912, "w": 449, "h": 237}}, {"filename": "door02/39", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 0, "y": 2151, "w": 449, "h": 237}}, {"filename": "door02/40", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 451, "y": 2151, "w": 449, "h": 237}}, {"filename": "door02/41", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 902, "y": 2151, "w": 449, "h": 237}}, {"filename": "door02/42", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 1353, "y": 2151, "w": 449, "h": 237}}, {"filename": "door02/43", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 0, "y": 2390, "w": 449, "h": 237}}, {"filename": "door02/44", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 43, "w": 449, "h": 237}, "frame": {"x": 451, "y": 2390, "w": 449, "h": 237}}, {"filename": "door02/45", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 1, "w": 449, "h": 279}, "frame": {"x": 902, "y": 2390, "w": 449, "h": 279}}, {"filename": "door02/46", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 1353, "y": 2390, "w": 449, "h": 280}}, {"filename": "door02/47", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 0, "y": 2672, "w": 449, "h": 280}}, {"filename": "door02/48", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 451, "y": 2672, "w": 449, "h": 280}}, {"filename": "door02/49", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 902, "y": 2672, "w": 449, "h": 280}}, {"filename": "door02/50", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 1353, "y": 2672, "w": 449, "h": 280}}, {"filename": "door02/51", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 0, "y": 2954, "w": 449, "h": 280}}, {"filename": "door02/52", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 451, "y": 2954, "w": 449, "h": 280}}, {"filename": "door02/53", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 902, "y": 2954, "w": 449, "h": 280}}, {"filename": "door02/54", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 1353, "y": 2954, "w": 449, "h": 280}}, {"filename": "door02/55", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 0, "y": 3236, "w": 449, "h": 280}}, {"filename": "door02/56", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 451, "y": 3236, "w": 449, "h": 280}}, {"filename": "door02/57", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 902, "y": 3236, "w": 449, "h": 280}}, {"filename": "door02/58", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 1353, "y": 3236, "w": 449, "h": 280}}, {"filename": "door02/59", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 0, "y": 3518, "w": 449, "h": 280}}, {"filename": "door02/60", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 451, "y": 3518, "w": 449, "h": 280}}, {"filename": "door02/61", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 902, "y": 3518, "w": 449, "h": 280}}, {"filename": "door02/62", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 1353, "y": 3518, "w": 449, "h": 280}}, {"filename": "door02/63", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 0, "y": 3800, "w": 449, "h": 280}}, {"filename": "door02/64", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 451, "y": 3800, "w": 449, "h": 280}}, {"filename": "door02/65", "rotated": false, "trimmed": true, "sourceSize": {"w": 1520, "h": 960}, "spriteSourceSize": {"x": 536, "y": 0, "w": 449, "h": 280}, "frame": {"x": 902, "y": 3800, "w": 449, "h": 280}}]}]}
+{
+  "textures": [
+    {
+      "image": "everydayphoningfacility-agent0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 4094,
+        "h": 3864
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "door01/1",
+          "frame": {
+            "x": 3423,
+            "y": 228,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/2",
+          "frame": {
+            "x": 1467,
+            "y": 232,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/3",
+          "frame": {
+            "x": 978,
+            "y": 233,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/4",
+          "frame": {
+            "x": 1952,
+            "y": 232,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/5",
+          "frame": {
+            "x": 2437,
+            "y": 232,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/6",
+          "frame": {
+            "x": 2922,
+            "y": 232,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/7",
+          "frame": {
+            "x": 3407,
+            "y": 454,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/8",
+          "frame": {
+            "x": 1463,
+            "y": 458,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/9",
+          "frame": {
+            "x": 978,
+            "y": 459,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/10",
+          "frame": {
+            "x": 489,
+            "y": 465,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/11",
+          "frame": {
+            "x": 1948,
+            "y": 458,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/12",
+          "frame": {
+            "x": 2433,
+            "y": 458,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/13",
+          "frame": {
+            "x": 2918,
+            "y": 458,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/14",
+          "frame": {
+            "x": 3403,
+            "y": 680,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/15",
+          "frame": {
+            "x": 1463,
+            "y": 684,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/16",
+          "frame": {
+            "x": 974,
+            "y": 685,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/17",
+          "frame": {
+            "x": 489,
+            "y": 691,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/18",
+          "frame": {
+            "x": 0,
+            "y": 695,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/19",
+          "frame": {
+            "x": 1948,
+            "y": 684,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/20",
+          "frame": {
+            "x": 2433,
+            "y": 684,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/21",
+          "frame": {
+            "x": 2918,
+            "y": 684,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/22",
+          "frame": {
+            "x": 3403,
+            "y": 906,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/23",
+          "frame": {
+            "x": 1459,
+            "y": 910,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/24",
+          "frame": {
+            "x": 974,
+            "y": 911,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/25",
+          "frame": {
+            "x": 485,
+            "y": 917,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/26",
+          "frame": {
+            "x": 0,
+            "y": 921,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/27",
+          "frame": {
+            "x": 1944,
+            "y": 910,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/28",
+          "frame": {
+            "x": 2429,
+            "y": 910,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/29",
+          "frame": {
+            "x": 2914,
+            "y": 910,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/30",
+          "frame": {
+            "x": 3399,
+            "y": 1132,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/31",
+          "frame": {
+            "x": 1459,
+            "y": 1136,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/32",
+          "frame": {
+            "x": 970,
+            "y": 1137,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/33",
+          "frame": {
+            "x": 485,
+            "y": 1143,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/34",
+          "frame": {
+            "x": 0,
+            "y": 1147,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/35",
+          "frame": {
+            "x": 1944,
+            "y": 1136,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/36",
+          "frame": {
+            "x": 2429,
+            "y": 1136,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/37",
+          "frame": {
+            "x": 2914,
+            "y": 1136,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/38",
+          "frame": {
+            "x": 3399,
+            "y": 1358,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/39",
+          "frame": {
+            "x": 1455,
+            "y": 1362,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/40",
+          "frame": {
+            "x": 970,
+            "y": 1363,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/41",
+          "frame": {
+            "x": 485,
+            "y": 1369,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/42",
+          "frame": {
+            "x": 0,
+            "y": 1373,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/43",
+          "frame": {
+            "x": 1940,
+            "y": 1362,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/44",
+          "frame": {
+            "x": 2425,
+            "y": 1362,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/45",
+          "frame": {
+            "x": 2910,
+            "y": 1362,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/46",
+          "frame": {
+            "x": 3395,
+            "y": 1584,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/47",
+          "frame": {
+            "x": 1455,
+            "y": 1588,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/48",
+          "frame": {
+            "x": 970,
+            "y": 1589,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/49",
+          "frame": {
+            "x": 485,
+            "y": 1595,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/50",
+          "frame": {
+            "x": 0,
+            "y": 1599,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/51",
+          "frame": {
+            "x": 2425,
+            "y": 1588,
+            "w": 476,
+            "h": 223
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 524,
+            "y": 163,
+            "w": 476,
+            "h": 223
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/52",
+          "frame": {
+            "x": 3381,
+            "y": 1810,
+            "w": 474,
+            "h": 222
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 525,
+            "y": 164,
+            "w": 474,
+            "h": 222
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/53",
+          "frame": {
+            "x": 2903,
+            "y": 1588,
+            "w": 476,
+            "h": 222
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 524,
+            "y": 164,
+            "w": 476,
+            "h": 222
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/54",
+          "frame": {
+            "x": 1940,
+            "y": 1588,
+            "w": 483,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 520,
+            "y": 162,
+            "w": 483,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/55",
+          "frame": {
+            "x": 3423,
+            "y": 0,
+            "w": 485,
+            "h": 226
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 519,
+            "y": 160,
+            "w": 485,
+            "h": 226
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/56",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 487,
+            "h": 228
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 518,
+            "y": 158,
+            "w": 487,
+            "h": 228
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/57",
+          "frame": {
+            "x": 489,
+            "y": 0,
+            "w": 487,
+            "h": 230
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 518,
+            "y": 156,
+            "w": 487,
+            "h": 230
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/58",
+          "frame": {
+            "x": 0,
+            "y": 230,
+            "w": 487,
+            "h": 231
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 518,
+            "y": 155,
+            "w": 487,
+            "h": 231
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/59",
+          "frame": {
+            "x": 978,
+            "y": 0,
+            "w": 487,
+            "h": 231
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 518,
+            "y": 155,
+            "w": 487,
+            "h": 231
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/60",
+          "frame": {
+            "x": 489,
+            "y": 232,
+            "w": 487,
+            "h": 231
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 518,
+            "y": 155,
+            "w": 487,
+            "h": 231
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/61",
+          "frame": {
+            "x": 0,
+            "y": 463,
+            "w": 487,
+            "h": 230
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 518,
+            "y": 156,
+            "w": 487,
+            "h": 230
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/62",
+          "frame": {
+            "x": 1467,
+            "y": 0,
+            "w": 487,
+            "h": 230
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 518,
+            "y": 156,
+            "w": 487,
+            "h": 230
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/63",
+          "frame": {
+            "x": 1956,
+            "y": 0,
+            "w": 487,
+            "h": 230
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 518,
+            "y": 156,
+            "w": 487,
+            "h": 230
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/64",
+          "frame": {
+            "x": 2445,
+            "y": 0,
+            "w": 487,
+            "h": 230
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 518,
+            "y": 156,
+            "w": 487,
+            "h": 230
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door01/65",
+          "frame": {
+            "x": 2934,
+            "y": 0,
+            "w": 487,
+            "h": 230
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 518,
+            "y": 156,
+            "w": 487,
+            "h": 230
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/1",
+          "frame": {
+            "x": 2903,
+            "y": 1812,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/2",
+          "frame": {
+            "x": 2425,
+            "y": 1813,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/3",
+          "frame": {
+            "x": 3354,
+            "y": 2034,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/4",
+          "frame": {
+            "x": 2876,
+            "y": 2051,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/5",
+          "frame": {
+            "x": 3327,
+            "y": 2273,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/6",
+          "frame": {
+            "x": 1455,
+            "y": 1814,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/7",
+          "frame": {
+            "x": 970,
+            "y": 1815,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/8",
+          "frame": {
+            "x": 485,
+            "y": 1821,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/9",
+          "frame": {
+            "x": 0,
+            "y": 1825,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/10",
+          "frame": {
+            "x": 1906,
+            "y": 1814,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/11",
+          "frame": {
+            "x": 2357,
+            "y": 2052,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/12",
+          "frame": {
+            "x": 2808,
+            "y": 2290,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/13",
+          "frame": {
+            "x": 3259,
+            "y": 2512,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/14",
+          "frame": {
+            "x": 1421,
+            "y": 2053,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/15",
+          "frame": {
+            "x": 936,
+            "y": 2054,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/16",
+          "frame": {
+            "x": 451,
+            "y": 2060,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/17",
+          "frame": {
+            "x": 0,
+            "y": 2064,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/18",
+          "frame": {
+            "x": 1872,
+            "y": 2053,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/19",
+          "frame": {
+            "x": 2323,
+            "y": 2291,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/20",
+          "frame": {
+            "x": 2774,
+            "y": 2529,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/21",
+          "frame": {
+            "x": 3225,
+            "y": 2751,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/22",
+          "frame": {
+            "x": 1387,
+            "y": 2292,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/23",
+          "frame": {
+            "x": 902,
+            "y": 2293,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/24",
+          "frame": {
+            "x": 451,
+            "y": 2299,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/25",
+          "frame": {
+            "x": 0,
+            "y": 2303,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/26",
+          "frame": {
+            "x": 1838,
+            "y": 2292,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/27",
+          "frame": {
+            "x": 2289,
+            "y": 2530,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/28",
+          "frame": {
+            "x": 2740,
+            "y": 2768,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/29",
+          "frame": {
+            "x": 3191,
+            "y": 2990,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/30",
+          "frame": {
+            "x": 3642,
+            "y": 2990,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/31",
+          "frame": {
+            "x": 1353,
+            "y": 2531,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/32",
+          "frame": {
+            "x": 902,
+            "y": 2532,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/33",
+          "frame": {
+            "x": 451,
+            "y": 2538,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/34",
+          "frame": {
+            "x": 0,
+            "y": 2542,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/35",
+          "frame": {
+            "x": 1804,
+            "y": 2531,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/36",
+          "frame": {
+            "x": 2255,
+            "y": 2769,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/37",
+          "frame": {
+            "x": 2706,
+            "y": 3007,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/38",
+          "frame": {
+            "x": 1353,
+            "y": 2770,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/39",
+          "frame": {
+            "x": 902,
+            "y": 2771,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/40",
+          "frame": {
+            "x": 451,
+            "y": 2777,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/41",
+          "frame": {
+            "x": 0,
+            "y": 2781,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/42",
+          "frame": {
+            "x": 1804,
+            "y": 2770,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/43",
+          "frame": {
+            "x": 2255,
+            "y": 3008,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/44",
+          "frame": {
+            "x": 1353,
+            "y": 3009,
+            "w": 449,
+            "h": 237
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 43,
+            "w": 449,
+            "h": 237
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/45",
+          "frame": {
+            "x": 902,
+            "y": 3010,
+            "w": 449,
+            "h": 279
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 1,
+            "w": 449,
+            "h": 279
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/46",
+          "frame": {
+            "x": 451,
+            "y": 3016,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/47",
+          "frame": {
+            "x": 0,
+            "y": 3020,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/48",
+          "frame": {
+            "x": 1804,
+            "y": 3009,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/49",
+          "frame": {
+            "x": 1353,
+            "y": 3248,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/50",
+          "frame": {
+            "x": 902,
+            "y": 3291,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/51",
+          "frame": {
+            "x": 451,
+            "y": 3298,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/52",
+          "frame": {
+            "x": 0,
+            "y": 3302,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/53",
+          "frame": {
+            "x": 0,
+            "y": 3584,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/54",
+          "frame": {
+            "x": 451,
+            "y": 3580,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/55",
+          "frame": {
+            "x": 902,
+            "y": 3573,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/56",
+          "frame": {
+            "x": 1353,
+            "y": 3530,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/57",
+          "frame": {
+            "x": 1804,
+            "y": 3291,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/58",
+          "frame": {
+            "x": 1804,
+            "y": 3573,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/59",
+          "frame": {
+            "x": 2255,
+            "y": 3247,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/60",
+          "frame": {
+            "x": 2255,
+            "y": 3529,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/61",
+          "frame": {
+            "x": 2706,
+            "y": 3246,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/62",
+          "frame": {
+            "x": 2706,
+            "y": 3528,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/63",
+          "frame": {
+            "x": 3157,
+            "y": 3229,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/64",
+          "frame": {
+            "x": 3608,
+            "y": 3229,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "door02/65",
+          "frame": {
+            "x": 3157,
+            "y": 3511,
+            "w": 449,
+            "h": 280
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 536,
+            "y": 0,
+            "w": 449,
+            "h": 280
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "phoneOff",
+          "frame": {
+            "x": 3910,
+            "y": 0,
+            "w": 184,
+            "h": 310
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 984,
+            "y": 125,
+            "w": 184,
+            "h": 310
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

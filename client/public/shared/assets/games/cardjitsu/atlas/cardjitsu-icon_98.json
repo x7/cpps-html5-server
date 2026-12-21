@@ -1,36 +1,41 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "cardjitsu-icon_980.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 177,
+        "h": 200
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "cardjitsu-icon_98-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 177,
-                "h": 200
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "ICTs1/0",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 177,
-                        "h": 200
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 177,
-                        "h": 200
-                    },
-                    "sourceSize": {
-                        "w": 177,
-                        "h": 200
-                    }
-                }
-            ]
+          "filename": "ICTs1/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 177,
+            "h": 200
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 177,
+            "h": 200
+          },
+          "sourceSize": {
+            "w": 177,
+            "h": 200
+          }
         }
-    ]
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
 }
