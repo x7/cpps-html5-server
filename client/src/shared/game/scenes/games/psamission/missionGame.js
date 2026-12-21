@@ -1,7 +1,7 @@
 import { COMMON_ITEMS } from "./missionItems.js";
 import { MissionTalk } from "./missionTalk.js";
 
-const SCROLL_STEP = 10;
+const SCROLL_STEP = 40;
 const STAGE_WIDTH = 760;
 const STAGE_HEIGHT = 480;
 const FULL_INVENTORY = 18;
@@ -25,7 +25,6 @@ export class MissionGame {
         this.rightscroll = false;
         this.upscroll = false;
         this.downscroll = false;
-        this.scrollAmt = SCROLL_STEP;
         this.invOn = true;
         this.codeOn = true;
         this.mapOn = true;
@@ -76,7 +75,6 @@ export class MissionGame {
         this.shell.blocker.visible = false;
         this.invOn = true;
         this.codeOn = true;
-        this.scrollAmt = SCROLL_STEP;
         if(!this.fixedRoom) {
             this.scrollable = true;
         }
@@ -191,55 +189,63 @@ export class MissionGame {
         }
 
         const screen = this.shell.screen;
-        const step = this.scrollAmt * 2;
         if(this.scrollable) {
-            this.scrollSideways(screen, step);
+            this.scrollSideways(screen);
         }
 
         if(!this.vertscrollable) {
             return;
         }
 
+        const bottom = -2 * (this.room.height - STAGE_HEIGHT);
         if(this.upscroll && screen.y < 0) {
-            screen.y += step;
+            screen.y = Math.min(0, screen.y + SCROLL_STEP);
         }
 
-        if(this.downscroll && screen.y > -2 * (this.room.height - STAGE_HEIGHT)) {
-            screen.y -= step;
+        if(this.downscroll && screen.y > bottom) {
+            screen.y = Math.max(bottom, screen.y - SCROLL_STEP);
         }
     }
 
-    scrollSideways(screen, step) {
+    stopScrolling() {
+        this.leftscroll = false;
+        this.rightscroll = false;
+        this.upscroll = false;
+        this.downscroll = false;
+    }
+
+    scrollSideways(screen) {
         if(this.room.loops) {
-            this.scrollAround(screen, step);
+            this.scrollAround(screen);
             return;
         }
 
+        const right = -2 * (this.room.width - STAGE_WIDTH);
         if(this.leftscroll && screen.x < 0) {
-            screen.x += step;
+            screen.x = Math.min(0, screen.x + SCROLL_STEP);
         }
 
-        if(this.rightscroll && screen.x > -2 * (this.room.width - STAGE_WIDTH)) {
-            screen.x -= step;
+        if(this.rightscroll && screen.x > right) {
+            screen.x = Math.max(right, screen.x - SCROLL_STEP);
         }
     }
 
-    scrollAround(screen, step) {
+    scrollAround(screen) {
         const roomWidth = this.room.width * 2;
         if(this.leftscroll) {
-            screen.x += step;
+            screen.x += SCROLL_STEP;
         }
 
         if(this.rightscroll) {
-            screen.x -= step;
+            screen.x -= SCROLL_STEP;
         }
 
         if(screen.x < -roomWidth) {
-            screen.x = 0;
+            screen.x += roomWidth;
         }
 
         if(screen.x > 0) {
-            screen.x = -roomWidth;
+            screen.x -= roomWidth;
         }
     }
 }

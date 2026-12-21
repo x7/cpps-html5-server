@@ -16,7 +16,7 @@ import { SmoothieSmashScene } from "./games/smoothiesmash/smoothiesmash.js";
 import { BitsAndBoltsScene } from "./games/bitsandbolts/bitsandbolts.js";
 import { SystemDefenderScene } from "./games/systemdefender/systemdefender.js";
 import { SpyDrillsScene } from "./games/spydrills/spydrills.js";
-import { PsaMission1Scene, PsaMission2Scene, PsaMission3Scene, PsaMission4Scene } from "./games/psamission/psamission.js";
+import { PsaMission1Scene, PsaMission2Scene, PsaMission3Scene, PsaMission4Scene, PsaMission5Scene } from "./games/psamission/psamission.js";
 import { BurntOutBulbsScene, LimeGreenDojoCleanScene, MyPuffleScene } from "./games/paintbyletters/paintbyletters.js";
 import { AquaGrabberScene } from "./games/aquagrabber/aquagrabber.js";
 import { GamePromptScene } from "./prompt/gamePrompt.js";
@@ -223,6 +223,7 @@ export const classScenes = {
     "psamission2scene": PsaMission2Scene,
     "psamission3scene": PsaMission3Scene,
     "psamission4scene": PsaMission4Scene,
+    "psamission5scene": PsaMission5Scene,
     "mypufflescene": MyPuffleScene,
     "burntoutbulbsscene": BurntOutBulbsScene,
     "limegreendojocleanscene": LimeGreenDojoCleanScene,

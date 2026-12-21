@@ -30,8 +30,11 @@ export class MissionTalk {
         game.shell.blocker.visible = true;
         game.shell.spyPhone.close();
         game.shell.cursor.show("none");
+        this.startLine(character, lineNumber, onPhone);
+    }
 
-        const line = game.mission.dialog[character][lineNumber - 1];
+    startLine(character, lineNumber, onPhone = false) {
+        const line = this.game.mission.dialog[character][lineNumber - 1];
         this.lockConv = false;
         this.onPhone = onPhone;
         this.character = character;

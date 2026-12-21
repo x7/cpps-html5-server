@@ -40,7 +40,7 @@ export class TelescopeRoom extends MissionRoom {
         const doorBtn2 = this.addHitArea(1234, 77, "doorBtn2Hit", false);
 
         // All interactive events start here
-        leftButton.on("pointerover", () => {
+        leftButton.on("pointerdown", () => {
             this.leftscroll = true;
         });
 
@@ -48,11 +48,19 @@ export class TelescopeRoom extends MissionRoom {
             this.leftscroll = false;
         });
 
-        rightButton.on("pointerover", () => {
+        leftButton.on("pointerup", () => {
+            this.leftscroll = false;
+        });
+
+        rightButton.on("pointerdown", () => {
             this.rightscroll = true;
         });
 
         rightButton.on("pointerout", () => {
+            this.rightscroll = false;
+        });
+
+        rightButton.on("pointerup", () => {
             this.rightscroll = false;
         });
 

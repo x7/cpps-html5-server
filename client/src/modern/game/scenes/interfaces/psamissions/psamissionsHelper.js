@@ -2,13 +2,14 @@ import Phaser from "phaser";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { sendGetInventoryPacket } from "../../../../network/packets/penguin/inventoryPacket";
 import { showFeatureNotAdded } from "../../error/errorHelper";
-import { SCENE_GAME_PSA_MISSION_1, SCENE_GAME_PSA_MISSION_2, SCENE_GAME_PSA_MISSION_3, SCENE_GAME_PSA_MISSION_4, SCENE_INTERFACE_PSA_MISSIONS } from "../../sceneNames";
+import { SCENE_GAME_PSA_MISSION_1, SCENE_GAME_PSA_MISSION_2, SCENE_GAME_PSA_MISSION_3, SCENE_GAME_PSA_MISSION_4, SCENE_GAME_PSA_MISSION_5, SCENE_INTERFACE_PSA_MISSIONS } from "../../sceneNames";
 
 const MISSION_SCENES = {
     1: SCENE_GAME_PSA_MISSION_1,
     2: SCENE_GAME_PSA_MISSION_2,
     3: SCENE_GAME_PSA_MISSION_3,
-    4: SCENE_GAME_PSA_MISSION_4
+    4: SCENE_GAME_PSA_MISSION_4,
+    5: SCENE_GAME_PSA_MISSION_5
 };
 
 const missionCompleteItems = [801, 803, 805, 808, 810, 813, 815, 817, 819, 822, 8007];

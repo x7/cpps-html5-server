@@ -33,6 +33,11 @@ export class MissionRoom extends MissionLayer {
         this.game.talk.startDialog(character, line);
     }
 
+    startDialogAfter(delay, character, line) {
+        this.game.lockControls(true);
+        this.scene.time.delayedCall(delay, () => this.startDialog(character, line));
+    }
+
     showMessage(group, key) {
         this.game.showMessage(group, key);
     }

@@ -2,7 +2,6 @@ import { frameNumber, MissionLayer } from "./missionLayer.js";
 import { MissionMessageBox, MissionSpeech } from "./missionSpeech.js";
 import { MissionSpyPhone } from "./missionSpyPhone.js";
 
-const SCROLL_STEP = 10;
 const CURSORS = { none: 1, hand: 2, up: 3, left: 4, right: 5, downLeft: 6, downRight: 7, down: 8 };
 
 export class MissionShell extends MissionLayer {
@@ -90,25 +89,16 @@ export class MissionShell extends MissionLayer {
         this.bindArrow(downArrow, "downscroll");
         this.bindArrow(leftArrow, "leftscroll");
         this.bindArrow(rightArrow, "rightscroll");
+        for(const event of ["pointerup", "pointerupoutside", "gameout"]) {
+            this.scene.input.on(event, () => this.game.stopScrolling());
+        }
     }
 
     bindArrow(arrow, flag) {
-        const game = this.game;
-        arrow.on("pointerover", () => {
-            game[flag] = true;
-            this.cursor.show("none");
-        });
-
-        arrow.on("pointerout", () => {
-            game[flag] = false;
-        });
-
+        arrow.on("pointerover", () => this.cursor.show("none"));
+        arrow.on("pointerout", () => this.game.stopScrolling());
         arrow.on("pointerdown", () => {
-            game.scrollAmt *= 2;
-        });
-
-        arrow.on("pointerup", () => {
-            game.scrollAmt = SCROLL_STEP;
+            this.game[flag] = true;
         });
     }
 

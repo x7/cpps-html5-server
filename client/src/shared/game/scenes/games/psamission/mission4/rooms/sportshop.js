@@ -106,7 +106,12 @@ export class SportShopRoom extends MissionRoom {
             this.goto(hangingLight, 1);
         });
 
-        cashRegisterButton.on("pointerup", () => this.play(cashRegister, currentFrame(cashRegister) + 1));
+        cashRegisterButton.on("pointerup", () => {
+            if(!cashRegister.anims.isPlaying) {
+                this.play(cashRegister, currentFrame(cashRegister) + 1);
+            }
+        });
+
 
         pantsButton.on("pointerup", () => {
             if(!this.emptyHanded) {

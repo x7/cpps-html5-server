@@ -1,4 +1,5 @@
 import { currentFrame } from "../../missionLayer.js";
+import { setClock } from "../../missionClock.js";
 import { MissionRoom } from "../../missionRoom.js";
 import { ITEMS } from "../items.js";
 
@@ -96,8 +97,7 @@ export class LodgeRoom extends MissionRoom {
 
         hourHand.setDisplayOrigin(5.5, 3).setPosition(1112.5, 241);
         minuteHand.setDisplayOrigin(5.5, 27.5).setPosition(1112.5, 240.5);
-        this.hourHand = hourHand;
-        this.minuteHand = minuteHand;
+        this.hands = { hour: hourHand, minute: minuteHand };
         this.cuckoo = cuckoo;
         this.showOnFrames(tableLamp, lampButton, 1);
         this.showOnFrames(tableLamp, lampButton2, 2);
@@ -142,21 +142,10 @@ export class LodgeRoom extends MissionRoom {
 
         fishingPole.visible = !this.state.havePole;
         fishingPoleButton.visible = !this.state.havePole;
-        this.setClock();
+        setClock(this, this.hands, this.cuckoo);
     }
 
     tick() {
-        this.setClock();
-    }
-
-    setClock() {
-        const now = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles" }));
-        const minutes = now.getMinutes();
-        this.hourHand.setAngle(now.getHours() * 30 - 90);
-        this.minuteHand.setAngle(minutes * 6);
-        const halfHour = minutes % 30 === 0 && now.getSeconds() === 0;
-        if(halfHour && currentFrame(this.cuckoo) === 1) {
-            this.play(this.cuckoo, 2);
-        }
+        setClock(this, this.hands, this.cuckoo);
     }
 }

@@ -178,6 +178,7 @@ export const SCENE_GAME_PSA_MISSION_1 = "PsaMission1Scene";
 export const SCENE_GAME_PSA_MISSION_2 = "PsaMission2Scene";
 export const SCENE_GAME_PSA_MISSION_3 = "PsaMission3Scene";
 export const SCENE_GAME_PSA_MISSION_4 = "PsaMission4Scene";
+export const SCENE_GAME_PSA_MISSION_5 = "PsaMission5Scene";
 export const SCENE_GAME_MY_PUFFLE = "MyPuffleScene";
 export const SCENE_GAME_BURNT_OUT_BULBS = "BurntOutBulbsScene";
 export const SCENE_GAME_LIME_GREEN_DOJO_CLEAN = "LimeGreenDojoCleanScene";

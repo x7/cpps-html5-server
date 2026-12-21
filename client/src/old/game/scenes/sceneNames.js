@@ -152,6 +152,7 @@ export const SCENE_GAME_PSA_MISSION_1 = "PsaMission1Scene";
 export const SCENE_GAME_PSA_MISSION_2 = "PsaMission2Scene";
 export const SCENE_GAME_PSA_MISSION_3 = "PsaMission3Scene";
 export const SCENE_GAME_PSA_MISSION_4 = "PsaMission4Scene";
+export const SCENE_GAME_PSA_MISSION_5 = "PsaMission5Scene";
 export const SCENE_END_GAME = "EndGameScene";
 export const SCENE_CLOSEUP_PENGUIN_ART = "PenguinArtScene";
 export { SCENE_MEMBERSHIP } from "../../../shared/game/membership/membership.js";

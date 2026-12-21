@@ -33,7 +33,7 @@ import { TreasureHuntScene } from "./games/treasurehunt/treasurehunt.js";
 import { AquaGrabberScene } from "./games/aquagrabber/aquagrabber.js";
 import { SystemDefenderScene } from "./games/systemdefender/systemdefender.js";
 import { SpyDrillsScene } from "./games/spydrills/spydrills.js";
-import { PsaMission1Scene, PsaMission2Scene, PsaMission3Scene, PsaMission4Scene } from "./games/psamission/psamission.js";
+import { PsaMission1Scene, PsaMission2Scene, PsaMission3Scene, PsaMission4Scene, PsaMission5Scene } from "./games/psamission/psamission.js";
 import { PuffleRoundupScene } from "./games/roundup/roundup.js";
 import { ServerSelectionScene } from "./servers/servers.js";
 import { RedemptionScene } from "./redemption/redemption.js";
@@ -298,6 +298,7 @@ export const classScenes = {
     "psamission2scene": PsaMission2Scene,
     "psamission3scene": PsaMission3Scene,
     "psamission4scene": PsaMission4Scene,
+    "psamission5scene": PsaMission5Scene,
     "membershipscene": MembershipScene,
     "reportscene": ReportScene
 };

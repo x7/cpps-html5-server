@@ -3,13 +3,14 @@ import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.
 import { sendGetInventoryPacket } from '../../../../network/packets/penguin/inventoryPacket.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { showFeatureNotAdded } from '../../error/errorHelper.js';
-import { SCENE_GAME_PSA_MISSION_1, SCENE_GAME_PSA_MISSION_2, SCENE_GAME_PSA_MISSION_3, SCENE_GAME_PSA_MISSION_4, SCENE_INTERFACE_PSA_MISSIONS } from '../../sceneNames.js';
+import { SCENE_GAME_PSA_MISSION_1, SCENE_GAME_PSA_MISSION_2, SCENE_GAME_PSA_MISSION_3, SCENE_GAME_PSA_MISSION_4, SCENE_GAME_PSA_MISSION_5, SCENE_INTERFACE_PSA_MISSIONS } from '../../sceneNames.js';
 
 const MISSION_SCENES = {
     1: SCENE_GAME_PSA_MISSION_1,
     2: SCENE_GAME_PSA_MISSION_2,
     3: SCENE_GAME_PSA_MISSION_3,
-    4: SCENE_GAME_PSA_MISSION_4
+    4: SCENE_GAME_PSA_MISSION_4,
+    5: SCENE_GAME_PSA_MISSION_5
 };
 
 const MISSIONS = [

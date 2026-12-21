@@ -48,7 +48,7 @@ export const MISSION_2 = {
     text: {
         title: "G'S SECRET MISSION",
         briefing: "SECRET AGENT G HAS YOUR MISSION IN THE \nSPORT SHOP. \n\nYOU WILL BE ASKED TO PROVE YOU ARE AN \nAGENT BEFORE HE ASSIGNS YOU THE \nMISSION.",
-        help: "- You can talk to penguins by clicking on them.\n- Click the mouse to advance the conversation faster or press\n  the space bar.\n- Click the map in the top left corner to travel around Club\n  Penguin (or use your spy phone's transporter).\n- Remember that your spy phone has gadgets that may help you.\n- To hold an item, pick it up, then place it in an empty second\n  square. Be careful not to lose any items.\n- Try using different items on things or with each other to see\n  what happens.\n- To scroll faster, just press the scroll arrows.",
+        help: "- You can talk to penguins by clicking on them.\n- Click the mouse to advance the conversation faster or press\n  the space bar.\n- Click the map in the top left corner to travel around Club\n  Penguin (or use your spy phone's transporter).\n- Remember that your spy phone has gadgets that may help you.\n- To hold an item, pick it up, then place it in an empty second\n  square. Be careful not to lose any items.\n- Try using different items on things or with each other to see\n  what happens.\n- To scroll, press and hold the scroll arrows.",
         giftButton: "Get Letter"
     },
     rooms: {

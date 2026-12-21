@@ -4,7 +4,7 @@ import { ITEMS } from "../items.js";
 
 export class HQRoom extends MissionRoom {
     create() {
-        this.width = 3581;
+        this.width = 3580;
         this.loops = true;
         this.anchors = {
             g: [
