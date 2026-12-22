@@ -1,5 +1,5 @@
-const FILES = import.meta.glob("../art/*.webp", { eager: true, import: "default" });
+const FILES = import.meta.glob("../icons/*.svg", { eager: true, query: "?raw", import: "default" });
 
-export default function Icon({ name, size, className = "" }) {
-    return <img className={"icon " + className} src={FILES[`../art/${name}.webp`]} style={{ width: size, height: size }} alt="" />;
+export default function Icon({ name, size = 16 }) {
+    return <span className="icon" style={{ width: size, height: size }} aria-hidden="true" dangerouslySetInnerHTML={{ __html: FILES[`../icons/${name}.svg`] }} />;
 }

@@ -23,6 +23,7 @@ public class ModerationModal {
             );
             CREATE UNIQUE INDEX IF NOT EXISTS moderators_username_unique ON moderators (LOWER(username));
             ALTER TABLE moderators ADD COLUMN IF NOT EXISTS last_login_at TIMESTAMPTZ;
+            ALTER TABLE moderators ADD COLUMN IF NOT EXISTS sessions_from TIMESTAMPTZ;
 
             CREATE TABLE IF NOT EXISTS bans (
                 id SERIAL PRIMARY KEY,
@@ -35,6 +36,13 @@ public class ModerationModal {
                 revoked_at TIMESTAMPTZ
             );
             CREATE INDEX IF NOT EXISTS bans_penguin_id ON bans (penguin_id);
+
+            CREATE TABLE IF NOT EXISTS mutes (
+                penguin_id INTEGER PRIMARY KEY REFERENCES penguins(id) ON DELETE CASCADE,
+                moderator TEXT NOT NULL,
+                expires_at TIMESTAMPTZ,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+            );
 
             CREATE TABLE IF NOT EXISTS login_history (
                 id SERIAL PRIMARY KEY,
@@ -56,6 +64,8 @@ public class ModerationModal {
             );
             CREATE INDEX IF NOT EXISTS chat_log_username ON chat_log (LOWER(username));
             ALTER TABLE chat_log ADD COLUMN IF NOT EXISTS server TEXT NOT NULL DEFAULT '';
+            CREATE INDEX IF NOT EXISTS chat_log_room ON chat_log (room, id);
+            CREATE INDEX IF NOT EXISTS chat_log_created_at ON chat_log (created_at);
 
             CREATE TABLE IF NOT EXISTS moderation_log (
                 id SERIAL PRIMARY KEY,
@@ -88,7 +98,7 @@ public class ModerationModal {
         TableSetup.run(connection, sql);
 
         createFirstAdmin(connection);
-        Logger.log(LogType.DATABASE, "Tables 'moderators', 'bans', 'login_history', 'chat_log', 'moderation_log', 'chat_warnings' and 'reports' are ready.");
+        Logger.log(LogType.DATABASE, "Tables 'moderators', 'bans', 'mutes', 'login_history', 'chat_log', 'moderation_log', 'chat_warnings' and 'reports' are ready.");
     }
 
     private static void createFirstAdmin(Connection connection) throws SQLException {

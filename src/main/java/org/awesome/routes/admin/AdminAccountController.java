@@ -9,6 +9,7 @@ import org.awesome.util.RequestHelper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -47,12 +48,7 @@ public class AdminAccountController {
     @PostMapping("/password")
     public ResponseEntity<?> changePassword(HttpServletRequest request, @RequestBody Map<String, Object> body) {
         ModeratorData moderator = AdminSecurity.requireModerator(request);
-        String password = RequestHelper.getString(body, "password");
-        if(!isPasswordAllowed(password)) {
-            throw new AdminException("Use between 10 and 128 characters", HttpStatus.BAD_REQUEST);
-        }
-
-        ModeratorOperations.changePassword(moderator.username(), password);
+        ModeratorOperations.changePassword(moderator.username(), readPassword(body));
         LogOperations.addLog(Database.MODERN, moderator.username(), "change password", moderator.username(), "");
 
         return AdminHelper.sendSuccess();
@@ -69,16 +65,12 @@ public class AdminAccountController {
     public ResponseEntity<?> addModerator(HttpServletRequest request, @RequestBody Map<String, Object> body) {
         ModeratorData moderator = AdminSecurity.requireAdmin(request);
         String username = RequestHelper.getString(body, "username").trim();
-        String password = RequestHelper.getString(body, "password");
-        String role = "admin".equals(body.get("role")) ? "admin" : "moderator";
+        String role = readRole(body);
         if(!username.matches("[A-Za-z0-9_]{3,20}")) {
             throw new AdminException("Usernames are 3 to 20 letters, numbers or _", HttpStatus.BAD_REQUEST);
         }
 
-        if(!isPasswordAllowed(password)) {
-            throw new AdminException("Passwords are between 10 and 128 characters", HttpStatus.BAD_REQUEST);
-        }
-
+        String password = readPassword(body);
         if(ModeratorOperations.getModerator(username) != null) {
             throw new AdminException("That moderator already exists", HttpStatus.BAD_REQUEST);
         }
@@ -89,7 +81,64 @@ public class AdminAccountController {
         return AdminHelper.sendSuccess();
     }
 
-    private boolean isPasswordAllowed(String password) {
-        return password.length() >= 10 && password.length() <= 128;
+    @PostMapping("/moderators/{id}/remove")
+    public ResponseEntity<?> removeModerator(HttpServletRequest request, @PathVariable int id) {
+        ModeratorData admin = AdminSecurity.requireAdmin(request);
+        ModeratorData moderator = findOther(admin, id);
+        ModeratorOperations.removeModerator(id);
+        LogOperations.addLog(Database.MODERN, admin.username(), "remove moderator", moderator.username(), "");
+
+        return AdminHelper.sendSuccess();
+    }
+
+    @PostMapping("/moderators/{id}/role")
+    public ResponseEntity<?> changeRole(HttpServletRequest request, @PathVariable int id, @RequestBody Map<String, Object> body) {
+        ModeratorData admin = AdminSecurity.requireAdmin(request);
+        ModeratorData moderator = findOther(admin, id);
+        String role = readRole(body);
+        if(role.equals(moderator.role())) {
+            throw new AdminException("They already have that role", HttpStatus.BAD_REQUEST);
+        }
+
+        ModeratorOperations.changeRole(id, role);
+        LogOperations.addLog(Database.MODERN, admin.username(), "change role", moderator.username(), moderator.role() + " to " + role);
+
+        return AdminHelper.sendSuccess();
+    }
+
+    @PostMapping("/moderators/{id}/password")
+    public ResponseEntity<?> resetPassword(HttpServletRequest request, @PathVariable int id, @RequestBody Map<String, Object> body) {
+        ModeratorData admin = AdminSecurity.requireAdmin(request);
+        ModeratorData moderator = findOther(admin, id);
+        ModeratorOperations.resetPassword(id, readPassword(body));
+        LogOperations.addLog(Database.MODERN, admin.username(), "reset password", moderator.username(), "");
+
+        return AdminHelper.sendSuccess();
+    }
+
+    private ModeratorData findOther(ModeratorData admin, int id) {
+        if(admin.id() == id) {
+            throw new AdminException("You can't do that to your own account", HttpStatus.BAD_REQUEST);
+        }
+
+        ModeratorData moderator = ModeratorOperations.getModerator(id);
+        if(moderator == null) {
+            throw new AdminException("They aren't on staff anymore", HttpStatus.NOT_FOUND);
+        }
+
+        return moderator;
+    }
+
+    private String readRole(Map<String, Object> body) {
+        return "admin".equals(body.get("role")) ? "admin" : "moderator";
+    }
+
+    private String readPassword(Map<String, Object> body) {
+        String password = RequestHelper.getString(body, "password");
+        if(password.length() < 10 || password.length() > 128) {
+            throw new AdminException("Passwords are between 10 and 128 characters", HttpStatus.BAD_REQUEST);
+        }
+
+        return password;
     }
 }

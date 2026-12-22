@@ -1,24 +1,37 @@
 import { useEffect, useState } from "react";
-import { request } from "../api.js";
+import { countOf } from "../format.js";
+import { usePolling } from "../hooks/usePolling.js";
+import { LEFT_RIGHT, useArrowKeys } from "../hooks/useArrowKeys.js";
+import { goTo, scrollPage } from "../route.js";
 import { PenguinHead } from "../components/Art.jsx";
+import Dropdown from "../components/Dropdown.jsx";
+import { Page } from "../components/Frames.jsx";
+import Icon from "../components/Icon.jsx";
 import Pager from "../components/Pager.jsx";
-import { MiniCard, PlayerFlag } from "../components/PlayerCard.jsx";
-import { PlayerFace, getPlace } from "../components/PlayerStatus.jsx";
-import Select from "../components/Select.jsx";
+import { Place, PlayerFlag, PlayerPhoto } from "../components/PlayerBits.jsx";
+import Profile from "../components/Profile.jsx";
+import SearchBox from "../components/SearchBox.jsx";
+import { Empty, Pending } from "../components/States.jsx";
 import Tabs from "../components/Tabs.jsx";
-import Window from "../components/Window.jsx";
 
 const STORAGE_KEY = "players-page";
 const VIEW_KEY = "players-view";
-const REFRESH_MS = 10000;
 
 const FILTERS = [
-    { key: "", label: "All" },
+    { key: "", label: "Everyone" },
     { key: "online", label: "Online" },
-    { key: "warned", label: "Warned" },
     { key: "banned", label: "Banned" },
+    { key: "muted", label: "Muted" },
+    { key: "warned", label: "Warned" },
     { key: "unverified", label: "Email not verified" }
 ];
+
+const NOBODY = {
+    online: "Nobody is online right now",
+    banned: "Nobody is banned",
+    muted: "Nobody is muted",
+    warned: "Nobody has a warning"
+};
 
 const SORTS = [
     { key: "online", label: "Online first" },
@@ -28,99 +41,98 @@ const SORTS = [
 ];
 
 const VIEWS = [
-    { key: "cards", label: "Cards" },
-    { key: "list", label: "List" }
+    { key: "cards", label: <><Icon name="squares-four" size={17} />Photos</> },
+    { key: "list", label: <><Icon name="rows" size={17} />List</> }
 ];
 
 function readSaved() {
     return { search: "", filter: "", sort: "online", page: 1, ...JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "{}") };
 }
 
-export default function Players({ notify }) {
+export default function Players({ id, moderator }) {
     const [query, setQuery] = useState(readSaved);
-    const [view, setView] = useState(localStorage.getItem(VIEW_KEY) ?? "cards");
-    const [result, setResult] = useState(null);
+    const { data: result, failed } = usePolling("/players?" + new URLSearchParams(query), 10);
 
     useEffect(() => {
         sessionStorage.setItem(STORAGE_KEY, JSON.stringify(query));
-        const load = () => {
-            request("GET", "/players?" + new URLSearchParams(query)).then(setResult).catch((error) => notify(error.message, "bad"));
-        };
-        const firstLoad = setTimeout(load, 200);
-        const refresh = setInterval(load, REFRESH_MS);
-
-        return () => {
-            clearTimeout(firstLoad);
-            clearInterval(refresh);
-        };
-    }, [query, notify]);
+    }, [query]);
 
     const change = (field) => (value) => setQuery({ ...query, page: 1, [field]: value });
+    const players = result?.players ?? [];
+    const idx = players.findIndex((player) => player.id === id);
+    useArrowKeys(id == null ? [] : players.map((player) => player.id), id, (next) => goTo("/admin/players/" + next), LEFT_RIGHT);
+    if(id == null) {
+        return <Directory query={query} result={result} failed={failed} onChange={change} onPage={(page) => setQuery({ ...query, page: page })} />;
+    }
+
+    return <Profile key={id} id={id} seed={players[idx]} before={players[idx - 1]} after={idx === -1 ? null : players[idx + 1]} isAdmin={moderator.role === "admin"} />;
+}
+
+function getEmptyText({ search, filter }) {
+    return search === "" && NOBODY[filter] != null ? NOBODY[filter] : "No penguins match that";
+}
+
+function Directory({ query, result, failed, onChange, onPage }) {
+    const [view, setView] = useState(localStorage.getItem(VIEW_KEY) ?? "cards");
+    const { data: stats } = usePolling("/stats", 15);
+
+    const changePage = (page) => {
+        onPage(page);
+        scrollPage(0);
+    };
 
     const changeView = (value) => {
         localStorage.setItem(VIEW_KEY, value);
         setView(value);
     };
 
-    const changePage = (page) => {
-        setQuery({ ...query, page: page });
-        window.scrollTo({ top: 0 });
-    };
-
     return (
-        <Window title="Players" side={<Counts />}>
-            <div className="tools">
-                <input type="search" placeholder="Name or ID" value={query.search} onChange={(event) => change("search")(event.target.value)} autoFocus />
-                <Tabs options={FILTERS} value={query.filter} onChange={change("filter")} />
-                <span className="spacer" />
-                <Select label="Sort players" options={SORTS} value={query.sort} onChange={change("sort")} />
-                <Tabs options={VIEWS} value={view} onChange={changeView} />
-            </div>
-
-            {result == null && <p className="empty">Loading…</p>}
-            {result != null && result.players.length === 0 && <p className="empty">No penguins match that.</p>}
-            {result != null && view === "cards" && <div className="mini-cards">{result.players.map((player) => <MiniCard key={player.id} player={player} />)}</div>}
-            {result != null && view === "list" && <div className="buddies">{result.players.map((player) => <BuddyRow key={player.id} player={player} />)}</div>}
+        <Page
+            className="players"
+            title="Players"
+            note={stats != null && `${countOf(stats.players, "penguin")}, ${stats.online.toLocaleString()} online, ${stats.active_bans.toLocaleString()} banned`}
+            toolbar={(
+                <>
+                    <SearchBox label="Name or ID" value={query.search} onChange={onChange("search")} autoFocus />
+                    <Dropdown label="Show" options={FILTERS} value={query.filter} onChange={onChange("filter")} />
+                    <Dropdown label="Sort" options={SORTS} value={query.sort} onChange={onChange("sort")} />
+                    <Tabs label="View" options={VIEWS} value={view} onChange={changeView} />
+                </>
+            )}
+        >
+            {result == null && <Pending failed={failed} />}
+            {result?.players.length === 0 && <Empty title={getEmptyText(query)} />}
+            {result != null && view === "cards" && <div className="tiles">{result.players.map((player) => <Tile key={player.id} player={player} />)}</div>}
+            {result != null && view === "list" && <PlayerTable players={result.players} />}
             {result != null && <Pager page={result.page} pages={result.pages} onChange={changePage} />}
-        </Window>
+        </Page>
     );
 }
 
-function Counts() {
-    const [stats, setStats] = useState(null);
-
-    useEffect(() => {
-        const load = () => request("GET", "/stats").then(setStats).catch(() => null);
-        load();
-        const timer = setInterval(load, 15000);
-
-        return () => clearInterval(timer);
-    }, []);
-
-    if(stats == null) {
-        return null;
-    }
-
+function Tile({ player }) {
     return (
-        <p className="counts">
-            <b>{stats.players.toLocaleString()}</b> penguins
-            <b>{stats.online}</b> online
-            <b>{stats.active_bans}</b> banned
-            <b>{stats.messages_today.toLocaleString()}</b> messages today, {stats.flagged_today} flagged
-        </p>
-    );
-}
-
-function BuddyRow({ player }) {
-    return (
-        <a className="buddy" href={"/admin/players/" + player.id}>
-            <PlayerFace player={player} size={26} />
-            <PenguinHead penguin={player} size={42} />
+        <a className={player.activeBan == null ? "tile" : "tile banned"} href={"/admin/players/" + player.id}>
+            <PlayerPhoto penguin={player} size={220} hasBackground />
             <b>{player.username}</b>
-            <span>#{player.id}</span>
-            <span>{getPlace(player)}</span>
-            <span><PlayerFlag player={player} /></span>
-            <span>{player.flagged > 0 && `${player.flagged} flagged`}</span>
+            <Place player={player} />
+            <PlayerFlag player={player} />
         </a>
+    );
+}
+
+function PlayerTable({ players }) {
+    return (
+        <div className="box player-table">
+            {players.map((player) => (
+                <a key={player.id} href={"/admin/players/" + player.id}>
+                    <PenguinHead penguin={player} size={40} />
+                    <b>{player.username}</b>
+                    <span>P{player.id}</span>
+                    <Place player={player} />
+                    <span>{player.flagged > 0 && `${player.flagged} flagged`}</span>
+                    <PlayerFlag player={player} />
+                </a>
+            ))}
+        </div>
     );
 }

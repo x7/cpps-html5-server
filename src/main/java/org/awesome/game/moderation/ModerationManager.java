@@ -2,8 +2,10 @@ package org.awesome.game.moderation;
 
 import org.awesome.database.operations.BanOperations;
 import org.awesome.database.operations.LogOperations;
+import org.awesome.database.operations.MuteOperations;
 import org.awesome.database.operations.OnlineOperations;
 import org.awesome.database.operations.PenguinOperations;
+import org.awesome.database.operations.WarningOperations;
 import org.awesome.dto.OnlinePlayer;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.chat.ChatFilter;
@@ -15,6 +17,8 @@ import org.awesome.websocket.Messenger;
 import org.awesome.websocket.ServerRelay;
 import org.awesome.websocket.events.Connect;
 
+import java.time.Duration;
+import java.time.Instant;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -44,9 +48,16 @@ public class ModerationManager {
     }
 
     private static void saveBan(GameWorld world, String moderator, int penguinId, String username, Integer hours, String reason, String note) {
-        String banLength = hours == null ? "permanent" : hours + " hours";
         BanOperations.addBan(world.getSchema(), penguinId, moderator, reason, hours);
-        LogOperations.addLog(world.getSchema(), moderator, "ban", username, (banLength + ", " + reason + " " + note).trim());
+        LogOperations.addLog(world.getSchema(), moderator, "ban", username, (getLengthText(hours) + ", " + reason + " " + note).trim());
+    }
+
+    private static String getLengthText(Integer hours) {
+        if(hours == null) {
+            return "permanent";
+        }
+
+        return hours == 1 ? "1 hour" : hours + " hours";
     }
 
     public static void unbanPlayer(GameWorld world, String moderator, int penguinId, String username) {
@@ -63,6 +74,56 @@ public class ModerationManager {
         showPromptAndDisconnect(world, username, "kick", null);
 
         return true;
+    }
+
+    public static void warnPlayer(GameWorld world, String moderator, String username, String note) {
+        String text = "A moderator warned you";
+        WarningOperations.addWarning(world.getSchema(), username);
+        LogOperations.addLog(world.getSchema(), moderator, "warn", username, note);
+        if(world == GameWorld.MODERN) {
+            Messenger.sendToPlayer(world, username, "warning", Map.of("message", text));
+            return;
+        }
+
+        showNotice(world, username, text + ". Please follow the rules");
+    }
+
+    public static void mutePlayer(GameWorld world, String moderator, int penguinId, String username, Integer hours, String note) {
+        String length = getLengthText(hours);
+        MuteOperations.addMute(world.getSchema(), penguinId, moderator, hours);
+        LogOperations.addLog(world.getSchema(), moderator, "mute", username, note.isEmpty() ? length : length + ", " + note);
+        showNotice(world, username, "A moderator muted you" + (hours == null ? "" : " for " + length));
+    }
+
+    public static void unmutePlayer(GameWorld world, String moderator, int penguinId, String username) {
+        MuteOperations.removeMute(world.getSchema(), penguinId);
+        LogOperations.addLog(world.getSchema(), moderator, "unmute", username, "");
+        showNotice(world, username, "You can chat again");
+    }
+
+    public static String getMuteNotice(GameWorld world, int penguinId) {
+        Map<String, Object> mute = MuteOperations.getActiveMutes(world.getSchema(), penguinId).get(penguinId);
+
+        return mute == null ? null : "You can't chat, a moderator muted you" + getTimeLeft(mute.get("expires_at"));
+    }
+
+    private static String getTimeLeft(Object expiresAt) {
+        if(expiresAt == null) {
+            return "";
+        }
+
+        long seconds = Duration.between(Instant.now(), Instant.parse(expiresAt.toString())).toSeconds();
+        if(seconds < 7200) {
+            long minutes = Math.ceilDiv(Math.max(1, seconds), 60);
+
+            return ". " + minutes + (minutes == 1 ? " minute left" : " minutes left");
+        }
+
+        return seconds < 172800 ? ". " + Math.ceilDiv(seconds, 3600) + " hours left" : ". " + Math.ceilDiv(seconds, 86400) + " days left";
+    }
+
+    private static void showNotice(GameWorld world, String username, String text) {
+        Messenger.sendToPlayer(world, username, "banned_message", Map.of("username", username, "message", text));
     }
 
     private static void showPromptAndDisconnect(GameWorld world, String username, String prompt, Integer hours) {

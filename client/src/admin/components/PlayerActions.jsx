@@ -1,94 +1,102 @@
 import { useState } from "react";
-import { request } from "../api.js";
-import { getBanTimeLeft } from "../format.js";
+import { getWorld } from "../api.js";
+import { BAN_LENGTHS, isNameReport } from "../format.js";
+import { useShortcut } from "../hooks/useShortcut.js";
+import ActionDialog from "./ActionDialog.jsx";
 import BanDialog from "./BanDialog.jsx";
-import Dialog from "./Dialog.jsx";
 import Icon from "./Icon.jsx";
-import { CoinsDialog, ItemDialog, StripesDialog } from "./AccountDialogs.jsx";
+import { MuteDialog, WarnDialog } from "./WarnDialogs.jsx";
 
-export default function PlayerActions({ player, isAdmin, onlyModerate, notify, onChanged }) {
+function getAsk(open, { id, username }) {
+    const asks = {
+        kick: {
+            title: `Kick ${username}?`,
+            text: "They'll be removed from the game, but can log back in straight away.",
+            label: "Kick",
+            path: `/players/${id}/kick`,
+            message: `${username} was kicked`,
+            canHandle: true
+        },
+        deny: {
+            title: `Deny the name ${username}?`,
+            text: `Other players will see P${id} from the next room they go to.${getWorld() === "modern" ? " They have to pick a new name when they log in again." : ""}`,
+            label: "Deny name",
+            tone: "danger",
+            path: `/usernames/${id}/deny`,
+            message: `${username} denied`,
+            canHandle: true
+        },
+        accept: {
+            title: `Accept the name ${username}?`,
+            text: "They can keep this name, and other players will see it again.",
+            label: "Accept name",
+            tone: "good",
+            path: `/usernames/${id}/accept`,
+            message: `${username} accepted`
+        },
+        unmute: {
+            title: `Unmute ${username}?`,
+            text: "They'll be able to chat again straight away.",
+            label: "Unmute",
+            path: `/players/${id}/unmute`,
+            message: `${username} can chat again`
+        },
+        unban: {
+            title: `Lift the ban on ${username}?`,
+            text: "They'll be able to log in again straight away.",
+            label: "Lift ban",
+            path: `/players/${id}/unban`,
+            message: `${username} was unbanned`
+        }
+    };
+
+    return asks[open];
+}
+
+function getLimit({ online, warnings, maxWarnings }) {
+    if(!online) {
+        return "They're offline, so you can't kick or warn them.";
+    }
+
+    return warnings >= maxWarnings ? `They already have ${warnings} of ${maxWarnings} warnings.` : null;
+}
+
+export default function PlayerActions({ player, report }) {
     const [open, setOpen] = useState(null);
+    const [length, setLength] = useState(null);
+    const { username, online, activeBan, activeMute } = player;
+    const limit = getLimit(player);
+    const isDenied = player.username_denied === 1;
+    const ask = getAsk(open, player);
     const close = () => setOpen(null);
-    const { username, activeBan } = player;
 
-    const send = async (path, body, message) => {
-        try {
-            await request("POST", `/players/${player.id}/${path}`, body);
-            notify(message, "good");
-            onChanged();
-        } catch(error) {
-            notify(error.message, "bad");
-            return false;
-        }
-
-        return true;
+    const startBan = (picked) => {
+        setLength(picked);
+        setOpen("ban");
     };
-
-    const save = async (path, body, message) => {
-        if(await send(path, body, message)) {
-            close();
-        }
-    };
-
-    const giveItem = (item) => send("inventory/add", { itemId: item.id }, `Gave ${username} ${item.name}`);
-    const dialog = { player: player, onClose: close, onSave: save };
+    useShortcut("b", () => startBan(null), activeBan == null);
 
     return (
-        <>
-            <div className="actions">
-                <RoundButton icon="whistle" label="Kick" onClick={() => setOpen("kick")} disabled={player.online === false} />
-                {activeBan == null && <RoundButton icon="padlock" label="Ban" onClick={() => setOpen("ban")} />}
-                {activeBan != null && <RoundButton icon="key" label="Lift ban" onClick={() => setOpen("unban")} />}
-                {!onlyModerate && <RoundButton icon="megaphone" label="Reset warnings" onClick={() => setOpen("warnings")} disabled={player.warnings === 0} />}
-                {!onlyModerate && isAdmin && (
-                    <>
-                        <RoundButton icon="coin" label="Set coins" onClick={() => setOpen("coins")} />
-                        <RoundButton icon="shirt" label="Give item" onClick={() => setOpen("item")} />
-                        <RoundButton icon="stripes" label="Stripes" onClick={() => setOpen("stripes")} />
-                    </>
-                )}
+        <div className="player-actions">
+            <div className="quick-actions">
+                <button className="button" disabled={!online} onClick={() => setOpen("kick")}><Icon name="boot" />Kick</button>
+                <button className="button" disabled={limit != null} onClick={() => setOpen("warn")}><Icon name="warning" />Warn</button>
+                <button className="button" onClick={() => setOpen(activeMute == null ? "mute" : "unmute")}><Icon name="chat-slash" />{activeMute == null ? "Mute" : "Unmute"}</button>
+                <button className={report != null && isNameReport(report) ? "button primary" : "button"} onClick={() => setOpen(isDenied ? "accept" : "deny")}><Icon name="identification-card" />{isDenied ? "Accept name" : "Deny name"}</button>
             </div>
-
-            {open === "kick" && (
-                <AskDialog title={`Kick ${username}?`} label="Kick" onClose={close} onSave={() => save("kick", {}, `${username} was kicked`)}>
-                    They'll see the kick message and can log back in straight away.
-                </AskDialog>
+            {limit != null && <p className="note">{limit}</p>}
+            {activeBan != null && <button className="button primary" onClick={() => setOpen("unban")}><Icon name="lock-key-open" />Lift ban</button>}
+            {activeBan == null && (
+                <div className="ban-lengths" role="group" aria-label={`Ban ${username} for`}>
+                    <h3>Ban for<kbd>B</kbd></h3>
+                    {BAN_LENGTHS.map((entry) => <button key={entry.label} className="button danger" onClick={() => startBan(entry)}>{entry.label}</button>)}
+                </div>
             )}
-            {open === "unban" && (
-                <AskDialog title={`Lift the ban on ${username}?`} label="Lift ban" onClose={close} onSave={() => save("unban", {}, `${username} was unbanned`)}>
-                    {getBanTimeLeft(activeBan)}. They'll be able to log in again straight away.
-                </AskDialog>
-            )}
-            {open === "warnings" && (
-                <AskDialog title="Reset chat warnings?" label="Reset" onClose={close} onSave={() => save("warnings/reset", {}, "Warnings reset")}>
-                    {username} has {player.warnings} of {player.maxWarnings}. This puts it back to 0.
-                </AskDialog>
-            )}
-            {open === "ban" && <BanDialog {...dialog} />}
-            {open === "coins" && <CoinsDialog {...dialog} />}
-            {open === "stripes" && <StripesDialog {...dialog} />}
-            {open === "item" && <ItemDialog player={player} onClose={close} onGive={giveItem} />}
-        </>
-    );
-}
 
-function RoundButton({ icon, label, onClick, disabled }) {
-    return (
-        <button className="round" onClick={onClick} disabled={disabled}>
-            <span><Icon name={icon} size={32} /></span>
-            {label}
-        </button>
-    );
-}
-
-export function AskDialog({ title, label, onClose, onSave, children }) {
-    return (
-        <Dialog title={title} onClose={onClose}>
-            <p>{children}</p>
-            <div className="buttons">
-                <button className="button" onClick={onClose}>Cancel</button>
-                <button className="button gold" autoFocus onClick={onSave}>{label}</button>
-            </div>
-        </Dialog>
+            {ask != null && <ActionDialog key={open} player={player} report={ask.canHandle ? report : null} {...ask} onClose={close} />}
+            {open === "warn" && <WarnDialog player={player} report={report} onClose={close} />}
+            {open === "mute" && <MuteDialog player={player} report={report} onClose={close} />}
+            {open === "ban" && <BanDialog player={player} report={report} picked={length} onClose={close} />}
+        </div>
     );
 }

@@ -1,6 +1,7 @@
 package org.awesome;
 
 import org.awesome.database.Database;
+import org.awesome.database.cache.LogCaches;
 import org.awesome.game.world.ServerStatus;
 import org.awesome.preflight.ConfigCheck;
 import org.awesome.preflight.DatabaseCheck;
@@ -37,6 +38,7 @@ public class Main {
 
         ProductionCheck.showWarnings();
         EmailCheck.showWarnings();
+        LogCaches.load();
         ServerStatus.start();
         ServerRelay.start();
         IdleTimer.start();

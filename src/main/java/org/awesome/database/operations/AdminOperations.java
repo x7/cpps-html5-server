@@ -1,14 +1,20 @@
 package org.awesome.database.operations;
 
 import org.awesome.database.Query;
+import org.awesome.database.cache.ChatCache;
+import org.awesome.dto.ChatTotals;
 import org.awesome.dto.PenguinData;
 
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class AdminOperations {
     public static final int PLAYERS_PER_PAGE = 24;
-    public static final int ITEMS_PER_PAGE = 30;
+    public static final int ITEMS_PER_PAGE = 25;
     private static final int USERNAME_LIMIT = 60;
     private static final String WORN_ITEMS = String.join(", ", PenguinData.ITEM_SLOTS);
     private static final int COLOR_TYPE = 10;
@@ -23,16 +29,33 @@ public class AdminOperations {
         String sql = """
             SELECT
                 (SELECT COUNT(*) FROM penguins) AS players,
-                (SELECT COUNT(DISTINCT penguin_id) FROM bans WHERE revoked_at IS NULL AND (expires_at IS NULL OR expires_at > NOW())) AS active_bans,
-                (SELECT COUNT(*) FROM chat_log WHERE created_at > NOW() - INTERVAL '24 hours') AS messages_today,
-                (SELECT COUNT(*) FROM chat_log WHERE status <> 'sent' AND created_at > NOW() - INTERVAL '24 hours') AS flagged_today
+                (SELECT COUNT(DISTINCT penguin_id) FROM bans WHERE revoked_at IS NULL AND (expires_at IS NULL OR expires_at > NOW())) AS active_bans
         """;
+        ChatTotals today = ChatCache.of(schema).getTotalsSince(Instant.now().minus(Duration.ofHours(24)));
+        Map<String, Object> stats = Query.getFirst(schema, sql, Query::readColumns);
+        stats.put("messages_today", today.messages());
+        stats.put("flagged_today", today.flagged());
 
-        return Query.getFirst(schema, sql, Query::readColumns);
+        return stats;
+    }
+
+    public static Map<String, Map<String, Object>> getLooks(String schema, Collection<String> usernames) {
+        Map<String, Map<String, Object>> looks = new HashMap<>();
+        String[] names = usernames.stream().map(String::toLowerCase).distinct().toArray(String[]::new);
+        if(names.length == 0) {
+            return looks;
+        }
+
+        String sql = "SELECT id, username, color, " + WORN_ITEMS + " FROM penguins WHERE LOWER(username) = ANY(?)";
+        for(Map<String, Object> penguin : Query.getAll(schema, sql, Query::readColumns, (Object) names)) {
+            looks.put(penguin.get("username").toString().toLowerCase(), penguin);
+        }
+
+        return looks;
     }
 
     public static Map<String, Object> getPenguin(String schema, int penguinId) {
-        String sql = "SELECT id, username, email_address, email_verified, created_at, membership, membership_badge_status, color, coins, " + WORN_ITEMS + " FROM penguins WHERE id = ?";
+        String sql = "SELECT id, username, email_address, email_verified, username_verified, username_denied, created_at, membership, membership_badge_status, color, coins, " + WORN_ITEMS + " FROM penguins WHERE id = ?";
 
         return Query.getFirst(schema, sql, Query::readColumns, penguinId);
     }
@@ -40,14 +63,17 @@ public class AdminOperations {
     public static List<Map<String, Object>> searchPenguins(String schema, String search, String filter, String sort, int page) {
         String sql = """
             SELECT id, username, color, email_verified, membership, membership_badge_status, %s, COALESCE(warned.warnings, 0) AS warnings,
-            (SELECT COUNT(*) FROM chat_log WHERE LOWER(chat_log.username) = LOWER(penguins.username) AND status <> 'sent') AS flagged,
+            COALESCE(chat.flagged, 0) AS flagged,
             (SELECT MAX(logged_in_at) FROM login_history WHERE penguin_id = penguins.id) AS last_login
             FROM penguins LEFT JOIN (SELECT username AS name, warnings FROM chat_warnings) AS warned ON warned.name = LOWER(penguins.username)
+            LEFT JOIN UNNEST(?, ?) AS chat(name, flagged) ON chat.name = LOWER(penguins.username)
             WHERE (username ILIKE ? OR CAST(id AS TEXT) = ?) AND %s
             ORDER BY %s, id LIMIT ? OFFSET ?
         """.formatted(WORN_ITEMS, getFilter(filter), getOrder(sort));
 
-        return Query.getAll(schema, sql, Query::readColumns, "%" + search + "%", search, PLAYERS_PER_PAGE, (page - 1) * PLAYERS_PER_PAGE);
+        Map<String, Long> flagged = ChatCache.of(schema).getFlaggedPlayers();
+
+        return Query.getAll(schema, sql, Query::readColumns, flagged.keySet().toArray(String[]::new), flagged.values().toArray(Long[]::new), "%" + search + "%", search, PLAYERS_PER_PAGE, (page - 1) * PLAYERS_PER_PAGE);
     }
 
     public static int countPenguins(String schema, String search, String filter) {
@@ -61,6 +87,7 @@ public class AdminOperations {
             case "online" -> IS_ONLINE;
             case "warned" -> "LOWER(username) IN (SELECT username FROM chat_warnings WHERE warnings > 0)";
             case "banned" -> "id IN (SELECT penguin_id FROM bans WHERE revoked_at IS NULL AND (expires_at IS NULL OR expires_at > NOW()))";
+            case "muted" -> "id IN (SELECT penguin_id FROM mutes WHERE expires_at IS NULL OR expires_at > NOW())";
             case "unverified" -> "email_verified = 0";
             default -> "TRUE";
         };
@@ -100,7 +127,11 @@ public class AdminOperations {
     }
 
     public static void setMembershipBadge(String schema, int penguinId, int badge) {
-        Query.update(schema, "UPDATE penguins SET membership_badge_status = ? WHERE id = ?", badge, penguinId);
+        Query.update(schema, "UPDATE penguins SET membership = 1, membership_badge_status = ? WHERE id = ?", badge, penguinId);
+    }
+
+    public static void removeMembership(String schema, int penguinId) {
+        Query.update(schema, "UPDATE penguins SET membership = 0 WHERE id = ?", penguinId);
     }
 
     public static void setCoins(String schema, int penguinId, int coins) {

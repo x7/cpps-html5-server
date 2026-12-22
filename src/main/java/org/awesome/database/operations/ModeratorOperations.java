@@ -5,16 +5,21 @@ import org.awesome.database.Query;
 import org.awesome.dto.ModeratorData;
 import org.awesome.util.PasswordHelper;
 
+import java.sql.Timestamp;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
 public class ModeratorOperations {
     private static final String SCHEMA = Database.MODERN;
+    private static final String SELECT = "SELECT id, username, password, role, COALESCE(sessions_from, created_at) AS sessions_from FROM moderators";
 
     public static ModeratorData getModerator(String username) {
-        String sql = "SELECT username, password, role FROM moderators WHERE LOWER(username) = LOWER(?)";
+        return Query.getFirst(SCHEMA, SELECT + " WHERE LOWER(username) = LOWER(?)", ModeratorData::read, username);
+    }
 
-        return Query.getFirst(SCHEMA, sql, row -> new ModeratorData(row.getString(1), row.getString(2), row.getString(3)), username);
+    public static ModeratorData getModerator(int id) {
+        return Query.getFirst(SCHEMA, SELECT + " WHERE id = ?", ModeratorData::read, id);
     }
 
     public static List<Map<String, Object>> getModerators() {
@@ -22,7 +27,19 @@ public class ModeratorOperations {
     }
 
     public static void createModerator(String username, String password, String role) {
-        Query.update(SCHEMA, "INSERT INTO moderators (username, password, role) VALUES (?, ?, ?)", username, PasswordHelper.hashPassword(password), role);
+        Query.update(SCHEMA, "INSERT INTO moderators (username, password, role, sessions_from) VALUES (?, ?, ?, ?)", username, PasswordHelper.hashPassword(password), role, Timestamp.from(Instant.now()));
+    }
+
+    public static void removeModerator(int id) {
+        Query.update(SCHEMA, "DELETE FROM moderators WHERE id = ?", id);
+    }
+
+    public static void changeRole(int id, String role) {
+        Query.update(SCHEMA, "UPDATE moderators SET role = ?, sessions_from = ? WHERE id = ?", role, Timestamp.from(Instant.now()), id);
+    }
+
+    public static void resetPassword(int id, String password) {
+        Query.update(SCHEMA, "UPDATE moderators SET password = ?, sessions_from = ? WHERE id = ?", PasswordHelper.hashPassword(password), Timestamp.from(Instant.now()), id);
     }
 
     public static void changePassword(String username, String password) {

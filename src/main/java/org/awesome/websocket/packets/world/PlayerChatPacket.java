@@ -31,6 +31,13 @@ public class PlayerChatPacket implements PacketHandler {
             return;
         }
 
+        String muteNotice = message.isEmpty() ? null : ModerationManager.getMuteNotice(world, packet.userId());
+        if(muteNotice != null) {
+            saveMessage(packet, message, "muted");
+            packet.reply("banned_message", Map.of("message", muteNotice, "username", packet.username()));
+            return;
+        }
+
         String banWord = world.getChatFilter().findBanWord(message);
         if(banWord != null) {
             handleBanWord(packet, message, banWord);

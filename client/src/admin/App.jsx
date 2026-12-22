@@ -1,73 +1,40 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { request, getWorld, setWorld } from "./api.js";
+import { sendAllNow } from "./later.js";
+import { followLink, goTo, readRoute } from "./route.js";
+import Header from "./components/Header.jsx";
+import Notices from "./components/Notices.jsx";
+import { Empty } from "./components/States.jsx";
+import Chat from "./pages/Chat.jsx";
+import Home from "./pages/Home.jsx";
+import Log from "./pages/Log.jsx";
 import Login from "./pages/Login.jsx";
 import Players from "./pages/Players.jsx";
-import PlayerPage from "./pages/PlayerPage.jsx";
-import Servers from "./pages/Servers.jsx";
-import Chat from "./pages/Chat.jsx";
-import Log from "./pages/Log.jsx";
 import Reports from "./pages/Reports.jsx";
-import Usernames from "./pages/Usernames.jsx";
 import Staff from "./pages/Staff.jsx";
-import Account from "./pages/Account.jsx";
-import TopBar from "./components/TopBar.jsx";
+import Usernames from "./pages/Usernames.jsx";
 
 const PAGES = [
-    { key: "players", label: "Players", icon: "penguins", component: Players },
-    { key: "usernames", label: "Usernames", icon: "pencil", component: Usernames },
-    { key: "chat", label: "Chat", icon: "chat", component: Chat },
-    { key: "reports", label: "Reports", icon: "whistle", component: Reports },
-    { key: "servers", label: "Servers", icon: "map", component: Servers },
-    { key: "log", label: "Log", icon: "certificate", component: Log },
-    { key: "staff", label: "Staff", icon: "badge", component: Staff, adminOnly: true }
+    { key: "island", label: "Live", component: Home },
+    { key: "reports", label: "Reports", component: Reports },
+    { key: "usernames", label: "Names", component: Usernames },
+    { key: "chat", label: "Chat", component: Chat },
+    { key: "players", label: "Players", component: Players },
+    { key: "log", label: "Log", component: Log },
+    { key: "staff", label: "Staff", component: Staff, adminOnly: true }
 ];
-
-const ACCOUNT_PAGE = { key: "account", component: Account };
-
-function readRoute() {
-    const parts = window.location.pathname.replace(/^\/admin\/?/, "").split("/");
-
-    return { page: parts[0] || "players", id: parts[1] == null || parts[1] === "" ? null : Number(parts[1]) };
-}
-
-function isPanelLink(event) {
-    const link = event.target.closest("a");
-    if(link == null || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) {
-        return null;
-    }
-
-    const href = link.getAttribute("href");
-    if(href == null || !href.startsWith("/admin")) {
-        return null;
-    }
-
-    return href;
-}
 
 export default function App() {
     const [moderator, setModerator] = useState(undefined);
-    const [route, setRoute] = useState(readRoute());
-    const [toast, setToast] = useState(null);
-    const [world, setWorldState] = useState(getWorld());
+    const [failed, setFailed] = useState(false);
+    const [route, setRoute] = useState(readRoute);
+    const [world, setWorldState] = useState(getWorld);
 
     useEffect(() => {
-        request("GET", "/me").then(setModerator).catch(() => setModerator(null));
+        request("GET", "/me").then(setModerator).catch(() => setFailed(true));
 
         const signOut = () => setModerator(null);
-        const changeRoute = () => {
-            setRoute(readRoute());
-            window.scrollTo(0, 0);
-        };
-        const followLink = (event) => {
-            const href = isPanelLink(event);
-            if(href == null) {
-                return;
-            }
-
-            event.preventDefault();
-            window.history.pushState(null, "", href);
-            changeRoute();
-        };
+        const changeRoute = () => setRoute(readRoute());
         window.addEventListener("moderation-signed-out", signOut);
         window.addEventListener("popstate", changeRoute);
         document.addEventListener("click", followLink);
@@ -79,29 +46,16 @@ export default function App() {
         };
     }, []);
 
-    const notify = useCallback((text, kind) => {
-        setToast({ text: text, kind: kind, id: Date.now() });
-    }, []);
-
-    useEffect(() => {
-        if(toast == null) {
-            return;
-        }
-
-        const timer = setTimeout(() => setToast(null), 3500);
-
-        return () => clearTimeout(timer);
-    }, [toast]);
-
     if(moderator === undefined) {
-        return <p className="page-note">Checking your session…</p>;
+        return failed ? <Empty title="The server isn't answering" action={<button className="button" onClick={() => window.location.reload()}>Try again</button>}>You are still signed in if you were before.</Empty> : null;
     }
 
     if(moderator === null) {
-        return <Login onSignedIn={setModerator} />;
+        return <><Login onSignedIn={setModerator} /><Notices /></>;
     }
 
-    const logout = async () => {
+    const signOut = async () => {
+        await sendAllNow();
         await request("POST", "/logout").catch(() => null);
         setModerator(null);
     };
@@ -109,21 +63,22 @@ export default function App() {
     const changeWorld = (value) => {
         setWorld(value);
         setWorldState(value);
+        if(route.id != null) {
+            goTo("/admin/players");
+        }
     };
 
     const pages = PAGES.filter((page) => !page.adminOnly || moderator.role === "admin");
-    const page = [...pages, ACCOUNT_PAGE].find((entry) => entry.key === route.page) ?? pages[0];
-    const Page = page.key === "players" && route.id != null ? PlayerPage : page.component;
+    const page = pages.find((entry) => entry.key === route.page) ?? pages[0];
+    const Page = page.component;
 
     return (
-        <>
-            <TopBar pages={pages} current={page.key} moderator={moderator} world={world} onWorld={changeWorld} onSignOut={logout} />
-
-            <main className="content">
-                <Page key={page.key + route.id + world} id={route.id} moderator={moderator} notify={notify} />
+        <div className="app">
+            <Header pages={pages} current={page.key} moderator={moderator} world={world} onWorld={changeWorld} onSignOut={signOut} />
+            <main>
+                <Page key={page.key + world + route.search} id={route.id} moderator={moderator} />
             </main>
-
-            {toast != null && <div key={toast.id} className={"toast " + toast.kind} role="status">{toast.text}</div>}
-        </>
+            <Notices />
+        </div>
     );
 }

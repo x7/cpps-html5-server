@@ -9,6 +9,7 @@ import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.world.GameWorld;
 import org.awesome.routes.account.register.modern.RegisterController;
 import org.awesome.util.RequestHelper;
+import org.awesome.websocket.ServerRelay;
 import org.awesome.websocket.events.Connect;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -46,6 +47,7 @@ public class RenameController {
             return sendError(ErrorKey.DEFAULT_ERROR);
         }
 
+        ServerRelay.reloadLogs(WORLD, newUsername);
         LogOperations.addLog(SCHEMA, newUsername, "change username", newUsername, oldUsername + " to " + newUsername);
 
         return new ApiResponse(Map.of("username", newUsername)).send();

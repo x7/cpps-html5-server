@@ -2,11 +2,13 @@ package org.awesome.routes.admin;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.awesome.database.operations.LogOperations;
+import org.awesome.database.operations.OnlineOperations;
 import org.awesome.database.operations.ReportOperations;
 import org.awesome.database.operations.WarningOperations;
 import org.awesome.dto.ChatSearch;
 import org.awesome.dto.LogSearch;
 import org.awesome.dto.ModeratorData;
+import org.awesome.game.chat.ChatFilter;
 import org.awesome.game.moderation.ModerationManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.util.RequestHelper;
@@ -25,7 +27,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/admin")
 public class AdminModerationController {
-    private static final int MAX_BAN_HOURS = 8760;
+    private static final int MAX_HOURS = 8760;
     private static final int MAX_NOTE_LENGTH = 300;
     private static final int CHAT_LIMIT = 100;
     private static final int AROUND_LIMIT = 6;
@@ -42,19 +44,27 @@ public class AdminModerationController {
             throw new AdminException("Pick a ban reason", HttpStatus.BAD_REQUEST);
         }
 
+        ModerationManager.banPlayer(gameWorld, moderator.username(), id, username, readHours(body), reason, readNote(body));
+
+        return AdminHelper.sendSuccess();
+    }
+
+    private Integer readHours(Map<String, Object> body) {
         Integer hours = body.get("hours") == null ? null : RequestHelper.getInt(body, "hours");
-        if(hours != null && (hours < 1 || hours > MAX_BAN_HOURS)) {
-            throw new AdminException("Ban length has to be between 1 and 8760 hours", HttpStatus.BAD_REQUEST);
+        if(hours != null && (hours < 1 || hours > MAX_HOURS)) {
+            throw new AdminException("The length has to be between 1 and 8760 hours", HttpStatus.BAD_REQUEST);
         }
 
+        return hours;
+    }
+
+    private String readNote(Map<String, Object> body) {
         String note = RequestHelper.getString(body, "note").trim();
         if(note.length() > MAX_NOTE_LENGTH) {
             throw new AdminException("Keep the note under 300 characters", HttpStatus.BAD_REQUEST);
         }
 
-        ModerationManager.banPlayer(gameWorld, moderator.username(), id, username, hours, reason, note);
-
-        return AdminHelper.sendSuccess();
+        return note;
     }
 
     @PostMapping("/players/{id}/unban")
@@ -73,6 +83,43 @@ public class AdminModerationController {
         if(!ModerationManager.kickPlayer(gameWorld, moderator.username(), AdminHelper.findUsername(gameWorld.getSchema(), id))) {
             throw new AdminException("That player isnt online", HttpStatus.BAD_REQUEST);
         }
+
+        return AdminHelper.sendSuccess();
+    }
+
+    @PostMapping("/players/{id}/warn")
+    public ResponseEntity<?> warnPlayer(HttpServletRequest request, @PathVariable int id, @RequestBody Map<String, Object> body, @RequestParam(defaultValue = "modern") String world) {
+        ModeratorData moderator = AdminSecurity.requireModerator(request);
+        GameWorld gameWorld = GameWorld.fromName(world);
+        String username = AdminHelper.findUsername(gameWorld.getSchema(), id);
+        if(OnlineOperations.getPlayer(gameWorld.getSchema(), username) == null) {
+            throw new AdminException("That player isnt online", HttpStatus.BAD_REQUEST);
+        }
+
+        if(WarningOperations.getWarnings(gameWorld.getSchema(), username) >= ChatFilter.MAX_WARNINGS) {
+            throw new AdminException("They already have " + ChatFilter.MAX_WARNINGS + " warnings", HttpStatus.BAD_REQUEST);
+        }
+
+        ModerationManager.warnPlayer(gameWorld, moderator.username(), username, readNote(body));
+
+        return AdminHelper.sendSuccess();
+    }
+
+    @PostMapping("/players/{id}/mute")
+    public ResponseEntity<?> mutePlayer(HttpServletRequest request, @PathVariable int id, @RequestBody Map<String, Object> body, @RequestParam(defaultValue = "modern") String world) {
+        ModeratorData moderator = AdminSecurity.requireModerator(request);
+        GameWorld gameWorld = GameWorld.fromName(world);
+        String username = AdminHelper.findUsername(gameWorld.getSchema(), id);
+        ModerationManager.mutePlayer(gameWorld, moderator.username(), id, username, readHours(body), readNote(body));
+
+        return AdminHelper.sendSuccess();
+    }
+
+    @PostMapping("/players/{id}/unmute")
+    public ResponseEntity<?> unmutePlayer(HttpServletRequest request, @PathVariable int id, @RequestParam(defaultValue = "modern") String world) {
+        ModeratorData moderator = AdminSecurity.requireModerator(request);
+        GameWorld gameWorld = GameWorld.fromName(world);
+        ModerationManager.unmutePlayer(gameWorld, moderator.username(), id, AdminHelper.findUsername(gameWorld.getSchema(), id));
 
         return AdminHelper.sendSuccess();
     }

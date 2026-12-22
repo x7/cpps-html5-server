@@ -29,6 +29,13 @@ public class AdminUsernamesController {
         ));
     }
 
+    @GetMapping("/count")
+    public ResponseEntity<?> countUsernames(HttpServletRequest request, @RequestParam(defaultValue = "modern") String world) {
+        AdminSecurity.requireModerator(request);
+
+        return AdminHelper.send(Map.of("total", AdminOperations.countUnverifiedUsernames(GameWorld.fromName(world).getSchema(), false)));
+    }
+
     @PostMapping("/{id}/accept")
     public ResponseEntity<?> acceptUsername(HttpServletRequest request, @PathVariable int id, @RequestParam(defaultValue = "modern") String world) {
         return reviewUsername(request, id, world, true);

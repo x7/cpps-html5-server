@@ -35,10 +35,13 @@ public class AdminHelper {
         return findPlayer(schema, id).get("username").toString();
     }
 
-    public static void hidePrivateInfo(Map<String, Object> player, List<Map<String, Object>> logins, List<Map<String, Object>> sameIp) {
+    public static void hidePrivateInfo(Map<String, Object> player, List<Map<String, Object>> sameIp) {
         player.put("email_address", hideEmail(player.get("email_address")));
-        logins.forEach(login -> login.put("ip", hideIp(login.get("ip"))));
         sameIp.forEach(penguin -> penguin.put("ips", ""));
+    }
+
+    public static void hideIps(List<Map<String, Object>> logins) {
+        logins.forEach(login -> login.put("ip", hideIp(login.get("ip"))));
     }
 
     private static String hideEmail(Object email) {

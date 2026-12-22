@@ -35,8 +35,8 @@ public class AdminSecurity {
     }
 
     public static ModeratorData requireAdmin(HttpServletRequest request) {
-        ModeratorData moderator = findModerator(request);
-        if(moderator == null || !moderator.isAdmin()) {
+        ModeratorData moderator = requireModerator(request);
+        if(!moderator.isAdmin()) {
             throw new AdminException("Only admins can do this", HttpStatus.FORBIDDEN);
         }
 
@@ -57,7 +57,12 @@ public class AdminSecurity {
             return null;
         }
 
-        return ModeratorOperations.getModerator(token.getSubject());
+        ModeratorData moderator = ModeratorOperations.getModerator(token.getSubject());
+        if(moderator == null || !moderator.allowsSession(token.getIssuedAt().toInstant())) {
+            return null;
+        }
+
+        return moderator;
     }
 
     public static ModeratorData login(String username, String password) {

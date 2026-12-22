@@ -4,7 +4,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.awesome.database.operations.AdminOperations;
 import org.awesome.database.operations.BanOperations;
 import org.awesome.database.operations.LogOperations;
+import org.awesome.database.operations.MuteOperations;
 import org.awesome.database.operations.OnlineOperations;
+import org.awesome.database.operations.ReportOperations;
 import org.awesome.database.operations.WarningOperations;
 import org.awesome.dto.ModeratorData;
 import org.awesome.dto.OnlinePlayer;
@@ -22,11 +24,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 
 @RestController
 @RequestMapping("/api/admin")
 public class AdminPlayersController {
     private static final int MAX_COINS = 1_000_000_000;
+    private static final int NOT_A_MEMBER = 0;
     private static final List<String> MEMBERSHIP_BADGES = List.of("no stripes", "1 stripe", "2 stripes", "3 stripes", "3 stripes and star");
 
     @GetMapping("/players")
@@ -38,7 +42,7 @@ public class AdminPlayersController {
         int currentPage = Math.clamp(page, 1, pages);
 
         List<Map<String, Object>> players = AdminOperations.searchPenguins(gameWorld.getSchema(), search.trim(), filter, sort, currentPage);
-        players.forEach(player -> addStatus(gameWorld, player));
+        addStatuses(gameWorld, players);
 
         return AdminHelper.send(Map.of("players", players, "total", total, "page", currentPage, "pages", pages));
     }
@@ -61,15 +65,17 @@ public class AdminPlayersController {
         Map<String, Object> player = AdminHelper.findPlayer(schema, id);
         String username = player.get("username").toString();
 
-        List<Map<String, Object>> logins = LogOperations.getLogins(schema, id);
+        List<Map<String, Object>> logins = LogOperations.getLogins(schema, id, 1);
         List<Map<String, Object>> sameIp = LogOperations.getSameIpPenguins(schema, id);
         if(!showPrivate) {
-            AdminHelper.hidePrivateInfo(player, logins, sameIp);
+            AdminHelper.hidePrivateInfo(player, sameIp);
+            AdminHelper.hideIps(logins);
         }
 
-        addStatus(gameWorld, player);
+        addStatuses(gameWorld, List.of(player));
         player.put("bans", BanOperations.getBans(schema, id));
         player.put("logins", logins);
+        player.put("reports", ReportOperations.getReportsOn(schema, id));
         player.put("loginCounts", LogOperations.getLoginCounts(schema, id));
         player.put("sameIp", sameIp);
         player.put("actions", LogOperations.getLogForTarget(schema, username));
@@ -78,6 +84,22 @@ public class AdminPlayersController {
         player.put("maxWarnings", ChatFilter.MAX_WARNINGS);
 
         return AdminHelper.send(player);
+    }
+
+    @GetMapping("/players/{id}/logins")
+    public ResponseEntity<?> getLogins(HttpServletRequest request, @PathVariable int id, @RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "false") boolean showPrivate, @RequestParam(defaultValue = "modern") String world) {
+        AdminSecurity.requireModerator(request);
+        String schema = GameWorld.fromName(world).getSchema();
+        int total = LogOperations.countLogins(schema, id);
+        int pages = AdminHelper.countPages(total, LogOperations.LOGINS_PER_PAGE);
+        int currentPage = Math.clamp(page, 1, pages);
+
+        List<Map<String, Object>> logins = LogOperations.getLogins(schema, id, currentPage);
+        if(!showPrivate) {
+            AdminHelper.hideIps(logins);
+        }
+
+        return AdminHelper.send(Map.of("logins", logins, "total", total, "page", currentPage, "pages", pages));
     }
 
     @PostMapping("/players/{id}/coins")
@@ -112,8 +134,15 @@ public class AdminPlayersController {
         ModeratorData moderator = AdminSecurity.requireAdmin(request);
         String schema = GameWorld.fromName(world).getSchema();
         String username = AdminHelper.findUsername(schema, id);
-        if(!(body.get("badge") instanceof Integer badge) || badge < 1 || badge > MEMBERSHIP_BADGES.size()) {
+        if(!(body.get("badge") instanceof Integer badge) || badge < NOT_A_MEMBER || badge > MEMBERSHIP_BADGES.size()) {
             throw new AdminException("Pick one of the stripes", HttpStatus.BAD_REQUEST);
+        }
+
+        if(badge == NOT_A_MEMBER) {
+            AdminOperations.removeMembership(schema, id);
+            LogOperations.addLog(schema, moderator.username(), "set stripes", username, "membership removed");
+
+            return AdminHelper.sendSuccess();
         }
 
         AdminOperations.setMembershipBadge(schema, id, badge);
@@ -122,13 +151,21 @@ public class AdminPlayersController {
         return AdminHelper.sendSuccess();
     }
 
-    private void addStatus(GameWorld world, Map<String, Object> player) {
-        OnlinePlayer onlinePlayer = OnlineOperations.getPlayer(world.getSchema(), player.get("username").toString());
-        player.put("online", onlinePlayer != null);
-        if(onlinePlayer != null) {
-            AdminServerHelper.addLocation(world, onlinePlayer, player);
-        }
+    private void addStatuses(GameWorld world, List<Map<String, Object>> players) {
+        Map<String, OnlinePlayer> onlinePlayers = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        onlinePlayers.putAll(OnlineOperations.getPlayers(world.getSchema()));
+        Integer[] ids = players.stream().map(player -> (Integer) player.get("id")).toArray(Integer[]::new);
+        Map<Object, Map<String, Object>> bans = BanOperations.getActiveBans(world.getSchema(), ids);
+        Map<Object, Map<String, Object>> mutes = MuteOperations.getActiveMutes(world.getSchema(), ids);
 
-        player.put("activeBan", BanOperations.getActiveBan(world.getSchema(), (int) player.get("id")));
+        for(Map<String, Object> player : players) {
+            OnlinePlayer onlinePlayer = onlinePlayers.get(player.get("username").toString());
+            player.put("online", onlinePlayer != null);
+            player.put("activeBan", bans.get(player.get("id")));
+            player.put("activeMute", mutes.get(player.get("id")));
+            if(onlinePlayer != null) {
+                AdminServerHelper.addLocation(world, onlinePlayer, player);
+            }
+        }
     }
 }

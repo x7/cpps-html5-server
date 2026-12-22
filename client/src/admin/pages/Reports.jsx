@@ -1,117 +1,158 @@
-import { Fragment, useEffect, useState } from "react";
-import { request } from "../api.js";
-import { REPORT_REASONS, clock, formatDate, groupByDay } from "../format.js";
+import { useState } from "react";
+import { REPORT_REASONS, countOf, formatDate, getOutcome, isNameReport, timeAgo } from "../format.js";
+import { useArrowKeys } from "../hooks/useArrowKeys.js";
+import { useFeed } from "../hooks/useFeed.js";
+import { usePolling } from "../hooks/usePolling.js";
+import { useSending } from "../hooks/useSending.js";
+import { useShortcut } from "../hooks/useShortcut.js";
+import { isWaiting, sendLater } from "../later.js";
+import { scrollPage } from "../route.js";
+import ActionHistory from "../components/ActionHistory.jsx";
 import { PenguinHead } from "../components/Art.jsx";
+import { Panel } from "../components/Frames.jsx";
+import Icon from "../components/Icon.jsx";
+import Lines from "../components/Lines.jsx";
+import PersonRow from "../components/PersonRow.jsx";
 import PlayerActions from "../components/PlayerActions.jsx";
-import Tabs from "../components/Tabs.jsx";
-import Window from "../components/Window.jsx";
-import { useFeed } from "../components/useFeed.js";
+import { Place, PlayerFlag, PlayerLink } from "../components/PlayerBits.jsx";
+import Record from "../components/Record.jsx";
+import { Empty, Pending } from "../components/States.jsx";
 
-const VIEWS = [
-    { key: "false", label: "Open" },
-    { key: "true", label: "Handled" }
-];
+const SHOWN_ACTIONS = 25;
 
-export default function Reports({ notify }) {
-    const [filters, setFilters] = useState({ handled: "false" });
-    const [picked, setPicked] = useState(null);
-    const [handled, setHandled] = useState([]);
-    const feed = useFeed("/reports", filters, notify, 10);
+function getHandlePath(report) {
+    return `/reports/${report.id}/handle`;
+}
 
-    const reports = (feed.entries ?? []).filter((report) => !handled.includes(report.id));
-    const showingOpen = filters.handled === "false";
+export default function Reports() {
+    const linked = Number(new URLSearchParams(window.location.search).get("report")) || null;
+    const [picked, setPicked] = useState(linked);
+    const [isOpen, setOpen] = useState(linked != null);
+    const open = useFeed("/reports", { handled: "false" }, 10);
+    const handled = useFeed("/reports", { handled: "true" }, 30);
+    useSending();
 
-    const changeView = (value) => {
-        setPicked(null);
-        setFilters({ handled: value });
+    const waiting = (open.entries ?? []).filter((report) => !isWaiting(getHandlePath(report)));
+    const reports = [...waiting, ...(handled.entries ?? [])];
+    const shown = reports.find((report) => report.id === picked) ?? reports[0];
+    useArrowKeys(reports.map((report) => report.id), shown?.id, setPicked);
+
+    if(open.entries == null || handled.entries == null) {
+        return <Pending failed={open.failed || handled.failed} />;
+    }
+
+    if(shown == null) {
+        return <Empty title="No reports yet">When a player reports someone, it shows up here with the chat from before it.</Empty>;
+    }
+
+    const pick = (id) => {
+        setPicked(id);
+        setOpen(true);
+        scrollPage(0);
     };
 
-    const markHandled = async (report) => {
-        try {
-            await request("POST", `/reports/${report.id}/handle`);
-            notify(`Report on ${report.username} handled`, "good");
-            setHandled([...handled, report.id]);
-            setPicked(null);
-        } catch(error) {
-            notify(error.message, "bad");
-        }
+    const handle = () => {
+        const place = waiting.indexOf(shown);
+        setPicked((waiting[place + 1] ?? waiting[place - 1])?.id ?? null);
+        sendLater(getHandlePath(shown), `Report on ${shown.username} marked as handled`);
     };
 
     return (
-        <Window title="Reports" side={<p className="counts">Sent from the report button on player cards</p>}>
-            <div className="tools">
-                <Tabs options={VIEWS} value={filters.handled} onChange={changeView} />
-            </div>
-
-            <div className="sheet">
-                {feed.entries != null && reports.length === 0 && <p className="empty">{showingOpen ? "No open reports." : "No handled reports yet."}</p>}
-                {reports.length > 0 && (
-                    <table className="chat reports">
-                        <thead>
-                            <tr><th className="when">Time</th><th className="who">Reported</th><th>Reason</th><th className="who">Sent by</th><th className="place">Room</th><th className="place">Server</th></tr>
-                        </thead>
-                        {groupByDay(reports).map((group) => (
-                            <tbody key={group.label}>
-                                <tr className="day"><th colSpan={6}>{group.label}</th></tr>
-                                {group.entries.map((report) => (
-                                    <Fragment key={report.id}>
-                                        <tr className={"line" + (report.id === picked ? " open" : "") + (feed.fresh.has(report.id) ? " fresh" : "")} onClick={() => setPicked(report.id === picked ? null : report.id)}>
-                                            <td className="when"><time>{clock(report.created_at)}</time></td>
-                                            <td className="who"><a href={"/admin/players/" + report.penguin_id}><PenguinHead penguin={report} size={30} />{report.username}</a></td>
-                                            <td className="reason">{REPORT_REASONS[report.reason]}</td>
-                                            <td className="who"><Reporter report={report} /></td>
-                                            <td className="place">{report.room}</td>
-                                            <td className="place">{report.server}</td>
-                                        </tr>
-                                        {report.id === picked && (
-                                            <tr className="around"><td colSpan={6}><ReportDetails report={report} notify={notify} onHandle={() => markHandled(report)} /></td></tr>
-                                        )}
-                                    </Fragment>
-                                ))}
-                            </tbody>
-                        ))}
-                    </table>
-                )}
-                {feed.hasMore && <button className="more" onClick={feed.loadMore}>Load older reports</button>}
-            </div>
-        </Window>
+        <div className="screen columns reports" data-open={isOpen}>
+            <Panel className="list-card" title={<>Reports<span className="count">{waiting.length}{open.hasMore && "+"}</span></>}>
+                <nav aria-label="Reports">
+                    {waiting.length === 0 && <p className="nothing">All reports are handled.</p>}
+                    <ReportRows reports={waiting} feed={open} shown={shown} onPick={pick} />
+                    {handled.entries.length > 0 && <h3>Handled</h3>}
+                    <ReportRows reports={handled.entries} feed={handled} shown={shown} onPick={pick} />
+                </nav>
+            </Panel>
+            <Report key={shown.id} report={shown} others={countOthers(waiting, shown)} onHandle={handle} onBack={() => setOpen(false)} />
+        </div>
     );
 }
 
-function Reporter({ report }) {
-    if(report.reporter_id == null) {
-        return report.reporter;
-    }
-
-    return <a href={"/admin/players/" + report.reporter_id}>{report.reporter}</a>;
+function ReportRows({ reports, feed, shown, onPick }) {
+    return (
+        <>
+            {reports.map((report) => (
+                <PersonRow key={report.id} penguin={report} time={report.created_at} isPicked={report === shown} isFresh={feed.fresh.has(report.id)} onClick={() => onPick(report.id)}>
+                    <span>{REPORT_REASONS[report.reason]}</span>
+                    {report.handled_by != null && <span className="outcome">{getOutcome(report)}</span>}
+                </PersonRow>
+            ))}
+            {feed.hasMore && <button className="more" onClick={feed.loadMore}>Load older reports</button>}
+        </>
+    );
 }
 
-function ReportDetails({ report, notify, onHandle }) {
-    const [lines, setLines] = useState(null);
+function countOthers(reports, shown) {
+    return reports.filter((report) => report !== shown && report.penguin_id === shown.penguin_id).length;
+}
 
-    useEffect(() => {
-        request("GET", `/reports/${report.id}/chat`).then(setLines).catch((error) => notify(error.message, "bad"));
-    }, [report.id, notify]);
-
-    if(lines == null) {
-        return null;
-    }
-
-    const isTarget = (line) => line.username.toLowerCase() === report.username.toLowerCase();
+function Report({ report, others, onHandle, onBack }) {
+    const { data: lines } = usePolling(isNameReport(report) ? null : `/reports/${report.id}/chat`, 60);
+    const { data: player, failed } = usePolling(`/players/${report.penguin_id}`, 10);
+    const isOpen = report.handled_by == null;
+    useShortcut("h", onHandle, isOpen);
 
     return (
         <>
-            <h3>{lines.length > 0 ? `Chat in the 15 minutes before the report` : "Nothing was said in the 15 minutes before the report"}</h3>
-            {lines.length > 0 && (
-                <ol>
-                    {lines.map((line) => <li key={line.id} className={isTarget(line) ? "this" : ""}><time>{clock(line.created_at)}</time><b>{line.username}</b><span>{line.message}</span></li>)}
-                </ol>
-            )}
-            {report.handled_by != null && <p className="handled">Handled by {report.handled_by} on {formatDate(report.handled_at)}</p>}
-            <div className="report-actions">
-                <PlayerActions player={{ ...report, id: report.penguin_id }} onlyModerate notify={notify} onChanged={() => null} />
-                {report.handled_by == null && <button className="button gold" onClick={onHandle}>Mark as handled</button>}
+            <div className="report-main">
+                <Panel className="conversation" aria-label="Report">
+                    <button className="button back phone-only" onClick={onBack}><Icon name="arrow-left" size={15} />All reports</button>
+                    <header>
+                        <PenguinHead penguin={report} size={72} />
+                        <div>
+                            <h1>{report.username}</h1>
+                            <p><b>{REPORT_REASONS[report.reason]}</b>{isOpen && others > 0 && `, ${countOf(others, "more open report")}`}</p>
+                            <p>Reported by <PlayerLink id={report.reporter_id} name={report.reporter} /> in {getPlace(report)}, <time title={formatDate(report.created_at)}>{timeAgo(report.created_at)}</time></p>
+                        </div>
+                        <a className="button" href={"/admin/players/" + report.penguin_id}>Open player<Icon name="caret-right" size={14} /></a>
+                    </header>
+                    {lines?.length > 0 && <Lines lines={lines} subject={report} />}
+                </Panel>
+                <Panel className="past" title="Other reports">{player != null && <OtherReports reports={player.reports.filter((other) => other.id !== report.id)} />}</Panel>
+                <Panel className="past" title="Staff actions">
+                    {player?.actions.length === 0 && <p className="nothing">Staff have never acted on them.</p>}
+                    {player != null && <ActionHistory actions={player.actions.slice(0, SHOWN_ACTIONS)} />}
+                </Panel>
             </div>
+            <Panel className="player-card" aria-label="Moderation">
+                <div className="player-body">
+                    {player == null && <Pending failed={failed} />}
+                    {player != null && <p className="lead"><Place player={player} /> <PlayerFlag player={player} /></p>}
+                    <div className="actions">
+                        {isOpen && <button className="button good" onClick={onHandle}><Icon name="check" />Mark as handled<kbd>H</kbd></button>}
+                        {!isOpen && <p className="handled"><b>{getOutcome(report)}</b>Handled by {report.handled_by} on {formatDate(report.handled_at)}</p>}
+                        {player != null && <PlayerActions player={player} report={isOpen ? report : null} />}
+                    </div>
+                    {player != null && <Record player={player} />}
+                </div>
+            </Panel>
         </>
     );
+}
+
+function OtherReports({ reports }) {
+    if(reports.length === 0) {
+        return <p className="nothing">This is the only report on them.</p>;
+    }
+
+    return (
+        <ul>
+            {reports.map((report) => (
+                <li key={report.id}>
+                    <b>{REPORT_REASONS[report.reason]}</b>
+                    <time title={formatDate(report.created_at)}>{timeAgo(report.created_at)}</time>
+                    <span>By {report.reporter}, {report.handled_by == null ? "still open" : `handled by ${report.handled_by}`}</span>
+                    {report.handled_by != null && <span>{getOutcome(report)}</span>}
+                </li>
+            ))}
+        </ul>
+    );
+}
+
+function getPlace(report) {
+    return [report.room, report.server].filter(Boolean).join(", ");
 }

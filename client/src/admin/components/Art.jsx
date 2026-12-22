@@ -19,20 +19,28 @@ const COLOR_IDS = {
     peach: 10, darkgreen: 11, lightblue: 12, lime: 13, gray: 14, aqua: 15, arctic: 16, lavender: 17
 };
 
+const MAX_KEPT = 200;
 const images = new Map();
 const rendered = new Map();
 
-function loadImage(src) {
-    if(!images.has(src)) {
-        images.set(src, new Promise((resolve) => {
-            const image = new Image();
-            image.onload = () => resolve(image);
-            image.onerror = () => resolve(null);
-            image.src = src;
-        }));
+function keep(cache, key, create) {
+    const value = cache.get(key) ?? create();
+    cache.delete(key);
+    cache.set(key, value);
+    if(cache.size > MAX_KEPT) {
+        cache.delete(cache.keys().next().value);
     }
 
-    return images.get(src);
+    return value;
+}
+
+function loadImage(src) {
+    return keep(images, src, () => new Promise((resolve) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => resolve(null);
+        image.src = src;
+    }));
 }
 
 function loadSheet(name) {
@@ -58,17 +66,7 @@ async function loadItem(folder, id) {
     return { image, frame: atlas.frames[0] };
 }
 
-export function getColorName(color) {
-    for(const name in COLOR_IDS) {
-        if(COLOR_IDS[name] === color) {
-            return name;
-        }
-    }
-
-    return String(color);
-}
-
-export function getPenguinColor(color) {
+function getPenguinColor(color) {
     const id = COLOR_IDS[String(color).toLowerCase()] ?? color;
     const hex = playerColors[id];
     if(hex == null) {
@@ -189,14 +187,10 @@ async function renderIcon(id) {
 }
 
 function getArt(key, render) {
-    if(!rendered.has(key)) {
-        rendered.set(key, render());
-    }
-
-    return rendered.get(key);
+    return keep(rendered, key, render);
 }
 
-function ArtCanvas({ artKey, render, width, height, className }) {
+function ArtCanvas({ artKey, render, size, fill }) {
     const ref = useRef(null);
 
     useEffect(() => {
@@ -207,28 +201,28 @@ function ArtCanvas({ artKey, render, width, height, className }) {
                 return;
             }
 
-            const ratio = window.devicePixelRatio || 1;
-            canvas.width = Math.round(width * ratio);
-            canvas.height = Math.round(height * ratio);
+            const side = Math.round(size * (window.devicePixelRatio || 1));
+            canvas.width = side;
+            canvas.height = side;
             const context = canvas.getContext("2d");
             context.imageSmoothingQuality = "high";
-            context.drawImage(shrink(art, canvas.width, canvas.height), 0, 0, canvas.width, canvas.height);
+            context.drawImage(shrink(art, side, side), 0, 0, side, side);
         });
 
         return () => {
             cancelled = true;
         };
-    }, [artKey, width, height]);
+    }, [artKey, size]);
 
-    return <canvas ref={ref} className={className} style={{ width: width, height: height }} />;
+    return <canvas ref={ref} className="art" style={fill ? null : { width: size, height: size }} />;
 }
 
 export function ItemIcon({ id, size }) {
-    return <ArtCanvas artKey={"icon:" + id} render={() => renderIcon(id)} width={size} height={size} className="art item-icon" />;
+    return <ArtCanvas artKey={"icon:" + id} render={() => renderIcon(id)} size={size} />;
 }
 
-export function Penguin({ penguin, size }) {
-    return <ArtCanvas artKey={getPenguinKey(penguin)} render={() => renderPenguin(penguin)} width={size} height={size} className="art penguin" />;
+export function Penguin({ penguin, size, fill }) {
+    return <ArtCanvas artKey={getPenguinKey(penguin)} render={() => renderPenguin(penguin)} size={size} fill={fill} />;
 }
 
 async function renderHead(penguin) {
@@ -240,9 +234,9 @@ async function renderHead(penguin) {
 }
 
 export function PenguinHead({ penguin, size }) {
-    return <ArtCanvas artKey={"head:" + getPenguinKey(penguin)} render={() => renderHead(penguin)} width={size} height={size} className="art" />;
+    return <span className="head"><ArtCanvas artKey={"head:" + getPenguinKey(penguin)} render={() => renderHead(penguin)} size={size} /></span>;
 }
 
-export function StandingPenguin({ penguin, size }) {
-    return <Penguin penguin={{ ...penguin, background: 0, pin: 0 }} size={size} />;
+export function StandingPenguin({ penguin, size, fill }) {
+    return <Penguin penguin={{ ...penguin, background: 0, pin: 0 }} size={size} fill={fill} />;
 }

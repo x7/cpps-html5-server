@@ -1,15 +1,13 @@
 package org.awesome.routes.admin;
 
+import org.awesome.database.operations.AdminOperations;
 import org.awesome.database.operations.OnlineOperations;
-import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.OnlinePlayer;
-import org.awesome.dto.PenguinData;
 import org.awesome.game.friends.FriendManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Server;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -18,16 +16,14 @@ public class AdminServerHelper {
 
     public static List<Map<String, Object>> getOnlinePlayers(GameWorld world) {
         List<Map<String, Object>> players = new ArrayList<>();
-        for(OnlinePlayer onlinePlayer : OnlineOperations.getPlayers(world.getSchema()).values()) {
-            PenguinData penguin = PenguinOperations.getPenguinByUsername(world.getSchema(), onlinePlayer.username());
-            if(penguin == null) {
+        Map<String, OnlinePlayer> onlinePlayers = OnlineOperations.getPlayers(world.getSchema());
+        Map<String, Map<String, Object>> looks = AdminOperations.getLooks(world.getSchema(), onlinePlayers.keySet());
+        for(OnlinePlayer onlinePlayer : onlinePlayers.values()) {
+            Map<String, Object> player = looks.get(onlinePlayer.username().toLowerCase());
+            if(player == null) {
                 continue;
             }
 
-            Map<String, Object> player = new HashMap<>(penguin.getItems());
-            player.put("id", penguin.getId());
-            player.put("username", penguin.getUsername());
-            player.put("color", penguin.getColor());
             addLocation(world, onlinePlayer, player);
             players.add(player);
         }
