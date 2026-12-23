@@ -5,6 +5,7 @@ import org.awesome.game.puffles.PuffleManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.util.LogType;
 import org.awesome.util.Logger;
+import org.awesome.websocket.packets.world.PlayerChatPacket;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.messaging.SessionDisconnectEvent;
@@ -20,6 +21,7 @@ public class Disconnect {
         }
 
         Connect.deleteSession(user);
+        PlayerChatPacket.forget(user);
         Logger.log(LogType.WEBSOCKET, user + " has disconnected from the server");
 
         GameWorld world = GameWorld.fromUser(user);

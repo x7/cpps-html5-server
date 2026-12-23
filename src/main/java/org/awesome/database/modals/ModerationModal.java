@@ -93,6 +93,7 @@ public class ModerationModal {
                 created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
             );
             CREATE INDEX IF NOT EXISTS reports_open ON reports (id) WHERE handled_at IS NULL;
+            CREATE INDEX IF NOT EXISTS reports_reporter ON reports (LOWER(reporter), created_at);
         """;
 
         TableSetup.run(connection, sql);

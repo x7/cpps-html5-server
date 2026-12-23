@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { send } from "../api.js";
+import { getHandlePath } from "../reports.js";
 import { PenguinHead } from "./Art.jsx";
 import Dialog, { DialogButtons } from "./Dialog.jsx";
 
@@ -14,7 +15,7 @@ export default function ActionDialog({ player, report, title, text, label, tone,
         onClose();
         onSaved?.();
         if(report != null && closesReport) {
-            send(`/reports/${report.id}/handle`, null, `Report on ${player.username} handled`);
+            send(getHandlePath(report.id), null, `${report.total > 1 ? "Reports" : "Report"} on ${player.username} handled`);
         }
     };
 
@@ -25,7 +26,7 @@ export default function ActionDialog({ player, report, title, text, label, tone,
                 <p>{text}</p>
             </div>
             {children}
-            {report != null && <label className="check"><input type="checkbox" checked={closesReport} onChange={(event) => setClosesReport(event.target.checked)} />Mark this report as handled too</label>}
+            {report != null && <label className="check"><input type="checkbox" checked={closesReport} onChange={(event) => setClosesReport(event.target.checked)} />{report.total > 1 ? `Mark all ${report.total} reports as handled too` : "Mark this report as handled too"}</label>}
             <DialogButtons tone={tone} label={label} disabled={disabled} onClose={onClose} />
         </Dialog>
     );

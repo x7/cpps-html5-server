@@ -90,7 +90,8 @@ export function isNameReport(report) {
 const PERSONAL_REPORTS = ["Phone or street address", "Email address", "Real name"];
 
 export function suggestBanReason(report) {
-    const reported = REPORT_REASONS[report.reason];
+    const { reason } = report.reasons.find((entry) => !isNameReport(entry)) ?? report;
+    const reported = REPORT_REASONS[reason];
     if(reported === "Name calling") {
         return "bullying";
     }

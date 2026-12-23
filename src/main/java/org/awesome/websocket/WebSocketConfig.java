@@ -2,6 +2,7 @@ package org.awesome.websocket;
 
 import org.awesome.auth.PlayerPrincipal;
 import org.awesome.auth.PlayerTokens;
+import org.awesome.database.operations.BanOperations;
 import org.awesome.util.LogType;
 import org.awesome.util.Logger;
 import org.springframework.context.annotation.Configuration;
@@ -114,6 +115,11 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         PlayerPrincipal player = PlayerTokens.readAccessToken(accessor.getFirstNativeHeader("token"));
         if(player == null) {
             rejectConnection(accessor.getSessionId(), "Invalid or expired token");
+            return null;
+        }
+
+        if(BanOperations.getActiveBan(player.world().getSchema(), player.id()) != null) {
+            rejectConnection(accessor.getSessionId(), "Banned");
             return null;
         }
 

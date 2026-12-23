@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { REPORT_REASONS, countOf } from "../format.js";
+import { countOf } from "../format.js";
 import { useArrowKeys } from "../hooks/useArrowKeys.js";
 import { usePolling } from "../hooks/usePolling.js";
 import { useSending } from "../hooks/useSending.js";
 import { useShortcut } from "../hooks/useShortcut.js";
-import { isWaiting } from "../later.js";
+import { isBeingHandled } from "../reports.js";
 import { listPublicRooms } from "../rooms.js";
 import { getRoomLink, scrollPage } from "../route.js";
 import { PenguinHead } from "../components/Art.jsx";
@@ -12,6 +12,7 @@ import { Panel } from "../components/Frames.jsx";
 import Icon from "../components/Icon.jsx";
 import PersonRow from "../components/PersonRow.jsx";
 import PlayerCard from "../components/PlayerCard.jsx";
+import ReportSummary from "../components/ReportSummary.jsx";
 import RoomArt from "../components/RoomArt.jsx";
 import RoomLog from "../components/RoomLog.jsx";
 import Said from "../components/Said.jsx";
@@ -127,14 +128,14 @@ function Waiting({ result }) {
     const { data: names } = usePolling("/usernames?denied=false", 10);
     useSending();
     const { servers, players } = result;
-    const reports = (allReports ?? []).filter((report) => !isWaiting(`/reports/${report.id}/handle`));
+    const reports = (allReports ?? []).filter((report) => !isBeingHandled(report));
 
     return (
         <Panel className="waiting-list" title={players.length === 0 ? "Nobody online" : `${players.length.toLocaleString()} online`}>
             <Servers servers={servers} players={players} />
             <h3>Reports<a href="/admin/reports">{reports.length === 0 ? "History" : "See all"}</a></h3>
             {allReports != null && reports.length === 0 && <p className="nothing">No open reports.</p>}
-            {reports.slice(0, SHOWN_REPORTS).map((report) => <PersonRow key={report.id} penguin={report} time={report.created_at} href={"/admin/reports?report=" + report.id}><span>{REPORT_REASONS[report.reason]}</span></PersonRow>)}
+            {reports.slice(0, SHOWN_REPORTS).map((report) => <PersonRow key={report.id} penguin={report} time={report.created_at} href={"/admin/reports?report=" + report.id}><ReportSummary report={report} /></PersonRow>)}
             <h3>New names<a href="/admin/usernames">{names?.total > 0 ? "See all" : "Denied"}</a></h3>
             {names?.total === 0 && <p className="nothing">Every name has been checked.</p>}
             {names?.penguins.slice(0, SHOWN_NAMES).map((entry) => <PersonRow key={entry.id} penguin={entry} time={entry.created_at} href="/admin/usernames" />)}

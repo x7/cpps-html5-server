@@ -82,7 +82,7 @@ export default function PlayerActions({ player, report }) {
                 <button className="button" disabled={!online} onClick={() => setOpen("kick")}><Icon name="boot" />Kick</button>
                 <button className="button" disabled={limit != null} onClick={() => setOpen("warn")}><Icon name="warning" />Warn</button>
                 <button className="button" onClick={() => setOpen(activeMute == null ? "mute" : "unmute")}><Icon name="chat-slash" />{activeMute == null ? "Mute" : "Unmute"}</button>
-                <button className={report != null && isNameReport(report) ? "button primary" : "button"} onClick={() => setOpen(isDenied ? "accept" : "deny")}><Icon name="identification-card" />{isDenied ? "Accept name" : "Deny name"}</button>
+                <button className={report?.reasons.some(isNameReport) ? "button primary" : "button"} onClick={() => setOpen(isDenied ? "accept" : "deny")}><Icon name="identification-card" />{isDenied ? "Accept name" : "Deny name"}</button>
             </div>
             {limit != null && <p className="note">{limit}</p>}
             {activeBan != null && <button className="button primary" onClick={() => setOpen("unban")}><Icon name="lock-key-open" />Lift ban</button>}

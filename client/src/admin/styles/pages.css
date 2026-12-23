@@ -63,11 +63,13 @@ h2 .count { margin-left: 5px; font-family: "Burbank", sans-serif; font-size: 21p
 .past > :not(header) { padding: 0 20px 12px; }
 .past > ul { flex: 1; min-height: 0; overflow-y: auto; }
 .past { overflow-y: auto; }
-.past li:not(.history li) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+.past li:not(.history li) { border-top: 1px solid var(--line); }
+.past li > button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; width: 100%; padding: 9px 10px; text-align: left; border-radius: 10px; }
+.past li > button:hover, .past li > button[aria-pressed=true] { background: var(--hover); }
 .handled { padding: 11px 14px; color: var(--soft); background: var(--hover); border-radius: 12px; }
 .handled b { display: block; color: var(--ink); }
-.past li > span:not(.mark) { grid-column: 1 / -1; }
-.past li > span:not(.mark), .past time { font-size: 15px; color: var(--soft); }
+.past li > button > span { grid-column: 1 / -1; }
+.past li > button > span, .past time { font-size: 15px; color: var(--soft); }
 .reports .lead { margin-top: 0; }
 .reports .actions { margin-top: 10px; }
 

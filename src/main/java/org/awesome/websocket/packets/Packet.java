@@ -32,10 +32,9 @@ public record Packet(PlayerPrincipal player, Map<String, Object> data) {
     }
 
     public String roomName() {
-        String roomName = getText("currentRoom");
-        Room room = server().getRoomManager().getRoom(roomName);
+        Room room = world().getServerManager().getPlayerRoom(username());
 
-        return room == null ? roomName : room.getDisplayName();
+        return room == null ? "" : room.getDisplayName();
     }
 
     public Map<String, Object> playerInfo() {

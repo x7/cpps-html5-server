@@ -12,22 +12,36 @@ import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.util.LogType;
 import org.awesome.util.Logger;
+import org.awesome.util.RateLimit;
 import org.awesome.websocket.Messenger;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 
+import java.time.Duration;
 import java.util.Map;
 
 @RegisterPacket
 @PacketInfo(packetType = PacketTypes.PLAYER_CHAT, old = true, inServer = true)
 public class PlayerChatPacket implements PacketHandler {
+    private static final int MAX_MESSAGE_LENGTH = 48;
+    private static final RateLimit chatLimit = new RateLimit(5, Duration.ofSeconds(5));
+
+    public static void forget(String user) {
+        chatLimit.forget(user);
+    }
+
     @Override
     public void handle(Packet packet) {
         GameWorld world = packet.world();
         String message = packet.getText("message");
         String emoji = packet.getText("emoji");
         if(!emoji.isEmpty() && !world.isEmoteAvailable(emoji)) {
+            return;
+        }
+
+        boolean tooLong = message.length() > MAX_MESSAGE_LENGTH && !world.getSafeChat().isSafe(message);
+        if(tooLong || !chatLimit.tryUse(packet.player().getName())) {
             return;
         }
 
@@ -90,7 +104,7 @@ public class PlayerChatPacket implements PacketHandler {
         Map<String, Object> blockedMessage = Map.of("message", message, "username", packet.username());
         packet.reply("banned_message", blockedMessage);
 
-        Room room = packet.server().getRoomManager().getRoom(packet.getText("currentRoom"));
+        Room room = packet.world().getServerManager().getPlayerRoom(packet.username());
         if(room == null) {
             return;
         }
