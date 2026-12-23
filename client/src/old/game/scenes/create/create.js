@@ -2,6 +2,7 @@ import { BaseScene } from '../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js';
 import { restrictInput } from '../inputHelper.js';
+import { MAX_PASSWORD_LENGTH } from '../../../../shared/game/register/passwordRules.js';
 import { showCreateView, startAgain, setCheckbox, selectRulesLanguage, submitRules, selectPenguinColor, submitChoose, submitProtect, openActivatePage } from './createHelper.js';
 import { SCENE_CREATE } from '../sceneNames.js';
 
@@ -323,14 +324,14 @@ export class CreateScene extends BaseScene {
 		createPasswordInput.node.type = "password";
 		createPasswordInput.node.autocomplete = "off";
 		createPasswordInput.node.spellcheck = false;
-		createPasswordInput.node.maxLength = 32;
+		createPasswordInput.node.maxLength = MAX_PASSWORD_LENGTH;
 
 		const createConfirmPasswordInput = this.add.dom(538.5, 481.3, "input", `${inputStyle} width: 353.4px; height: 30.4px; line-height: 30.4px; font-size: 20px; color: #666666;`);
 		createConfirmPasswordInput.setOrigin(0, 0);
 		createConfirmPasswordInput.node.type = "password";
 		createConfirmPasswordInput.node.autocomplete = "off";
 		createConfirmPasswordInput.node.spellcheck = false;
-		createConfirmPasswordInput.node.maxLength = 32;
+		createConfirmPasswordInput.node.maxLength = MAX_PASSWORD_LENGTH;
 
 		const createEmailInput = this.add.dom(630.5, 718.5, "input", `${inputStyle} width: 357.1px; height: 37.5px; line-height: 37.5px; font-size: 20px; color: #666666;`);
 		createEmailInput.setOrigin(0, 0);

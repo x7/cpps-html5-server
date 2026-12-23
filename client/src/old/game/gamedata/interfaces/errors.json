@@ -96,7 +96,11 @@
         "code": ""
     },
     "create_password_short": {
-        "text": "Password is too short.",
+        "text": "Password must be at least 8 characters.",
+        "code": ""
+    },
+    "create_password_weak": {
+        "text": "Password needs a capital letter, a number and a symbol.",
         "code": ""
     },
     "create_name_not_allowed": {
@@ -113,6 +117,10 @@
     },
     "create_email_invalid": {
         "text": "Invalid email address.",
+        "code": ""
+    },
+    "create_email_taken": {
+        "text": "That email address is already being used.",
         "code": ""
     },
     "server_full": {

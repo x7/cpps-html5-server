@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { getApiUrl } from "../../../../shared/network/serverUrl";
+import { getPasswordError } from "../../../../shared/game/register/passwordRules.js";
 import { displayLoading, removeLoading } from "../loading/loadingHelper.js";
 import { SCENE_REGISTER, SCENE_REGISTER_CONFIRMATION } from "../sceneNames.js";
 import playerColors from "../../gamedata/interfaces/playerColors.json";
@@ -181,23 +182,6 @@ function getNameError(username) {
 
     if(!/^[a-zA-Z0-9]{4,16}$/.test(name)) {
         return "create_name_not_allowed";
-    }
-
-    return null;
-}
-
-function getPasswordError(password, secondPassword) {
-    const pass = password ?? "";
-    if(pass !== (secondPassword ?? "")) {
-        return "create_passwords_match";
-    }
-
-    if(pass.length < 8) {
-        return "create_password_short";
-    }
-
-    if(!/[A-Z]/.test(pass) || !/[0-9]/.test(pass) || !/[^a-zA-Z0-9]/.test(pass)) {
-        return "create_password_weak";
     }
 
     return null;

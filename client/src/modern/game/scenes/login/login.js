@@ -191,7 +191,7 @@ export class LoginScene extends BaseScene {
 		this.penguinInput.node.type = 'text';
 		this.penguinInput.node.autocomplete = 'off';
 		this.penguinInput.node.spellcheck = false;
-		this.penguinInput.node.maxLength = 12;
+		this.penguinInput.node.maxLength = 16;
 
 		this.passwordInput = this.add.dom(833, 246.4, 'input', inputStyle);
 		this.passwordInput.id = 'loginPasswordInput'

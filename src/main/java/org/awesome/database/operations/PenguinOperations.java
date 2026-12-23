@@ -54,9 +54,16 @@ public class PenguinOperations {
     }
 
     public static boolean createPenguin(String schema, String username, String password, String email, int color, boolean emailVerified) {
-        String sql = "INSERT INTO penguins (username, password, email_address, color, email_verified, username_verified) VALUES (?, ?, ?, ?, ?, 0)";
+        String sql = """
+            INSERT INTO penguins (username, password, email_address, color, email_verified, username_verified)
+            SELECT ?, ?, ?, ?, ?, 0 WHERE NOT EXISTS (SELECT 1 FROM penguins WHERE LOWER(email_address) = LOWER(?))
+        """;
 
-        return Query.update(schema, sql, username, PasswordHelper.hashPassword(password), email, color, emailVerified ? 1 : 0) > 0;
+        return Query.update(schema, sql, username, PasswordHelper.hashPassword(password), email, color, emailVerified ? 1 : 0, email) > 0;
+    }
+
+    public static boolean isEmailTaken(String schema, String email) {
+        return Query.getInt(schema, "SELECT COUNT(*) FROM penguins WHERE LOWER(email_address) = LOWER(?)", 1, email) > 0;
     }
 
     public static boolean setActivationCode(String schema, String username, String code) {

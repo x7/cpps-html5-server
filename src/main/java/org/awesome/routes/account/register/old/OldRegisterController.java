@@ -15,7 +15,6 @@ import java.util.Map;
 public class OldRegisterController {
     private static final int MIN_LENGTH = 4;
     private static final int MAX_NAME_LENGTH = 12;
-    private static final int MAX_PASSWORD_LENGTH = 32;
 
     @PostMapping("/api/old/register")
     public ResponseEntity<?> register(@RequestBody Map<String, Object> body) {
@@ -28,7 +27,7 @@ public class OldRegisterController {
             return RegisterHelper.sendError(nameError, "name");
         }
 
-        ErrorKey passwordError = checkPassword(RequestHelper.getString(body, "password"), RequestHelper.getString(body, "password_confirm"));
+        ErrorKey passwordError = RegisterHelper.checkPassword(body);
         if(passwordError != null) {
             return RegisterHelper.sendError(passwordError, "password");
         }
@@ -54,17 +53,5 @@ public class OldRegisterController {
         }
 
         return null;
-    }
-
-    private ErrorKey checkPassword(String password, String passwordConfirm) {
-        if(password.length() < MIN_LENGTH) {
-            return ErrorKey.CREATE_PASSWORD_SHORT;
-        }
-
-        if(password.length() > MAX_PASSWORD_LENGTH) {
-            return ErrorKey.DEFAULT_ERROR;
-        }
-
-        return password.equals(passwordConfirm) ? null : ErrorKey.CREATE_PASSWORDS_MATCH;
     }
 }

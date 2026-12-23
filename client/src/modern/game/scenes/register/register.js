@@ -2,6 +2,7 @@ import { createColorSwatches, selectPenguinColor, toggleCheckbox, createErrorBub
 import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js';
 import { BaseScene } from '../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
+import { MAX_PASSWORD_LENGTH } from '../../../../shared/game/register/passwordRules.js';
 import { SCENE_REGISTER } from '../sceneNames.js';
 import swatchData from '../../gamedata/register/colorSwatches.json';
 
@@ -241,8 +242,8 @@ export class RegisterScene extends BaseScene {
 		// inputs
 		const fields = [
 			{ key: "username", box: registerNameField, placeholder: this.usernamePlaceholder, error: this.errors.name, type: "text", fontSize: 24, maxLength: 16 },
-			{ key: "password", box: registerPasswordField, placeholder: this.passwordPlaceholder, error: this.errors.password, type: "password", fontSize: 20, maxLength: 72 },
-			{ key: "confirmPassword", box: registerConfirmPasswordField, placeholder: this.confirmPasswordPlaceholder, error: this.errors.password, type: "password", fontSize: 20, maxLength: 72 },
+			{ key: "password", box: registerPasswordField, placeholder: this.passwordPlaceholder, error: this.errors.password, type: "password", fontSize: 20, maxLength: MAX_PASSWORD_LENGTH },
+			{ key: "confirmPassword", box: registerConfirmPasswordField, placeholder: this.confirmPasswordPlaceholder, error: this.errors.password, type: "password", fontSize: 20, maxLength: MAX_PASSWORD_LENGTH },
 			{ key: "email", box: registerEmailField, placeholder: this.emailPlaceholder, error: this.errors.email, type: "text", fontSize: 20, maxLength: 254 }
 		];
 

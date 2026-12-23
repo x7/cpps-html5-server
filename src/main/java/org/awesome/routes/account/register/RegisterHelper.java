@@ -11,14 +11,35 @@ import org.awesome.util.RequestHelper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.Set;
 
 public class RegisterHelper {
     private static final Set<Integer> PENGUIN_COLORS = Set.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15);
+    private static final int MIN_PASSWORD_LENGTH = 8;
+    private static final int MAX_PASSWORD_LENGTH = 32;
+    private static final int MAX_PASSWORD_BYTES = 72;
 
     public static boolean isEmailValid(String email) {
         return email.length() <= 254 && email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
+    }
+
+    public static ErrorKey checkPassword(Map<String, Object> body) {
+        String password = RequestHelper.getString(body, "password");
+        if(!password.equals(RequestHelper.getString(body, "password_confirm"))) {
+            return ErrorKey.CREATE_PASSWORDS_MATCH;
+        }
+
+        if(password.length() < MIN_PASSWORD_LENGTH) {
+            return ErrorKey.CREATE_PASSWORD_SHORT;
+        }
+
+        if(password.length() > MAX_PASSWORD_LENGTH || password.getBytes(StandardCharsets.UTF_8).length > MAX_PASSWORD_BYTES) {
+            return ErrorKey.DEFAULT_ERROR;
+        }
+
+        return password.matches("(?s)(?=.*[A-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).+") ? null : ErrorKey.CREATE_PASSWORD_WEAK;
     }
 
     public static boolean isNameBlocked(GameWorld world, String username) {
@@ -40,10 +61,17 @@ public class RegisterHelper {
             return new ApiResponse(ErrorKey.DEFAULT_ERROR, HttpStatus.BAD_REQUEST).send();
         }
 
-        boolean needsActivation = EmailSettings.isEnabled();
-        boolean nameTaken = PenguinOperations.getPenguinByUsername(world.getSchema(), username) != null;
-        if(nameTaken || !PenguinOperations.createPenguin(world.getSchema(), username, password, email, color, !needsActivation)) {
+        if(PenguinOperations.getPenguinByUsername(world.getSchema(), username) != null) {
             return sendError(ErrorKey.CREATE_NAME_TAKEN, "name");
+        }
+
+        if(PenguinOperations.isEmailTaken(world.getSchema(), email)) {
+            return sendError(ErrorKey.CREATE_EMAIL_TAKEN, "email");
+        }
+
+        boolean needsActivation = EmailSettings.isEnabled();
+        if(!PenguinOperations.createPenguin(world.getSchema(), username, password, email, color, !needsActivation)) {
+            return new ApiResponse(ErrorKey.DEFAULT_ERROR, HttpStatus.BAD_REQUEST).send();
         }
 
         if(needsActivation) {

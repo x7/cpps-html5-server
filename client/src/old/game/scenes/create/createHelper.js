@@ -1,7 +1,8 @@
 import Phaser from "phaser";
 import { displayError } from "../error/errorHelper.js";
-import { CREATE_TERMS, CREATE_NAME_MISSING, CREATE_NAME_SHORT, CREATE_PASSWORD_SHORT } from "../error/errorTypes.js";
-import { MIN_USERNAME_LENGTH, MIN_PASSWORD_LENGTH, getLengthError, toTitleCase } from "../inputHelper.js";
+import { CREATE_TERMS, CREATE_NAME_MISSING, CREATE_NAME_SHORT } from "../error/errorTypes.js";
+import { MIN_USERNAME_LENGTH, getLengthError, toTitleCase } from "../inputHelper.js";
+import { getPasswordError } from "../../../../shared/game/register/passwordRules.js";
 import { postApi } from "../../../network/apiHelper.js";
 import { getColorTint } from "../../penguin/penguin.js";
 import { loadScene } from "../loading/loadingHelper.js";
@@ -99,8 +100,9 @@ export function submitChoose(scene) {
 
 export async function submitProtect(scene) {
     const password = scene.passwordInput.node.value;
+    const confirmPassword = scene.confirmPasswordInput.node.value;
 
-    const error = getLengthError(password, MIN_PASSWORD_LENGTH, CREATE_PASSWORD_SHORT, CREATE_PASSWORD_SHORT);
+    const error = getPasswordError(password, confirmPassword);
     if(error) {
         displayError({ key: error });
         return;
@@ -109,7 +111,7 @@ export async function submitProtect(scene) {
     const response = await postApi(scene, "register", {
         "username": scene.penguinName,
         "password": password,
-        "password_confirm": scene.confirmPasswordInput.node.value,
+        "password_confirm": confirmPassword,
         "email": scene.emailInput.node.value,
         "color": scene.penguinColor,
         "agreed_terms": scene.agreed,

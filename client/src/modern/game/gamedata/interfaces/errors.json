@@ -420,7 +420,7 @@
         "redirect": "close"
     },
     "create_password_short": {
-        "text": "Password is too short.",
+        "text": "Password must be at least 8 characters.",
         "color": "",
         "redirect": "close"
     },
@@ -431,6 +431,11 @@
     },
     "create_email_invalid": {
         "text": "Invalid email address.",
+        "color": "",
+        "redirect": "close"
+    },
+    "create_email_taken": {
+        "text": "That email address is already being used.",
         "color": "",
         "redirect": "close"
     }

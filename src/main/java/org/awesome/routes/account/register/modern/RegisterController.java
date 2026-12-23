@@ -20,7 +20,7 @@ public class RegisterController {
             return RegisterHelper.sendError(nameError, "name");
         }
 
-        ErrorKey passwordError = checkPassword(RequestHelper.getString(body, "password"), RequestHelper.getString(body, "password_confirm"));
+        ErrorKey passwordError = RegisterHelper.checkPassword(body);
         if(passwordError != null) {
             return RegisterHelper.sendError(passwordError, "password");
         }
@@ -55,22 +55,6 @@ public class RegisterController {
 
         if(!username.matches("^[a-zA-Z0-9]{4,16}$") || RegisterHelper.isNameBlocked(GameWorld.MODERN, username)) {
             return ErrorKey.CREATE_NAME_NOT_ALLOWED;
-        }
-
-        return null;
-    }
-
-    private ErrorKey checkPassword(String password, String passwordConfirm) {
-        if(!password.equals(passwordConfirm)) {
-            return ErrorKey.CREATE_PASSWORDS_MATCH;
-        }
-
-        if(password.length() < 8) {
-            return ErrorKey.CREATE_PASSWORD_SHORT;
-        }
-
-        if(password.length() > 72 || !password.matches("^(?=.*[A-Z])(?=.*\\d)(?=.*[^a-zA-Z0-9]).+$")) {
-            return ErrorKey.CREATE_PASSWORD_WEAK;
         }
 
         return null;
