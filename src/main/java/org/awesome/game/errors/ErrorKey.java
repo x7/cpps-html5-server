@@ -38,6 +38,7 @@ public enum ErrorKey {
     CREATE_PASSWORD_WEAK("create_password_weak"),
     CREATE_EMAIL_INVALID("create_email_invalid"),
     CREATE_EMAIL_TAKEN("create_email_taken"),
+    CREATE_LIMIT("create_limit"),
     SERVER_FULL("server_full"),
     ROOM_FULL("room_full"),
     GAME_FULL("game_full"),

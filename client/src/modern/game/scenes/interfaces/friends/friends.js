@@ -172,7 +172,7 @@ export class InterfaceFriendsScene extends BaseScene {
             margin: "0"
         });
         findInput.setOrigin(0, 0);
-        findInput.node.maxLength = 12;
+        findInput.node.maxLength = 16;
         findInput.node.autocomplete = "off";
         findInput.node.spellcheck = false;
         panel.add(findInput);

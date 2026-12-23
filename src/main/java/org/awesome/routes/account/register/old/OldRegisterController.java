@@ -1,5 +1,6 @@
 package org.awesome.routes.account.register.old;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.world.GameWorld;
 import org.awesome.routes.account.register.RegisterHelper;
@@ -17,7 +18,7 @@ public class OldRegisterController {
     private static final int MAX_NAME_LENGTH = 12;
 
     @PostMapping("/api/old/register")
-    public ResponseEntity<?> register(@RequestBody Map<String, Object> body) {
+    public ResponseEntity<?> register(HttpServletRequest request, @RequestBody Map<String, Object> body) {
         if(!RegisterHelper.hasAgreed(body)) {
             return RegisterHelper.sendError(ErrorKey.CREATE_TERMS, "terms");
         }
@@ -36,7 +37,7 @@ public class OldRegisterController {
             return RegisterHelper.sendError(ErrorKey.CREATE_EMAIL_INVALID, "email");
         }
 
-        return RegisterHelper.createPenguin(GameWorld.OLD, body);
+        return RegisterHelper.createPenguin(GameWorld.OLD, request, body);
     }
 
     private ErrorKey checkName(String username) {

@@ -7,6 +7,7 @@ import org.awesome.database.operations.ModeratorOperations;
 import org.awesome.dto.ModeratorData;
 import org.awesome.util.JwtUtil;
 import org.awesome.util.PasswordHelper;
+import org.awesome.util.RequestHelper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.web.util.WebUtils;
@@ -65,31 +66,29 @@ public class AdminSecurity {
         return moderator;
     }
 
-    public static ModeratorData login(String username, String password) {
-        long[] failedLogin = failedLogins.get(username.toLowerCase());
-        if(failedLogin != null && failedLogin[1] > System.currentTimeMillis()) {
+    public static ModeratorData login(HttpServletRequest request, String username, String password) {
+        String attemptKey = username.toLowerCase() + " " + RequestHelper.getClientNetwork(request);
+        long[] failedLogin = failedLogins.get(attemptKey);
+        if(failedLogin != null && failedLogin[0] >= MAX_FAILED_LOGINS && failedLogin[1] > System.currentTimeMillis()) {
             throw new AdminException("Too many wrong passwords, try again in 15 minutes", HttpStatus.TOO_MANY_REQUESTS);
         }
 
         ModeratorData moderator = ModeratorOperations.getModerator(username);
         boolean correct = PasswordHelper.checkPassword(password, moderator == null ? DUMMY_HASH : moderator.password());
         if(moderator == null || !correct) {
-            addFailedLogin(username);
+            addFailedLogin(attemptKey);
             throw new AdminException("Wrong username or password", HttpStatus.UNAUTHORIZED);
         }
 
-        failedLogins.remove(username.toLowerCase());
+        failedLogins.remove(attemptKey);
 
         return moderator;
     }
 
-    private static void addFailedLogin(String username) {
-        long[] failedLogin = failedLogins.computeIfAbsent(username.toLowerCase(), name -> new long[2]);
-        failedLogin[0]++;
-        if(failedLogin[0] >= MAX_FAILED_LOGINS) {
-            failedLogin[0] = 0;
-            failedLogin[1] = System.currentTimeMillis() + LOCK_TIME.toMillis();
-        }
+    private static void addFailedLogin(String attemptKey) {
+        long now = System.currentTimeMillis();
+        failedLogins.values().removeIf(failedLogin -> failedLogin[1] < now);
+        failedLogins.merge(attemptKey, new long[] { 1, now + LOCK_TIME.toMillis() }, (last, next) -> new long[] { last[0] + 1, next[1] });
     }
 
     public static void logout(HttpServletRequest request) {

@@ -1,6 +1,8 @@
 package org.awesome.routes.account.register;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.awesome.database.operations.PenguinOperations;
+import org.awesome.database.operations.SignUpOperations;
 import org.awesome.dto.ApiResponse;
 import org.awesome.email.EmailSettings;
 import org.awesome.game.chat.ChatFilter;
@@ -52,7 +54,7 @@ public class RegisterHelper {
         return RequestHelper.getBoolean(body, "agreed_terms") && RequestHelper.getBoolean(body, "agreed_rules");
     }
 
-    public static ResponseEntity<?> createPenguin(GameWorld world, Map<String, Object> body) {
+    public static ResponseEntity<?> createPenguin(GameWorld world, HttpServletRequest request, Map<String, Object> body) {
         String username = RequestHelper.getString(body, "username").trim();
         String password = RequestHelper.getString(body, "password");
         String email = RequestHelper.getString(body, "email").trim();
@@ -69,6 +71,10 @@ public class RegisterHelper {
             return sendError(ErrorKey.CREATE_EMAIL_TAKEN, "email");
         }
 
+        if(!canSignUp(world, request)) {
+            return new ApiResponse(ErrorKey.CREATE_LIMIT, HttpStatus.TOO_MANY_REQUESTS).send();
+        }
+
         boolean needsActivation = EmailSettings.isEnabled();
         if(!PenguinOperations.createPenguin(world.getSchema(), username, password, email, color, !needsActivation)) {
             return new ApiResponse(ErrorKey.DEFAULT_ERROR, HttpStatus.BAD_REQUEST).send();
@@ -79,6 +85,14 @@ public class RegisterHelper {
         }
 
         return new ApiResponse(Map.of("username", username, "email", email, "color", color, "email_sent", needsActivation)).send();
+    }
+
+    private static boolean canSignUp(GameWorld world, HttpServletRequest request) {
+        if(RequestHelper.isLocal(RequestHelper.getClientIp(request))) {
+            return true;
+        }
+
+        return SignUpOperations.addSignUp(world.getSchema(), RequestHelper.getClientNetwork(request));
     }
 
     public static ResponseEntity<?> sendError(ErrorKey error, String field) {

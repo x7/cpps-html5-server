@@ -3,7 +3,7 @@ import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../shared/animations/animations.js';
 import { addButtonStates, addHoverAnimation } from '../../../../shared/game/scenes/buttonHelper.js';
 import { showFirstView, showNewPlayer, forgetPenguin, dropSavedToken } from '../../../../shared/game/login/savedPenguinViews.js';
-import { login, goToStart, updatePassword, SAVED_CLIENT } from './loginHelper.js';
+import { login, goToStart, startPasswordChange, updatePassword, SAVED_CLIENT } from './loginHelper.js';
 import { SCENE_LOGIN, SCENE_LOGIN_SHARED_DEVICE, SCENE_REGISTER } from '../sceneNames.js';
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
 
@@ -231,6 +231,7 @@ export class LoginScene extends BaseScene {
 
 		this.passwordInput.node.addEventListener("beforeinput", () => {
 			dropSavedToken(this, SAVED_CLIENT);
+			startPasswordChange(this);
 		});
 
 		this.hiddenPassword = "";

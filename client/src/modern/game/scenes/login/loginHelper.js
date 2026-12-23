@@ -156,22 +156,27 @@ function validatePassword(password) {
     return true;
 }
 
+export function startPasswordChange(scene) {
+    scene.changeStart = scene.passwordInput.node.selectionStart;
+}
+
 export function updatePassword(scene, event) {
-    const typed = event.target.value;
-    if(typed.length <= 1) {
-        scene.password = typed;
-    }
+    const input = event.target;
+    scene.password = event.inputType == null ? input.value : getChangedPassword(scene, input);
+    scene.hiddenPassword = "*".repeat(scene.password.length);
 
-    if(typed.length === 0) {
-        return;
-    }
+    const caret = input.selectionEnd;
+    input.value = scene.hiddenPassword;
+    input.setSelectionRange(caret, caret);
+}
 
-    if(typed.length > 1) {
-        scene.password = event.inputType === "insertText" ? scene.password + typed.at(-1) : scene.password.slice(0, -1);
-    }
+function getChangedPassword(scene, input) {
+    const old = scene.password ?? "";
+    const caret = input.selectionEnd;
+    const start = Math.min(scene.changeStart, caret);
+    const kept = input.value.length - caret;
 
-    scene.hiddenPassword = "*".repeat(typed.length);
-    scene.passwordInput.node.value = scene.hiddenPassword;
+    return old.slice(0, start) + input.value.slice(start, caret) + old.slice(old.length - kept);
 }
 
 export function hideDomElements(scene) {

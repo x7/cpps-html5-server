@@ -97,7 +97,7 @@ public class LoginHelper {
             return new ApiResponse(ErrorKey.LOGIN_USERNAME_NOT_FOUND, HttpStatus.BAD_REQUEST);
         }
 
-        String ip = RequestHelper.getClientIp(request);
+        String ip = RequestHelper.getClientNetwork(request);
         if(LoginAttemptOperations.isLocked(world.getSchema(), penguin.getId(), ip)) {
             return new ApiResponse(ErrorKey.LOGIN_FLOODING, HttpStatus.TOO_MANY_REQUESTS);
         }

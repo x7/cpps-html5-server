@@ -26,7 +26,7 @@ public class AdminAccountController {
             throw new AdminException("Bad request", HttpStatus.BAD_REQUEST);
         }
 
-        ModeratorData moderator = AdminSecurity.login(RequestHelper.getString(body, "username").trim(), RequestHelper.getString(body, "password"));
+        ModeratorData moderator = AdminSecurity.login(request, RequestHelper.getString(body, "username").trim(), RequestHelper.getString(body, "password"));
         LogOperations.addLog(Database.MODERN, moderator.username(), "login", moderator.username(), "");
         ModeratorOperations.setLastLogin(moderator.username());
 

@@ -1,5 +1,6 @@
 package org.awesome.routes.account.register.modern;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.world.GameWorld;
 import org.awesome.routes.account.register.RegisterHelper;
@@ -14,7 +15,7 @@ import java.util.Map;
 @Controller
 public class RegisterController {
     @PostMapping("/api/register")
-    public ResponseEntity<?> register(@RequestBody Map<String, Object> body) {
+    public ResponseEntity<?> register(HttpServletRequest request, @RequestBody Map<String, Object> body) {
         ErrorKey nameError = checkName(RequestHelper.getString(body, "username").trim());
         if(nameError != null) {
             return RegisterHelper.sendError(nameError, "name");
@@ -33,7 +34,7 @@ public class RegisterController {
             return RegisterHelper.sendError(ErrorKey.CREATE_TERMS, "terms");
         }
 
-        return RegisterHelper.createPenguin(GameWorld.MODERN, body);
+        return RegisterHelper.createPenguin(GameWorld.MODERN, request, body);
     }
 
     public static ErrorKey checkName(String username) {
