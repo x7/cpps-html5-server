@@ -7,6 +7,7 @@ import org.awesome.util.Logger;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageChannel;
+import org.springframework.messaging.simp.SimpMessageType;
 import org.springframework.messaging.simp.config.ChannelRegistration;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;
 import org.springframework.messaging.simp.stomp.StompCommand;
@@ -15,6 +16,7 @@ import org.springframework.messaging.simp.stomp.StompHeaderAccessor;
 import org.springframework.messaging.support.ChannelInterceptor;
 import org.springframework.messaging.support.MessageHeaderAccessor;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
+import org.springframework.util.AntPathMatcher;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketHandler;
@@ -36,6 +38,9 @@ import java.util.concurrent.ConcurrentHashMap;
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     public static final Map<String, WebSocketSession> WS_SESSIONS = new ConcurrentHashMap<>();
     private static final String USER_PREFIX = "/user/";
+    private static final String CLIENT_PREFIX = "/client/";
+    private static final String SERVER_PREFIX = "/server/";
+    private static final AntPathMatcher pathMatcher = new AntPathMatcher();
     private static final long HEARTBEAT_MS = 10000;
 
     @Override
@@ -95,8 +100,8 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
                     return authenticate(message, accessor);
                 }
 
-                if(StompCommand.SUBSCRIBE.equals(accessor.getCommand()) && !canSubscribe(accessor)) {
-                    Logger.log(LogType.WARN, "Blocked " + accessor.getUser() + " from subscribing to " + accessor.getDestination());
+                if(!isAllowed(accessor)) {
+                    Logger.log(LogType.WARN, "Blocked " + accessor.getCommand() + " to " + accessor.getDestination() + " from " + accessor.getUser());
                     return null;
                 }
 
@@ -117,15 +122,22 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         return message;
     }
 
-    private static boolean canSubscribe(StompHeaderAccessor accessor) {
+    private static boolean isAllowed(StompHeaderAccessor accessor) {
         String destination = accessor.getDestination();
-        if(destination == null || !destination.startsWith(USER_PREFIX)) {
-            return true;
+        SimpMessageType type = accessor.getMessageType();
+        if(type == SimpMessageType.MESSAGE) {
+            return destination != null && destination.startsWith(SERVER_PREFIX);
         }
 
-        Principal user = accessor.getUser();
+        return type != SimpMessageType.SUBSCRIBE || canSubscribe(accessor.getUser(), destination);
+    }
 
-        return user != null && destination.startsWith(USER_PREFIX + user.getName() + "/");
+    private static boolean canSubscribe(Principal user, String destination) {
+        if(user == null || destination == null || pathMatcher.isPattern(destination)) {
+            return false;
+        }
+
+        return destination.startsWith(CLIENT_PREFIX) || destination.startsWith(USER_PREFIX + user.getName() + "/");
     }
 
     private static void rejectConnection(String sessionId, String reason) {
