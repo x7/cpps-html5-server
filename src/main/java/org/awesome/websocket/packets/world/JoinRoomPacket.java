@@ -3,7 +3,6 @@ package org.awesome.websocket.packets.world;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.FriendOperations;
-import org.awesome.database.operations.IglooLayoutOperations;
 import org.awesome.database.operations.IglooOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.PenguinData;
@@ -94,7 +93,7 @@ public class JoinRoomPacket implements PacketHandler {
 
         String roomName = room.getRoomName();
         boolean ownRoom = !RoomManager.isPlayerRoom(roomName) || RoomManager.getRoomOwner(roomName).equals(penguin.getUsername());
-        if(ownRoom || world == GameWorld.OLD) {
+        if(ownRoom) {
             return null;
         }
 
@@ -106,14 +105,13 @@ public class JoinRoomPacket implements PacketHandler {
     }
 
     private boolean canVisitIgloo(GameWorld world, String ownerName, PenguinData visitor) {
-        boolean locked = (boolean) IglooLayoutOperations.getActiveLayout(world.getSchema(), ownerName).get("locked");
-        if(!locked) {
-            return true;
+        String schema = world.getSchema();
+        PenguinData owner = PenguinOperations.getPenguinByUsername(schema, ownerName);
+        if(owner == null) {
+            return false;
         }
 
-        PenguinData owner = PenguinOperations.getPenguinByUsername(world.getSchema(), ownerName);
-
-        return owner != null && FriendOperations.isFriend(world.getSchema(), owner.getId(), visitor.getId());
+        return !IglooOperations.isLocked(schema, owner.getId()) || FriendOperations.isFriend(schema, owner.getId(), visitor.getId());
     }
 
     private void leaveCurrentRoom(Server server, String username, Room newRoom) {

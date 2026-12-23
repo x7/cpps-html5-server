@@ -63,7 +63,9 @@ public class IglooOperations {
     }
 
     public static boolean isLocked(String schema, int userId) {
-        return Query.getInt(schema, "SELECT COUNT(*) FROM igloos WHERE user_id = ? AND NOT locked", 0, userId) == 0;
+        String openIgloo = Database.MODERN.equals(schema) ? "igloo_layouts WHERE active AND" : "igloos WHERE";
+
+        return Query.getInt(schema, "SELECT COUNT(*) FROM " + openIgloo + " user_id = ? AND NOT locked", 0, userId) == 0;
     }
 
     private static void update(String schema, int userId, String column, String placeholder, Object value) {

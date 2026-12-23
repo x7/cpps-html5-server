@@ -59,6 +59,10 @@ public record Packet(PlayerPrincipal player, Map<String, Object> data) {
         return data.get(key) instanceof Number number ? number.intValue() : defaultValue;
     }
 
+    public Double getDecimal(String key) {
+        return data.get(key) instanceof Number number && Double.isFinite(number.doubleValue()) ? number.doubleValue() : null;
+    }
+
     public String getText(String key) {
         return data.get(key) instanceof String text ? text : "";
     }

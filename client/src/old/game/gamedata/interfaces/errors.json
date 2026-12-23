@@ -67,6 +67,10 @@
         "text": "Maximum login attempts exceeded. Please try again in an hour",
         "code": "s150"
     },
+    "kick": {
+        "text": "A moderator has removed you from this server. Please be careful what you say and do online and remember to follow the Club Penguin rules.",
+        "code": ""
+    },
     "ban_duration": {
         "text": "Banned:\nYou are banned for the next %0 %1",
         "code": "s601"
@@ -130,6 +134,10 @@
     "server_full": {
         "text": "Sorry this server is full. Please select another server.",
         "code": "c103"
+    },
+    "igloo_closed": {
+        "text": "Sorry, you can't visit this igloo.",
+        "code": ""
     },
     "room_not_available": {
         "text": "This room is still under development. Try again later.",

@@ -8,7 +8,6 @@ import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 
-import java.util.HashMap;
 import java.util.Map;
 
 @RegisterPacket
@@ -16,17 +15,15 @@ import java.util.Map;
 public class ThrowSnowballPacket implements PacketHandler {
     @Override
     public void handle(Packet packet) {
-        GameWorld world = packet.world();
-        Object x = packet.data().get("x");
-        Object y = packet.data().get("y");
-
-        Map<String, Object> message = new HashMap<>();
-        message.put("x", x);
-        message.put("y", y);
-        message.put("penguin", packet.playerInfo());
-        Messenger.sendToServer(packet.server(), "throw_snowball", message);
-        if(x instanceof Number targetX && y instanceof Number targetY) {
-            world.getStampManager().onSnowball(world, packet.username(), targetX.doubleValue(), targetY.doubleValue());
+        Double x = packet.getDecimal("x");
+        Double y = packet.getDecimal("y");
+        if(x == null || y == null) {
+            return;
         }
+
+        Messenger.sendToServer(packet.server(), "throw_snowball", Map.of("x", x, "y", y, "penguin", packet.playerInfo()));
+
+        GameWorld world = packet.world();
+        world.getStampManager().onSnowball(world, packet.username(), x, y);
     }
 }

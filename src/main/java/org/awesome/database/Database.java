@@ -68,8 +68,17 @@ public class Database {
         }
     }
 
-    public static Connection getDatabase(String schema) {
-        return connections.get(schema);
+    public static synchronized Connection getDatabase(String schema) throws SQLException {
+        Connection connection = connections.get(schema);
+        if(!connection.isClosed()) {
+            return connection;
+        }
+
+        Connection newConnection = openConnection(schema);
+        connections.put(schema, newConnection);
+        Logger.log(LogType.SUCCESS, "Reconnected to the '" + schema + "' database");
+
+        return newConnection;
     }
 
     public static void initAll(String basePackage) throws SQLException {
@@ -145,7 +154,7 @@ public class Database {
         Logger.log(LogType.DATABASE, "Moved " + tables.size() + " tables from public to " + MODERN + ": " + String.join(", ", tables));
     }
 
-    private static void runInitMethods(List<Method> initMethods, String schema) {
+    private static void runInitMethods(List<Method> initMethods, String schema) throws SQLException {
         Connection connection = getDatabase(schema);
         for(Method method : initMethods) {
             String onlySchema = method.getAnnotation(DatabaseInit.class).schema();

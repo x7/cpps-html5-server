@@ -10,21 +10,27 @@ import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 
 import java.util.Map;
+import java.util.Set;
 
 @RegisterPacket
 @PacketInfo(packetType = PacketTypes.MOVEMENT, old = true, inServer = true)
 public class MovementPacket implements PacketHandler {
+    private static final Set<String> POSES = Set.of("down", "bottom_left", "left", "top_left", "up", "top_right", "right", "bottom_right");
+
     @Override
     public void handle(Packet packet) {
         Room room = packet.server().getRoomManager().getRoom(packet.getText("currentRoom"));
         Player player = room == null ? null : room.getPlayer(packet.username());
-        if(player == null) {
+        Double x = packet.getDecimal("x");
+        Double y = packet.getDecimal("y");
+        String pose = packet.getText("pose");
+        if(player == null || x == null || y == null || !POSES.contains(pose)) {
             return;
         }
 
-        player.setX(Double.parseDouble(packet.data().get("x").toString()));
-        player.setY(Double.parseDouble(packet.data().get("y").toString()));
-        player.setPose(packet.data().get("pose").toString());
+        player.setX(x);
+        player.setY(y);
+        player.setPose(pose);
         player.setAnimation(null);
 
         Messenger.sendToServer(packet.server(), "player_movement", Map.of(

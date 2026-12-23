@@ -19,6 +19,9 @@ export const LOGIN_INFORMATION_DOESNT_MATCH = "login_information_doesnt_match";
 // Server errors start here
 export const SERVER_FULL = "server_full";
 export const AUTO_BAN = "auto_ban";
+export const BAN_DURATION = "ban_duration";
+export const BAN_FOREVER = "ban_forever";
+export const KICK = "kick";
 export const ROOM_NOT_AVAILABLE = "room_not_available";
 // Server errors end here
 
