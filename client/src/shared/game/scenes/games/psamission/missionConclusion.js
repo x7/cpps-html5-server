@@ -5,6 +5,7 @@ export class ConclusionRoom extends MissionRoom {
         const mission = this.game.mission;
         this.extraTask = this.state[mission.giftEligibility] === true;
         this.rewardedMedals = this.extraTask ? 45 : 30;
+        this.game.lockControls(false);
 
         // blocker
         const blocker = this.add.image(-154, -372, "blocker/0001");

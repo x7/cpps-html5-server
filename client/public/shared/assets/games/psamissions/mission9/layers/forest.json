@@ -1,0 +1,230 @@
+{
+    "textures": [
+        {
+            "image": "forest0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4000,
+                "h": 1958
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "coveButtonHit",
+                    "frame": {
+                        "x": 2007,
+                        "y": 994,
+                        "w": 407,
+                        "h": 298
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 407,
+                        "h": 298
+                    },
+                    "sourceSize": {
+                        "w": 407,
+                        "h": 298
+                    }
+                },
+                {
+                    "filename": "forestBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 992
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 992
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 992
+                    }
+                },
+                {
+                    "filename": "forestBackgroundPart2",
+                    "frame": {
+                        "x": 0,
+                        "y": 994,
+                        "w": 2005,
+                        "h": 961
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 31,
+                        "w": 2005,
+                        "h": 961
+                    },
+                    "sourceSize": {
+                        "w": 2005,
+                        "h": 992
+                    }
+                },
+                {
+                    "filename": "plazaButtonHit",
+                    "frame": {
+                        "x": 2007,
+                        "y": 1294,
+                        "w": 407,
+                        "h": 297
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 407,
+                        "h": 297
+                    },
+                    "sourceSize": {
+                        "w": 407,
+                        "h": 297
+                    }
+                },
+                {
+                    "filename": "plazaPengs/0001",
+                    "frame": {
+                        "x": 2007,
+                        "y": 1848,
+                        "w": 100,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 100,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 100,
+                        "h": 76
+                    }
+                },
+                {
+                    "filename": "plazaPengs/0002",
+                    "frame": {
+                        "x": 2007,
+                        "y": 1692,
+                        "w": 100,
+                        "h": 76
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 100,
+                        "h": 76
+                    },
+                    "sourceSize": {
+                        "w": 100,
+                        "h": 76
+                    }
+                },
+                {
+                    "filename": "plazaPengs/0003",
+                    "frame": {
+                        "x": 2007,
+                        "y": 1770,
+                        "w": 100,
+                        "h": 76
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 100,
+                        "h": 76
+                    },
+                    "sourceSize": {
+                        "w": 100,
+                        "h": 76
+                    }
+                },
+                {
+                    "filename": "plazaPengs/0004",
+                    "frame": {
+                        "x": 0,
+                        "y": 1957,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 100,
+                        "h": 76
+                    }
+                },
+                {
+                    "filename": "sticks/0001",
+                    "frame": {
+                        "x": 2007,
+                        "y": 1593,
+                        "w": 233,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 233,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 233,
+                        "h": 97
+                    }
+                },
+                {
+                    "filename": "sticks/0002",
+                    "frame": {
+                        "x": 0,
+                        "y": 1957,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 233,
+                        "h": 97
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

@@ -1,0 +1,3485 @@
+{
+    "textures": [
+        {
+            "image": "items0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1287,
+                "h": 1483
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "barrel/0002/0001",
+                    "frame": {
+                        "x": 131,
+                        "y": 543,
+                        "w": 129,
+                        "h": 139
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 23,
+                        "y": 18,
+                        "w": 129,
+                        "h": 139
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "barrel/0002/0002",
+                    "frame": {
+                        "x": 0,
+                        "y": 785,
+                        "w": 132,
+                        "h": 143
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 21,
+                        "y": 16,
+                        "w": 132,
+                        "h": 143
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "barrel/0003/0001",
+                    "frame": {
+                        "x": 0,
+                        "y": 930,
+                        "w": 129,
+                        "h": 139
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 23,
+                        "y": 18,
+                        "w": 129,
+                        "h": 139
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "barrel/0003/0002",
+                    "frame": {
+                        "x": 1051,
+                        "y": 480,
+                        "w": 129,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 23,
+                        "y": 8,
+                        "w": 129,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "barrel/0003/0003",
+                    "frame": {
+                        "x": 1103,
+                        "y": 329,
+                        "w": 146,
+                        "h": 149
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 14,
+                        "y": 13,
+                        "w": 146,
+                        "h": 149
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "highlight/0001",
+                    "frame": {
+                        "x": 131,
+                        "y": 1067,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 128,
+                        "h": 128
+                    }
+                },
+                {
+                    "filename": "highlight/0002",
+                    "frame": {
+                        "x": 804,
+                        "y": 919,
+                        "w": 128,
+                        "h": 128
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 128,
+                        "h": 128
+                    },
+                    "sourceSize": {
+                        "w": 128,
+                        "h": 128
+                    }
+                },
+                {
+                    "filename": "inventory/0001",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 926,
+                        "h": 541
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 926,
+                        "h": 541
+                    },
+                    "sourceSize": {
+                        "w": 926,
+                        "h": 541
+                    }
+                },
+                {
+                    "filename": "item/0001",
+                    "frame": {
+                        "x": 131,
+                        "y": 1064,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0002",
+                    "frame": {
+                        "x": 1200,
+                        "y": 634,
+                        "w": 83,
+                        "h": 131
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 45,
+                        "y": 22,
+                        "w": 83,
+                        "h": 131
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0003",
+                    "frame": {
+                        "x": 932,
+                        "y": 650,
+                        "w": 98,
+                        "h": 131
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 38,
+                        "y": 22,
+                        "w": 98,
+                        "h": 131
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0004",
+                    "frame": {
+                        "x": 1182,
+                        "y": 480,
+                        "w": 102,
+                        "h": 152
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 13,
+                        "w": 102,
+                        "h": 152
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0005",
+                    "frame": {
+                        "x": 1035,
+                        "y": 1086,
+                        "w": 148,
+                        "h": 46
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 12,
+                        "y": 68,
+                        "w": 148,
+                        "h": 46
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0006",
+                    "frame": {
+                        "x": 964,
+                        "y": 1323,
+                        "w": 43,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 65,
+                        "y": 10,
+                        "w": 43,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0007",
+                    "frame": {
+                        "x": 670,
+                        "y": 1186,
+                        "w": 139,
+                        "h": 121
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 26,
+                        "w": 139,
+                        "h": 121
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0008",
+                    "frame": {
+                        "x": 670,
+                        "y": 1309,
+                        "w": 139,
+                        "h": 121
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 26,
+                        "w": 139,
+                        "h": 121
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0009",
+                    "frame": {
+                        "x": 811,
+                        "y": 1049,
+                        "w": 93,
+                        "h": 161
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 38,
+                        "y": 4,
+                        "w": 93,
+                        "h": 161
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0010",
+                    "frame": {
+                        "x": 928,
+                        "y": 166,
+                        "w": 151,
+                        "h": 161
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 4,
+                        "w": 151,
+                        "h": 161
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0011",
+                    "frame": {
+                        "x": 0,
+                        "y": 543,
+                        "w": 129,
+                        "h": 139
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 23,
+                        "y": 18,
+                        "w": 129,
+                        "h": 139
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0012",
+                    "frame": {
+                        "x": 915,
+                        "y": 1147,
+                        "w": 49,
+                        "h": 174
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 65,
+                        "y": 1,
+                        "w": 49,
+                        "h": 174
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0013",
+                    "frame": {
+                        "x": 915,
+                        "y": 1066,
+                        "w": 118,
+                        "h": 79
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 28,
+                        "y": 50,
+                        "w": 118,
+                        "h": 79
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0014",
+                    "frame": {
+                        "x": 1099,
+                        "y": 165,
+                        "w": 156,
+                        "h": 162
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 10,
+                        "w": 156,
+                        "h": 162
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0015",
+                    "frame": {
+                        "x": 0,
+                        "y": 684,
+                        "w": 154,
+                        "h": 98
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 44,
+                        "w": 154,
+                        "h": 98
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0016",
+                    "frame": {
+                        "x": 1051,
+                        "y": 641,
+                        "w": 140,
+                        "h": 142
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 14,
+                        "y": 15,
+                        "w": 140,
+                        "h": 142
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0017",
+                    "frame": {
+                        "x": 928,
+                        "y": 329,
+                        "w": 173,
+                        "h": 144
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 20,
+                        "w": 173,
+                        "h": 144
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0018",
+                    "frame": {
+                        "x": 1143,
+                        "y": 1011,
+                        "w": 142,
+                        "h": 73
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 15,
+                        "y": 54,
+                        "w": 142,
+                        "h": 73
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0019",
+                    "frame": {
+                        "x": 811,
+                        "y": 1357,
+                        "w": 151,
+                        "h": 83
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 44,
+                        "w": 151,
+                        "h": 83
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0020",
+                    "frame": {
+                        "x": 262,
+                        "y": 543,
+                        "w": 158,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 49,
+                        "w": 158,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0021",
+                    "frame": {
+                        "x": 928,
+                        "y": 0,
+                        "w": 169,
+                        "h": 164
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 6,
+                        "w": 169,
+                        "h": 164
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0022",
+                    "frame": {
+                        "x": 934,
+                        "y": 919,
+                        "w": 106,
+                        "h": 145
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 13,
+                        "w": 106,
+                        "h": 145
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0023",
+                    "frame": {
+                        "x": 811,
+                        "y": 1212,
+                        "w": 102,
+                        "h": 143
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 15,
+                        "w": 102,
+                        "h": 143
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0024",
+                    "frame": {
+                        "x": 1099,
+                        "y": 0,
+                        "w": 167,
+                        "h": 163
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 7,
+                        "w": 167,
+                        "h": 163
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0025",
+                    "frame": {
+                        "x": 1143,
+                        "y": 919,
+                        "w": 144,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 12,
+                        "y": 49,
+                        "w": 144,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0026",
+                    "frame": {
+                        "x": 928,
+                        "y": 475,
+                        "w": 121,
+                        "h": 173
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 0,
+                        "w": 121,
+                        "h": 173
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0027",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0028",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0029",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0030",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0031",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0032",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0033",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0034",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0035",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0036",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0037",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0038",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0039",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0040",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0041",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0042",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0043",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0044",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0045",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0046",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0047",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0048",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0049",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0050",
+                    "frame": {
+                        "x": 1042,
+                        "y": 919,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 13,
+                        "w": 99,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "item/0051",
+                    "frame": {
+                        "x": 156,
+                        "y": 684,
+                        "w": 49,
+                        "h": 70
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 62,
+                        "y": 53,
+                        "w": 49,
+                        "h": 70
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 175
+                    }
+                },
+                {
+                    "filename": "ringing/0001",
+                    "frame": {
+                        "x": 268,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0002",
+                    "frame": {
+                        "x": 402,
+                        "y": 1079,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0003",
+                    "frame": {
+                        "x": 402,
+                        "y": 1213,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0004",
+                    "frame": {
+                        "x": 402,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0005",
+                    "frame": {
+                        "x": 536,
+                        "y": 1079,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0006",
+                    "frame": {
+                        "x": 536,
+                        "y": 1213,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0007",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0008",
+                    "frame": {
+                        "x": 670,
+                        "y": 1052,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0009",
+                    "frame": {
+                        "x": 268,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0010",
+                    "frame": {
+                        "x": 402,
+                        "y": 1079,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0011",
+                    "frame": {
+                        "x": 402,
+                        "y": 1213,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0012",
+                    "frame": {
+                        "x": 402,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0013",
+                    "frame": {
+                        "x": 402,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0014",
+                    "frame": {
+                        "x": 402,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0015",
+                    "frame": {
+                        "x": 402,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0016",
+                    "frame": {
+                        "x": 402,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0017",
+                    "frame": {
+                        "x": 402,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0018",
+                    "frame": {
+                        "x": 536,
+                        "y": 1079,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0019",
+                    "frame": {
+                        "x": 536,
+                        "y": 1213,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0020",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0021",
+                    "frame": {
+                        "x": 670,
+                        "y": 1052,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0022",
+                    "frame": {
+                        "x": 268,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0023",
+                    "frame": {
+                        "x": 402,
+                        "y": 1079,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0024",
+                    "frame": {
+                        "x": 402,
+                        "y": 1213,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0025",
+                    "frame": {
+                        "x": 402,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0026",
+                    "frame": {
+                        "x": 536,
+                        "y": 1079,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0027",
+                    "frame": {
+                        "x": 536,
+                        "y": 1213,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0028",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0029",
+                    "frame": {
+                        "x": 670,
+                        "y": 1052,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0030",
+                    "frame": {
+                        "x": 268,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0031",
+                    "frame": {
+                        "x": 402,
+                        "y": 1079,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0032",
+                    "frame": {
+                        "x": 402,
+                        "y": 1213,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0033",
+                    "frame": {
+                        "x": 402,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0034",
+                    "frame": {
+                        "x": 536,
+                        "y": 1079,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0035",
+                    "frame": {
+                        "x": 536,
+                        "y": 1213,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0036",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0037",
+                    "frame": {
+                        "x": 670,
+                        "y": 1052,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0038",
+                    "frame": {
+                        "x": 268,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0039",
+                    "frame": {
+                        "x": 402,
+                        "y": 1079,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0040",
+                    "frame": {
+                        "x": 402,
+                        "y": 1079,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0041",
+                    "frame": {
+                        "x": 402,
+                        "y": 1079,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0042",
+                    "frame": {
+                        "x": 402,
+                        "y": 1079,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0043",
+                    "frame": {
+                        "x": 402,
+                        "y": 1079,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0044",
+                    "frame": {
+                        "x": 402,
+                        "y": 1079,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0045",
+                    "frame": {
+                        "x": 402,
+                        "y": 1213,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0046",
+                    "frame": {
+                        "x": 402,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0047",
+                    "frame": {
+                        "x": 536,
+                        "y": 1079,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0048",
+                    "frame": {
+                        "x": 536,
+                        "y": 1213,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0049",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0050",
+                    "frame": {
+                        "x": 670,
+                        "y": 1052,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0051",
+                    "frame": {
+                        "x": 268,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0052",
+                    "frame": {
+                        "x": 402,
+                        "y": 1079,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0053",
+                    "frame": {
+                        "x": 402,
+                        "y": 1213,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0054",
+                    "frame": {
+                        "x": 402,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0055",
+                    "frame": {
+                        "x": 536,
+                        "y": 1079,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0056",
+                    "frame": {
+                        "x": 536,
+                        "y": 1213,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0057",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0058",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0059",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0060",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0061",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0062",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0063",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0064",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0065",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0066",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0067",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0068",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0069",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0070",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0071",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0072",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0073",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0074",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0075",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "ringing/0076",
+                    "frame": {
+                        "x": 536,
+                        "y": 1347,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0001",
+                    "frame": {
+                        "x": 0,
+                        "y": 1071,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0002",
+                    "frame": {
+                        "x": 131,
+                        "y": 930,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0003",
+                    "frame": {
+                        "x": 134,
+                        "y": 785,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0004",
+                    "frame": {
+                        "x": 262,
+                        "y": 650,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0005",
+                    "frame": {
+                        "x": 0,
+                        "y": 1205,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0006",
+                    "frame": {
+                        "x": 0,
+                        "y": 1339,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0007",
+                    "frame": {
+                        "x": 134,
+                        "y": 1064,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0008",
+                    "frame": {
+                        "x": 265,
+                        "y": 919,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0009",
+                    "frame": {
+                        "x": 268,
+                        "y": 785,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0010",
+                    "frame": {
+                        "x": 396,
+                        "y": 650,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0011",
+                    "frame": {
+                        "x": 134,
+                        "y": 1198,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0012",
+                    "frame": {
+                        "x": 134,
+                        "y": 1332,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0013",
+                    "frame": {
+                        "x": 530,
+                        "y": 543,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0014",
+                    "frame": {
+                        "x": 664,
+                        "y": 543,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0015",
+                    "frame": {
+                        "x": 798,
+                        "y": 650,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0016",
+                    "frame": {
+                        "x": 530,
+                        "y": 677,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0017",
+                    "frame": {
+                        "x": 664,
+                        "y": 677,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0018",
+                    "frame": {
+                        "x": 798,
+                        "y": 784,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0019",
+                    "frame": {
+                        "x": 932,
+                        "y": 785,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0020",
+                    "frame": {
+                        "x": 1066,
+                        "y": 785,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0021",
+                    "frame": {
+                        "x": 402,
+                        "y": 811,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0022",
+                    "frame": {
+                        "x": 536,
+                        "y": 811,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0023",
+                    "frame": {
+                        "x": 670,
+                        "y": 918,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0024",
+                    "frame": {
+                        "x": 399,
+                        "y": 945,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0025",
+                    "frame": {
+                        "x": 533,
+                        "y": 945,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0026",
+                    "frame": {
+                        "x": 268,
+                        "y": 1079,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0027",
+                    "frame": {
+                        "x": 268,
+                        "y": 1213,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0028",
+                    "frame": {
+                        "x": 268,
+                        "y": 1213,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0029",
+                    "frame": {
+                        "x": 268,
+                        "y": 1213,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "slot/0030",
+                    "frame": {
+                        "x": 268,
+                        "y": 1213,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 132
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

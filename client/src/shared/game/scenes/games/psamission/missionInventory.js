@@ -94,6 +94,13 @@ export class MissionInventory extends MissionLayer {
         this.goto(slot, newSlotItem);
     }
 
+    takeBoth(slot) {
+        this.swapWithSlot(slot, COMMON_ITEMS.nothing, COMMON_ITEMS.nothing);
+        slot.gridItem = COMMON_ITEMS.nothing;
+        this.game.inventoryNum -= 1;
+        this.playSound("getobject");
+    }
+
     makeItem(slot, item, message) {
         this.swapWithSlot(slot, COMMON_ITEMS.nothing, item);
         this.playSound("placeobject");

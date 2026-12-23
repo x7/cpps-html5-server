@@ -1,4 +1,4 @@
-import { currentFrame } from "../../missionLayer.js";
+import { setUpGadgetDoor, setUpHqMessages, setUpHqProps, setUpSportShopDoor } from "../../hqParts.js";
 import { MissionRoom } from "../../missionRoom.js";
 
 export class HQRoom extends MissionRoom {
@@ -113,61 +113,18 @@ export class HQRoom extends MissionRoom {
         // Creating animations ends here
 
         const cameras = [camera1, camera2, camera3];
-        this.showOnFrames(bubble, bubbleButton, 1);
-        this.soundOnFrames(sportShopDoor, "doorOpen", 2);
-        this.soundOnFrames(sportShopDoor, "doorLock", 19);
-        this.soundOnFrames(sportShopDoor, "doorBolt", 36);
-        this.soundOnFrames(sportShopDoor, "doorTurn", 45);
-        this.soundOnFrames(sportShopDoor, "doorThud", 57);
-        this.onFrame(doorClosing, 5, () => {
-            this.playSound("doorOpen");
-            this.playSound("doorClose");
-        });
-
-        this.soundOnFrames(bubble, "bubble", 2);
-        this.soundOnFrames(deskLamp, "lampSqueak", 13);
-        this.soundOnFrames(gadgetDoor, "slideOpen", 2);
-        this.soundOnFrames(gadgetDoor, "slideClose", 7);
 
         // All interactive events start here
-        doorButton.on("pointerover", () => {
-            this.goto(doorClosing, 1);
-            this.play(sportShopDoor, 2);
+        setUpHqMessages(this, {
+            coffeeButton, noticeBoardButton, mapButton, cabinetButton, inventionsButton, cameraButton, cameraButton2,
+            cameraButton3
         });
-
-        doorButton.on("pointerout", () => {
-            sportShopDoor.stop();
-            this.play(doorClosing, 2, () => {
-                this.goto(sportShopDoor, 1);
-                this.goto(doorClosing, 1);
-            });
-        });
-
+        setUpHqProps(this, { bubble, bubbleButton, deskLamp, deskLampButton, bin, binButton });
+        setUpGadgetDoor(this, { gadgetDoor, gadgetDoorButton, cameras });
+        setUpSportShopDoor(this, { sportShopDoor, doorClosing, doorButton });
         this.exitButton(doorButton, "up", () => this.game.goToRoom("sportshop", -580));
-
-        gadgetDoorButton.on("pointerover", () => {
-            cameras.forEach((camera) => this.goto(camera, 2));
-            this.play(gadgetDoor, 2);
-        });
-
-        gadgetDoorButton.on("pointerout", () => {
-            cameras.forEach((camera) => this.goto(camera, 1));
-            this.play(gadgetDoor, 7);
-        });
-
         this.exitButton(gadgetDoorButton, "up", () => this.game.goToRoom("gadgetroom", -560));
-        bubbleButton.on("pointerup", () => this.play(bubble, 2));
-        deskLampButton.on("pointerup", () => this.play(deskLamp, 2));
-        binButton.on("pointerup", () => this.goto(bin, currentFrame(bin) % 4 + 1));
-        coffeeButton.on("pointerup", () => this.showMessage("HQ", "message1"));
         monitorsButton.on("pointerup", () => this.showMessage("HQ", "message2"));
-        noticeBoardButton.on("pointerup", () => this.showMessage("HQ", "message3"));
-        mapButton.on("pointerup", () => this.showMessage("HQ", "message4"));
-        cabinetButton.on("pointerup", () => this.showMessage("HQ", "message5"));
-        inventionsButton.on("pointerup", () => this.showMessage("HQ", "message6"));
-        cameraButton.on("pointerup", () => this.showMessage("HQ", "message7"));
-        cameraButton2.on("pointerup", () => this.showMessage("HQ", "message7"));
-        cameraButton3.on("pointerup", () => this.showMessage("HQ", "message7"));
         eyeScannerButton.on("pointerup", () => this.showMessage("HQ", "message8"));
         // All interactive events end here
 

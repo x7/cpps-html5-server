@@ -1,4 +1,5 @@
-import { currentFrame, MissionLayer } from "./missionLayer.js";
+import { COMMON_ITEMS } from "./missionItems.js";
+import { currentFrame, frameNumber, MissionLayer } from "./missionLayer.js";
 
 export class MissionRoom extends MissionLayer {
     constructor(scene, name, container) {
@@ -9,6 +10,11 @@ export class MissionRoom extends MissionLayer {
         this.still = false;
         this.characters = {};
         this.anchors = {};
+        this.useLayers(this.constructor.extraLayers(this.state));
+    }
+
+    static extraLayers() {
+        return [];
     }
 
     get state() {
@@ -17,6 +23,23 @@ export class MissionRoom extends MissionLayer {
 
     get screen() {
         return this.game.shell.screen;
+    }
+
+    useLayers(names) {
+        this.extraTextures = names.map((name) => this.scene.assetKey + name);
+    }
+
+    swapLayers(names, onReady) {
+        const oldTextures = this.extraTextures;
+        this.scene.loadLayers(names, () => {
+            if(this.scene.room !== this) {
+                return;
+            }
+
+            this.useLayers(names);
+            onReady();
+            this.scene.unloadTextures(oldTextures.filter((key) => !this.extraTextures.includes(key)));
+        });
     }
 
     create() {}
@@ -57,6 +80,22 @@ export class MissionRoom extends MissionLayer {
 
         this.state[stateKey] = true;
         this.showObjects(objects, false);
+    }
+
+    putDown(item) {
+        return this.game.swapItem(item, COMMON_ITEMS.nothing);
+    }
+
+    createPoses(name, length, poses, introLength = 0) {
+        for(const pose of poses) {
+            const clip = `${name}/${frameNumber(pose)}`;
+            if(introLength > 0) {
+                this.createLoopWithIntro(clip, introLength, length);
+                continue;
+            }
+
+            this.createAnimation(clip, length);
+        }
     }
 
     showObjects(objects, visible) {
@@ -132,6 +171,11 @@ export class MissionRoom extends MissionLayer {
         this.showMessage(group, action);
     }
 
+    moveTo(object, x, y) {
+        object.homeX = x;
+        object.setPosition(x, y);
+    }
+
     wrapAround() {
         if(!this.loops) {
             return;
@@ -141,14 +185,25 @@ export class MissionRoom extends MissionLayer {
         for(const object of this.container.list) {
             object.homeX ??= object.x;
             object.x = object.homeX;
-            if(object.x + object.width < left) {
+            const { start, end } = this.drawnEdges(object);
+            if(object.x + end < left) {
                 object.x += this.width * 2;
             }
 
-            if(object.x > left + 1520) {
+            if(object.x + start > left + 1520) {
                 object.x -= this.width * 2;
             }
         }
+    }
+
+    drawnEdges({ frame, scaleX, displayWidth, displayOriginX }) {
+        if(frame == null) {
+            return { start: 0, end: displayWidth };
+        }
+
+        const start = (frame.x - displayOriginX) * scaleX;
+
+        return { start: start, end: start + frame.width * scaleX };
     }
 
     showScene(name) {

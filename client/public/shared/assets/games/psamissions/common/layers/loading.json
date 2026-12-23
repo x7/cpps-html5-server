@@ -1,0 +1,83 @@
+{
+  "textures": [
+    {
+      "image": "loading0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 130,
+        "h": 106
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "loadBar",
+          "frame": {
+            "x": 0,
+            "y": 88,
+            "w": 122,
+            "h": 18
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 122,
+            "h": 18
+          },
+          "sourceSize": {
+            "w": 122,
+            "h": 18
+          }
+        },
+        {
+          "filename": "loadBarFrame",
+          "frame": {
+            "x": 0,
+            "y": 60,
+            "w": 130,
+            "h": 26
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 130,
+            "h": 26
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 26
+          }
+        },
+        {
+          "filename": "spinner",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 66,
+            "h": 58
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 66,
+            "h": 58
+          },
+          "sourceSize": {
+            "w": 66,
+            "h": 58
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

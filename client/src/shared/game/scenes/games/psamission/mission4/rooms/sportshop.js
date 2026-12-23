@@ -1,5 +1,6 @@
 import { currentFrame } from "../../missionLayer.js";
 import { MissionRoom } from "../../missionRoom.js";
+import { setUpShopProps } from "../../sportShopParts.js";
 import { ITEMS } from "../items.js";
 
 export class SportShopRoom extends MissionRoom {
@@ -86,15 +87,12 @@ export class SportShopRoom extends MissionRoom {
         this.showOnFrames(hangingLight, lightOffButton, 1);
         this.showOnFrames(hangingLight, lightOnButton, 2);
         this.showOnFrames(pantsMc, pantsButton, 1);
-        this.soundOnFrames(speaker, "bump", 3, 15, 27);
         this.soundOnFrames(cashRegister, "cashRegister", 5, 25);
         this.soundOnFrames(pantsMc, "pantsFall", 15);
         this.onFrame(pantsMc, 28, () => this.showMessage("sportShop", "message11"));
 
         // All interactive events start here
-        speakerButton.on("pointerup", () => this.play(speaker, 2));
-        phoneButton.on("pointerup", () => this.play(phone, 2));
-        binButton.on("pointerup", () => this.goto(bin, currentFrame(bin) % 4 + 1));
+        setUpShopProps(this, { speaker, speakerButton, phone, phoneButton, bin, binButton });
 
         lightOffButton.on("pointerup", () => {
             this.playSound("switch", 1, 70);
@@ -111,7 +109,6 @@ export class SportShopRoom extends MissionRoom {
                 this.play(cashRegister, currentFrame(cashRegister) + 1);
             }
         });
-
 
         pantsButton.on("pointerup", () => {
             if(!this.emptyHanded) {

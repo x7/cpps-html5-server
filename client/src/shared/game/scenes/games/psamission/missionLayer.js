@@ -6,11 +6,16 @@ export class MissionLayer {
         this.game = scene.missionGame;
         this.key = key;
         this.textureKey = scene.assetKey + key;
+        this.extraTextures = [];
         this.container = container;
         this.add = {
-            image: (x, y, frame) => this.place(scene.add.image(x, y, this.textureKey, frame)),
-            sprite: (x, y, frame) => this.place(scene.add.sprite(x, y, this.textureKey, frame))
+            image: (x, y, frame) => this.place(scene.add.image(x, y, this.textureOf(frame), frame)),
+            sprite: (x, y, frame) => this.place(scene.add.sprite(x, y, this.textureOf(frame), frame))
         };
+    }
+
+    textureOf(frame) {
+        return this.extraTextures.find((key) => this.scene.textures.get(key).has(frame)) ?? this.textureKey;
     }
 
     addText(x, y, text, { font, size, color = "#000000", align = "left", width = 0, wrap = false, lineSpacing = 0 }) {
@@ -64,6 +69,21 @@ export class MissionLayer {
         });
     }
 
+    solidPoints(image, step) {
+        const { width, height } = image;
+        const mask = alphaMask(image.frame);
+        const points = [];
+        for(let idx = 0; idx < mask.length; idx++) {
+            const x = idx % width;
+            const y = Math.floor(idx / width);
+            if(x % step === 0 && y % step === 0 && mask[idx] > 0) {
+                points.push({ x: image.x + x, y: image.y + y });
+            }
+        }
+
+        return points;
+    }
+
     addBlocker(x, y, frame) {
         const blocker = this.add.image(x, y, frame);
         blocker.alpha = 0.001;
@@ -73,43 +93,52 @@ export class MissionLayer {
     }
 
     addButton(frame, [x, y], [overX, overY] = [x, y], [hitX, hitY] = [overX, overY], [downX, downY] = [overX, overY]) {
-        this.add.image(x, y, frame);
+        const picture = this.add.image(x, y, frame);
+        const button = this.addHoverButton(frame, [overX, overY], [hitX, hitY], [downX, downY]);
+        button.picture = picture;
+        this.showButtonState(button, "up");
 
-        return this.addHoverButton(frame, [overX, overY], [hitX, hitY], [downX, downY]);
+        return button;
     }
 
     addHoverButton(frame, [overX, overY], [hitX, hitY] = [overX, overY], [downX, downY] = [overX, overY]) {
         const over = this.add.image(overX, overY, `${frame}Over`);
-        over.visible = false;
         const down = this.add.image(downX, downY, `${frame}Down`);
-        down.visible = false;
-
         const hit = this.addHitArea(hitX, hitY, `${frame}Hit`);
         hit.hoverImages = [over, down];
-        hit.on("pointerover", () => {
-            over.visible = true;
-        });
-
-        hit.on("pointerout", () => {
-            over.visible = false;
-            down.visible = false;
-        });
-
-        hit.on("pointerdown", () => {
-            down.visible = true;
-        });
-
-        hit.on("pointerup", () => {
-            down.visible = false;
-        });
+        this.showButtonState(hit, "up");
+        hit.on("pointerover", () => this.showButtonState(hit, "over"));
+        hit.on("pointerout", () => this.showButtonState(hit, "up"));
+        hit.on("pointerdown", () => this.showButtonState(hit, "down"));
+        hit.on("pointerup", () => this.showButtonState(hit, "over"));
 
         return hit;
     }
 
-    addLoop(x, y, clip, length) {
+    showButtonState(button, state) {
+        const [over, down] = button.hoverImages;
+        over.visible = state === "over";
+        down.visible = state === "down";
+        button.picture?.setAlpha(state === "up" ? 1 : 0);
+    }
+
+    showOnHover(button, picture, isShown = () => true) {
+        picture.visible = false;
+        button.on("pointerover", () => picture.setVisible(isShown()));
+        button.on("pointerout", () => picture.setVisible(false));
+    }
+
+    showWhilePressed(button, picture) {
+        picture.visible = false;
+        button.on("pointerdown", () => picture.setVisible(true));
+        button.on("pointerup", () => picture.setVisible(false));
+        button.on("pointerout", () => picture.setVisible(false));
+    }
+
+    addLoop(x, y, clip, length, startFrame = 1) {
         const sprite = this.add.sprite(x, y, `${clip}/0001`);
         this.createAnimation(clip, length);
-        sprite.play(`${this.key}/${clip}`);
+        sprite.play({ key: `${this.key}/${clip}`, startFrame: startFrame - 1 });
 
         return sprite;
     }
@@ -137,7 +166,7 @@ export class MissionLayer {
             "scene": this.scene,
             "logicalAnimationKey": this.textureKey,
             "phaserAnimationKey": `${this.key}/${name}`,
-            "textureKey": this.textureKey,
+            "textureKey": this.textureOf(`${clip}/${frameNumber(frames[0])}`),
             "framePrefix": `${clip}/`,
             "frames": frames.map(frameNumber),
             "frameRate": 24,
@@ -171,11 +200,24 @@ export class MissionLayer {
         this.refresh(sprite);
     }
 
+    hasFrame(sprite, frame) {
+        return sprite.texture.has(frame) || this.scene.textures.get(this.textureOf(frame)).has(frame);
+    }
+
+    showFrame(sprite, frame) {
+        if(sprite.texture.has(frame)) {
+            sprite.setFrame(frame);
+            return;
+        }
+
+        sprite.setTexture(this.textureOf(frame), frame);
+    }
+
     refresh(sprite) {
         for(const follower of sprite.followers ?? []) {
             const loopFrame = sprite.frame.name.replace(clipName(sprite), clipName(follower));
             const stillFrame = `${clipName(follower)}/${frameNumber(currentFrame(sprite))}`;
-            follower.setFrame(follower.texture.has(loopFrame) ? loopFrame : stillFrame);
+            this.showFrame(follower, this.hasFrame(follower, loopFrame) ? loopFrame : stillFrame);
         }
 
         if(sprite.attached == null) {
@@ -185,9 +227,11 @@ export class MissionLayer {
         const frame = currentFrame(sprite);
         for(const { object, first, last } of sprite.attached) {
             object.visible = sprite.visible && frame >= first && frame <= last;
-            if(!object.visible) {
-                object.hoverImages?.forEach((image) => image.setVisible(false));
+            if(!object.visible && object.hoverImages != null) {
+                this.showButtonState(object, "up");
             }
+
+            this.refresh(object);
         }
     }
 
@@ -239,6 +283,10 @@ export class MissionLayer {
     goto(sprite, target) {
         const frame = `${clipName(sprite)}/${frameNumber(this.findFrame(sprite, target))}`;
         const loop = `${this.key}/${frame}`;
+        if(this.isLooping(sprite, loop)) {
+            return;
+        }
+
         sprite.off("animationcomplete");
         if(this.scene.anims.exists(loop)) {
             this.playLoop(sprite, loop);
@@ -248,11 +296,20 @@ export class MissionLayer {
         }
 
         sprite.stop();
-        sprite.setFrame(frame);
+        this.showFrame(sprite, frame);
         this.refresh(sprite);
         if(sprite.frameScripts != null) {
             this.runFrameScript(sprite);
         }
+    }
+
+    isLooping(sprite, loop) {
+        const { currentAnim, isPlaying } = sprite.anims;
+        if(!isPlaying) {
+            return false;
+        }
+
+        return currentAnim.key === `${loop}/from0001` || (currentAnim.key === loop && currentAnim.repeat === -1);
     }
 
     playLoop(sprite, loop) {
@@ -330,6 +387,21 @@ function isSolidAt(image, pointerX, pointerY) {
     }
 
     return alphaMask(image.frame)[y * image.width + x] > 0;
+}
+
+export async function prepareHitAreas(texture, isNeeded) {
+    for(const source of texture.source) {
+        const frames = Object.values(texture.frames).filter((frame) => frame.source === source && frame.name.endsWith("Hit"));
+        if(frames.length > 0) {
+            await source.image.decode();
+        }
+
+        if(!isNeeded()) {
+            return;
+        }
+
+        frames.forEach(alphaMask);
+    }
 }
 
 const alphaMasks = new WeakMap();

@@ -1,3 +1,4 @@
+import { setUpInstruments } from "../../lighthouseParts.js";
 import { MissionRoom } from "../../missionRoom.js";
 import { ITEMS } from "../items.js";
 
@@ -120,25 +121,12 @@ export class LightHouseRoom extends MissionRoom {
         this.tracks = [tracks, tracksPart2];
         this.showOnFrames(scaredPengs, scaredPengsButton, 1);
         this.soundOnFrames(piano, "piano", 4);
-        this.soundOnFrames(guitar, "guitar", 2);
-        this.soundOnFrames(cymbal, "cymbal", 2);
-        this.soundOnFrames(cymbal2, "cymbal2", 2);
-        this.soundOnFrames(tomTom, "tomTom", 2);
-        this.soundOnFrames(tomTom2, "tomTom2", 2);
-        this.soundOnFrames(hiHat, "hiHat", 2);
-        this.soundOnFrames(floorDrum, "floorDrum", 2);
-        this.soundOnFrames(bassDrum, "bassDrum", 2);
 
         // All interactive events start here
-        pianoButton.on("pointerup", () => this.play(piano, 2));
-        guitarButton.on("pointerover", () => this.play(guitar, 2));
-        cymbalButton.on("pointerup", () => this.play(cymbal, 2));
-        cymbal2Button.on("pointerup", () => this.play(cymbal2, 2));
-        tomTomButton.on("pointerup", () => this.play(tomTom, 2));
-        tomTom2Button.on("pointerup", () => this.play(tomTom2, 2));
-        hiHatButton.on("pointerup", () => this.play(hiHat, 2));
-        floorDrumButton.on("pointerup", () => this.play(floorDrum, 2));
-        bassDrumButton.on("pointerup", () => this.play(bassDrum, 2));
+        setUpInstruments(this, {
+            piano, pianoButton, guitar, guitarButton, cymbal, cymbalButton, cymbal2, cymbal2Button, tomTom, tomTomButton,
+            tomTom2, tomTom2Button, hiHat, hiHatButton, floorDrum, floorDrumButton, bassDrum, bassDrumButton
+        });
 
         ropeButton.on("pointerup", () => {
             if(this.emptyHanded) {

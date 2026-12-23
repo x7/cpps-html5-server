@@ -1,0 +1,745 @@
+{
+    "textures": [
+        {
+            "image": "maze0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4094,
+                "h": 4094
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "backPathHit",
+                    "frame": {
+                        "x": 3483,
+                        "y": 1750,
+                        "w": 418,
+                        "h": 369
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 418,
+                        "h": 369
+                    },
+                    "sourceSize": {
+                        "w": 418,
+                        "h": 369
+                    }
+                },
+                {
+                    "filename": "cornButton1Hit",
+                    "frame": {
+                        "x": 2593,
+                        "y": 3486,
+                        "w": 221,
+                        "h": 75
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 221,
+                        "h": 75
+                    },
+                    "sourceSize": {
+                        "w": 221,
+                        "h": 75
+                    }
+                },
+                {
+                    "filename": "cornButton2Hit",
+                    "frame": {
+                        "x": 3903,
+                        "y": 1750,
+                        "w": 154,
+                        "h": 200
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 154,
+                        "h": 200
+                    },
+                    "sourceSize": {
+                        "w": 154,
+                        "h": 200
+                    }
+                },
+                {
+                    "filename": "cornButton3Hit",
+                    "frame": {
+                        "x": 3903,
+                        "y": 1952,
+                        "w": 187,
+                        "h": 75
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 187,
+                        "h": 75
+                    },
+                    "sourceSize": {
+                        "w": 187,
+                        "h": 75
+                    }
+                },
+                {
+                    "filename": "cornButton4Hit",
+                    "frame": {
+                        "x": 3903,
+                        "y": 2029,
+                        "w": 151,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 151,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 151,
+                        "h": 92
+                    }
+                },
+                {
+                    "filename": "cornField",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1097
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1097
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 1097
+                    }
+                },
+                {
+                    "filename": "cornFieldPart2",
+                    "frame": {
+                        "x": 0,
+                        "y": 1099,
+                        "w": 2699,
+                        "h": 1070
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 27,
+                        "w": 2699,
+                        "h": 1070
+                    },
+                    "sourceSize": {
+                        "w": 2699,
+                        "h": 1097
+                    }
+                },
+                {
+                    "filename": "farHills",
+                    "frame": {
+                        "x": 0,
+                        "y": 3745,
+                        "w": 2845,
+                        "h": 196
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 2845,
+                        "h": 196
+                    },
+                    "sourceSize": {
+                        "w": 2845,
+                        "h": 196
+                    }
+                },
+                {
+                    "filename": "leftPathHit",
+                    "frame": {
+                        "x": 3096,
+                        "y": 1750,
+                        "w": 385,
+                        "h": 408
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 385,
+                        "h": 408
+                    },
+                    "sourceSize": {
+                        "w": 385,
+                        "h": 408
+                    }
+                },
+                {
+                    "filename": "mazeBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 2171,
+                        "w": 4000,
+                        "h": 548
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 548
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 548
+                    }
+                },
+                {
+                    "filename": "miscItems/0001",
+                    "frame": {
+                        "x": 2847,
+                        "y": 3486,
+                        "w": 1143,
+                        "h": 313
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 230,
+                        "y": 88,
+                        "w": 1143,
+                        "h": 313
+                    },
+                    "sourceSize": {
+                        "w": 1431,
+                        "h": 469
+                    }
+                },
+                {
+                    "filename": "miscItems/0002",
+                    "frame": {
+                        "x": 2701,
+                        "y": 1510,
+                        "w": 1335,
+                        "h": 238
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 144,
+                        "w": 1335,
+                        "h": 238
+                    },
+                    "sourceSize": {
+                        "w": 1431,
+                        "h": 469
+                    }
+                },
+                {
+                    "filename": "miscItems/0003",
+                    "frame": {
+                        "x": 2701,
+                        "y": 1099,
+                        "w": 1304,
+                        "h": 409
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 57,
+                        "y": 0,
+                        "w": 1304,
+                        "h": 409
+                    },
+                    "sourceSize": {
+                        "w": 1431,
+                        "h": 469
+                    }
+                },
+                {
+                    "filename": "miscItems/0004",
+                    "frame": {
+                        "x": 2593,
+                        "y": 3230,
+                        "w": 1422,
+                        "h": 254
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 215,
+                        "w": 1422,
+                        "h": 254
+                    },
+                    "sourceSize": {
+                        "w": 1431,
+                        "h": 469
+                    }
+                },
+                {
+                    "filename": "miscItems/0005",
+                    "frame": {
+                        "x": 0,
+                        "y": 4093,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 1431,
+                        "h": 469
+                    }
+                },
+                {
+                    "filename": "paper/0001",
+                    "frame": {
+                        "x": 3992,
+                        "y": 3620,
+                        "w": 102,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 6,
+                        "w": 102,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 1013,
+                        "h": 79
+                    }
+                },
+                {
+                    "filename": "paper/0002",
+                    "frame": {
+                        "x": 3992,
+                        "y": 3678,
+                        "w": 102,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 729,
+                        "y": 4,
+                        "w": 102,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 1013,
+                        "h": 79
+                    }
+                },
+                {
+                    "filename": "paper/0003",
+                    "frame": {
+                        "x": 3992,
+                        "y": 3486,
+                        "w": 102,
+                        "h": 65
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 142,
+                        "y": 3,
+                        "w": 102,
+                        "h": 65
+                    },
+                    "sourceSize": {
+                        "w": 1013,
+                        "h": 79
+                    }
+                },
+                {
+                    "filename": "paper/0004",
+                    "frame": {
+                        "x": 3992,
+                        "y": 3553,
+                        "w": 102,
+                        "h": 65
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 911,
+                        "y": 1,
+                        "w": 102,
+                        "h": 65
+                    },
+                    "sourceSize": {
+                        "w": 1013,
+                        "h": 79
+                    }
+                },
+                {
+                    "filename": "paper/0005",
+                    "frame": {
+                        "x": 954,
+                        "y": 3943,
+                        "w": 106,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 82,
+                        "y": 8,
+                        "w": 106,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 1013,
+                        "h": 79
+                    }
+                },
+                {
+                    "filename": "paper/0006",
+                    "frame": {
+                        "x": 954,
+                        "y": 4016,
+                        "w": 106,
+                        "h": 70
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 761,
+                        "y": 0,
+                        "w": 106,
+                        "h": 70
+                    },
+                    "sourceSize": {
+                        "w": 1013,
+                        "h": 79
+                    }
+                },
+                {
+                    "filename": "paper/0007",
+                    "frame": {
+                        "x": 0,
+                        "y": 4093,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 1013,
+                        "h": 79
+                    }
+                },
+                {
+                    "filename": "pawPrints/0001",
+                    "frame": {
+                        "x": 492,
+                        "y": 3943,
+                        "w": 158,
+                        "h": 141
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 13,
+                        "w": 158,
+                        "h": 141
+                    },
+                    "sourceSize": {
+                        "w": 1005,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "pawPrints/0002",
+                    "frame": {
+                        "x": 178,
+                        "y": 3943,
+                        "w": 159,
+                        "h": 141
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 732,
+                        "y": 0,
+                        "w": 159,
+                        "h": 141
+                    },
+                    "sourceSize": {
+                        "w": 1005,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "pawPrints/0003",
+                    "frame": {
+                        "x": 652,
+                        "y": 3943,
+                        "w": 158,
+                        "h": 141
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 77,
+                        "y": 12,
+                        "w": 158,
+                        "h": 141
+                    },
+                    "sourceSize": {
+                        "w": 1005,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "pawPrints/0004",
+                    "frame": {
+                        "x": 0,
+                        "y": 3943,
+                        "w": 176,
+                        "h": 141
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 829,
+                        "y": 14,
+                        "w": 176,
+                        "h": 141
+                    },
+                    "sourceSize": {
+                        "w": 1005,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "pawPrints/0005",
+                    "frame": {
+                        "x": 339,
+                        "y": 3943,
+                        "w": 151,
+                        "h": 148
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 38,
+                        "y": 21,
+                        "w": 151,
+                        "h": 148
+                    },
+                    "sourceSize": {
+                        "w": 1005,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "pawPrints/0006",
+                    "frame": {
+                        "x": 812,
+                        "y": 3943,
+                        "w": 140,
+                        "h": 142
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 736,
+                        "y": 17,
+                        "w": 140,
+                        "h": 142
+                    },
+                    "sourceSize": {
+                        "w": 1005,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "pawPrints/0007",
+                    "frame": {
+                        "x": 0,
+                        "y": 4093,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 1005,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "popcornTrail/0001",
+                    "frame": {
+                        "x": 0,
+                        "y": 3230,
+                        "w": 2591,
+                        "h": 513
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 2591,
+                        "h": 513
+                    },
+                    "sourceSize": {
+                        "w": 3204,
+                        "h": 513
+                    }
+                },
+                {
+                    "filename": "popcornTrail/0002",
+                    "frame": {
+                        "x": 0,
+                        "y": 2721,
+                        "w": 3204,
+                        "h": 507
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 6,
+                        "w": 3204,
+                        "h": 507
+                    },
+                    "sourceSize": {
+                        "w": 3204,
+                        "h": 513
+                    }
+                },
+                {
+                    "filename": "popcornTrail/0003",
+                    "frame": {
+                        "x": 0,
+                        "y": 4093,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 3204,
+                        "h": 513
+                    }
+                },
+                {
+                    "filename": "rightPathHit",
+                    "frame": {
+                        "x": 2701,
+                        "y": 1750,
+                        "w": 393,
+                        "h": 413
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 393,
+                        "h": 413
+                    },
+                    "sourceSize": {
+                        "w": 393,
+                        "h": 413
+                    }
+                }
+            ]
+        },
+        {
+            "image": "maze1.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1649,
+                "h": 548
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "mazeBackgroundPart2",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1649,
+                        "h": 548
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1649,
+                        "h": 548
+                    },
+                    "sourceSize": {
+                        "w": 1649,
+                        "h": 548
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

@@ -1,0 +1,4987 @@
+{
+    "textures": [
+        {
+            "image": "attic0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4096,
+                "h": 4093
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "atticBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1059
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1059
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 1059
+                    }
+                },
+                {
+                    "filename": "atticBackgroundPart2",
+                    "frame": {
+                        "x": 0,
+                        "y": 1854,
+                        "w": 2308,
+                        "h": 1057
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 2,
+                        "w": 2308,
+                        "h": 1057
+                    },
+                    "sourceSize": {
+                        "w": 2308,
+                        "h": 1059
+                    }
+                },
+                {
+                    "filename": "atticClip2Track1/0001",
+                    "frame": {
+                        "x": 3847,
+                        "y": 1505,
+                        "w": 181,
+                        "h": 226
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 181,
+                        "h": 226
+                    },
+                    "sourceSize": {
+                        "w": 181,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "atticClip2Track1/0002",
+                    "frame": {
+                        "x": 3881,
+                        "y": 2415,
+                        "w": 181,
+                        "h": 225
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 181,
+                        "h": 225
+                    },
+                    "sourceSize": {
+                        "w": 181,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "atticClip2Track1/0003",
+                    "frame": {
+                        "x": 513,
+                        "y": 3829,
+                        "w": 181,
+                        "h": 224
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 2,
+                        "w": 181,
+                        "h": 224
+                    },
+                    "sourceSize": {
+                        "w": 181,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "atticClip2Track1/0004",
+                    "frame": {
+                        "x": 696,
+                        "y": 3829,
+                        "w": 181,
+                        "h": 224
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 2,
+                        "w": 181,
+                        "h": 224
+                    },
+                    "sourceSize": {
+                        "w": 181,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "atticClip2Track1/0005",
+                    "frame": {
+                        "x": 879,
+                        "y": 3838,
+                        "w": 181,
+                        "h": 224
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 2,
+                        "w": 181,
+                        "h": 224
+                    },
+                    "sourceSize": {
+                        "w": 181,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "atticClip2Track1/0006",
+                    "frame": {
+                        "x": 1244,
+                        "y": 3838,
+                        "w": 180,
+                        "h": 225
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 180,
+                        "h": 225
+                    },
+                    "sourceSize": {
+                        "w": 181,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "atticClip2Track1/0007",
+                    "frame": {
+                        "x": 3916,
+                        "y": 2642,
+                        "w": 180,
+                        "h": 226
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 180,
+                        "h": 226
+                    },
+                    "sourceSize": {
+                        "w": 181,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "atticClip2Track1/0008",
+                    "frame": {
+                        "x": 3916,
+                        "y": 2870,
+                        "w": 180,
+                        "h": 226
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 180,
+                        "h": 226
+                    },
+                    "sourceSize": {
+                        "w": 181,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "atticClip2Track1/0009",
+                    "frame": {
+                        "x": 1062,
+                        "y": 3838,
+                        "w": 180,
+                        "h": 226
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 180,
+                        "h": 226
+                    },
+                    "sourceSize": {
+                        "w": 181,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "atticClip2Track1/0010",
+                    "frame": {
+                        "x": 3847,
+                        "y": 1505,
+                        "w": 181,
+                        "h": 226
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 181,
+                        "h": 226
+                    },
+                    "sourceSize": {
+                        "w": 181,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "atticClip4Track1/0001",
+                    "frame": {
+                        "x": 2079,
+                        "y": 3042,
+                        "w": 173,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 173,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticClip4Track1/0002",
+                    "frame": {
+                        "x": 2079,
+                        "y": 3042,
+                        "w": 173,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 173,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticClip4Track1/0003",
+                    "frame": {
+                        "x": 2561,
+                        "y": 4015,
+                        "w": 171,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 171,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticClip4Track1/0004",
+                    "frame": {
+                        "x": 2561,
+                        "y": 4015,
+                        "w": 171,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 171,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticClip4Track1/0005",
+                    "frame": {
+                        "x": 2734,
+                        "y": 4015,
+                        "w": 171,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 171,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticClip4Track1/0006",
+                    "frame": {
+                        "x": 2734,
+                        "y": 4015,
+                        "w": 171,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 171,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 173,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticClip6Track1/0001",
+                    "frame": {
+                        "x": 4030,
+                        "y": 1570,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticClip6Track1/0002",
+                    "frame": {
+                        "x": 4030,
+                        "y": 1635,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticClip6Track1/0003",
+                    "frame": {
+                        "x": 3080,
+                        "y": 4021,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticClip6Track1/0004",
+                    "frame": {
+                        "x": 4021,
+                        "y": 1733,
+                        "w": 60,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 60,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticClip6Track1/0005",
+                    "frame": {
+                        "x": 1982,
+                        "y": 3949,
+                        "w": 60,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 60,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticClip6Track1/0006",
+                    "frame": {
+                        "x": 3141,
+                        "y": 4021,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticClip6Track1/0007",
+                    "frame": {
+                        "x": 3202,
+                        "y": 4021,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticClip6Track1/0008",
+                    "frame": {
+                        "x": 3263,
+                        "y": 4021,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticClip6Track1/0009",
+                    "frame": {
+                        "x": 3324,
+                        "y": 4021,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticClip6Track1/0010",
+                    "frame": {
+                        "x": 1982,
+                        "y": 4014,
+                        "w": 60,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 60,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticClip6Track1/0011",
+                    "frame": {
+                        "x": 4030,
+                        "y": 1505,
+                        "w": 60,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 60,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticClip6Track1/0012",
+                    "frame": {
+                        "x": 3385,
+                        "y": 4021,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticClip6Track1/0013",
+                    "frame": {
+                        "x": 3446,
+                        "y": 4021,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticClip6Track1/0014",
+                    "frame": {
+                        "x": 4030,
+                        "y": 1570,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticFurniture",
+                    "frame": {
+                        "x": 0,
+                        "y": 1061,
+                        "w": 3845,
+                        "h": 791
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 3845,
+                        "h": 791
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 791
+                    }
+                },
+                {
+                    "filename": "atticFurniturePart2",
+                    "frame": {
+                        "x": 1426,
+                        "y": 3838,
+                        "w": 88,
+                        "h": 105
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 67,
+                        "y": 218,
+                        "w": 88,
+                        "h": 105
+                    },
+                    "sourceSize": {
+                        "w": 155,
+                        "h": 791
+                    }
+                },
+                {
+                    "filename": "atticLayer2",
+                    "frame": {
+                        "x": 0,
+                        "y": 3825,
+                        "w": 511,
+                        "h": 248
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 511,
+                        "h": 248
+                    },
+                    "sourceSize": {
+                        "w": 511,
+                        "h": 248
+                    }
+                },
+                {
+                    "filename": "atticLayer4",
+                    "frame": {
+                        "x": 2907,
+                        "y": 4015,
+                        "w": 171,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 171,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 171,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticLayer6",
+                    "frame": {
+                        "x": 4030,
+                        "y": 1570,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 59,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 59,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "atticLayer22",
+                    "frame": {
+                        "x": 3847,
+                        "y": 1505,
+                        "w": 181,
+                        "h": 226
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 181,
+                        "h": 226
+                    },
+                    "sourceSize": {
+                        "w": 181,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "atticWall",
+                    "frame": {
+                        "x": 2310,
+                        "y": 2797,
+                        "w": 644,
+                        "h": 338
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 220,
+                        "w": 644,
+                        "h": 338
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 559
+                    }
+                },
+                {
+                    "filename": "atticWallPart2",
+                    "frame": {
+                        "x": 2310,
+                        "y": 1854,
+                        "w": 1639,
+                        "h": 559
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1006,
+                        "y": 0,
+                        "w": 1639,
+                        "h": 559
+                    },
+                    "sourceSize": {
+                        "w": 2645,
+                        "h": 559
+                    }
+                },
+                {
+                    "filename": "buttonBtnHit",
+                    "frame": {
+                        "x": 3688,
+                        "y": 2415,
+                        "w": 191,
+                        "h": 357
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 191,
+                        "h": 357
+                    },
+                    "sourceSize": {
+                        "w": 191,
+                        "h": 357
+                    }
+                },
+                {
+                    "filename": "chip1/0001",
+                    "frame": {
+                        "x": 1426,
+                        "y": 4056,
+                        "w": 60,
+                        "h": 37
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 60,
+                        "h": 37
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 37
+                    }
+                },
+                {
+                    "filename": "chip1/0002",
+                    "frame": {
+                        "x": 513,
+                        "y": 3825,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 37
+                    }
+                },
+                {
+                    "filename": "chip2/0001",
+                    "frame": {
+                        "x": 3507,
+                        "y": 4021,
+                        "w": 47,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 47,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 47,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "chip2/0002",
+                    "frame": {
+                        "x": 513,
+                        "y": 3825,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 47,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "chip3/0001",
+                    "frame": {
+                        "x": 3556,
+                        "y": 4021,
+                        "w": 47,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 47,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 47,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "chip3/0002",
+                    "frame": {
+                        "x": 513,
+                        "y": 3825,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 47,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "chip4/0001",
+                    "frame": {
+                        "x": 1488,
+                        "y": 4056,
+                        "w": 48,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 48,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 48,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "chip4/0002",
+                    "frame": {
+                        "x": 513,
+                        "y": 3825,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 48,
+                        "h": 34
+                    }
+                },
+                {
+                    "filename": "chip5/0001",
+                    "frame": {
+                        "x": 2786,
+                        "y": 3505,
+                        "w": 60,
+                        "h": 37
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 60,
+                        "h": 37
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 37
+                    }
+                },
+                {
+                    "filename": "chip5/0002",
+                    "frame": {
+                        "x": 513,
+                        "y": 3825,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 37
+                    }
+                },
+                {
+                    "filename": "clockHand",
+                    "frame": {
+                        "x": 3605,
+                        "y": 4021,
+                        "w": 4,
+                        "h": 39
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4,
+                        "h": 39
+                    },
+                    "sourceSize": {
+                        "w": 4,
+                        "h": 39
+                    }
+                },
+                {
+                    "filename": "couchButton2Hit",
+                    "frame": {
+                        "x": 2956,
+                        "y": 2797,
+                        "w": 549,
+                        "h": 304
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 549,
+                        "h": 304
+                    },
+                    "sourceSize": {
+                        "w": 549,
+                        "h": 304
+                    }
+                },
+                {
+                    "filename": "couchButtonHit",
+                    "frame": {
+                        "x": 3507,
+                        "y": 2797,
+                        "w": 407,
+                        "h": 288
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 407,
+                        "h": 288
+                    },
+                    "sourceSize": {
+                        "w": 407,
+                        "h": 288
+                    }
+                },
+                {
+                    "filename": "couches",
+                    "frame": {
+                        "x": 2310,
+                        "y": 2415,
+                        "w": 1376,
+                        "h": 380
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1376,
+                        "h": 380
+                    },
+                    "sourceSize": {
+                        "w": 1376,
+                        "h": 380
+                    }
+                },
+                {
+                    "filename": "findFourButtonHit",
+                    "frame": {
+                        "x": 2592,
+                        "y": 3377,
+                        "w": 192,
+                        "h": 164
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 192,
+                        "h": 164
+                    },
+                    "sourceSize": {
+                        "w": 192,
+                        "h": 164
+                    }
+                },
+                {
+                    "filename": "flowersButtonHit",
+                    "frame": {
+                        "x": 1982,
+                        "y": 3837,
+                        "w": 62,
+                        "h": 110
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 110
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 110
+                    }
+                },
+                {
+                    "filename": "jackhammerButtonHit",
+                    "frame": {
+                        "x": 2592,
+                        "y": 3137,
+                        "w": 223,
+                        "h": 238
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 223,
+                        "h": 238
+                    },
+                    "sourceSize": {
+                        "w": 223,
+                        "h": 238
+                    }
+                },
+                {
+                    "filename": "lamp/0001",
+                    "frame": {
+                        "x": 3847,
+                        "y": 1061,
+                        "w": 194,
+                        "h": 442
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 85,
+                        "w": 194,
+                        "h": 442
+                    },
+                    "sourceSize": {
+                        "w": 356,
+                        "h": 527
+                    }
+                },
+                {
+                    "filename": "lamp/0002",
+                    "frame": {
+                        "x": 3613,
+                        "y": 3556,
+                        "w": 356,
+                        "h": 527
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 356,
+                        "h": 527
+                    },
+                    "sourceSize": {
+                        "w": 356,
+                        "h": 527
+                    }
+                },
+                {
+                    "filename": "lodgeButtonHit",
+                    "frame": {
+                        "x": 1544,
+                        "y": 3837,
+                        "w": 436,
+                        "h": 240
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 436,
+                        "h": 240
+                    },
+                    "sourceSize": {
+                        "w": 436,
+                        "h": 240
+                    }
+                },
+                {
+                    "filename": "papersButtonHit",
+                    "frame": {
+                        "x": 1426,
+                        "y": 3945,
+                        "w": 87,
+                        "h": 109
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 87,
+                        "h": 109
+                    },
+                    "sourceSize": {
+                        "w": 87,
+                        "h": 109
+                    }
+                },
+                {
+                    "filename": "puffleClock",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0001",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0002",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0003",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0004",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0005",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0006",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0007",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0008",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0009",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0010",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0011",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0012",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0013",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0014",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0015",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0016",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0017",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0018",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0019",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0020",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0021",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0022",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3137,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0023",
+                    "frame": {
+                        "x": 2817,
+                        "y": 3321,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClockButtonHit",
+                    "frame": {
+                        "x": 3951,
+                        "y": 2222,
+                        "w": 139,
+                        "h": 184
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 139,
+                        "h": 184
+                    },
+                    "sourceSize": {
+                        "w": 139,
+                        "h": 184
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0016",
+                    "frame": {
+                        "x": 3104,
+                        "y": 3556,
+                        "w": 507,
+                        "h": 463
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 41,
+                        "w": 507,
+                        "h": 463
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0017",
+                    "frame": {
+                        "x": 0,
+                        "y": 3367,
+                        "w": 517,
+                        "h": 456
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 49,
+                        "w": 517,
+                        "h": 456
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0018",
+                    "frame": {
+                        "x": 0,
+                        "y": 2913,
+                        "w": 524,
+                        "h": 452
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 55,
+                        "w": 524,
+                        "h": 452
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0019",
+                    "frame": {
+                        "x": 2956,
+                        "y": 3103,
+                        "w": 530,
+                        "h": 449
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 59,
+                        "w": 530,
+                        "h": 449
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0020",
+                    "frame": {
+                        "x": 3488,
+                        "y": 3103,
+                        "w": 526,
+                        "h": 451
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 56,
+                        "w": 526,
+                        "h": 451
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0021",
+                    "frame": {
+                        "x": 526,
+                        "y": 2913,
+                        "w": 521,
+                        "h": 454
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 12,
+                        "y": 52,
+                        "w": 521,
+                        "h": 454
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0022",
+                    "frame": {
+                        "x": 1049,
+                        "y": 2913,
+                        "w": 514,
+                        "h": 458
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 22,
+                        "y": 47,
+                        "w": 514,
+                        "h": 458
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0023",
+                    "frame": {
+                        "x": 2053,
+                        "y": 3599,
+                        "w": 506,
+                        "h": 464
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 33,
+                        "y": 40,
+                        "w": 506,
+                        "h": 464
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0033",
+                    "frame": {
+                        "x": 1544,
+                        "y": 3373,
+                        "w": 507,
+                        "h": 462
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 42,
+                        "w": 507,
+                        "h": 462
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0034",
+                    "frame": {
+                        "x": 2592,
+                        "y": 3554,
+                        "w": 510,
+                        "h": 459
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 26,
+                        "y": 45,
+                        "w": 510,
+                        "h": 459
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0035",
+                    "frame": {
+                        "x": 519,
+                        "y": 3369,
+                        "w": 514,
+                        "h": 458
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 21,
+                        "y": 47,
+                        "w": 514,
+                        "h": 458
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0036",
+                    "frame": {
+                        "x": 1565,
+                        "y": 2913,
+                        "w": 512,
+                        "h": 458
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 24,
+                        "y": 46,
+                        "w": 512,
+                        "h": 458
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0037",
+                    "frame": {
+                        "x": 2079,
+                        "y": 3137,
+                        "w": 511,
+                        "h": 460
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 26,
+                        "y": 44,
+                        "w": 511,
+                        "h": 460
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0038",
+                    "frame": {
+                        "x": 1035,
+                        "y": 3373,
+                        "w": 507,
+                        "h": 463
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 41,
+                        "w": 507,
+                        "h": 463
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "string/0001",
+                    "frame": {
+                        "x": 3847,
+                        "y": 1733,
+                        "w": 172,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 172,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 172,
+                        "h": 97
+                    }
+                },
+                {
+                    "filename": "string/0002",
+                    "frame": {
+                        "x": 513,
+                        "y": 3825,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 172,
+                        "h": 97
+                    }
+                },
+                {
+                    "filename": "typewriterButtonHit",
+                    "frame": {
+                        "x": 2079,
+                        "y": 2913,
+                        "w": 219,
+                        "h": 127
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 219,
+                        "h": 127
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 127
+                    }
+                },
+                {
+                    "filename": "wallClock",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0001",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0002",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0003",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0004",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0005",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0006",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0007",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0008",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0009",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0010",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0011",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0012",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0013",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0014",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0015",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0016",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0017",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0018",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0019",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0020",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0021",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0022",
+                    "frame": {
+                        "x": 3951,
+                        "y": 1832,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0023",
+                    "frame": {
+                        "x": 3951,
+                        "y": 2027,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                }
+            ]
+        },
+        {
+            "image": "attic1.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 3527,
+                "h": 3946
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "lampButtonHit",
+                    "frame": {
+                        "x": 562,
+                        "y": 3817,
+                        "w": 134,
+                        "h": 129
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 134,
+                        "h": 129
+                    },
+                    "sourceSize": {
+                        "w": 134,
+                        "h": 129
+                    }
+                },
+                {
+                    "filename": "puffleClock/0024",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0025",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0026",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0027",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0028",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0029",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0030",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0031",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0032",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0033",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0034",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0035",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0036",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0037",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0038",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0039",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0040",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0041",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0042",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0043",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0044",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0045",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0046",
+                    "frame": {
+                        "x": 286,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "puffleClock/0047",
+                    "frame": {
+                        "x": 424,
+                        "y": 3749,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0001",
+                    "frame": {
+                        "x": 2011,
+                        "y": 936,
+                        "w": 499,
+                        "h": 467
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 43,
+                        "y": 35,
+                        "w": 499,
+                        "h": 467
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0002",
+                    "frame": {
+                        "x": 2011,
+                        "y": 936,
+                        "w": 499,
+                        "h": 467
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 43,
+                        "y": 35,
+                        "w": 499,
+                        "h": 467
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0003",
+                    "frame": {
+                        "x": 3020,
+                        "y": 470,
+                        "w": 498,
+                        "h": 474
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 46,
+                        "y": 28,
+                        "w": 498,
+                        "h": 474
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0004",
+                    "frame": {
+                        "x": 2504,
+                        "y": 1881,
+                        "w": 497,
+                        "h": 483
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 50,
+                        "y": 20,
+                        "w": 497,
+                        "h": 483
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0005",
+                    "frame": {
+                        "x": 2005,
+                        "y": 1878,
+                        "w": 497,
+                        "h": 489
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 53,
+                        "y": 14,
+                        "w": 497,
+                        "h": 489
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0006",
+                    "frame": {
+                        "x": 2495,
+                        "y": 3339,
+                        "w": 495,
+                        "h": 496
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 57,
+                        "y": 7,
+                        "w": 495,
+                        "h": 496
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0007",
+                    "frame": {
+                        "x": 3003,
+                        "y": 2385,
+                        "w": 494,
+                        "h": 504
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 61,
+                        "y": 0,
+                        "w": 494,
+                        "h": 504
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0008",
+                    "frame": {
+                        "x": 2992,
+                        "y": 2891,
+                        "w": 494,
+                        "h": 504
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 61,
+                        "y": 0,
+                        "w": 494,
+                        "h": 504
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0009",
+                    "frame": {
+                        "x": 2992,
+                        "y": 2891,
+                        "w": 494,
+                        "h": 504
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 61,
+                        "y": 0,
+                        "w": 494,
+                        "h": 504
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0010",
+                    "frame": {
+                        "x": 2992,
+                        "y": 2891,
+                        "w": 494,
+                        "h": 504
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 61,
+                        "y": 0,
+                        "w": 494,
+                        "h": 504
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0011",
+                    "frame": {
+                        "x": 3003,
+                        "y": 2385,
+                        "w": 494,
+                        "h": 504
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 61,
+                        "y": 0,
+                        "w": 494,
+                        "h": 504
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0012",
+                    "frame": {
+                        "x": 1998,
+                        "y": 3339,
+                        "w": 495,
+                        "h": 498
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 58,
+                        "y": 5,
+                        "w": 495,
+                        "h": 498
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0013",
+                    "frame": {
+                        "x": 1500,
+                        "y": 2834,
+                        "w": 496,
+                        "h": 493
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 55,
+                        "y": 10,
+                        "w": 496,
+                        "h": 493
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0014",
+                    "frame": {
+                        "x": 3003,
+                        "y": 1900,
+                        "w": 497,
+                        "h": 483
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 50,
+                        "y": 20,
+                        "w": 497,
+                        "h": 483
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0015",
+                    "frame": {
+                        "x": 0,
+                        "y": 1868,
+                        "w": 499,
+                        "h": 471
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 44,
+                        "y": 32,
+                        "w": 499,
+                        "h": 471
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0024",
+                    "frame": {
+                        "x": 2512,
+                        "y": 939,
+                        "w": 498,
+                        "h": 472
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 45,
+                        "y": 31,
+                        "w": 498,
+                        "h": 472
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0025",
+                    "frame": {
+                        "x": 2504,
+                        "y": 2366,
+                        "w": 497,
+                        "h": 480
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 49,
+                        "y": 23,
+                        "w": 497,
+                        "h": 480
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0026",
+                    "frame": {
+                        "x": 1500,
+                        "y": 3329,
+                        "w": 496,
+                        "h": 486
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 52,
+                        "y": 17,
+                        "w": 496,
+                        "h": 486
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0027",
+                    "frame": {
+                        "x": 1998,
+                        "y": 2847,
+                        "w": 496,
+                        "h": 490
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 54,
+                        "y": 13,
+                        "w": 496,
+                        "h": 490
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0028",
+                    "frame": {
+                        "x": 1502,
+                        "y": 2345,
+                        "w": 497,
+                        "h": 487
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 52,
+                        "y": 16,
+                        "w": 497,
+                        "h": 487
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0029",
+                    "frame": {
+                        "x": 3008,
+                        "y": 1414,
+                        "w": 497,
+                        "h": 484
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 50,
+                        "y": 19,
+                        "w": 497,
+                        "h": 484
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0030",
+                    "frame": {
+                        "x": 2001,
+                        "y": 2369,
+                        "w": 497,
+                        "h": 476
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 26,
+                        "w": 497,
+                        "h": 476
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0031",
+                    "frame": {
+                        "x": 2008,
+                        "y": 1405,
+                        "w": 498,
+                        "h": 471
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 45,
+                        "y": 32,
+                        "w": 498,
+                        "h": 471
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0032",
+                    "frame": {
+                        "x": 504,
+                        "y": 930,
+                        "w": 501,
+                        "h": 466
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 37,
+                        "w": 501,
+                        "h": 466
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0039",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 504,
+                        "h": 464
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 35,
+                        "y": 39,
+                        "w": 504,
+                        "h": 464
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0040",
+                    "frame": {
+                        "x": 1509,
+                        "y": 935,
+                        "w": 500,
+                        "h": 466
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 37,
+                        "w": 500,
+                        "h": 466
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0041",
+                    "frame": {
+                        "x": 500,
+                        "y": 3273,
+                        "w": 498,
+                        "h": 467
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 43,
+                        "y": 35,
+                        "w": 498,
+                        "h": 467
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0042",
+                    "frame": {
+                        "x": 501,
+                        "y": 2803,
+                        "w": 498,
+                        "h": 468
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 44,
+                        "y": 34,
+                        "w": 498,
+                        "h": 468
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0043",
+                    "frame": {
+                        "x": 1505,
+                        "y": 1872,
+                        "w": 498,
+                        "h": 471
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 45,
+                        "y": 32,
+                        "w": 498,
+                        "h": 471
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0044",
+                    "frame": {
+                        "x": 0,
+                        "y": 2809,
+                        "w": 498,
+                        "h": 468
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 44,
+                        "y": 34,
+                        "w": 498,
+                        "h": 468
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0045",
+                    "frame": {
+                        "x": 1002,
+                        "y": 2337,
+                        "w": 498,
+                        "h": 469
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 44,
+                        "y": 34,
+                        "w": 498,
+                        "h": 469
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0046",
+                    "frame": {
+                        "x": 0,
+                        "y": 3279,
+                        "w": 498,
+                        "h": 468
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 44,
+                        "y": 35,
+                        "w": 498,
+                        "h": 468
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0047",
+                    "frame": {
+                        "x": 501,
+                        "y": 2335,
+                        "w": 499,
+                        "h": 466
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 42,
+                        "y": 37,
+                        "w": 499,
+                        "h": 466
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0048",
+                    "frame": {
+                        "x": 0,
+                        "y": 932,
+                        "w": 501,
+                        "h": 465
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 40,
+                        "y": 38,
+                        "w": 501,
+                        "h": 465
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0049",
+                    "frame": {
+                        "x": 0,
+                        "y": 466,
+                        "w": 502,
+                        "h": 464
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 38,
+                        "y": 39,
+                        "w": 502,
+                        "h": 464
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0050",
+                    "frame": {
+                        "x": 506,
+                        "y": 0,
+                        "w": 504,
+                        "h": 463
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 36,
+                        "y": 40,
+                        "w": 504,
+                        "h": 463
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0051",
+                    "frame": {
+                        "x": 1012,
+                        "y": 0,
+                        "w": 504,
+                        "h": 463
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 35,
+                        "y": 40,
+                        "w": 504,
+                        "h": 463
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0052",
+                    "frame": {
+                        "x": 506,
+                        "y": 465,
+                        "w": 503,
+                        "h": 463
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 36,
+                        "y": 40,
+                        "w": 503,
+                        "h": 463
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0053",
+                    "frame": {
+                        "x": 1518,
+                        "y": 0,
+                        "w": 503,
+                        "h": 464
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 37,
+                        "y": 39,
+                        "w": 503,
+                        "h": 464
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0054",
+                    "frame": {
+                        "x": 1011,
+                        "y": 465,
+                        "w": 502,
+                        "h": 464
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 38,
+                        "y": 39,
+                        "w": 502,
+                        "h": 464
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0055",
+                    "frame": {
+                        "x": 2023,
+                        "y": 0,
+                        "w": 501,
+                        "h": 465
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 38,
+                        "w": 501,
+                        "h": 465
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0056",
+                    "frame": {
+                        "x": 1005,
+                        "y": 1400,
+                        "w": 500,
+                        "h": 466
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 37,
+                        "w": 500,
+                        "h": 466
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0057",
+                    "frame": {
+                        "x": 0,
+                        "y": 2341,
+                        "w": 499,
+                        "h": 466
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 42,
+                        "y": 37,
+                        "w": 499,
+                        "h": 466
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0058",
+                    "frame": {
+                        "x": 1000,
+                        "y": 3273,
+                        "w": 498,
+                        "h": 467
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 43,
+                        "y": 36,
+                        "w": 498,
+                        "h": 467
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0059",
+                    "frame": {
+                        "x": 1507,
+                        "y": 1403,
+                        "w": 499,
+                        "h": 467
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 42,
+                        "y": 36,
+                        "w": 499,
+                        "h": 467
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0060",
+                    "frame": {
+                        "x": 3012,
+                        "y": 946,
+                        "w": 498,
+                        "h": 466
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 43,
+                        "y": 36,
+                        "w": 498,
+                        "h": 466
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0061",
+                    "frame": {
+                        "x": 2508,
+                        "y": 1413,
+                        "w": 498,
+                        "h": 466
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 43,
+                        "y": 36,
+                        "w": 498,
+                        "h": 466
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0062",
+                    "frame": {
+                        "x": 1515,
+                        "y": 466,
+                        "w": 500,
+                        "h": 467
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 36,
+                        "w": 500,
+                        "h": 467
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0063",
+                    "frame": {
+                        "x": 1007,
+                        "y": 931,
+                        "w": 500,
+                        "h": 467
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 36,
+                        "w": 500,
+                        "h": 467
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0064",
+                    "frame": {
+                        "x": 503,
+                        "y": 1398,
+                        "w": 500,
+                        "h": 467
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 36,
+                        "w": 500,
+                        "h": 467
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0065",
+                    "frame": {
+                        "x": 0,
+                        "y": 1399,
+                        "w": 500,
+                        "h": 467
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 36,
+                        "w": 500,
+                        "h": 467
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0066",
+                    "frame": {
+                        "x": 502,
+                        "y": 1867,
+                        "w": 500,
+                        "h": 466
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 40,
+                        "y": 37,
+                        "w": 500,
+                        "h": 466
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0067",
+                    "frame": {
+                        "x": 2526,
+                        "y": 0,
+                        "w": 500,
+                        "h": 467
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 36,
+                        "w": 500,
+                        "h": 467
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0068",
+                    "frame": {
+                        "x": 2017,
+                        "y": 467,
+                        "w": 500,
+                        "h": 467
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 36,
+                        "w": 500,
+                        "h": 467
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0069",
+                    "frame": {
+                        "x": 3028,
+                        "y": 0,
+                        "w": 499,
+                        "h": 468
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 42,
+                        "y": 35,
+                        "w": 499,
+                        "h": 468
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0070",
+                    "frame": {
+                        "x": 2519,
+                        "y": 469,
+                        "w": 499,
+                        "h": 468
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 42,
+                        "y": 35,
+                        "w": 499,
+                        "h": 468
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0071",
+                    "frame": {
+                        "x": 1004,
+                        "y": 1868,
+                        "w": 499,
+                        "h": 467
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 42,
+                        "y": 35,
+                        "w": 499,
+                        "h": 467
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0072",
+                    "frame": {
+                        "x": 2011,
+                        "y": 936,
+                        "w": 499,
+                        "h": 467
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 43,
+                        "y": 35,
+                        "w": 499,
+                        "h": 467
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "rockingHorse/0073",
+                    "frame": {
+                        "x": 2011,
+                        "y": 936,
+                        "w": 499,
+                        "h": 467
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 43,
+                        "y": 35,
+                        "w": 499,
+                        "h": 467
+                    },
+                    "sourceSize": {
+                        "w": 555,
+                        "h": 508
+                    }
+                },
+                {
+                    "filename": "wallClock/0024",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0025",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0026",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0027",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0028",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0029",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0030",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0031",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0032",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0033",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0034",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0035",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0036",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0037",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0038",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0039",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0040",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0041",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0042",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0043",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0044",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0045",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0046",
+                    "frame": {
+                        "x": 0,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                },
+                {
+                    "filename": "wallClock/0047",
+                    "frame": {
+                        "x": 143,
+                        "y": 3749,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 193
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

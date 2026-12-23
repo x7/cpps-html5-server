@@ -1,0 +1,2530 @@
+{
+    "textures": [
+        {
+            "image": "nightclubclean0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4096,
+                "h": 4015
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "clubEquipment",
+                    "frame": {
+                        "x": 0,
+                        "y": 2524,
+                        "w": 4000,
+                        "h": 794
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 155,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 794
+                    },
+                    "sourceSize": {
+                        "w": 4155,
+                        "h": 801
+                    }
+                },
+                {
+                    "filename": "fallenPosters",
+                    "frame": {
+                        "x": 4093,
+                        "y": 384,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 869,
+                        "h": 223
+                    }
+                },
+                {
+                    "filename": "loungeDoor",
+                    "frame": {
+                        "x": 0,
+                        "y": 3320,
+                        "w": 2353,
+                        "h": 466
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 270,
+                        "y": 247,
+                        "w": 2353,
+                        "h": 466
+                    },
+                    "sourceSize": {
+                        "w": 2623,
+                        "h": 817
+                    }
+                },
+                {
+                    "filename": "loungeSign/0001",
+                    "frame": {
+                        "x": 0,
+                        "y": 3788,
+                        "w": 421,
+                        "h": 207
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 421,
+                        "h": 207
+                    },
+                    "sourceSize": {
+                        "w": 443,
+                        "h": 380
+                    }
+                },
+                {
+                    "filename": "loungeSign/0002",
+                    "frame": {
+                        "x": 423,
+                        "y": 3788,
+                        "w": 421,
+                        "h": 207
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 421,
+                        "h": 207
+                    },
+                    "sourceSize": {
+                        "w": 443,
+                        "h": 380
+                    }
+                },
+                {
+                    "filename": "nightclubBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1260
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 1260
+                    }
+                },
+                {
+                    "filename": "nightclubBackgroundPart2",
+                    "frame": {
+                        "x": 0,
+                        "y": 1262,
+                        "w": 3164,
+                        "h": 1260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 3164,
+                        "h": 1260
+                    },
+                    "sourceSize": {
+                        "w": 3164,
+                        "h": 1260
+                    }
+                },
+                {
+                    "filename": "speaker1/0001",
+                    "frame": {
+                        "x": 1792,
+                        "y": 3788,
+                        "w": 127,
+                        "h": 226
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 127,
+                        "h": 226
+                    },
+                    "sourceSize": {
+                        "w": 955,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "speaker1/0002",
+                    "frame": {
+                        "x": 2312,
+                        "y": 3788,
+                        "w": 125,
+                        "h": 223
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 125,
+                        "h": 223
+                    },
+                    "sourceSize": {
+                        "w": 955,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "speaker1/0003",
+                    "frame": {
+                        "x": 2439,
+                        "y": 3753,
+                        "w": 123,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 4,
+                        "w": 123,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 955,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "speaker1/0004",
+                    "frame": {
+                        "x": 2439,
+                        "y": 3753,
+                        "w": 123,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 4,
+                        "w": 123,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 955,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "speaker1/0005",
+                    "frame": {
+                        "x": 2439,
+                        "y": 3753,
+                        "w": 123,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 4,
+                        "w": 123,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 955,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "speaker1/0006",
+                    "frame": {
+                        "x": 2439,
+                        "y": 3753,
+                        "w": 123,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 4,
+                        "w": 123,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 955,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "speaker1/0007",
+                    "frame": {
+                        "x": 2439,
+                        "y": 3753,
+                        "w": 123,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 4,
+                        "w": 123,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 955,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "speaker1/0008",
+                    "frame": {
+                        "x": 2439,
+                        "y": 3753,
+                        "w": 123,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 4,
+                        "w": 123,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 955,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "speaker1/0009",
+                    "frame": {
+                        "x": 2439,
+                        "y": 3753,
+                        "w": 123,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 4,
+                        "w": 123,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 955,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "speaker1/0010",
+                    "frame": {
+                        "x": 2439,
+                        "y": 3753,
+                        "w": 123,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 4,
+                        "w": 123,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 955,
+                        "h": 226
+                    }
+                },
+                {
+                    "filename": "speaker2/0001",
+                    "frame": {
+                        "x": 1390,
+                        "y": 3788,
+                        "w": 134,
+                        "h": 218
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 134,
+                        "h": 218
+                    },
+                    "sourceSize": {
+                        "w": 628,
+                        "h": 269
+                    }
+                },
+                {
+                    "filename": "speaker2/0002",
+                    "frame": {
+                        "x": 2050,
+                        "y": 3788,
+                        "w": 132,
+                        "h": 214
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 132,
+                        "h": 214
+                    },
+                    "sourceSize": {
+                        "w": 628,
+                        "h": 269
+                    }
+                },
+                {
+                    "filename": "speaker2/0003",
+                    "frame": {
+                        "x": 2355,
+                        "y": 3320,
+                        "w": 130,
+                        "h": 210
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 4,
+                        "w": 130,
+                        "h": 210
+                    },
+                    "sourceSize": {
+                        "w": 628,
+                        "h": 269
+                    }
+                },
+                {
+                    "filename": "speaker2/0004",
+                    "frame": {
+                        "x": 2355,
+                        "y": 3320,
+                        "w": 130,
+                        "h": 210
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 4,
+                        "w": 130,
+                        "h": 210
+                    },
+                    "sourceSize": {
+                        "w": 628,
+                        "h": 269
+                    }
+                },
+                {
+                    "filename": "speaker2/0005",
+                    "frame": {
+                        "x": 2355,
+                        "y": 3320,
+                        "w": 130,
+                        "h": 210
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 4,
+                        "w": 130,
+                        "h": 210
+                    },
+                    "sourceSize": {
+                        "w": 628,
+                        "h": 269
+                    }
+                },
+                {
+                    "filename": "speaker2/0006",
+                    "frame": {
+                        "x": 2355,
+                        "y": 3320,
+                        "w": 130,
+                        "h": 210
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 4,
+                        "w": 130,
+                        "h": 210
+                    },
+                    "sourceSize": {
+                        "w": 628,
+                        "h": 269
+                    }
+                },
+                {
+                    "filename": "speaker2/0007",
+                    "frame": {
+                        "x": 2355,
+                        "y": 3320,
+                        "w": 130,
+                        "h": 210
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 4,
+                        "w": 130,
+                        "h": 210
+                    },
+                    "sourceSize": {
+                        "w": 628,
+                        "h": 269
+                    }
+                },
+                {
+                    "filename": "speaker2/0008",
+                    "frame": {
+                        "x": 2355,
+                        "y": 3320,
+                        "w": 130,
+                        "h": 210
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 4,
+                        "w": 130,
+                        "h": 210
+                    },
+                    "sourceSize": {
+                        "w": 628,
+                        "h": 269
+                    }
+                },
+                {
+                    "filename": "speaker2/0009",
+                    "frame": {
+                        "x": 2355,
+                        "y": 3320,
+                        "w": 130,
+                        "h": 210
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 4,
+                        "w": 130,
+                        "h": 210
+                    },
+                    "sourceSize": {
+                        "w": 628,
+                        "h": 269
+                    }
+                },
+                {
+                    "filename": "speaker2/0010",
+                    "frame": {
+                        "x": 2355,
+                        "y": 3320,
+                        "w": 130,
+                        "h": 210
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 4,
+                        "w": 130,
+                        "h": 210
+                    },
+                    "sourceSize": {
+                        "w": 628,
+                        "h": 269
+                    }
+                },
+                {
+                    "filename": "speaker3/0001",
+                    "frame": {
+                        "x": 846,
+                        "y": 3788,
+                        "w": 135,
+                        "h": 227
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 747,
+                        "y": 366,
+                        "w": 135,
+                        "h": 227
+                    },
+                    "sourceSize": {
+                        "w": 882,
+                        "h": 593
+                    }
+                },
+                {
+                    "filename": "speaker3/0002",
+                    "frame": {
+                        "x": 1120,
+                        "y": 3788,
+                        "w": 133,
+                        "h": 223
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 748,
+                        "y": 368,
+                        "w": 133,
+                        "h": 223
+                    },
+                    "sourceSize": {
+                        "w": 882,
+                        "h": 593
+                    }
+                },
+                {
+                    "filename": "speaker3/0003",
+                    "frame": {
+                        "x": 1526,
+                        "y": 3788,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 749,
+                        "y": 370,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "sourceSize": {
+                        "w": 882,
+                        "h": 593
+                    }
+                },
+                {
+                    "filename": "speaker3/0004",
+                    "frame": {
+                        "x": 1526,
+                        "y": 3788,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 749,
+                        "y": 370,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "sourceSize": {
+                        "w": 882,
+                        "h": 593
+                    }
+                },
+                {
+                    "filename": "speaker3/0005",
+                    "frame": {
+                        "x": 1526,
+                        "y": 3788,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 749,
+                        "y": 370,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "sourceSize": {
+                        "w": 882,
+                        "h": 593
+                    }
+                },
+                {
+                    "filename": "speaker3/0006",
+                    "frame": {
+                        "x": 1526,
+                        "y": 3788,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 749,
+                        "y": 370,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "sourceSize": {
+                        "w": 882,
+                        "h": 593
+                    }
+                },
+                {
+                    "filename": "speaker3/0007",
+                    "frame": {
+                        "x": 1526,
+                        "y": 3788,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 749,
+                        "y": 370,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "sourceSize": {
+                        "w": 882,
+                        "h": 593
+                    }
+                },
+                {
+                    "filename": "speaker3/0008",
+                    "frame": {
+                        "x": 1526,
+                        "y": 3788,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 749,
+                        "y": 370,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "sourceSize": {
+                        "w": 882,
+                        "h": 593
+                    }
+                },
+                {
+                    "filename": "speaker3/0009",
+                    "frame": {
+                        "x": 1526,
+                        "y": 3788,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 749,
+                        "y": 370,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "sourceSize": {
+                        "w": 882,
+                        "h": 593
+                    }
+                },
+                {
+                    "filename": "speaker3/0010",
+                    "frame": {
+                        "x": 1526,
+                        "y": 3788,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 749,
+                        "y": 370,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "sourceSize": {
+                        "w": 882,
+                        "h": 593
+                    }
+                },
+                {
+                    "filename": "speaker4/0001",
+                    "frame": {
+                        "x": 4002,
+                        "y": 384,
+                        "w": 89,
+                        "h": 154
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 89,
+                        "h": 154
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 222
+                    }
+                },
+                {
+                    "filename": "speaker4/0002",
+                    "frame": {
+                        "x": 4002,
+                        "y": 696,
+                        "w": 88,
+                        "h": 152
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 88,
+                        "h": 152
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 222
+                    }
+                },
+                {
+                    "filename": "speaker4/0003",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1004,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 222
+                    }
+                },
+                {
+                    "filename": "speaker4/0004",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1004,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 222
+                    }
+                },
+                {
+                    "filename": "speaker4/0005",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1004,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 222
+                    }
+                },
+                {
+                    "filename": "speaker4/0006",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1004,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 222
+                    }
+                },
+                {
+                    "filename": "speaker4/0007",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1004,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 222
+                    }
+                },
+                {
+                    "filename": "speaker4/0008",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1004,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 222
+                    }
+                },
+                {
+                    "filename": "speaker4/0009",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1004,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 222
+                    }
+                },
+                {
+                    "filename": "speaker4/0010",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1004,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 222
+                    }
+                },
+                {
+                    "filename": "speaker5/0001",
+                    "frame": {
+                        "x": 2481,
+                        "y": 3532,
+                        "w": 96,
+                        "h": 196
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 96,
+                        "h": 196
+                    },
+                    "sourceSize": {
+                        "w": 3861,
+                        "h": 302
+                    }
+                },
+                {
+                    "filename": "speaker5/0002",
+                    "frame": {
+                        "x": 2564,
+                        "y": 3730,
+                        "w": 95,
+                        "h": 194
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 95,
+                        "h": 194
+                    },
+                    "sourceSize": {
+                        "w": 3861,
+                        "h": 302
+                    }
+                },
+                {
+                    "filename": "speaker5/0003",
+                    "frame": {
+                        "x": 4002,
+                        "y": 192,
+                        "w": 93,
+                        "h": 190
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 3,
+                        "w": 93,
+                        "h": 190
+                    },
+                    "sourceSize": {
+                        "w": 3861,
+                        "h": 302
+                    }
+                },
+                {
+                    "filename": "speaker5/0004",
+                    "frame": {
+                        "x": 4002,
+                        "y": 192,
+                        "w": 93,
+                        "h": 190
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 3,
+                        "w": 93,
+                        "h": 190
+                    },
+                    "sourceSize": {
+                        "w": 3861,
+                        "h": 302
+                    }
+                },
+                {
+                    "filename": "speaker5/0005",
+                    "frame": {
+                        "x": 4002,
+                        "y": 192,
+                        "w": 93,
+                        "h": 190
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 3,
+                        "w": 93,
+                        "h": 190
+                    },
+                    "sourceSize": {
+                        "w": 3861,
+                        "h": 302
+                    }
+                },
+                {
+                    "filename": "speaker5/0006",
+                    "frame": {
+                        "x": 4002,
+                        "y": 192,
+                        "w": 93,
+                        "h": 190
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 3,
+                        "w": 93,
+                        "h": 190
+                    },
+                    "sourceSize": {
+                        "w": 3861,
+                        "h": 302
+                    }
+                },
+                {
+                    "filename": "speaker5/0007",
+                    "frame": {
+                        "x": 4002,
+                        "y": 192,
+                        "w": 93,
+                        "h": 190
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 3,
+                        "w": 93,
+                        "h": 190
+                    },
+                    "sourceSize": {
+                        "w": 3861,
+                        "h": 302
+                    }
+                },
+                {
+                    "filename": "speaker5/0008",
+                    "frame": {
+                        "x": 4002,
+                        "y": 192,
+                        "w": 93,
+                        "h": 190
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 3,
+                        "w": 93,
+                        "h": 190
+                    },
+                    "sourceSize": {
+                        "w": 3861,
+                        "h": 302
+                    }
+                },
+                {
+                    "filename": "speaker5/0009",
+                    "frame": {
+                        "x": 4002,
+                        "y": 192,
+                        "w": 93,
+                        "h": 190
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 3,
+                        "w": 93,
+                        "h": 190
+                    },
+                    "sourceSize": {
+                        "w": 3861,
+                        "h": 302
+                    }
+                },
+                {
+                    "filename": "speaker5/0010",
+                    "frame": {
+                        "x": 4002,
+                        "y": 192,
+                        "w": 93,
+                        "h": 190
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 3,
+                        "w": 93,
+                        "h": 190
+                    },
+                    "sourceSize": {
+                        "w": 3861,
+                        "h": 302
+                    }
+                },
+                {
+                    "filename": "speaker6/0001",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1457,
+                        "w": 83,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 83,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 1561,
+                        "h": 148
+                    }
+                },
+                {
+                    "filename": "speaker6/0002",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1752,
+                        "w": 82,
+                        "h": 144
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 82,
+                        "h": 144
+                    },
+                    "sourceSize": {
+                        "w": 1561,
+                        "h": 148
+                    }
+                },
+                {
+                    "filename": "speaker6/0003",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1898,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "sourceSize": {
+                        "w": 1561,
+                        "h": 148
+                    }
+                },
+                {
+                    "filename": "speaker6/0004",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1898,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "sourceSize": {
+                        "w": 1561,
+                        "h": 148
+                    }
+                },
+                {
+                    "filename": "speaker6/0005",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1898,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "sourceSize": {
+                        "w": 1561,
+                        "h": 148
+                    }
+                },
+                {
+                    "filename": "speaker6/0006",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1898,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "sourceSize": {
+                        "w": 1561,
+                        "h": 148
+                    }
+                },
+                {
+                    "filename": "speaker6/0007",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1898,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "sourceSize": {
+                        "w": 1561,
+                        "h": 148
+                    }
+                },
+                {
+                    "filename": "speaker6/0008",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1898,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "sourceSize": {
+                        "w": 1561,
+                        "h": 148
+                    }
+                },
+                {
+                    "filename": "speaker6/0009",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1898,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "sourceSize": {
+                        "w": 1561,
+                        "h": 148
+                    }
+                },
+                {
+                    "filename": "speaker6/0010",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1898,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "sourceSize": {
+                        "w": 1561,
+                        "h": 148
+                    }
+                },
+                {
+                    "filename": "speaker7/0001",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1308,
+                        "w": 83,
+                        "h": 147
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2868,
+                        "y": 0,
+                        "w": 83,
+                        "h": 147
+                    },
+                    "sourceSize": {
+                        "w": 2951,
+                        "h": 503
+                    }
+                },
+                {
+                    "filename": "speaker7/0002",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1605,
+                        "w": 82,
+                        "h": 145
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2869,
+                        "y": 1,
+                        "w": 82,
+                        "h": 145
+                    },
+                    "sourceSize": {
+                        "w": 2951,
+                        "h": 503
+                    }
+                },
+                {
+                    "filename": "speaker7/0003",
+                    "frame": {
+                        "x": 4002,
+                        "y": 2042,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2869,
+                        "y": 2,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "sourceSize": {
+                        "w": 2951,
+                        "h": 503
+                    }
+                },
+                {
+                    "filename": "speaker7/0004",
+                    "frame": {
+                        "x": 4002,
+                        "y": 2042,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2869,
+                        "y": 2,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "sourceSize": {
+                        "w": 2951,
+                        "h": 503
+                    }
+                },
+                {
+                    "filename": "speaker7/0005",
+                    "frame": {
+                        "x": 4002,
+                        "y": 2042,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2869,
+                        "y": 2,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "sourceSize": {
+                        "w": 2951,
+                        "h": 503
+                    }
+                },
+                {
+                    "filename": "speaker7/0006",
+                    "frame": {
+                        "x": 4002,
+                        "y": 2042,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2869,
+                        "y": 2,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "sourceSize": {
+                        "w": 2951,
+                        "h": 503
+                    }
+                },
+                {
+                    "filename": "speaker7/0007",
+                    "frame": {
+                        "x": 4002,
+                        "y": 2042,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2869,
+                        "y": 2,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "sourceSize": {
+                        "w": 2951,
+                        "h": 503
+                    }
+                },
+                {
+                    "filename": "speaker7/0008",
+                    "frame": {
+                        "x": 4002,
+                        "y": 2042,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2869,
+                        "y": 2,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "sourceSize": {
+                        "w": 2951,
+                        "h": 503
+                    }
+                },
+                {
+                    "filename": "speaker7/0009",
+                    "frame": {
+                        "x": 4002,
+                        "y": 2042,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2869,
+                        "y": 2,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "sourceSize": {
+                        "w": 2951,
+                        "h": 503
+                    }
+                },
+                {
+                    "filename": "speaker7/0010",
+                    "frame": {
+                        "x": 4002,
+                        "y": 2042,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2869,
+                        "y": 2,
+                        "w": 81,
+                        "h": 142
+                    },
+                    "sourceSize": {
+                        "w": 2951,
+                        "h": 503
+                    }
+                },
+                {
+                    "filename": "speaker8/0001",
+                    "frame": {
+                        "x": 1921,
+                        "y": 3788,
+                        "w": 127,
+                        "h": 226
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 816,
+                        "y": 23,
+                        "w": 127,
+                        "h": 226
+                    },
+                    "sourceSize": {
+                        "w": 943,
+                        "h": 249
+                    }
+                },
+                {
+                    "filename": "speaker8/0002",
+                    "frame": {
+                        "x": 2184,
+                        "y": 3788,
+                        "w": 126,
+                        "h": 223
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 816,
+                        "y": 25,
+                        "w": 126,
+                        "h": 223
+                    },
+                    "sourceSize": {
+                        "w": 943,
+                        "h": 249
+                    }
+                },
+                {
+                    "filename": "speaker8/0003",
+                    "frame": {
+                        "x": 2355,
+                        "y": 3532,
+                        "w": 124,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 817,
+                        "y": 27,
+                        "w": 124,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 943,
+                        "h": 249
+                    }
+                },
+                {
+                    "filename": "speaker8/0004",
+                    "frame": {
+                        "x": 2355,
+                        "y": 3532,
+                        "w": 124,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 817,
+                        "y": 27,
+                        "w": 124,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 943,
+                        "h": 249
+                    }
+                },
+                {
+                    "filename": "speaker8/0005",
+                    "frame": {
+                        "x": 2355,
+                        "y": 3532,
+                        "w": 124,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 817,
+                        "y": 27,
+                        "w": 124,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 943,
+                        "h": 249
+                    }
+                },
+                {
+                    "filename": "speaker8/0006",
+                    "frame": {
+                        "x": 2355,
+                        "y": 3532,
+                        "w": 124,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 817,
+                        "y": 27,
+                        "w": 124,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 943,
+                        "h": 249
+                    }
+                },
+                {
+                    "filename": "speaker8/0007",
+                    "frame": {
+                        "x": 2355,
+                        "y": 3532,
+                        "w": 124,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 817,
+                        "y": 27,
+                        "w": 124,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 943,
+                        "h": 249
+                    }
+                },
+                {
+                    "filename": "speaker8/0008",
+                    "frame": {
+                        "x": 2355,
+                        "y": 3532,
+                        "w": 124,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 817,
+                        "y": 27,
+                        "w": 124,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 943,
+                        "h": 249
+                    }
+                },
+                {
+                    "filename": "speaker8/0009",
+                    "frame": {
+                        "x": 2355,
+                        "y": 3532,
+                        "w": 124,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 817,
+                        "y": 27,
+                        "w": 124,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 943,
+                        "h": 249
+                    }
+                },
+                {
+                    "filename": "speaker8/0010",
+                    "frame": {
+                        "x": 2355,
+                        "y": 3532,
+                        "w": 124,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 817,
+                        "y": 27,
+                        "w": 124,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 943,
+                        "h": 249
+                    }
+                },
+                {
+                    "filename": "speaker9/0001",
+                    "frame": {
+                        "x": 983,
+                        "y": 3788,
+                        "w": 135,
+                        "h": 227
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 404,
+                        "w": 135,
+                        "h": 227
+                    },
+                    "sourceSize": {
+                        "w": 829,
+                        "h": 631
+                    }
+                },
+                {
+                    "filename": "speaker9/0002",
+                    "frame": {
+                        "x": 1255,
+                        "y": 3788,
+                        "w": 133,
+                        "h": 223
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 406,
+                        "w": 133,
+                        "h": 223
+                    },
+                    "sourceSize": {
+                        "w": 829,
+                        "h": 631
+                    }
+                },
+                {
+                    "filename": "speaker9/0003",
+                    "frame": {
+                        "x": 1659,
+                        "y": 3788,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 408,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "sourceSize": {
+                        "w": 829,
+                        "h": 631
+                    }
+                },
+                {
+                    "filename": "speaker9/0004",
+                    "frame": {
+                        "x": 1659,
+                        "y": 3788,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 408,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "sourceSize": {
+                        "w": 829,
+                        "h": 631
+                    }
+                },
+                {
+                    "filename": "speaker9/0005",
+                    "frame": {
+                        "x": 1659,
+                        "y": 3788,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 408,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "sourceSize": {
+                        "w": 829,
+                        "h": 631
+                    }
+                },
+                {
+                    "filename": "speaker9/0006",
+                    "frame": {
+                        "x": 1659,
+                        "y": 3788,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 408,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "sourceSize": {
+                        "w": 829,
+                        "h": 631
+                    }
+                },
+                {
+                    "filename": "speaker9/0007",
+                    "frame": {
+                        "x": 1659,
+                        "y": 3788,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 408,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "sourceSize": {
+                        "w": 829,
+                        "h": 631
+                    }
+                },
+                {
+                    "filename": "speaker9/0008",
+                    "frame": {
+                        "x": 1659,
+                        "y": 3788,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 408,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "sourceSize": {
+                        "w": 829,
+                        "h": 631
+                    }
+                },
+                {
+                    "filename": "speaker9/0009",
+                    "frame": {
+                        "x": 1659,
+                        "y": 3788,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 408,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "sourceSize": {
+                        "w": 829,
+                        "h": 631
+                    }
+                },
+                {
+                    "filename": "speaker9/0010",
+                    "frame": {
+                        "x": 1659,
+                        "y": 3788,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 408,
+                        "w": 131,
+                        "h": 220
+                    },
+                    "sourceSize": {
+                        "w": 829,
+                        "h": 631
+                    }
+                },
+                {
+                    "filename": "speaker10/0001",
+                    "frame": {
+                        "x": 4002,
+                        "y": 540,
+                        "w": 89,
+                        "h": 154
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 172,
+                        "y": 0,
+                        "w": 89,
+                        "h": 154
+                    },
+                    "sourceSize": {
+                        "w": 261,
+                        "h": 230
+                    }
+                },
+                {
+                    "filename": "speaker10/0002",
+                    "frame": {
+                        "x": 4002,
+                        "y": 850,
+                        "w": 88,
+                        "h": 152
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 172,
+                        "y": 1,
+                        "w": 88,
+                        "h": 152
+                    },
+                    "sourceSize": {
+                        "w": 261,
+                        "h": 230
+                    }
+                },
+                {
+                    "filename": "speaker10/0003",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1156,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 173,
+                        "y": 2,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 261,
+                        "h": 230
+                    }
+                },
+                {
+                    "filename": "speaker10/0004",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1156,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 173,
+                        "y": 2,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 261,
+                        "h": 230
+                    }
+                },
+                {
+                    "filename": "speaker10/0005",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1156,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 173,
+                        "y": 2,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 261,
+                        "h": 230
+                    }
+                },
+                {
+                    "filename": "speaker10/0006",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1156,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 173,
+                        "y": 2,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 261,
+                        "h": 230
+                    }
+                },
+                {
+                    "filename": "speaker10/0007",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1156,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 173,
+                        "y": 2,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 261,
+                        "h": 230
+                    }
+                },
+                {
+                    "filename": "speaker10/0008",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1156,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 173,
+                        "y": 2,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 261,
+                        "h": 230
+                    }
+                },
+                {
+                    "filename": "speaker10/0009",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1156,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 173,
+                        "y": 2,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 261,
+                        "h": 230
+                    }
+                },
+                {
+                    "filename": "speaker10/0010",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1156,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 173,
+                        "y": 2,
+                        "w": 87,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 261,
+                        "h": 230
+                    }
+                },
+                {
+                    "filename": "speaker11/0001",
+                    "frame": {
+                        "x": 2487,
+                        "y": 3320,
+                        "w": 96,
+                        "h": 196
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 96,
+                        "h": 196
+                    },
+                    "sourceSize": {
+                        "w": 96,
+                        "h": 196
+                    }
+                },
+                {
+                    "filename": "speaker11/0002",
+                    "frame": {
+                        "x": 2579,
+                        "y": 3518,
+                        "w": 95,
+                        "h": 194
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 95,
+                        "h": 194
+                    },
+                    "sourceSize": {
+                        "w": 96,
+                        "h": 196
+                    }
+                },
+                {
+                    "filename": "speaker11/0003",
+                    "frame": {
+                        "x": 4002,
+                        "y": 0,
+                        "w": 94,
+                        "h": 190
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 3,
+                        "w": 94,
+                        "h": 190
+                    },
+                    "sourceSize": {
+                        "w": 96,
+                        "h": 196
+                    }
+                },
+                {
+                    "filename": "speaker11/0004",
+                    "frame": {
+                        "x": 4002,
+                        "y": 0,
+                        "w": 94,
+                        "h": 190
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 3,
+                        "w": 94,
+                        "h": 190
+                    },
+                    "sourceSize": {
+                        "w": 96,
+                        "h": 196
+                    }
+                },
+                {
+                    "filename": "speaker11/0005",
+                    "frame": {
+                        "x": 4002,
+                        "y": 0,
+                        "w": 94,
+                        "h": 190
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 3,
+                        "w": 94,
+                        "h": 190
+                    },
+                    "sourceSize": {
+                        "w": 96,
+                        "h": 196
+                    }
+                },
+                {
+                    "filename": "speaker11/0006",
+                    "frame": {
+                        "x": 4002,
+                        "y": 0,
+                        "w": 94,
+                        "h": 190
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 3,
+                        "w": 94,
+                        "h": 190
+                    },
+                    "sourceSize": {
+                        "w": 96,
+                        "h": 196
+                    }
+                },
+                {
+                    "filename": "speaker11/0007",
+                    "frame": {
+                        "x": 4002,
+                        "y": 0,
+                        "w": 94,
+                        "h": 190
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 3,
+                        "w": 94,
+                        "h": 190
+                    },
+                    "sourceSize": {
+                        "w": 96,
+                        "h": 196
+                    }
+                },
+                {
+                    "filename": "speaker11/0008",
+                    "frame": {
+                        "x": 4002,
+                        "y": 0,
+                        "w": 94,
+                        "h": 190
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 3,
+                        "w": 94,
+                        "h": 190
+                    },
+                    "sourceSize": {
+                        "w": 96,
+                        "h": 196
+                    }
+                },
+                {
+                    "filename": "speaker11/0009",
+                    "frame": {
+                        "x": 4002,
+                        "y": 0,
+                        "w": 94,
+                        "h": 190
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 3,
+                        "w": 94,
+                        "h": 190
+                    },
+                    "sourceSize": {
+                        "w": 96,
+                        "h": 196
+                    }
+                },
+                {
+                    "filename": "speaker11/0010",
+                    "frame": {
+                        "x": 4002,
+                        "y": 0,
+                        "w": 94,
+                        "h": 190
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 3,
+                        "w": 94,
+                        "h": 190
+                    },
+                    "sourceSize": {
+                        "w": 96,
+                        "h": 196
+                    }
+                }
+            ]
+        },
+        {
+            "image": "nightclubclean1.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 3629,
+                "h": 1187
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "clubEquipmentPart2",
+                    "frame": {
+                        "x": 0,
+                        "y": 818,
+                        "w": 2127,
+                        "h": 369
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 155,
+                        "y": 26,
+                        "w": 2127,
+                        "h": 369
+                    },
+                    "sourceSize": {
+                        "w": 2282,
+                        "h": 801
+                    }
+                },
+                {
+                    "filename": "curtains",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 3629,
+                        "h": 816
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 3629,
+                        "h": 816
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 817
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

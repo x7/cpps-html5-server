@@ -1,4 +1,5 @@
 import { frameNumber, MissionLayer } from "./missionLayer.js";
+import { MissionLoading } from "./missionLoading.js";
 import { MissionMessageBox, MissionSpeech } from "./missionSpeech.js";
 import { MissionSpyPhone } from "./missionSpyPhone.js";
 
@@ -20,6 +21,7 @@ export class MissionShell extends MissionLayer {
         this.screen = this.addContainer(0, 0);
         this.lights = this.createPart(mission.Lights, "shell", this.container);
         this.missionLayer = this.createPart(mission.ShellLayer, "shell", this.container);
+        this.loading = this.createPart(MissionLoading, "loading", this.container);
 
         // frameBottom
         this.add.image(0, -1, "frameBottom");
@@ -46,6 +48,7 @@ export class MissionShell extends MissionLayer {
         // frameTop
         this.add.image(-20, -20, "frameTop");
 
+        this.loading.createProgress(this.container);
         this.cursor = new MissionCursor(this);
     }
 
@@ -218,6 +221,10 @@ export class MissionShell extends MissionLayer {
         });
     }
 
+    showMapButton(visible) {
+        this.map.setVisible(visible);
+    }
+
     showControls(visible) {
         this.cursor.setVisible(visible);
         this.inventory.container.visible = visible;
@@ -246,10 +253,11 @@ export class MissionShell extends MissionLayer {
     tick() {
         const pointer = this.scene.input.activePointer;
         this.briefing.tick();
-        this.missionLayer?.tick();
+        this.missionLayer?.tick?.();
         this.inventory.tick(pointer);
         this.codeBox.tick(pointer);
         this.messageBox.tick();
+        this.loading.tick();
         this.hzarrows.visible = this.controls.visible && this.game.scrollable;
         this.vtarrows.visible = this.controls.visible && this.game.vertscrollable;
     }
@@ -257,14 +265,14 @@ export class MissionShell extends MissionLayer {
 
 class MissionBriefing extends MissionLayer {
     create(onStart) {
-        const { title, briefing } = this.game.mission.text;
+        const { title, briefing, briefingSize = 76 } = this.game.mission.text;
 
         // briefingBackground
         this.add.image(23, 9, "briefingBackground");
         const startButton = this.addButton("startButton", [499, 715]);
 
         // briefing
-        this.briefing = this.addText(80, 222, "", { font: "cplcd", size: 76, color: "#66ff33", lineSpacing: 10 });
+        this.briefing = this.addText(80, 222, "", { font: "cplcd", size: briefingSize, color: "#66ff33", lineSpacing: 10 });
 
         // missionLabel
         this.addText(80, 142, "MISSION:", { font: "cplcd", size: 76, color: "#ffff00", align: "justify" });
@@ -282,6 +290,7 @@ class MissionBriefing extends MissionLayer {
 
         this.phraseToType = briefing;
         this.music = this.scene.playSound("intromusic", 1, 0);
+        this.music?.once("destroy", () => this.forgetMusic());
         this.fadeMusic(0.5);
     }
 
@@ -289,6 +298,11 @@ class MissionBriefing extends MissionLayer {
         if(this.music != null) {
             this.scene.tweens.add({ targets: this.music, volume: volume, duration: 2000 });
         }
+    }
+
+    forgetMusic() {
+        this.scene.tweens.killTweensOf(this.music);
+        this.music = null;
     }
 
     tick() {
@@ -368,6 +382,7 @@ class MissionCursor {
 
     setItem(item) {
         this.item = item;
+        this.itemArt.stop();
         this.itemArt.setFrame(`item/${frameNumber(item)}`);
     }
 

@@ -4,6 +4,11 @@ const LINE_HEIGHT = 44;
 const MIDDLE_STEP = 40;
 const PART_Y = -106;
 const MIDDLE_HEIGHT = 80;
+const TOP_HEIGHT = 56;
+const BELOW_Y = 108;
+const BELOW_TEXT_Y = 88;
+const BOX_Y = 118;
+const AVATAR_Y = 148;
 
 export class MissionSpeech extends MissionLayer {
     create() {
@@ -30,22 +35,33 @@ export class MissionSpeech extends MissionLayer {
 
         // speech4
         this.bubbles[4] = this.createBubble({ bottom: "bubbleBottomWide", bottomX: 55, topX: 55, textX: -698, flipBottom: true, flipTop: true });
+
+        // speech5
+        this.bubbles[5] = this.createBubble({ bottom: "bubbleBottomWide", bottomX: 55, topX: 55, textX: -698, flipBottom: true, flipTop: true });
+        this.turnOver(this.bubbles[5]);
+    }
+
+    turnOver(bubble) {
+        bubble.isBelow = true;
+        bubble.text.y = BELOW_TEXT_Y;
+        bubble.bottom.setY(BELOW_Y + 3).scaleY = -1;
+        bubble.top.scaleY = -1;
     }
 
     createBubble(layout) {
         const bubble = this.addContainer(0, 0);
         this.target = bubble;
 
-        this.addPart(layout.bottom, layout.bottomX, PART_Y - 3, layout.flipBottom);
-        const middle = this.addPart("bubbleMiddle", layout.topX, PART_Y - 80, layout.flipTop);
-        const top = this.addPart("bubbleTop", layout.topX, PART_Y - 56, layout.flipTop);
+        const bottom = this.addPart(layout.bottom, layout.bottomX, PART_Y - 3, layout.flipBottom);
+        const middle = this.addPart("bubbleMiddle", layout.topX, PART_Y - MIDDLE_HEIGHT, layout.flipTop);
+        const top = this.addPart("bubbleTop", layout.topX, PART_Y - TOP_HEIGHT, layout.flipTop);
         const text = this.addText(layout.textX, -152, "", { font: "cpCCComicrazyBoldItal", size: 36, color: "#003366", align: "center", width: 1064, wrap: true });
         text.scaleX = 0.7;
 
         this.target = null;
         bubble.visible = false;
 
-        return { container: bubble, middle: middle, top: top, text: text };
+        return { container: bubble, bottom: bottom, middle: middle, top: top, text: text };
     }
 
     addPart(frame, x, y, flipped) {
@@ -72,11 +88,18 @@ export class MissionSpeech extends MissionLayer {
         const lines = Math.max(bubble.text.getWrappedText().length, 1);
         const stretch = (lines - 1) * MIDDLE_STEP;
         const scaleY = stretch / MIDDLE_HEIGHT;
-        bubble.text.y = -90 - lines * LINE_HEIGHT;
         bubble.middle.visible = stretch > 0;
         bubble.middle.scaleY = scaleY;
-        bubble.middle.y = PART_Y - 80 * scaleY;
-        bubble.top.y = PART_Y - 56 - stretch;
+        if(bubble.isBelow) {
+            bubble.middle.y = BELOW_Y;
+            bubble.top.y = BELOW_Y + TOP_HEIGHT + stretch;
+
+            return;
+        }
+
+        bubble.text.y = -90 - lines * LINE_HEIGHT;
+        bubble.middle.y = PART_Y - MIDDLE_HEIGHT * scaleY;
+        bubble.top.y = PART_Y - TOP_HEIGHT - stretch;
     }
 
     hide() {
@@ -113,26 +136,36 @@ export class MissionSpeech extends MissionLayer {
 export class MissionPhoneMessage extends MissionSpeech {
     createBubbles() {
         // phoneMessage
-        const box = this.scene.add.graphics();
-        box.fillStyle(0x006db5, 0.8);
-        box.lineStyle(6, 0x000066);
-        box.fillRoundedRect(250, 118, 1120, 220, 20);
-        box.strokeRoundedRect(250, 118, 1120, 220, 20);
-        this.container.add(box);
+        this.box = this.scene.add.graphics();
+        this.container.add(this.box);
 
         // avatar
-        this.avatar = this.add.sprite(280, 148, "gPhone/0001");
+        this.avatar = this.add.sprite(270, 148, `${this.game.mission.phoneAvatar}/0001`);
 
         // phoneText
-        const text = this.addText(479, 148, "", { font: "cpCCComicrazyBoldItal", size: 36, color: "#000066", align: "center", width: 1230, wrap: true });
+        const text = this.addText(479, 148, "", { font: "cpCCComicrazyBoldItal", size: 36, color: "#000066", align: "center", width: 1230, wrap: true, lineSpacing: -4 });
         text.scaleX = 0.7;
         text.setShadow(0, 0, "#ffffff", 8, false, true);
 
         this.bubbles[1] = { container: text, text: text };
     }
 
+    show(text, bubbleNumber) {
+        super.show(text, bubbleNumber);
+        const { avatar } = this;
+        const height = this.bubbles[1].text.height + 90;
+        const space = height - avatar.height;
+        avatar.artTop ??= avatar.y - AVATAR_Y;
+        avatar.y = BOX_Y + avatar.artTop + Math.round(space > 0 ? space / 2 : space);
+        this.box.clear();
+        this.box.fillStyle(0x006db5, 0.8);
+        this.box.lineStyle(6, 0x000066);
+        this.box.fillRoundedRect(250, BOX_Y, 1120, height, 20);
+        this.box.strokeRoundedRect(250, BOX_Y, 1120, height, 20);
+    }
+
     layout() {
-        this.goto(this.avatar, 2);
+        this.goto(this.avatar, this.game.mission.phonePose ?? 2);
     }
 
     follow() {}

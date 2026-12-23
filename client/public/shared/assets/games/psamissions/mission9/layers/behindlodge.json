@@ -1,0 +1,188 @@
+{
+    "textures": [
+        {
+            "image": "behindlodge0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 2980,
+                "h": 1411
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "bushes",
+                    "frame": {
+                        "x": 989,
+                        "y": 1063,
+                        "w": 103,
+                        "h": 348
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 103,
+                        "h": 348
+                    },
+                    "sourceSize": {
+                        "w": 103,
+                        "h": 348
+                    }
+                },
+                {
+                    "filename": "farShoreButtonHit",
+                    "frame": {
+                        "x": 718,
+                        "y": 877,
+                        "w": 654,
+                        "h": 184
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 654,
+                        "h": 184
+                    },
+                    "sourceSize": {
+                        "w": 654,
+                        "h": 184
+                    }
+                },
+                {
+                    "filename": "lodge",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 2980,
+                        "h": 875
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 2980,
+                        "h": 875
+                    },
+                    "sourceSize": {
+                        "w": 2980,
+                        "h": 875
+                    }
+                },
+                {
+                    "filename": "lodgeDoor",
+                    "frame": {
+                        "x": 0,
+                        "y": 877,
+                        "w": 357,
+                        "h": 526
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 357,
+                        "h": 526
+                    },
+                    "sourceSize": {
+                        "w": 357,
+                        "h": 526
+                    }
+                },
+                {
+                    "filename": "lodgeDoorDown",
+                    "frame": {
+                        "x": 359,
+                        "y": 877,
+                        "w": 357,
+                        "h": 526
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 357,
+                        "h": 526
+                    },
+                    "sourceSize": {
+                        "w": 357,
+                        "h": 526
+                    }
+                },
+                {
+                    "filename": "lodgeDoorHit",
+                    "frame": {
+                        "x": 1374,
+                        "y": 877,
+                        "w": 234,
+                        "h": 459
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 234,
+                        "h": 459
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 459
+                    }
+                },
+                {
+                    "filename": "lodgeDoorOver",
+                    "frame": {
+                        "x": 359,
+                        "y": 877,
+                        "w": 357,
+                        "h": 526
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 357,
+                        "h": 526
+                    },
+                    "sourceSize": {
+                        "w": 357,
+                        "h": 526
+                    }
+                },
+                {
+                    "filename": "snowBank",
+                    "frame": {
+                        "x": 718,
+                        "y": 1063,
+                        "w": 269,
+                        "h": 232
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 269,
+                        "h": 232
+                    },
+                    "sourceSize": {
+                        "w": 269,
+                        "h": 232
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

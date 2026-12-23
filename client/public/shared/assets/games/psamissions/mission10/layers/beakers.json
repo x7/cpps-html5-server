@@ -1,0 +1,1448 @@
+{
+    "textures": [
+        {
+            "image": "beakers0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 2246,
+                "h": 2971
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "beaker3",
+                    "frame": {
+                        "x": 2020,
+                        "y": 2360,
+                        "w": 136,
+                        "h": 163
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 163
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 163
+                    }
+                },
+                {
+                    "filename": "beaker5",
+                    "frame": {
+                        "x": 2020,
+                        "y": 2119,
+                        "w": 211,
+                        "h": 239
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 211,
+                        "h": 239
+                    },
+                    "sourceSize": {
+                        "w": 211,
+                        "h": 239
+                    }
+                },
+                {
+                    "filename": "beaker8",
+                    "frame": {
+                        "x": 1714,
+                        "y": 753,
+                        "w": 283,
+                        "h": 326
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 283,
+                        "h": 326
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 326
+                    }
+                },
+                {
+                    "filename": "beakersBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1712,
+                        "h": 993
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1712,
+                        "h": 993
+                    },
+                    "sourceSize": {
+                        "w": 1712,
+                        "h": 993
+                    }
+                },
+                {
+                    "filename": "bottle/0001",
+                    "frame": {
+                        "x": 284,
+                        "y": 2034,
+                        "w": 399,
+                        "h": 130
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 399,
+                        "h": 130
+                    },
+                    "sourceSize": {
+                        "w": 399,
+                        "h": 130
+                    }
+                },
+                {
+                    "filename": "bottle/0002",
+                    "frame": {
+                        "x": 685,
+                        "y": 2034,
+                        "w": 399,
+                        "h": 130
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 399,
+                        "h": 130
+                    },
+                    "sourceSize": {
+                        "w": 399,
+                        "h": 130
+                    }
+                },
+                {
+                    "filename": "glass3",
+                    "frame": {
+                        "x": 1818,
+                        "y": 2640,
+                        "w": 141,
+                        "h": 170
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 141,
+                        "h": 170
+                    },
+                    "sourceSize": {
+                        "w": 141,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "glass5",
+                    "frame": {
+                        "x": 2020,
+                        "y": 1873,
+                        "w": 214,
+                        "h": 244
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 214,
+                        "h": 244
+                    },
+                    "sourceSize": {
+                        "w": 214,
+                        "h": 244
+                    }
+                },
+                {
+                    "filename": "glass8",
+                    "frame": {
+                        "x": 1714,
+                        "y": 419,
+                        "w": 285,
+                        "h": 332
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 285,
+                        "h": 332
+                    },
+                    "sourceSize": {
+                        "w": 285,
+                        "h": 332
+                    }
+                },
+                {
+                    "filename": "leftExitHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 1196,
+                        "w": 140,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 140,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 140,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "liquid/0001",
+                    "frame": {
+                        "x": 808,
+                        "y": 2166,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0002",
+                    "frame": {
+                        "x": 202,
+                        "y": 2449,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0003",
+                    "frame": {
+                        "x": 404,
+                        "y": 2440,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0004",
+                    "frame": {
+                        "x": 606,
+                        "y": 2430,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0005",
+                    "frame": {
+                        "x": 808,
+                        "y": 2428,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0006",
+                    "frame": {
+                        "x": 1334,
+                        "y": 995,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0007",
+                    "frame": {
+                        "x": 1238,
+                        "y": 1257,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0008",
+                    "frame": {
+                        "x": 1238,
+                        "y": 1519,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0009",
+                    "frame": {
+                        "x": 1238,
+                        "y": 1781,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0010",
+                    "frame": {
+                        "x": 1440,
+                        "y": 1257,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0011",
+                    "frame": {
+                        "x": 1440,
+                        "y": 1519,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0012",
+                    "frame": {
+                        "x": 1440,
+                        "y": 1781,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0013",
+                    "frame": {
+                        "x": 1010,
+                        "y": 2166,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0014",
+                    "frame": {
+                        "x": 606,
+                        "y": 2166,
+                        "w": 200,
+                        "h": 262
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 37,
+                        "w": 200,
+                        "h": 262
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0015",
+                    "frame": {
+                        "x": 404,
+                        "y": 2166,
+                        "w": 200,
+                        "h": 272
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 27,
+                        "w": 200,
+                        "h": 272
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0016",
+                    "frame": {
+                        "x": 202,
+                        "y": 2166,
+                        "w": 200,
+                        "h": 281
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 18,
+                        "w": 200,
+                        "h": 281
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0017",
+                    "frame": {
+                        "x": 0,
+                        "y": 2158,
+                        "w": 200,
+                        "h": 296
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 3,
+                        "w": 200,
+                        "h": 296
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0018",
+                    "frame": {
+                        "x": 2032,
+                        "y": 0,
+                        "w": 200,
+                        "h": 299
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 200,
+                        "h": 299
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0019",
+                    "frame": {
+                        "x": 0,
+                        "y": 2456,
+                        "w": 200,
+                        "h": 291
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 8,
+                        "w": 200,
+                        "h": 291
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0020",
+                    "frame": {
+                        "x": 1010,
+                        "y": 2428,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0021",
+                    "frame": {
+                        "x": 2032,
+                        "y": 301,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0022",
+                    "frame": {
+                        "x": 2001,
+                        "y": 563,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0023",
+                    "frame": {
+                        "x": 1999,
+                        "y": 825,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0024",
+                    "frame": {
+                        "x": 1212,
+                        "y": 2043,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0025",
+                    "frame": {
+                        "x": 1414,
+                        "y": 2043,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0026",
+                    "frame": {
+                        "x": 1212,
+                        "y": 2305,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0027",
+                    "frame": {
+                        "x": 1414,
+                        "y": 2305,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0028",
+                    "frame": {
+                        "x": 1212,
+                        "y": 2567,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0029",
+                    "frame": {
+                        "x": 1414,
+                        "y": 2567,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0030",
+                    "frame": {
+                        "x": 1616,
+                        "y": 2043,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0031",
+                    "frame": {
+                        "x": 1616,
+                        "y": 2305,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0032",
+                    "frame": {
+                        "x": 1616,
+                        "y": 2567,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0033",
+                    "frame": {
+                        "x": 202,
+                        "y": 2711,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0034",
+                    "frame": {
+                        "x": 404,
+                        "y": 2702,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0035",
+                    "frame": {
+                        "x": 606,
+                        "y": 2692,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0036",
+                    "frame": {
+                        "x": 808,
+                        "y": 2690,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0037",
+                    "frame": {
+                        "x": 1010,
+                        "y": 2690,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0038",
+                    "frame": {
+                        "x": 1642,
+                        "y": 1081,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0039",
+                    "frame": {
+                        "x": 1642,
+                        "y": 1343,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0040",
+                    "frame": {
+                        "x": 1642,
+                        "y": 1605,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0041",
+                    "frame": {
+                        "x": 1844,
+                        "y": 1087,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0042",
+                    "frame": {
+                        "x": 1844,
+                        "y": 1349,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0043",
+                    "frame": {
+                        "x": 1844,
+                        "y": 1611,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0044",
+                    "frame": {
+                        "x": 2046,
+                        "y": 1087,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0045",
+                    "frame": {
+                        "x": 2046,
+                        "y": 1349,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0046",
+                    "frame": {
+                        "x": 2046,
+                        "y": 1611,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0047",
+                    "frame": {
+                        "x": 1818,
+                        "y": 1873,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquid/0048",
+                    "frame": {
+                        "x": 1818,
+                        "y": 2135,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 39,
+                        "w": 200,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 299
+                    }
+                },
+                {
+                    "filename": "liquidMask",
+                    "frame": {
+                        "x": 1818,
+                        "y": 2397,
+                        "w": 200,
+                        "h": 241
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 200,
+                        "h": 241
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 241
+                    }
+                },
+                {
+                    "filename": "note/0001",
+                    "frame": {
+                        "x": 284,
+                        "y": 1196,
+                        "w": 316,
+                        "h": 417
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 316,
+                        "h": 417
+                    },
+                    "sourceSize": {
+                        "w": 316,
+                        "h": 417
+                    }
+                },
+                {
+                    "filename": "note/0002",
+                    "frame": {
+                        "x": 602,
+                        "y": 1196,
+                        "w": 316,
+                        "h": 417
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 316,
+                        "h": 417
+                    },
+                    "sourceSize": {
+                        "w": 316,
+                        "h": 417
+                    }
+                },
+                {
+                    "filename": "note/0003",
+                    "frame": {
+                        "x": 284,
+                        "y": 1615,
+                        "w": 316,
+                        "h": 417
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 316,
+                        "h": 417
+                    },
+                    "sourceSize": {
+                        "w": 316,
+                        "h": 417
+                    }
+                },
+                {
+                    "filename": "note/0004",
+                    "frame": {
+                        "x": 920,
+                        "y": 1196,
+                        "w": 316,
+                        "h": 417
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 316,
+                        "h": 417
+                    },
+                    "sourceSize": {
+                        "w": 316,
+                        "h": 417
+                    }
+                },
+                {
+                    "filename": "note/0005",
+                    "frame": {
+                        "x": 602,
+                        "y": 1615,
+                        "w": 316,
+                        "h": 417
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 316,
+                        "h": 417
+                    },
+                    "sourceSize": {
+                        "w": 316,
+                        "h": 417
+                    }
+                },
+                {
+                    "filename": "note/0006",
+                    "frame": {
+                        "x": 920,
+                        "y": 1615,
+                        "w": 316,
+                        "h": 417
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 316,
+                        "h": 417
+                    },
+                    "sourceSize": {
+                        "w": 316,
+                        "h": 417
+                    }
+                },
+                {
+                    "filename": "note/0007",
+                    "frame": {
+                        "x": 1714,
+                        "y": 0,
+                        "w": 316,
+                        "h": 417
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 316,
+                        "h": 417
+                    },
+                    "sourceSize": {
+                        "w": 316,
+                        "h": 417
+                    }
+                },
+                {
+                    "filename": "rightExitHit",
+                    "frame": {
+                        "x": 142,
+                        "y": 1196,
+                        "w": 140,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 140,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 140,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "snow",
+                    "frame": {
+                        "x": 0,
+                        "y": 995,
+                        "w": 1332,
+                        "h": 199
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1332,
+                        "h": 199
+                    },
+                    "sourceSize": {
+                        "w": 1332,
+                        "h": 199
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

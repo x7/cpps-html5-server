@@ -1,3 +1,4 @@
+import { setUpGadgetMessages, setUpGadgetProps } from "../../gadgetRoomParts.js";
 import { currentFrame } from "../../missionLayer.js";
 import { MissionRoom } from "../../missionRoom.js";
 import { ITEMS } from "../items.js";
@@ -216,15 +217,12 @@ export class GadgetRoom extends MissionRoom {
         const machineParts = [thingamajigPart2, thingamajigPart3, thingamajigPart4, thingamajigPart5, thingamajigPart6, thingamajigPart7];
         this.followFrames(thingamajigPart1, ...machineParts);
         this.showOnFrames(thingamajigPart1, thingamajigButton, 1);
-        this.showOnFrames(shoe, shoeButton, 1);
-        this.showOnFrames(balloon, balloonButton, 1);
         this.showOnFrames(g, gButton, 1);
         this.showOnFrames(g, gFixingButton, 3);
         this.showOnFrames(g, gMissionButton, 8);
         this.showOnFrames(g, gHeadsetButton, 16);
         this.showOnFrames(g, gCrabButton, 25);
         this.showOnFrames(g, gEvidenceButton, 31);
-        this.soundOnFrames(balloon, "balloon", 2);
         this.soundOnFrames(hqDoor, "slideOpen", 2);
         this.soundOnFrames(hqDoor, "slideClose", 7);
         this.soundOnFrames(thingamajigPart1, "toaster", 472);
@@ -241,6 +239,11 @@ export class GadgetRoom extends MissionRoom {
         // Setting all interactives sprites ends here
 
         // All interactive events start here
+        setUpGadgetMessages(this, {
+            robotButton, jetPackButton, javaButton, anvilButton, messageButton, toolsButton, blueprintsButton,
+            labCoatButton, notesButton
+        });
+        setUpGadgetProps(this, { hqDoor, hqDoorButton, shoe, shoeButton, mallet, malletButton, balloon, balloonButton });
         gButton.on("pointerup", () => this.talkToG(this.pickFirstLine()));
         gFixingButton.on("pointerup", () => this.talkToG(5));
         gMissionButton.on("pointerup", () => this.talkToG(this.pickMissionLine()));
@@ -299,26 +302,12 @@ export class GadgetRoom extends MissionRoom {
             });
         });
 
-        hqDoorButton.on("pointerover", () => this.play(hqDoor, 2));
-        hqDoorButton.on("pointerout", () => this.play(hqDoor, 7));
         this.exitButton(hqDoorButton, "up", () => this.game.goToRoom("hq", -240));
         hatButton.on("pointerup", () => this.play(hat, 2));
-        shoeButton.on("pointerup", () => this.play(shoe, 2));
-        malletButton.on("pointerup", () => this.play(mallet, 2));
-        balloonButton.on("pointerup", () => this.play(balloon, 2));
-        robotButton.on("pointerup", () => this.showMessage("gadget", "message1"));
         testChamberButton.on("pointerup", () => this.showMessage("gadget", "message2"));
         shooterButton.on("pointerup", () => this.showMessage("gadget", "message3"));
-        jetPackButton.on("pointerup", () => this.showMessage("gadget", "message4"));
-        javaButton.on("pointerup", () => this.showMessage("gadget", "message5"));
-        anvilButton.on("pointerup", () => this.showMessage("gadget", "message6"));
-        messageButton.on("pointerup", () => this.showMessage("gadget", "message7"));
-        toolsButton.on("pointerup", () => this.showMessage("gadget", "message8"));
         ringButton.on("pointerup", () => this.showMessage("gadget", "message9"));
         disguiseButton.on("pointerup", () => this.showMessage("gadget", "message10"));
-        blueprintsButton.on("pointerup", () => this.showMessage("gadget", "message11"));
-        labCoatButton.on("pointerup", () => this.showMessage("gadget", "message12"));
-        notesButton.on("pointerup", () => this.showMessage("gadget", "message13"));
         sledButton.on("pointerup", () => this.showMessage("gadget", "message14"));
         rocketButton.on("pointerup", () => this.showMessage("gadget", "message15"));
         spyPhoneButton.on("pointerup", () => this.showMessage("gadget", "message16"));

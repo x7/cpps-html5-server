@@ -1,0 +1,125 @@
+{
+    "textures": [
+        {
+            "image": "maze0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4000,
+                "h": 2529
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "backTunnelHit",
+                    "frame": {
+                        "x": 2329,
+                        "y": 2160,
+                        "w": 418,
+                        "h": 369
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 418,
+                        "h": 369
+                    },
+                    "sourceSize": {
+                        "w": 418,
+                        "h": 369
+                    }
+                },
+                {
+                    "filename": "leftTunnelHit",
+                    "frame": {
+                        "x": 2329,
+                        "y": 1132,
+                        "w": 633,
+                        "h": 512
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 633,
+                        "h": 512
+                    },
+                    "sourceSize": {
+                        "w": 633,
+                        "h": 512
+                    }
+                },
+                {
+                    "filename": "mazeBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1130
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1130
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 1130
+                    }
+                },
+                {
+                    "filename": "mazeBackgroundPart2",
+                    "frame": {
+                        "x": 0,
+                        "y": 1132,
+                        "w": 2327,
+                        "h": 1130
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 2327,
+                        "h": 1130
+                    },
+                    "sourceSize": {
+                        "w": 2327,
+                        "h": 1130
+                    }
+                },
+                {
+                    "filename": "rightTunnelHit",
+                    "frame": {
+                        "x": 2329,
+                        "y": 1646,
+                        "w": 574,
+                        "h": 512
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 574,
+                        "h": 512
+                    },
+                    "sourceSize": {
+                        "w": 574,
+                        "h": 512
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

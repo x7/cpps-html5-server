@@ -1,3 +1,4 @@
+import { setUpLodgeLamp, setUpLodgeMessages } from "../../lodgeParts.js";
 import { setClock } from "../../missionClock.js";
 import { MissionRoom } from "../../missionRoom.js";
 import { ITEMS } from "../items.js";
@@ -107,23 +108,16 @@ export class LodgeRoom extends MissionRoom {
         this.cuckoo = cuckoo;
         hourHand.setDisplayOrigin(5.5, 3).setPosition(1112.5, 241);
         minuteHand.setDisplayOrigin(5.5, 27.5).setPosition(1112.5, 240.5);
-        this.showOnFrames(tableLamp, lampButton, 1);
-        this.showOnFrames(tableLamp, lampButton2, 2);
         this.showOnFrames(wallCandle, candleButton, 1);
         this.showOnFrames(scared, scaredButton, 1);
         this.soundOnFrames(cuckoo, "cuckoo", 6);
 
         // All interactive events start here
-        lampButton.on("pointerup", () => {
-            this.goto(tableLamp, 2);
-            this.playSound("switch", 1, 70);
+        setUpLodgeMessages(this, {
+            chestButton, umbrellasButton, sofaButton, couchButton, mulletButton, fireplaceButton, armchairButton,
+            bookcaseButton, skiGearButton
         });
-
-        lampButton2.on("pointerup", () => {
-            this.goto(tableLamp, 1);
-            this.playSound("switch", 1, 80);
-        });
-
+        setUpLodgeLamp(this, { tableLamp, lampButton, lampButton2 });
         candleButton.on("pointerup", () => {
             if(this.state.haveCandle) {
                 this.showMessage("pizza", "message22");
@@ -144,15 +138,6 @@ export class LodgeRoom extends MissionRoom {
         this.exitButton(fishingDoor, "up", () => this.game.goToRoom("behindlodge"));
         this.exitButton(atticButton, "up", () => this.showMessage("lodge", "message10"));
         phoneButton.on("pointerup", () => this.play(phone, 2));
-        chestButton.on("pointerup", () => this.showMessage("lodge", "message1"));
-        umbrellasButton.on("pointerup", () => this.showMessage("lodge", "message2"));
-        sofaButton.on("pointerup", () => this.showMessage("lodge", "message3"));
-        couchButton.on("pointerup", () => this.showMessage("lodge", "message4"));
-        mulletButton.on("pointerup", () => this.showMessage("lodge", "message5"));
-        fireplaceButton.on("pointerup", () => this.showMessage("lodge", "message6"));
-        armchairButton.on("pointerup", () => this.showMessage("lodge", "message7"));
-        bookcaseButton.on("pointerup", () => this.showMessage("lodge", "message8"));
-        skiGearButton.on("pointerup", () => this.showMessage("lodge", "message9"));
         // All interactive events end here
 
         const { haveTracking, haveCrab, lodgeCandleTaken } = this.state;

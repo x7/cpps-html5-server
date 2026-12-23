@@ -1,0 +1,3737 @@
+{
+    "textures": [
+        {
+            "image": "map0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 3434,
+                "h": 3951
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "allMarks",
+                    "frame": {
+                        "x": 554,
+                        "y": 3571,
+                        "w": 695,
+                        "h": 155
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 695,
+                        "h": 155
+                    },
+                    "sourceSize": {
+                        "w": 695,
+                        "h": 155
+                    }
+                },
+                {
+                    "filename": "beachButton",
+                    "frame": {
+                        "x": 1814,
+                        "y": 3211,
+                        "w": 100,
+                        "h": 128
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 100,
+                        "h": 128
+                    },
+                    "sourceSize": {
+                        "w": 100,
+                        "h": 128
+                    }
+                },
+                {
+                    "filename": "beachButtonDown",
+                    "frame": {
+                        "x": 2628,
+                        "y": 2929,
+                        "w": 107,
+                        "h": 134
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 107,
+                        "h": 134
+                    },
+                    "sourceSize": {
+                        "w": 107,
+                        "h": 134
+                    }
+                },
+                {
+                    "filename": "beachButtonHit",
+                    "frame": {
+                        "x": 2741,
+                        "y": 2514,
+                        "w": 206,
+                        "h": 203
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 206,
+                        "h": 203
+                    },
+                    "sourceSize": {
+                        "w": 206,
+                        "h": 203
+                    }
+                },
+                {
+                    "filename": "beachButtonOver",
+                    "frame": {
+                        "x": 2628,
+                        "y": 2929,
+                        "w": 107,
+                        "h": 134
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 107,
+                        "h": 134
+                    },
+                    "sourceSize": {
+                        "w": 107,
+                        "h": 134
+                    }
+                },
+                {
+                    "filename": "bergButton",
+                    "frame": {
+                        "x": 1727,
+                        "y": 3684,
+                        "w": 121,
+                        "h": 121
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 121,
+                        "h": 121
+                    },
+                    "sourceSize": {
+                        "w": 121,
+                        "h": 121
+                    }
+                },
+                {
+                    "filename": "bergButtonDown",
+                    "frame": {
+                        "x": 2514,
+                        "y": 2800,
+                        "w": 128,
+                        "h": 127
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 128,
+                        "h": 127
+                    },
+                    "sourceSize": {
+                        "w": 128,
+                        "h": 127
+                    }
+                },
+                {
+                    "filename": "bergButtonHit",
+                    "frame": {
+                        "x": 3212,
+                        "y": 400,
+                        "w": 148,
+                        "h": 127
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 148,
+                        "h": 127
+                    },
+                    "sourceSize": {
+                        "w": 148,
+                        "h": 127
+                    }
+                },
+                {
+                    "filename": "bergButtonOver",
+                    "frame": {
+                        "x": 2514,
+                        "y": 2800,
+                        "w": 128,
+                        "h": 127
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 128,
+                        "h": 127
+                    },
+                    "sourceSize": {
+                        "w": 128,
+                        "h": 127
+                    }
+                },
+                {
+                    "filename": "cartMark/0001",
+                    "frame": {
+                        "x": 2525,
+                        "y": 678,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 305,
+                        "y": 105,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0002",
+                    "frame": {
+                        "x": 3362,
+                        "y": 249,
+                        "w": 72,
+                        "h": 47
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 286,
+                        "y": 101,
+                        "w": 72,
+                        "h": 47
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0003",
+                    "frame": {
+                        "x": 1850,
+                        "y": 3684,
+                        "w": 116,
+                        "h": 72
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 264,
+                        "y": 93,
+                        "w": 116,
+                        "h": 72
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0004",
+                    "frame": {
+                        "x": 1292,
+                        "y": 962,
+                        "w": 160,
+                        "h": 99
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 242,
+                        "y": 85,
+                        "w": 160,
+                        "h": 99
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0005",
+                    "frame": {
+                        "x": 2048,
+                        "y": 2672,
+                        "w": 204,
+                        "h": 125
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 220,
+                        "y": 78,
+                        "w": 204,
+                        "h": 125
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0006",
+                    "frame": {
+                        "x": 1477,
+                        "y": 3784,
+                        "w": 248,
+                        "h": 151
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 198,
+                        "y": 70,
+                        "w": 248,
+                        "h": 151
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0007",
+                    "frame": {
+                        "x": 2494,
+                        "y": 1189,
+                        "w": 292,
+                        "h": 178
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 176,
+                        "y": 62,
+                        "w": 292,
+                        "h": 178
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0008",
+                    "frame": {
+                        "x": 1362,
+                        "y": 3253,
+                        "w": 336,
+                        "h": 205
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 154,
+                        "y": 54,
+                        "w": 336,
+                        "h": 205
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0009",
+                    "frame": {
+                        "x": 1251,
+                        "y": 3550,
+                        "w": 380,
+                        "h": 232
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 132,
+                        "y": 46,
+                        "w": 380,
+                        "h": 232
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0010",
+                    "frame": {
+                        "x": 554,
+                        "y": 3312,
+                        "w": 424,
+                        "h": 257
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 110,
+                        "y": 39,
+                        "w": 424,
+                        "h": 257
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0011",
+                    "frame": {
+                        "x": 2954,
+                        "y": 2492,
+                        "w": 468,
+                        "h": 284
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 88,
+                        "y": 31,
+                        "w": 468,
+                        "h": 284
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0012",
+                    "frame": {
+                        "x": 1024,
+                        "y": 2459,
+                        "w": 512,
+                        "h": 311
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 66,
+                        "y": 23,
+                        "w": 512,
+                        "h": 311
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0013",
+                    "frame": {
+                        "x": 556,
+                        "y": 2005,
+                        "w": 557,
+                        "h": 337
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 44,
+                        "y": 15,
+                        "w": 557,
+                        "h": 337
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0014",
+                    "frame": {
+                        "x": 1892,
+                        "y": 1189,
+                        "w": 600,
+                        "h": 364
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 22,
+                        "y": 7,
+                        "w": 600,
+                        "h": 364
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0015",
+                    "frame": {
+                        "x": 2166,
+                        "y": 798,
+                        "w": 644,
+                        "h": 389
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 644,
+                        "h": 389
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0016",
+                    "frame": {
+                        "x": 0,
+                        "y": 2700,
+                        "w": 512,
+                        "h": 311
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 66,
+                        "y": 23,
+                        "w": 512,
+                        "h": 311
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0017",
+                    "frame": {
+                        "x": 1798,
+                        "y": 1900,
+                        "w": 557,
+                        "h": 337
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 44,
+                        "y": 15,
+                        "w": 557,
+                        "h": 337
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0018",
+                    "frame": {
+                        "x": 2494,
+                        "y": 1542,
+                        "w": 600,
+                        "h": 364
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 22,
+                        "y": 7,
+                        "w": 600,
+                        "h": 364
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0019",
+                    "frame": {
+                        "x": 0,
+                        "y": 962,
+                        "w": 644,
+                        "h": 389
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 644,
+                        "h": 389
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0020",
+                    "frame": {
+                        "x": 2271,
+                        "y": 2514,
+                        "w": 468,
+                        "h": 284
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 88,
+                        "y": 31,
+                        "w": 468,
+                        "h": 284
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0021",
+                    "frame": {
+                        "x": 0,
+                        "y": 3013,
+                        "w": 512,
+                        "h": 311
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 66,
+                        "y": 23,
+                        "w": 512,
+                        "h": 311
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0022",
+                    "frame": {
+                        "x": 1115,
+                        "y": 2120,
+                        "w": 557,
+                        "h": 337
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 44,
+                        "y": 15,
+                        "w": 557,
+                        "h": 337
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0023",
+                    "frame": {
+                        "x": 0,
+                        "y": 1353,
+                        "w": 600,
+                        "h": 364
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 22,
+                        "y": 7,
+                        "w": 600,
+                        "h": 364
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0024",
+                    "frame": {
+                        "x": 646,
+                        "y": 962,
+                        "w": 644,
+                        "h": 389
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 644,
+                        "h": 389
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0025",
+                    "frame": {
+                        "x": 2525,
+                        "y": 723,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 305,
+                        "y": 105,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0026",
+                    "frame": {
+                        "x": 2525,
+                        "y": 723,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 305,
+                        "y": 105,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0027",
+                    "frame": {
+                        "x": 2525,
+                        "y": 723,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 305,
+                        "y": 105,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0028",
+                    "frame": {
+                        "x": 2525,
+                        "y": 723,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 305,
+                        "y": 105,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0029",
+                    "frame": {
+                        "x": 2525,
+                        "y": 723,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 305,
+                        "y": 105,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0030",
+                    "frame": {
+                        "x": 2525,
+                        "y": 723,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 305,
+                        "y": 105,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0031",
+                    "frame": {
+                        "x": 2525,
+                        "y": 723,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 305,
+                        "y": 105,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0032",
+                    "frame": {
+                        "x": 2525,
+                        "y": 723,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 305,
+                        "y": 105,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0033",
+                    "frame": {
+                        "x": 2525,
+                        "y": 723,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 305,
+                        "y": 105,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0034",
+                    "frame": {
+                        "x": 2525,
+                        "y": 723,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 305,
+                        "y": 105,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0035",
+                    "frame": {
+                        "x": 2525,
+                        "y": 723,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 305,
+                        "y": 105,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0036",
+                    "frame": {
+                        "x": 2525,
+                        "y": 723,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 305,
+                        "y": 105,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0037",
+                    "frame": {
+                        "x": 2525,
+                        "y": 723,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 305,
+                        "y": 105,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0038",
+                    "frame": {
+                        "x": 2525,
+                        "y": 723,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 305,
+                        "y": 105,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0039",
+                    "frame": {
+                        "x": 2525,
+                        "y": 723,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 305,
+                        "y": 105,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "cartMark/0040",
+                    "frame": {
+                        "x": 2525,
+                        "y": 723,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 305,
+                        "y": 105,
+                        "w": 41,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 644,
+                        "h": 389
+                    }
+                },
+                {
+                    "filename": "closeButton",
+                    "frame": {
+                        "x": 2887,
+                        "y": 2719,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 56,
+                        "h": 56
+                    }
+                },
+                {
+                    "filename": "closeButtonDown",
+                    "frame": {
+                        "x": 1024,
+                        "y": 3253,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 56,
+                        "h": 56
+                    }
+                },
+                {
+                    "filename": "closeButtonHit",
+                    "frame": {
+                        "x": 1242,
+                        "y": 1353,
+                        "w": 48,
+                        "h": 48
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 48,
+                        "h": 48
+                    },
+                    "sourceSize": {
+                        "w": 48,
+                        "h": 48
+                    }
+                },
+                {
+                    "filename": "closeButtonOver",
+                    "frame": {
+                        "x": 1082,
+                        "y": 3253,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 56,
+                        "h": 56
+                    }
+                },
+                {
+                    "filename": "dockButton",
+                    "frame": {
+                        "x": 2741,
+                        "y": 2719,
+                        "w": 144,
+                        "h": 53
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 144,
+                        "h": 53
+                    },
+                    "sourceSize": {
+                        "w": 144,
+                        "h": 53
+                    }
+                },
+                {
+                    "filename": "dockButtonDown",
+                    "frame": {
+                        "x": 395,
+                        "y": 3888,
+                        "w": 151,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 151,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 151,
+                        "h": 60
+                    }
+                },
+                {
+                    "filename": "dockButtonHit",
+                    "frame": {
+                        "x": 1583,
+                        "y": 3460,
+                        "w": 175,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 175,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 175,
+                        "h": 88
+                    }
+                },
+                {
+                    "filename": "dockButtonOver",
+                    "frame": {
+                        "x": 395,
+                        "y": 3888,
+                        "w": 151,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 151,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 151,
+                        "h": 60
+                    }
+                },
+                {
+                    "filename": "duckMark/0001",
+                    "frame": {
+                        "x": 2494,
+                        "y": 1497,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 308,
+                        "y": 110,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0002",
+                    "frame": {
+                        "x": 2327,
+                        "y": 746,
+                        "w": 72,
+                        "h": 49
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 294,
+                        "y": 104,
+                        "w": 72,
+                        "h": 49
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0003",
+                    "frame": {
+                        "x": 1538,
+                        "y": 2459,
+                        "w": 116,
+                        "h": 74
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 271,
+                        "y": 96,
+                        "w": 116,
+                        "h": 74
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0004",
+                    "frame": {
+                        "x": 1892,
+                        "y": 1077,
+                        "w": 160,
+                        "h": 101
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 88,
+                        "w": 160,
+                        "h": 101
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0005",
+                    "frame": {
+                        "x": 2048,
+                        "y": 2542,
+                        "w": 204,
+                        "h": 128
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 226,
+                        "y": 80,
+                        "w": 204,
+                        "h": 128
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0006",
+                    "frame": {
+                        "x": 1227,
+                        "y": 3784,
+                        "w": 248,
+                        "h": 155
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 203,
+                        "y": 72,
+                        "w": 248,
+                        "h": 155
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0007",
+                    "frame": {
+                        "x": 934,
+                        "y": 3728,
+                        "w": 291,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 181,
+                        "y": 64,
+                        "w": 291,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0008",
+                    "frame": {
+                        "x": 3096,
+                        "y": 1542,
+                        "w": 335,
+                        "h": 209
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 158,
+                        "y": 56,
+                        "w": 335,
+                        "h": 209
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0009",
+                    "frame": {
+                        "x": 980,
+                        "y": 3312,
+                        "w": 380,
+                        "h": 236
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 135,
+                        "y": 48,
+                        "w": 380,
+                        "h": 236
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0010",
+                    "frame": {
+                        "x": 1068,
+                        "y": 2772,
+                        "w": 423,
+                        "h": 263
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 113,
+                        "y": 40,
+                        "w": 423,
+                        "h": 263
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0011",
+                    "frame": {
+                        "x": 2954,
+                        "y": 1908,
+                        "w": 467,
+                        "h": 290
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 90,
+                        "y": 32,
+                        "w": 467,
+                        "h": 290
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0012",
+                    "frame": {
+                        "x": 0,
+                        "y": 2064,
+                        "w": 510,
+                        "h": 316
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 68,
+                        "y": 24,
+                        "w": 510,
+                        "h": 316
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0013",
+                    "frame": {
+                        "x": 0,
+                        "y": 1719,
+                        "w": 554,
+                        "h": 343
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 45,
+                        "y": 16,
+                        "w": 554,
+                        "h": 343
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0014",
+                    "frame": {
+                        "x": 2812,
+                        "y": 798,
+                        "w": 598,
+                        "h": 370
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 22,
+                        "y": 8,
+                        "w": 598,
+                        "h": 370
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0015",
+                    "frame": {
+                        "x": 2568,
+                        "y": 0,
+                        "w": 642,
+                        "h": 397
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 642,
+                        "h": 397
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0016",
+                    "frame": {
+                        "x": 512,
+                        "y": 2344,
+                        "w": 510,
+                        "h": 316
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 68,
+                        "y": 24,
+                        "w": 510,
+                        "h": 316
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0017",
+                    "frame": {
+                        "x": 1882,
+                        "y": 1555,
+                        "w": 554,
+                        "h": 343
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 45,
+                        "y": 16,
+                        "w": 554,
+                        "h": 343
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0018",
+                    "frame": {
+                        "x": 2812,
+                        "y": 1170,
+                        "w": 598,
+                        "h": 370
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 22,
+                        "y": 8,
+                        "w": 598,
+                        "h": 370
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0019",
+                    "frame": {
+                        "x": 2568,
+                        "y": 399,
+                        "w": 642,
+                        "h": 397
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 642,
+                        "h": 397
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0020",
+                    "frame": {
+                        "x": 2954,
+                        "y": 2200,
+                        "w": 467,
+                        "h": 290
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 90,
+                        "y": 32,
+                        "w": 467,
+                        "h": 290
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0021",
+                    "frame": {
+                        "x": 0,
+                        "y": 2382,
+                        "w": 510,
+                        "h": 316
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 68,
+                        "y": 24,
+                        "w": 510,
+                        "h": 316
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0022",
+                    "frame": {
+                        "x": 1242,
+                        "y": 1775,
+                        "w": 554,
+                        "h": 343
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 45,
+                        "y": 16,
+                        "w": 554,
+                        "h": 343
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0023",
+                    "frame": {
+                        "x": 1292,
+                        "y": 1077,
+                        "w": 598,
+                        "h": 370
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 22,
+                        "y": 8,
+                        "w": 598,
+                        "h": 370
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0024",
+                    "frame": {
+                        "x": 1522,
+                        "y": 678,
+                        "w": 642,
+                        "h": 397
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 642,
+                        "h": 397
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0025",
+                    "frame": {
+                        "x": 2536,
+                        "y": 1497,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 308,
+                        "y": 110,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0026",
+                    "frame": {
+                        "x": 2536,
+                        "y": 1497,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 308,
+                        "y": 110,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0027",
+                    "frame": {
+                        "x": 2536,
+                        "y": 1497,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 308,
+                        "y": 110,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0028",
+                    "frame": {
+                        "x": 2536,
+                        "y": 1497,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 308,
+                        "y": 110,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0029",
+                    "frame": {
+                        "x": 2536,
+                        "y": 1497,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 308,
+                        "y": 110,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0030",
+                    "frame": {
+                        "x": 2536,
+                        "y": 1497,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 308,
+                        "y": 110,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0031",
+                    "frame": {
+                        "x": 2536,
+                        "y": 1497,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 308,
+                        "y": 110,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0032",
+                    "frame": {
+                        "x": 2536,
+                        "y": 1497,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 308,
+                        "y": 110,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0033",
+                    "frame": {
+                        "x": 2536,
+                        "y": 1497,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 308,
+                        "y": 110,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0034",
+                    "frame": {
+                        "x": 2536,
+                        "y": 1497,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 308,
+                        "y": 110,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0035",
+                    "frame": {
+                        "x": 2536,
+                        "y": 1497,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 308,
+                        "y": 110,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0036",
+                    "frame": {
+                        "x": 2536,
+                        "y": 1497,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 308,
+                        "y": 110,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0037",
+                    "frame": {
+                        "x": 2536,
+                        "y": 1497,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 308,
+                        "y": 110,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0038",
+                    "frame": {
+                        "x": 2536,
+                        "y": 1497,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 308,
+                        "y": 110,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0039",
+                    "frame": {
+                        "x": 2536,
+                        "y": 1497,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 308,
+                        "y": 110,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "duckMark/0040",
+                    "frame": {
+                        "x": 2536,
+                        "y": 1497,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 308,
+                        "y": 110,
+                        "w": 40,
+                        "h": 43
+                    },
+                    "sourceSize": {
+                        "w": 642,
+                        "h": 397
+                    }
+                },
+                {
+                    "filename": "forestButton",
+                    "frame": {
+                        "x": 876,
+                        "y": 2662,
+                        "w": 108,
+                        "h": 83
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 108,
+                        "h": 83
+                    },
+                    "sourceSize": {
+                        "w": 108,
+                        "h": 83
+                    }
+                },
+                {
+                    "filename": "forestButtonDown",
+                    "frame": {
+                        "x": 1674,
+                        "y": 2120,
+                        "w": 114,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 114,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 114,
+                        "h": 90
+                    }
+                },
+                {
+                    "filename": "forestButtonHit",
+                    "frame": {
+                        "x": 718,
+                        "y": 2662,
+                        "w": 156,
+                        "h": 106
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 156,
+                        "h": 106
+                    },
+                    "sourceSize": {
+                        "w": 156,
+                        "h": 106
+                    }
+                },
+                {
+                    "filename": "forestButtonOver",
+                    "frame": {
+                        "x": 1674,
+                        "y": 2120,
+                        "w": 114,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 114,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 114,
+                        "h": 90
+                    }
+                },
+                {
+                    "filename": "fortsButton",
+                    "frame": {
+                        "x": 1747,
+                        "y": 3550,
+                        "w": 109,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 109,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 109,
+                        "h": 132
+                    }
+                },
+                {
+                    "filename": "fortsButtonDown",
+                    "frame": {
+                        "x": 3316,
+                        "y": 529,
+                        "w": 116,
+                        "h": 138
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 116,
+                        "h": 138
+                    },
+                    "sourceSize": {
+                        "w": 116,
+                        "h": 138
+                    }
+                },
+                {
+                    "filename": "fortsButtonHit",
+                    "frame": {
+                        "x": 3212,
+                        "y": 249,
+                        "w": 138,
+                        "h": 149
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 138,
+                        "h": 149
+                    },
+                    "sourceSize": {
+                        "w": 138,
+                        "h": 149
+                    }
+                },
+                {
+                    "filename": "fortsButtonOver",
+                    "frame": {
+                        "x": 3316,
+                        "y": 529,
+                        "w": 116,
+                        "h": 138
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 116,
+                        "h": 138
+                    },
+                    "sourceSize": {
+                        "w": 116,
+                        "h": 138
+                    }
+                },
+                {
+                    "filename": "kiteMark/0001",
+                    "frame": {
+                        "x": 2644,
+                        "y": 2882,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 80,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0002",
+                    "frame": {
+                        "x": 1850,
+                        "y": 3758,
+                        "w": 97,
+                        "h": 46
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 80,
+                        "w": 97,
+                        "h": 46
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0003",
+                    "frame": {
+                        "x": 1858,
+                        "y": 3534,
+                        "w": 119,
+                        "h": 61
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 80,
+                        "w": 119,
+                        "h": 61
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0004",
+                    "frame": {
+                        "x": 2166,
+                        "y": 678,
+                        "w": 159,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 232,
+                        "y": 74,
+                        "w": 159,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0005",
+                    "frame": {
+                        "x": 514,
+                        "y": 2662,
+                        "w": 202,
+                        "h": 104
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 211,
+                        "y": 68,
+                        "w": 202,
+                        "h": 104
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0006",
+                    "frame": {
+                        "x": 2494,
+                        "y": 1369,
+                        "w": 246,
+                        "h": 126
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 190,
+                        "y": 61,
+                        "w": 246,
+                        "h": 126
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0007",
+                    "frame": {
+                        "x": 3096,
+                        "y": 1753,
+                        "w": 289,
+                        "h": 148
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 169,
+                        "y": 54,
+                        "w": 289,
+                        "h": 148
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0008",
+                    "frame": {
+                        "x": 1491,
+                        "y": 3039,
+                        "w": 334,
+                        "h": 170
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 147,
+                        "y": 47,
+                        "w": 334,
+                        "h": 170
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0009",
+                    "frame": {
+                        "x": 554,
+                        "y": 3728,
+                        "w": 378,
+                        "h": 191
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 126,
+                        "y": 41,
+                        "w": 378,
+                        "h": 191
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0010",
+                    "frame": {
+                        "x": 1068,
+                        "y": 3037,
+                        "w": 421,
+                        "h": 214
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 105,
+                        "y": 34,
+                        "w": 421,
+                        "h": 214
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0011",
+                    "frame": {
+                        "x": 2048,
+                        "y": 2800,
+                        "w": 464,
+                        "h": 236
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 84,
+                        "y": 27,
+                        "w": 464,
+                        "h": 236
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0012",
+                    "frame": {
+                        "x": 514,
+                        "y": 3053,
+                        "w": 508,
+                        "h": 257
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 63,
+                        "y": 21,
+                        "w": 508,
+                        "h": 257
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0013",
+                    "frame": {
+                        "x": 0,
+                        "y": 3326,
+                        "w": 552,
+                        "h": 279
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 42,
+                        "y": 14,
+                        "w": 552,
+                        "h": 279
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0014",
+                    "frame": {
+                        "x": 2357,
+                        "y": 1908,
+                        "w": 595,
+                        "h": 301
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 21,
+                        "y": 7,
+                        "w": 595,
+                        "h": 301
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0015",
+                    "frame": {
+                        "x": 602,
+                        "y": 1353,
+                        "w": 638,
+                        "h": 324
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 638,
+                        "h": 324
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0016",
+                    "frame": {
+                        "x": 2741,
+                        "y": 2778,
+                        "w": 508,
+                        "h": 257
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 63,
+                        "y": 21,
+                        "w": 508,
+                        "h": 257
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0017",
+                    "frame": {
+                        "x": 0,
+                        "y": 3607,
+                        "w": 552,
+                        "h": 279
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 42,
+                        "y": 14,
+                        "w": 552,
+                        "h": 279
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0018",
+                    "frame": {
+                        "x": 2357,
+                        "y": 2211,
+                        "w": 595,
+                        "h": 301
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 21,
+                        "y": 7,
+                        "w": 595,
+                        "h": 301
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0019",
+                    "frame": {
+                        "x": 1242,
+                        "y": 1449,
+                        "w": 638,
+                        "h": 324
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 638,
+                        "h": 324
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0020",
+                    "frame": {
+                        "x": 1493,
+                        "y": 2801,
+                        "w": 464,
+                        "h": 236
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 84,
+                        "y": 27,
+                        "w": 464,
+                        "h": 236
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0021",
+                    "frame": {
+                        "x": 1538,
+                        "y": 2542,
+                        "w": 508,
+                        "h": 257
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 63,
+                        "y": 21,
+                        "w": 508,
+                        "h": 257
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0022",
+                    "frame": {
+                        "x": 514,
+                        "y": 2772,
+                        "w": 552,
+                        "h": 279
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 42,
+                        "y": 14,
+                        "w": 552,
+                        "h": 279
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0023",
+                    "frame": {
+                        "x": 1674,
+                        "y": 2239,
+                        "w": 595,
+                        "h": 301
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 21,
+                        "y": 7,
+                        "w": 595,
+                        "h": 301
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0024",
+                    "frame": {
+                        "x": 602,
+                        "y": 1679,
+                        "w": 638,
+                        "h": 324
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 638,
+                        "h": 324
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0025",
+                    "frame": {
+                        "x": 1491,
+                        "y": 3211,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 80,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0026",
+                    "frame": {
+                        "x": 1491,
+                        "y": 3211,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 80,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0027",
+                    "frame": {
+                        "x": 1491,
+                        "y": 3211,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 80,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0028",
+                    "frame": {
+                        "x": 1491,
+                        "y": 3211,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 80,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0029",
+                    "frame": {
+                        "x": 1491,
+                        "y": 3211,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 80,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0030",
+                    "frame": {
+                        "x": 1491,
+                        "y": 3211,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 80,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0031",
+                    "frame": {
+                        "x": 1491,
+                        "y": 3211,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 80,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0032",
+                    "frame": {
+                        "x": 1491,
+                        "y": 3211,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 80,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0033",
+                    "frame": {
+                        "x": 1491,
+                        "y": 3211,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 80,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0034",
+                    "frame": {
+                        "x": 1491,
+                        "y": 3211,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 80,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0035",
+                    "frame": {
+                        "x": 1491,
+                        "y": 3211,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 80,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0036",
+                    "frame": {
+                        "x": 1491,
+                        "y": 3211,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 80,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0037",
+                    "frame": {
+                        "x": 1491,
+                        "y": 3211,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 80,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0038",
+                    "frame": {
+                        "x": 1491,
+                        "y": 3211,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 80,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0039",
+                    "frame": {
+                        "x": 1491,
+                        "y": 3211,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 80,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "kiteMark/0040",
+                    "frame": {
+                        "x": 1491,
+                        "y": 3211,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 249,
+                        "y": 80,
+                        "w": 94,
+                        "h": 36
+                    },
+                    "sourceSize": {
+                        "w": 638,
+                        "h": 324
+                    }
+                },
+                {
+                    "filename": "lodgeMark",
+                    "frame": {
+                        "x": 1959,
+                        "y": 2801,
+                        "w": 85,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 85,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 85,
+                        "h": 81
+                    }
+                },
+                {
+                    "filename": "map/0001",
+                    "frame": {
+                        "x": 1633,
+                        "y": 3550,
+                        "w": 112,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 28,
+                        "y": 16,
+                        "w": 112,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "map/0002",
+                    "frame": {
+                        "x": 1522,
+                        "y": 0,
+                        "w": 1044,
+                        "h": 676
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 267,
+                        "y": 53,
+                        "w": 1044,
+                        "h": 676
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "mapBlocked",
+                    "frame": {
+                        "x": 2514,
+                        "y": 2929,
+                        "w": 112,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 112,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 113,
+                        "h": 133
+                    }
+                },
+                {
+                    "filename": "mapBlockedDown",
+                    "frame": {
+                        "x": 3251,
+                        "y": 2778,
+                        "w": 146,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 146,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 146,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "mapBlockedHit",
+                    "frame": {
+                        "x": 1827,
+                        "y": 3074,
+                        "w": 102,
+                        "h": 120
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 102,
+                        "h": 120
+                    },
+                    "sourceSize": {
+                        "w": 102,
+                        "h": 121
+                    }
+                },
+                {
+                    "filename": "mapBlockedOver",
+                    "frame": {
+                        "x": 3251,
+                        "y": 2778,
+                        "w": 146,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 146,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 146,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "mapBlocker",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1521,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "mapButton",
+                    "frame": {
+                        "x": 1700,
+                        "y": 3211,
+                        "w": 112,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 112,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 113,
+                        "h": 133
+                    }
+                },
+                {
+                    "filename": "mapButtonDown",
+                    "frame": {
+                        "x": 3251,
+                        "y": 2926,
+                        "w": 146,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 146,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 146,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "mapButtonHit",
+                    "frame": {
+                        "x": 1760,
+                        "y": 3412,
+                        "w": 102,
+                        "h": 120
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 102,
+                        "h": 120
+                    },
+                    "sourceSize": {
+                        "w": 102,
+                        "h": 121
+                    }
+                },
+                {
+                    "filename": "mapButtonOver",
+                    "frame": {
+                        "x": 3251,
+                        "y": 2926,
+                        "w": 146,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 146,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 146,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "mineShackButton",
+                    "frame": {
+                        "x": 1727,
+                        "y": 3807,
+                        "w": 82,
+                        "h": 144
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 82,
+                        "h": 144
+                    },
+                    "sourceSize": {
+                        "w": 82,
+                        "h": 144
+                    }
+                },
+                {
+                    "filename": "mineShackButtonDown",
+                    "frame": {
+                        "x": 2271,
+                        "y": 2239,
+                        "w": 82,
+                        "h": 151
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 82,
+                        "h": 151
+                    },
+                    "sourceSize": {
+                        "w": 82,
+                        "h": 151
+                    }
+                },
+                {
+                    "filename": "mineShackButtonHit",
+                    "frame": {
+                        "x": 3212,
+                        "y": 529,
+                        "w": 102,
+                        "h": 173
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 102,
+                        "h": 173
+                    },
+                    "sourceSize": {
+                        "w": 102,
+                        "h": 173
+                    }
+                },
+                {
+                    "filename": "mineShackButtonOver",
+                    "frame": {
+                        "x": 2271,
+                        "y": 2239,
+                        "w": 82,
+                        "h": 151
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 82,
+                        "h": 151
+                    },
+                    "sourceSize": {
+                        "w": 82,
+                        "h": 151
+                    }
+                },
+                {
+                    "filename": "mountainButton",
+                    "frame": {
+                        "x": 203,
+                        "y": 3888,
+                        "w": 190,
+                        "h": 59
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 190,
+                        "h": 59
+                    },
+                    "sourceSize": {
+                        "w": 190,
+                        "h": 59
+                    }
+                },
+                {
+                    "filename": "mountainButtonDown",
+                    "frame": {
+                        "x": 2327,
+                        "y": 678,
+                        "w": 196,
+                        "h": 66
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 196,
+                        "h": 66
+                    },
+                    "sourceSize": {
+                        "w": 196,
+                        "h": 66
+                    }
+                },
+                {
+                    "filename": "mountainButtonHit",
+                    "frame": {
+                        "x": 3212,
+                        "y": 704,
+                        "w": 201,
+                        "h": 72
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 201,
+                        "h": 72
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 72
+                    }
+                },
+                {
+                    "filename": "mountainButtonOver",
+                    "frame": {
+                        "x": 2327,
+                        "y": 678,
+                        "w": 196,
+                        "h": 66
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 196,
+                        "h": 66
+                    },
+                    "sourceSize": {
+                        "w": 196,
+                        "h": 66
+                    }
+                },
+                {
+                    "filename": "plazaButton",
+                    "frame": {
+                        "x": 2054,
+                        "y": 1077,
+                        "w": 108,
+                        "h": 83
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 108,
+                        "h": 83
+                    },
+                    "sourceSize": {
+                        "w": 108,
+                        "h": 83
+                    }
+                },
+                {
+                    "filename": "plazaButtonDown",
+                    "frame": {
+                        "x": 1115,
+                        "y": 2005,
+                        "w": 114,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 114,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 114,
+                        "h": 90
+                    }
+                },
+                {
+                    "filename": "plazaButtonHit",
+                    "frame": {
+                        "x": 3212,
+                        "y": 0,
+                        "w": 201,
+                        "h": 121
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 201,
+                        "h": 121
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 121
+                    }
+                },
+                {
+                    "filename": "plazaButtonOver",
+                    "frame": {
+                        "x": 1115,
+                        "y": 2005,
+                        "w": 114,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 114,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 114,
+                        "h": 90
+                    }
+                },
+                {
+                    "filename": "skiVillageButton",
+                    "frame": {
+                        "x": 0,
+                        "y": 3888,
+                        "w": 201,
+                        "h": 59
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 201,
+                        "h": 59
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 59
+                    }
+                },
+                {
+                    "filename": "skiVillageButtonDown",
+                    "frame": {
+                        "x": 1700,
+                        "y": 3345,
+                        "w": 208,
+                        "h": 65
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 208,
+                        "h": 65
+                    },
+                    "sourceSize": {
+                        "w": 208,
+                        "h": 65
+                    }
+                },
+                {
+                    "filename": "skiVillageButtonHit",
+                    "frame": {
+                        "x": 1362,
+                        "y": 3460,
+                        "w": 219,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 219,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "skiVillageButtonOver",
+                    "frame": {
+                        "x": 1700,
+                        "y": 3345,
+                        "w": 208,
+                        "h": 65
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 208,
+                        "h": 65
+                    },
+                    "sourceSize": {
+                        "w": 208,
+                        "h": 65
+                    }
+                },
+                {
+                    "filename": "townButton",
+                    "frame": {
+                        "x": 2644,
+                        "y": 2800,
+                        "w": 94,
+                        "h": 80
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 94,
+                        "h": 80
+                    },
+                    "sourceSize": {
+                        "w": 94,
+                        "h": 80
+                    }
+                },
+                {
+                    "filename": "townButtonDown",
+                    "frame": {
+                        "x": 1811,
+                        "y": 3807,
+                        "w": 101,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 101,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 101,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "townButtonHit",
+                    "frame": {
+                        "x": 3212,
+                        "y": 123,
+                        "w": 169,
+                        "h": 124
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 169,
+                        "h": 124
+                    },
+                    "sourceSize": {
+                        "w": 169,
+                        "h": 124
+                    }
+                },
+                {
+                    "filename": "townButtonOver",
+                    "frame": {
+                        "x": 1811,
+                        "y": 3807,
+                        "w": 101,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 101,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 101,
+                        "h": 86
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

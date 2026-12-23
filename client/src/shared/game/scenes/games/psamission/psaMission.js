@@ -2,13 +2,15 @@ import { ASSET_TYPES } from "../../../assets/assetTypes.js";
 import { BaseScene } from "../../baseScene.js";
 import { playSound, stopAllSounds } from "../movie/movieGameHelper.js";
 import { MissionGame } from "./missionGame.js";
+import { prepareHitAreas } from "./missionLayer.js";
 import { MissionShell } from "./missionShell.js";
 
 const ASSET_PATH = "/shared/assets/games/psamissions";
 const FRAME_TIME = 1000 / 24;
-const BIG_ROOM_PAGES = 4;
-const SHELL_LAYERS = ["briefing", "shell", "items", "map", "spyphone", "spycode"];
-const COMMON_LAYERS = ["spyphone", "spycode", "conclusion"];
+const ROOM_MEMORY_LIMIT = 500 * 1024 * 1024;
+const SHELL_LAYERS = ["loading", "briefing", "shell", "items", "map", "spyphone", "spycode"];
+const COMMON_FONTS = ["CCComicrazy"];
+const COMMON_LAYERS = ["loading", "spyphone", "spycode", "conclusion"];
 const COMMON_SOUNDS = ["endmusic", "gadgetclick", "logo", "medals"];
 
 export class PsaMissionScene extends BaseScene {
@@ -26,6 +28,8 @@ export class PsaMissionScene extends BaseScene {
         this.shell = null;
         this.room = null;
         this.nextRoom = null;
+        this.enteringRoom = null;
+        this.recentRooms = [];
         this.elapsed = 0;
     }
 
@@ -64,12 +68,17 @@ export class PsaMissionScene extends BaseScene {
             this.load.audio(this.assetKey + sound, `${ASSET_PATH}/common/sound/${sound}.mp3`);
         }
 
-        for(const font of this.mission.fonts) {
+        this.loadFonts(this.mission.fonts, this.assetPath);
+        this.loadFonts(COMMON_FONTS, `${ASSET_PATH}/common`);
+    }
+
+    loadFonts(fonts, folder) {
+        for(const font of fonts) {
             this.assetManager.load({
                 scene: this,
                 type: ASSET_TYPES.FONT,
                 name: this.assetKey + font,
-                paths: [`${this.assetPath}/fonts/${font}.ttf`]
+                paths: [`${folder}/fonts/${font}.ttf`]
             });
         }
     }
@@ -77,13 +86,35 @@ export class PsaMissionScene extends BaseScene {
     loadLayer(name) {
         const key = this.assetKey + name;
         if(this.textures.exists(key)) {
-            return false;
+            return;
         }
 
         const folder = COMMON_LAYERS.includes(name) ? `${ASSET_PATH}/common/layers` : `${this.assetPath}/layers`;
         this.load.multiatlas(key, `${folder}/${name}.json`, `${folder}/`);
+    }
 
-        return true;
+    loadLayers(names, onReady) {
+        const missing = names.filter((name) => !this.textures.exists(this.assetKey + name));
+        if(missing.length === 0) {
+            onReady();
+            return;
+        }
+
+        if(this.load.isLoading()) {
+            this.load.once("complete", () => this.loadLayers(names, onReady));
+            return;
+        }
+
+        missing.forEach((name) => this.loadLayer(name));
+        this.load.once("complete", onReady);
+        this.load.start();
+    }
+
+    unloadTextures(keys) {
+        const loaded = keys.filter((key) => this.textures.exists(key));
+        if(loaded.length > 0) {
+            this.assetManager.memory.unload(loaded);
+        }
     }
 
     createContent() {
@@ -110,15 +141,13 @@ export class PsaMissionScene extends BaseScene {
 
         const name = this.nextRoom;
         this.nextRoom = null;
+        this.enteringRoom = name;
         this.leaveRoom();
-        if(!this.loadLayer(name)) {
-            this.buildRoom(name);
-            return;
-        }
-
+        this.recentRooms = this.recentRooms.filter((key) => key !== this.assetKey + name);
         this.shell.showMissionLayer(false);
-        this.load.once("complete", () => this.buildRoom(name));
-        this.load.start();
+        this.shell.loading.show();
+        const extraLayers = this.mission.rooms[name].extraLayers?.(this.missionGame.state) ?? [];
+        this.loadLayers([name, ...extraLayers], () => this.buildRoom(name));
     }
 
     leaveRoom() {
@@ -126,26 +155,43 @@ export class PsaMissionScene extends BaseScene {
             return;
         }
 
-        const { textureKey } = this.room;
+        const { textureKey, extraTextures } = this.room;
         this.room.destroy();
         this.room = null;
-        if(this.textures.get(textureKey).source.length > BIG_ROOM_PAGES) {
-            this.assetManager.memory.unload([textureKey]);
+        this.missionGame.room = null;
+        this.unloadTextures(extraTextures);
+        this.recentRooms.push(textureKey);
+        this.unloadOldRooms();
+    }
+
+    unloadOldRooms() {
+        const unused = [];
+        let memory = 0;
+        for(const key of [...this.recentRooms].reverse()) {
+            memory += this.assetManager.memory.getTextureMemory(key);
+            if(memory > ROOM_MEMORY_LIMIT) {
+                unused.push(key);
+            }
         }
+
+        this.recentRooms = this.recentRooms.filter((key) => !unused.includes(key));
+        this.unloadTextures(unused);
     }
 
     buildRoom(name) {
-        if(this.closed) {
+        if(this.closed || name !== this.enteringRoom) {
             return;
         }
 
         this.shell.showMissionLayer(true);
         const RoomClass = this.mission.rooms[name];
-        this.room = new RoomClass(this, name, this.shell.createRoomContainer());
-        this.room.create();
-        this.missionGame.room = this.room;
-        this.room.enter();
+        const room = new RoomClass(this, name, this.shell.createRoomContainer());
+        this.room = room;
+        room.create();
+        this.missionGame.arrive(room);
         this.shell.lights?.enterRoom();
+        this.shell.loading.fadeOut();
+        prepareHitAreas(this.textures.get(room.textureKey), () => this.room === room);
     }
 
     font(name) {
@@ -175,7 +221,7 @@ export class PsaMissionScene extends BaseScene {
             ticks++;
             this.shell.tick();
             this.missionGame.tick();
-            this.room?.tick();
+            this.room?.tick(this.input.activePointer);
             this.changeRoom();
         }
 

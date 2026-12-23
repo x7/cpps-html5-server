@@ -1,0 +1,125 @@
+{
+    "textures": [
+        {
+            "image": "mazebegin0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4000,
+                "h": 2254
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "dockTunnelHit",
+                    "frame": {
+                        "x": 2456,
+                        "y": 1646,
+                        "w": 633,
+                        "h": 393
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 633,
+                        "h": 393
+                    },
+                    "sourceSize": {
+                        "w": 633,
+                        "h": 393
+                    }
+                },
+                {
+                    "filename": "leftTunnelHit",
+                    "frame": {
+                        "x": 1881,
+                        "y": 1132,
+                        "w": 633,
+                        "h": 512
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 633,
+                        "h": 512
+                    },
+                    "sourceSize": {
+                        "w": 633,
+                        "h": 512
+                    }
+                },
+                {
+                    "filename": "mazebeginBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1130
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1130
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 1130
+                    }
+                },
+                {
+                    "filename": "mazebeginBackgroundPart2",
+                    "frame": {
+                        "x": 0,
+                        "y": 1132,
+                        "w": 1879,
+                        "h": 1122
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 7,
+                        "w": 1879,
+                        "h": 1122
+                    },
+                    "sourceSize": {
+                        "w": 1879,
+                        "h": 1130
+                    }
+                },
+                {
+                    "filename": "rightTunnelHit",
+                    "frame": {
+                        "x": 1881,
+                        "y": 1646,
+                        "w": 573,
+                        "h": 512
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 573,
+                        "h": 512
+                    },
+                    "sourceSize": {
+                        "w": 573,
+                        "h": 512
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

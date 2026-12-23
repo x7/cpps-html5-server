@@ -1,0 +1,314 @@
+{
+    "textures": [
+        {
+            "image": "mazeend0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4000,
+                "h": 3936
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "backPathHit",
+                    "frame": {
+                        "x": 1651,
+                        "y": 2993,
+                        "w": 418,
+                        "h": 369
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 418,
+                        "h": 369
+                    },
+                    "sourceSize": {
+                        "w": 418,
+                        "h": 369
+                    }
+                },
+                {
+                    "filename": "cornButton1Hit",
+                    "frame": {
+                        "x": 1840,
+                        "y": 3456,
+                        "w": 126,
+                        "h": 57
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 126,
+                        "h": 57
+                    },
+                    "sourceSize": {
+                        "w": 126,
+                        "h": 57
+                    }
+                },
+                {
+                    "filename": "cornButton2Hit",
+                    "frame": {
+                        "x": 1651,
+                        "y": 3364,
+                        "w": 187,
+                        "h": 76
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 187,
+                        "h": 76
+                    },
+                    "sourceSize": {
+                        "w": 187,
+                        "h": 76
+                    }
+                },
+                {
+                    "filename": "cornButton3Hit",
+                    "frame": {
+                        "x": 1651,
+                        "y": 3442,
+                        "w": 187,
+                        "h": 75
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 187,
+                        "h": 75
+                    },
+                    "sourceSize": {
+                        "w": 187,
+                        "h": 75
+                    }
+                },
+                {
+                    "filename": "cornButton4Hit",
+                    "frame": {
+                        "x": 439,
+                        "y": 3741,
+                        "w": 139,
+                        "h": 185
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 139,
+                        "h": 185
+                    },
+                    "sourceSize": {
+                        "w": 139,
+                        "h": 185
+                    }
+                },
+                {
+                    "filename": "cornField",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1325
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1325
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 1325
+                    }
+                },
+                {
+                    "filename": "cornFieldPart2",
+                    "frame": {
+                        "x": 0,
+                        "y": 1327,
+                        "w": 2699,
+                        "h": 1114
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 211,
+                        "w": 2699,
+                        "h": 1114
+                    },
+                    "sourceSize": {
+                        "w": 2699,
+                        "h": 1325
+                    }
+                },
+                {
+                    "filename": "farHills",
+                    "frame": {
+                        "x": 0,
+                        "y": 3543,
+                        "w": 2845,
+                        "h": 196
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 2845,
+                        "h": 196
+                    },
+                    "sourceSize": {
+                        "w": 2845,
+                        "h": 196
+                    }
+                },
+                {
+                    "filename": "mazeendBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 2443,
+                        "w": 4000,
+                        "h": 548
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 548
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 548
+                    }
+                },
+                {
+                    "filename": "mazeendBackgroundPart2",
+                    "frame": {
+                        "x": 0,
+                        "y": 2993,
+                        "w": 1649,
+                        "h": 548
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1649,
+                        "h": 548
+                    },
+                    "sourceSize": {
+                        "w": 1649,
+                        "h": 548
+                    }
+                },
+                {
+                    "filename": "paper4/0001",
+                    "frame": {
+                        "x": 1840,
+                        "y": 3364,
+                        "w": 129,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 129,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 129,
+                        "h": 90
+                    }
+                },
+                {
+                    "filename": "paper4/0002",
+                    "frame": {
+                        "x": 0,
+                        "y": 3935,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 129,
+                        "h": 90
+                    }
+                },
+                {
+                    "filename": "plank/0001",
+                    "frame": {
+                        "x": 0,
+                        "y": 3741,
+                        "w": 437,
+                        "h": 192
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 437,
+                        "h": 192
+                    },
+                    "sourceSize": {
+                        "w": 437,
+                        "h": 192
+                    }
+                },
+                {
+                    "filename": "plank/0002",
+                    "frame": {
+                        "x": 0,
+                        "y": 3935,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 437,
+                        "h": 192
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

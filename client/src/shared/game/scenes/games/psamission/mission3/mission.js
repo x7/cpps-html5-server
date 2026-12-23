@@ -22,6 +22,7 @@ export const MISSION_3 = {
     giftItemId: 806,
     giftEligibility: "powerOn",
     emptyHandToTalk: true,
+    phoneAvatar: "gPhone",
     mapSound: true,
     questionSound: "question",
     fonts: [

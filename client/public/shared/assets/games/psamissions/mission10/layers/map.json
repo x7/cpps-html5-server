@@ -1,0 +1,671 @@
+{
+    "textures": [
+        {
+            "image": "map0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1520,
+                "h": 1705
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "beachButton",
+                    "frame": {
+                        "x": 1342,
+                        "y": 1423,
+                        "w": 146,
+                        "h": 68
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 146,
+                        "h": 68
+                    },
+                    "sourceSize": {
+                        "w": 146,
+                        "h": 68
+                    }
+                },
+                {
+                    "filename": "beachButtonDown",
+                    "frame": {
+                        "x": 1187,
+                        "y": 1404,
+                        "w": 153,
+                        "h": 68
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 153,
+                        "h": 68
+                    },
+                    "sourceSize": {
+                        "w": 153,
+                        "h": 68
+                    }
+                },
+                {
+                    "filename": "beachButtonHit",
+                    "frame": {
+                        "x": 1274,
+                        "y": 1301,
+                        "w": 136,
+                        "h": 101
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 136,
+                        "h": 101
+                    },
+                    "sourceSize": {
+                        "w": 136,
+                        "h": 101
+                    }
+                },
+                {
+                    "filename": "beachButtonOver",
+                    "frame": {
+                        "x": 1187,
+                        "y": 1404,
+                        "w": 153,
+                        "h": 68
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 153,
+                        "h": 68
+                    },
+                    "sourceSize": {
+                        "w": 153,
+                        "h": 68
+                    }
+                },
+                {
+                    "filename": "closeButton",
+                    "frame": {
+                        "x": 275,
+                        "y": 1647,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 56,
+                        "h": 56
+                    }
+                },
+                {
+                    "filename": "closeButtonDown",
+                    "frame": {
+                        "x": 333,
+                        "y": 1647,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 56,
+                        "h": 56
+                    }
+                },
+                {
+                    "filename": "closeButtonHit",
+                    "frame": {
+                        "x": 449,
+                        "y": 1647,
+                        "w": 48,
+                        "h": 48
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 48,
+                        "h": 48
+                    },
+                    "sourceSize": {
+                        "w": 48,
+                        "h": 48
+                    }
+                },
+                {
+                    "filename": "closeButtonOver",
+                    "frame": {
+                        "x": 391,
+                        "y": 1647,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 56,
+                        "h": 56
+                    }
+                },
+                {
+                    "filename": "dockButton",
+                    "frame": {
+                        "x": 141,
+                        "y": 1647,
+                        "w": 132,
+                        "h": 58
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 58
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 58
+                    }
+                },
+                {
+                    "filename": "dockButtonDown",
+                    "frame": {
+                        "x": 0,
+                        "y": 1640,
+                        "w": 139,
+                        "h": 65
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 139,
+                        "h": 65
+                    },
+                    "sourceSize": {
+                        "w": 139,
+                        "h": 65
+                    }
+                },
+                {
+                    "filename": "dockButtonHit",
+                    "frame": {
+                        "x": 1274,
+                        "y": 1216,
+                        "w": 172,
+                        "h": 83
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 172,
+                        "h": 83
+                    },
+                    "sourceSize": {
+                        "w": 172,
+                        "h": 83
+                    }
+                },
+                {
+                    "filename": "dockButtonOver",
+                    "frame": {
+                        "x": 0,
+                        "y": 1640,
+                        "w": 139,
+                        "h": 65
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 139,
+                        "h": 65
+                    },
+                    "sourceSize": {
+                        "w": 139,
+                        "h": 65
+                    }
+                },
+                {
+                    "filename": "map/0001",
+                    "frame": {
+                        "x": 1342,
+                        "y": 1082,
+                        "w": 112,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 28,
+                        "y": 16,
+                        "w": 112,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "map/0002",
+                    "frame": {
+                        "x": 0,
+                        "y": 962,
+                        "w": 1044,
+                        "h": 676
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 267,
+                        "y": 53,
+                        "w": 1044,
+                        "h": 676
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "mapBlocked",
+                    "frame": {
+                        "x": 1046,
+                        "y": 1205,
+                        "w": 112,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 112,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 113,
+                        "h": 133
+                    }
+                },
+                {
+                    "filename": "mapBlockedDown",
+                    "frame": {
+                        "x": 1046,
+                        "y": 962,
+                        "w": 146,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 146,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 146,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "mapBlockedHit",
+                    "frame": {
+                        "x": 1412,
+                        "y": 1301,
+                        "w": 102,
+                        "h": 120
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 102,
+                        "h": 120
+                    },
+                    "sourceSize": {
+                        "w": 102,
+                        "h": 121
+                    }
+                },
+                {
+                    "filename": "mapBlockedOver",
+                    "frame": {
+                        "x": 1046,
+                        "y": 962,
+                        "w": 146,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 146,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 146,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "mapBlocker",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1521,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "mapButton",
+                    "frame": {
+                        "x": 1160,
+                        "y": 1205,
+                        "w": 112,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 112,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 113,
+                        "h": 133
+                    }
+                },
+                {
+                    "filename": "mapButtonDown",
+                    "frame": {
+                        "x": 1194,
+                        "y": 962,
+                        "w": 146,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 146,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 146,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "mapButtonHit",
+                    "frame": {
+                        "x": 1046,
+                        "y": 1525,
+                        "w": 102,
+                        "h": 120
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 102,
+                        "h": 120
+                    },
+                    "sourceSize": {
+                        "w": 102,
+                        "h": 121
+                    }
+                },
+                {
+                    "filename": "mapButtonOver",
+                    "frame": {
+                        "x": 1194,
+                        "y": 962,
+                        "w": 146,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 146,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 146,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "skiVillageButton",
+                    "frame": {
+                        "x": 1046,
+                        "y": 1435,
+                        "w": 139,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 139,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 139,
+                        "h": 88
+                    }
+                },
+                {
+                    "filename": "skiVillageButtonDown",
+                    "frame": {
+                        "x": 1046,
+                        "y": 1339,
+                        "w": 139,
+                        "h": 94
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 139,
+                        "h": 94
+                    },
+                    "sourceSize": {
+                        "w": 139,
+                        "h": 94
+                    }
+                },
+                {
+                    "filename": "skiVillageButtonHit",
+                    "frame": {
+                        "x": 1046,
+                        "y": 1110,
+                        "w": 182,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 182,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 182,
+                        "h": 93
+                    }
+                },
+                {
+                    "filename": "skiVillageButtonOver",
+                    "frame": {
+                        "x": 1046,
+                        "y": 1339,
+                        "w": 139,
+                        "h": 94
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 139,
+                        "h": 94
+                    },
+                    "sourceSize": {
+                        "w": 139,
+                        "h": 94
+                    }
+                },
+                {
+                    "filename": "townButton",
+                    "frame": {
+                        "x": 1150,
+                        "y": 1583,
+                        "w": 88,
+                        "h": 100
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 88,
+                        "h": 100
+                    },
+                    "sourceSize": {
+                        "w": 88,
+                        "h": 100
+                    }
+                },
+                {
+                    "filename": "townButtonDown",
+                    "frame": {
+                        "x": 1187,
+                        "y": 1474,
+                        "w": 88,
+                        "h": 107
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 88,
+                        "h": 107
+                    },
+                    "sourceSize": {
+                        "w": 88,
+                        "h": 107
+                    }
+                },
+                {
+                    "filename": "townButtonHit",
+                    "frame": {
+                        "x": 1342,
+                        "y": 962,
+                        "w": 157,
+                        "h": 118
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 157,
+                        "h": 118
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 118
+                    }
+                },
+                {
+                    "filename": "townButtonOver",
+                    "frame": {
+                        "x": 1187,
+                        "y": 1474,
+                        "w": 88,
+                        "h": 107
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 88,
+                        "h": 107
+                    },
+                    "sourceSize": {
+                        "w": 88,
+                        "h": 107
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

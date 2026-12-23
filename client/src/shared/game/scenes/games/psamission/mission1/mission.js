@@ -23,7 +23,7 @@ export const MISSION_1 = {
     questionSound: "snd27",
     fonts: [
         "BurbankBigCondensedBlack", "BurbankBigRegularBlack", "BurbankBigWideBold", "BurbankSmallBlack",
-        "CCComicrazy", "CCComicrazyBold", "cpCCComicrazyBoldItal", "ClubPenguinSecretAgent2", "cplcd",
+        "CCComicrazyBold", "cpCCComicrazyBoldItal", "ClubPenguinSecretAgent2", "cplcd",
         "cpRasterGothTwentyEightCndBold"
     ],
     sounds: [

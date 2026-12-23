@@ -54,6 +54,9 @@ export class GRoom extends MissionRoom {
         this.add.image(4018, 17, "furniturePart2");
 
         const computerButton = this.addHitArea(3754, 233, "computerButtonHit");
+
+        // exitDoorOver
+        const exitDoorOver = this.add.image(2816, 256, "exitDoorOver");
         const exitDoor = this.addHitArea(2789, 159, "exitDoorHit");
         const windowButton = this.addHitArea(4929, 127, "windowButtonHit");
         const windowButton2 = this.addHitArea(5733, 127, "windowButton2Hit");
@@ -98,6 +101,7 @@ export class GRoom extends MissionRoom {
         // Setting all interactives sprites ends here
 
         // All interactive events start here
+        this.showOnHover(exitDoor, exitDoorOver);
         binButton.on("pointerup", () => this.goto(bin, currentFrame(bin) % 4 + 1));
         globeButton.on("pointerup", () => this.play(globe, 2));
         tripod.on("pointerup", () => this.useTripod());

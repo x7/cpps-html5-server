@@ -1,5 +1,6 @@
 import { currentFrame } from "../../missionLayer.js";
 import { MissionRoom } from "../../missionRoom.js";
+import { setUpShopDoors, setUpShopMessages, setUpShopProps } from "../../sportShopParts.js";
 
 export class SportShopRoom extends MissionRoom {
     create() {
@@ -91,30 +92,15 @@ export class SportShopRoom extends MissionRoom {
 
         this.showOnFrames(hangingLight, lightOffButton, 1);
         this.showOnFrames(hangingLight, lightOnButton, 2);
-        this.soundOnFrames(speaker, "bump", 3, 15, 27);
         this.soundOnFrames(cashRegister, "cashRegister", 5, 25);
-        this.soundOnFrames(hqDoor, "doorThud", 3);
-        this.soundOnFrames(hqDoor, "doorTurn", 8);
-        this.soundOnFrames(hqDoor, "doorBolt", 22);
-        this.soundOnFrames(hqDoor, "doorLock", 32);
-        this.soundOnFrames(hqDoor, "doorSwing", 46);
-        this.soundOnFrames(curtains, "doorThud", 2);
-
-        // Setting all interactives sprites starts here
-        this.makeClickable(posters);
-        // Setting all interactives sprites ends here
 
         // All interactive events start here
-        hqDoorButton.on("pointerover", () => {
-            this.goto(curtains, 1);
-            this.play(hqDoor, 2);
+        setUpShopMessages(this, {
+            posters, footWearButton, eyeWearButton, changeRoomsButton, clothesButton, snowboardsButton, wardrobeButton,
+            cabinetButton, snowboardButton, gadgetButton, deskButton
         });
-
-        hqDoorButton.on("pointerout", () => {
-            hqDoor.stop();
-            this.play(curtains, 2, () => this.goto(hqDoor, 1));
-        });
-
+        setUpShopProps(this, { speaker, speakerButton, phone, phoneButton, bin, binButton });
+        setUpShopDoors(this, { hqDoor, hqDoorButton, curtains, skiVillageDoor, skiVillageDoorButton, garysDoorButton });
         lightOffButton.on("pointerup", () => {
             this.playSound("switch", 1, 70);
             this.goto(hangingLight, 2);
@@ -125,32 +111,13 @@ export class SportShopRoom extends MissionRoom {
             this.goto(hangingLight, 1);
         });
 
-        this.exitButton(hqDoorButton, "up", () => this.game.goToRoom("hq", -1420));
-        skiVillageDoorButton.on("pointerover", () => this.goto(skiVillageDoor, 2));
-        skiVillageDoorButton.on("pointerout", () => this.goto(skiVillageDoor, 1));
-        this.exitButton(skiVillageDoorButton, "up", () => this.game.goToRoom("skivillage", -1140));
-        this.exitButton(garysDoorButton, "up", () => this.showMessage("sportShop", "message12"));
-        speakerButton.on("pointerup", () => this.play(speaker, 2));
-        phoneButton.on("pointerup", () => this.play(phone, 2));
         cashRegisterButton.on("pointerup", () => {
             if(!cashRegister.anims.isPlaying) {
                 this.play(cashRegister, currentFrame(cashRegister) + 1);
             }
         });
 
-        binButton.on("pointerup", () => this.goto(bin, currentFrame(bin) % 4 + 1));
-        posters.on("pointerup", () => this.showMessage("sportShop", "message11"));
-        footWearButton.on("pointerup", () => this.showMessage("sportShop", "message1"));
-        eyeWearButton.on("pointerup", () => this.showMessage("sportShop", "message2"));
-        changeRoomsButton.on("pointerup", () => this.showMessage("sportShop", "message3"));
-        clothesButton.on("pointerup", () => this.showMessage("sportShop", "message4"));
-        snowboardsButton.on("pointerup", () => this.showMessage("sportShop", "message5"));
-        wardrobeButton.on("pointerup", () => this.showMessage("sportShop", "message6"));
-        cabinetButton.on("pointerup", () => this.showMessage("sportShop", "message6"));
-        snowboardButton.on("pointerup", () => this.showMessage("sportShop", "message7"));
         lifePreserverButton.on("pointerup", () => this.showMessage("sportShop", "message8"));
-        gadgetButton.on("pointerup", () => this.showMessage("sportShop", "message9"));
-        deskButton.on("pointerup", () => this.showMessage("sportShop", "message10"));
         // All interactive events end here
     }
 }

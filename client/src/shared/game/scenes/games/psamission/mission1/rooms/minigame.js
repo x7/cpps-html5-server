@@ -107,8 +107,7 @@ export class MinigameRoom extends MissionRoom {
         // gameHint
         this.gameHint = this.add.sprite(262, 244, "gameHint/0001");
 
-        const gameHintIdle = this.add.image(680, 444, "gameHintButton");
-        const gameHintButton = this.addHoverButton("gameHintButton", [680, 444]);
+        const gameHintButton = this.addButton("gameHintButton", [680, 444]);
 
         // Creating animations starts here
         this.createAnimation("flag/0001", 16);
@@ -149,7 +148,7 @@ export class MinigameRoom extends MissionRoom {
             { sprite: penguin7, icon: rescued04, hit: { x: 571.6, y: 107.9, width: 36.7, height: 106.8 } }
         ];
         this.showOnFrames(helpBubble, helpText, 21, 81);
-        this.showOnFrames(this.gameHint, gameHintIdle, 2);
+        this.showOnFrames(this.gameHint, gameHintButton.picture, 2);
         this.showOnFrames(this.gameHint, gameHintButton, 2);
 
         // All interactive events start here

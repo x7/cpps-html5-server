@@ -4279,7 +4279,7 @@
             "format": "RGBA8888",
             "size": {
                 "w": 2893,
-                "h": 2335
+                "h": 2578
             },
             "scale": 1,
             "frames": [
@@ -4575,6 +4575,27 @@
                     "sourceSize": {
                         "w": 2893,
                         "h": 526
+                    }
+                },
+                {
+                    "filename": "clockFort",
+                    "frame": {
+                        "x": 0,
+                        "y": 2339,
+                        "w": 367,
+                        "h": 239
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 367,
+                        "h": 239
+                    },
+                    "sourceSize": {
+                        "w": 367,
+                        "h": 239
                     }
                 }
             ]

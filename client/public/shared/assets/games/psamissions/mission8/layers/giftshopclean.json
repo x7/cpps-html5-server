@@ -1,0 +1,157 @@
+{
+    "textures": [
+        {
+            "image": "giftshopclean0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4000,
+                "h": 3765
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "ceiling",
+                    "frame": {
+                        "x": 3684,
+                        "y": 1084,
+                        "w": 288,
+                        "h": 409
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 288,
+                        "h": 409
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 846
+                    }
+                },
+                {
+                    "filename": "ceilingPart2",
+                    "frame": {
+                        "x": 0,
+                        "y": 2967,
+                        "w": 3474,
+                        "h": 798
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 36,
+                        "y": 48,
+                        "w": 3474,
+                        "h": 798
+                    },
+                    "sourceSize": {
+                        "w": 3510,
+                        "h": 846
+                    }
+                },
+                {
+                    "filename": "giftshopBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1082
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1082
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 1082
+                    }
+                },
+                {
+                    "filename": "giftshopBackgroundPart2",
+                    "frame": {
+                        "x": 0,
+                        "y": 1084,
+                        "w": 3587,
+                        "h": 1082
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 3587,
+                        "h": 1082
+                    },
+                    "sourceSize": {
+                        "w": 3587,
+                        "h": 1082
+                    }
+                },
+                {
+                    "filename": "shelves",
+                    "frame": {
+                        "x": 0,
+                        "y": 2168,
+                        "w": 3682,
+                        "h": 797
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 22,
+                        "w": 3682,
+                        "h": 797
+                    },
+                    "sourceSize": {
+                        "w": 4027,
+                        "h": 912
+                    }
+                }
+            ]
+        },
+        {
+            "image": "giftshopclean1.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 740,
+                "h": 681
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "counter",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 740,
+                        "h": 681
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 740,
+                        "y": 133,
+                        "w": 740,
+                        "h": 681
+                    },
+                    "sourceSize": {
+                        "w": 3509,
+                        "h": 912
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

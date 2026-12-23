@@ -1,0 +1,860 @@
+{
+    "textures": [
+        {
+            "image": "gearbox0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1953,
+                "h": 2981
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "dial1/0001",
+                    "frame": {
+                        "x": 1460,
+                        "y": 2839,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "sourceSize": {
+                        "w": 198,
+                        "h": 79
+                    }
+                },
+                {
+                    "filename": "dial1/0002",
+                    "frame": {
+                        "x": 1660,
+                        "y": 2067,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "sourceSize": {
+                        "w": 198,
+                        "h": 79
+                    }
+                },
+                {
+                    "filename": "dial1/0003",
+                    "frame": {
+                        "x": 1660,
+                        "y": 2148,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "sourceSize": {
+                        "w": 198,
+                        "h": 79
+                    }
+                },
+                {
+                    "filename": "dial1/0004",
+                    "frame": {
+                        "x": 1660,
+                        "y": 2229,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "sourceSize": {
+                        "w": 198,
+                        "h": 79
+                    }
+                },
+                {
+                    "filename": "dial1/0005",
+                    "frame": {
+                        "x": 1460,
+                        "y": 2839,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "sourceSize": {
+                        "w": 198,
+                        "h": 79
+                    }
+                },
+                {
+                    "filename": "dial2/0001",
+                    "frame": {
+                        "x": 1660,
+                        "y": 2310,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "sourceSize": {
+                        "w": 198,
+                        "h": 79
+                    }
+                },
+                {
+                    "filename": "dial2/0002",
+                    "frame": {
+                        "x": 1660,
+                        "y": 2391,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "sourceSize": {
+                        "w": 198,
+                        "h": 79
+                    }
+                },
+                {
+                    "filename": "dial2/0003",
+                    "frame": {
+                        "x": 1660,
+                        "y": 2472,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "sourceSize": {
+                        "w": 198,
+                        "h": 79
+                    }
+                },
+                {
+                    "filename": "dial2/0004",
+                    "frame": {
+                        "x": 1660,
+                        "y": 2553,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "sourceSize": {
+                        "w": 198,
+                        "h": 79
+                    }
+                },
+                {
+                    "filename": "dial2/0005",
+                    "frame": {
+                        "x": 1660,
+                        "y": 2310,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 198,
+                        "h": 79
+                    },
+                    "sourceSize": {
+                        "w": 198,
+                        "h": 79
+                    }
+                },
+                {
+                    "filename": "gear1/0001",
+                    "frame": {
+                        "x": 1597,
+                        "y": 1179,
+                        "w": 191,
+                        "h": 192
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 0,
+                        "w": 191,
+                        "h": 192
+                    },
+                    "sourceSize": {
+                        "w": 207,
+                        "h": 192
+                    }
+                },
+                {
+                    "filename": "gear1/0002",
+                    "frame": {
+                        "x": 1739,
+                        "y": 1948,
+                        "w": 207,
+                        "h": 117
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 38,
+                        "w": 207,
+                        "h": 117
+                    },
+                    "sourceSize": {
+                        "w": 207,
+                        "h": 192
+                    }
+                },
+                {
+                    "filename": "gear2/0001",
+                    "frame": {
+                        "x": 858,
+                        "y": 2687,
+                        "w": 231,
+                        "h": 231
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 231,
+                        "h": 231
+                    },
+                    "sourceSize": {
+                        "w": 231,
+                        "h": 231
+                    }
+                },
+                {
+                    "filename": "gear2/0002",
+                    "frame": {
+                        "x": 1091,
+                        "y": 2687,
+                        "w": 220,
+                        "h": 126
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 54,
+                        "w": 220,
+                        "h": 126
+                    },
+                    "sourceSize": {
+                        "w": 231,
+                        "h": 231
+                    }
+                },
+                {
+                    "filename": "gear3/0001",
+                    "frame": {
+                        "x": 314,
+                        "y": 2687,
+                        "w": 268,
+                        "h": 269
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 0,
+                        "w": 268,
+                        "h": 269
+                    },
+                    "sourceSize": {
+                        "w": 291,
+                        "h": 269
+                    }
+                },
+                {
+                    "filename": "gear3/0002",
+                    "frame": {
+                        "x": 1597,
+                        "y": 821,
+                        "w": 291,
+                        "h": 154
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 57,
+                        "w": 291,
+                        "h": 154
+                    },
+                    "sourceSize": {
+                        "w": 291,
+                        "h": 269
+                    }
+                },
+                {
+                    "filename": "gear4/0001",
+                    "frame": {
+                        "x": 1597,
+                        "y": 345,
+                        "w": 307,
+                        "h": 308
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 16,
+                        "y": 0,
+                        "w": 307,
+                        "h": 308
+                    },
+                    "sourceSize": {
+                        "w": 339,
+                        "h": 308
+                    }
+                },
+                {
+                    "filename": "gear4/0002",
+                    "frame": {
+                        "x": 1597,
+                        "y": 655,
+                        "w": 339,
+                        "h": 164
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 72,
+                        "w": 339,
+                        "h": 164
+                    },
+                    "sourceSize": {
+                        "w": 339,
+                        "h": 308
+                    }
+                },
+                {
+                    "filename": "gear5/0001",
+                    "frame": {
+                        "x": 1597,
+                        "y": 0,
+                        "w": 343,
+                        "h": 343
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 12,
+                        "y": 0,
+                        "w": 343,
+                        "h": 343
+                    },
+                    "sourceSize": {
+                        "w": 367,
+                        "h": 343
+                    }
+                },
+                {
+                    "filename": "gear5/0002",
+                    "frame": {
+                        "x": 1091,
+                        "y": 2839,
+                        "w": 367,
+                        "h": 142
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 101,
+                        "w": 367,
+                        "h": 142
+                    },
+                    "sourceSize": {
+                        "w": 367,
+                        "h": 343
+                    }
+                },
+                {
+                    "filename": "gearboxBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 953,
+                        "w": 1460,
+                        "h": 922
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1460,
+                        "h": 922
+                    },
+                    "sourceSize": {
+                        "w": 1460,
+                        "h": 922
+                    }
+                },
+                {
+                    "filename": "gearboxFront",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1544,
+                        "h": 951
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1544,
+                        "h": 951
+                    },
+                    "sourceSize": {
+                        "w": 1544,
+                        "h": 951
+                    }
+                },
+                {
+                    "filename": "gearThread/0001",
+                    "frame": {
+                        "x": 1805,
+                        "y": 977,
+                        "w": 140,
+                        "h": 241
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 140,
+                        "h": 241
+                    },
+                    "sourceSize": {
+                        "w": 140,
+                        "h": 241
+                    }
+                },
+                {
+                    "filename": "gearThread/0002",
+                    "frame": {
+                        "x": 1805,
+                        "y": 1220,
+                        "w": 140,
+                        "h": 241
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 140,
+                        "h": 241
+                    },
+                    "sourceSize": {
+                        "w": 140,
+                        "h": 241
+                    }
+                },
+                {
+                    "filename": "gearThread/0003",
+                    "frame": {
+                        "x": 1805,
+                        "y": 1463,
+                        "w": 140,
+                        "h": 241
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 140,
+                        "h": 241
+                    },
+                    "sourceSize": {
+                        "w": 140,
+                        "h": 241
+                    }
+                },
+                {
+                    "filename": "gearThread/0004",
+                    "frame": {
+                        "x": 1597,
+                        "y": 1552,
+                        "w": 140,
+                        "h": 241
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 140,
+                        "h": 241
+                    },
+                    "sourceSize": {
+                        "w": 140,
+                        "h": 241
+                    }
+                },
+                {
+                    "filename": "gearThread/0005",
+                    "frame": {
+                        "x": 1739,
+                        "y": 1706,
+                        "w": 140,
+                        "h": 240
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 140,
+                        "h": 240
+                    },
+                    "sourceSize": {
+                        "w": 140,
+                        "h": 241
+                    }
+                },
+                {
+                    "filename": "gearThread/0006",
+                    "frame": {
+                        "x": 1597,
+                        "y": 1795,
+                        "w": 140,
+                        "h": 236
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 5,
+                        "w": 140,
+                        "h": 236
+                    },
+                    "sourceSize": {
+                        "w": 140,
+                        "h": 241
+                    }
+                },
+                {
+                    "filename": "leftExitButtonHit",
+                    "frame": {
+                        "x": 1313,
+                        "y": 1877,
+                        "w": 140,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 140,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 140,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "machine",
+                    "frame": {
+                        "x": 0,
+                        "y": 1877,
+                        "w": 1311,
+                        "h": 808
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1311,
+                        "h": 808
+                    },
+                    "sourceSize": {
+                        "w": 1311,
+                        "h": 808
+                    }
+                },
+                {
+                    "filename": "peg",
+                    "frame": {
+                        "x": 1860,
+                        "y": 2067,
+                        "w": 93,
+                        "h": 128
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 93,
+                        "h": 128
+                    },
+                    "sourceSize": {
+                        "w": 93,
+                        "h": 128
+                    }
+                },
+                {
+                    "filename": "rightExitButtonHit",
+                    "frame": {
+                        "x": 1455,
+                        "y": 1877,
+                        "w": 140,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 140,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 140,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "shade1",
+                    "frame": {
+                        "x": 1462,
+                        "y": 1071,
+                        "w": 110,
+                        "h": 110
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 110,
+                        "h": 110
+                    },
+                    "sourceSize": {
+                        "w": 110,
+                        "h": 110
+                    }
+                },
+                {
+                    "filename": "shade2",
+                    "frame": {
+                        "x": 1597,
+                        "y": 977,
+                        "w": 200,
+                        "h": 200
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 200,
+                        "h": 200
+                    },
+                    "sourceSize": {
+                        "w": 200,
+                        "h": 200
+                    }
+                },
+                {
+                    "filename": "shade3",
+                    "frame": {
+                        "x": 1597,
+                        "y": 1373,
+                        "w": 206,
+                        "h": 177
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 206,
+                        "h": 177
+                    },
+                    "sourceSize": {
+                        "w": 206,
+                        "h": 177
+                    }
+                },
+                {
+                    "filename": "shade4",
+                    "frame": {
+                        "x": 584,
+                        "y": 2687,
+                        "w": 272,
+                        "h": 265
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 272,
+                        "h": 265
+                    },
+                    "sourceSize": {
+                        "w": 272,
+                        "h": 265
+                    }
+                },
+                {
+                    "filename": "shade5",
+                    "frame": {
+                        "x": 0,
+                        "y": 2687,
+                        "w": 312,
+                        "h": 288
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 312,
+                        "h": 288
+                    },
+                    "sourceSize": {
+                        "w": 312,
+                        "h": 288
+                    }
+                },
+                {
+                    "filename": "smallGear",
+                    "frame": {
+                        "x": 1462,
+                        "y": 953,
+                        "w": 116,
+                        "h": 116
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 116,
+                        "h": 116
+                    },
+                    "sourceSize": {
+                        "w": 116,
+                        "h": 116
+                    }
+                },
+                {
+                    "filename": "smallShade",
+                    "frame": {
+                        "x": 1860,
+                        "y": 2197,
+                        "w": 88,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 88,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 88,
+                        "h": 88
+                    }
+                },
+                {
+                    "filename": "threadHolder",
+                    "frame": {
+                        "x": 1462,
+                        "y": 1183,
+                        "w": 104,
+                        "h": 107
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 104,
+                        "h": 107
+                    },
+                    "sourceSize": {
+                        "w": 104,
+                        "h": 107
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

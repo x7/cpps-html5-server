@@ -17635,7 +17635,7 @@
             "format": "RGBA8888",
             "size": {
                 "w": 1289,
-                "h": 1289
+                "h": 1562
             },
             "scale": 1,
             "frames": [
@@ -51195,6 +51195,27 @@
                     "sourceSize": {
                         "w": 69,
                         "h": 171
+                    }
+                },
+                {
+                    "filename": "exitDoorOver",
+                    "frame": {
+                        "x": 0,
+                        "y": 1293,
+                        "w": 166,
+                        "h": 269
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 166,
+                        "h": 269
+                    },
+                    "sourceSize": {
+                        "w": 166,
+                        "h": 269
                     }
                 }
             ]

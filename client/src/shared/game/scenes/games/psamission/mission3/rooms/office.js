@@ -48,6 +48,9 @@ export class OfficeRoom extends MissionRoom {
 
         const computerButton = this.addHitArea(4234, 237, "computerButtonHit");
         const underCouchButton = this.addHitArea(5993, 655, "underCouchButtonHit");
+
+        // giftShopDoorOver
+        const giftShopDoorOver = this.add.image(3199, 316, "giftShopDoorOver");
         const giftShopDoor = this.addHitArea(3193, 191, "giftShopDoorHit");
 
         // doorMc
@@ -71,6 +74,7 @@ export class OfficeRoom extends MissionRoom {
         this.soundOnFrames(keyMc, "unlock", 43);
 
         // All interactive events start here
+        this.showOnHover(giftShopDoor, giftShopDoorOver);
         toyChestButton.on("pointerdown", () => this.play(toyChest, 2));
         recycleBinButton.on("pointerup", () => this.goto(recycleBin, currentFrame(recycleBin) % 4 + 1));
         guitarButton.on("pointerover", () => this.play(guitarStrings, 2));

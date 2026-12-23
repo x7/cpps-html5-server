@@ -1,7 +1,5 @@
-import { getPenguinTime } from "../../missionClock.js";
+import { setTowerClock } from "../../missionClock.js";
 import { MissionRoom } from "../../missionRoom.js";
-
-const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 export class FortsRoom extends MissionRoom {
     create() {
@@ -27,6 +25,9 @@ export class FortsRoom extends MissionRoom {
 
         // clockFlag
         this.addLoop(1935, 156, "clockFlag", 16);
+
+        // clockFort
+        this.add.image(1841, 351, "clockFort");
 
         const targetButton = this.addHitArea(2539, 201, "targetButtonHit");
 
@@ -71,19 +72,10 @@ export class FortsRoom extends MissionRoom {
         plaqueButton.on("pointerup", () => this.showMessage("forts", "message1"));
         // All interactive events end here
 
-        this.setClock();
+        setTowerClock(this.clock);
     }
 
     tick() {
-        this.setClock();
-    }
-
-    setClock() {
-        const now = getPenguinTime();
-        const hours = now.getHours();
-        const minutes = String(now.getMinutes()).padStart(2, "0");
-        this.clock.time.setText(`${hours % 12 || 12}:${minutes}`);
-        this.clock.period.setText(hours > 11 ? "PM" : "AM");
-        this.clock.day.setText(DAYS[now.getDay()]);
+        setTowerClock(this.clock);
     }
 }

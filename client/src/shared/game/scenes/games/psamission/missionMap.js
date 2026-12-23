@@ -31,6 +31,8 @@ export class MissionMap extends MissionLayer {
         });
 
         this.showOnFrames(this.map, button, 2);
+
+        return button;
     }
 
     clickMap() {

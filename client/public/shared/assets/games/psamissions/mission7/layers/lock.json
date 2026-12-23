@@ -1,0 +1,997 @@
+{
+    "textures": [
+        {
+            "image": "lock0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4006,
+                "h": 3145
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "downArrow",
+                    "frame": {
+                        "x": 3876,
+                        "y": 109,
+                        "w": 130,
+                        "h": 107
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 130,
+                        "h": 107
+                    },
+                    "sourceSize": {
+                        "w": 130,
+                        "h": 107
+                    }
+                },
+                {
+                    "filename": "downArrowDown",
+                    "frame": {
+                        "x": 3744,
+                        "y": 218,
+                        "w": 130,
+                        "h": 107
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 130,
+                        "h": 107
+                    },
+                    "sourceSize": {
+                        "w": 130,
+                        "h": 107
+                    }
+                },
+                {
+                    "filename": "downArrowHit",
+                    "frame": {
+                        "x": 3870,
+                        "y": 327,
+                        "w": 124,
+                        "h": 101
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 124,
+                        "h": 101
+                    },
+                    "sourceSize": {
+                        "w": 124,
+                        "h": 101
+                    }
+                },
+                {
+                    "filename": "downArrowOver",
+                    "frame": {
+                        "x": 3876,
+                        "y": 218,
+                        "w": 130,
+                        "h": 107
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 130,
+                        "h": 107
+                    },
+                    "sourceSize": {
+                        "w": 130,
+                        "h": 107
+                    }
+                },
+                {
+                    "filename": "leftExitHit",
+                    "frame": {
+                        "x": 3144,
+                        "y": 0,
+                        "w": 314,
+                        "h": 1014
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 314,
+                        "h": 1014
+                    },
+                    "sourceSize": {
+                        "w": 314,
+                        "h": 1014
+                    }
+                },
+                {
+                    "filename": "padlock/0001",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0002",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0003",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0004",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0005",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0006",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0007",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0008",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0009",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0010",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0011",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0012",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0013",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0014",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0015",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0016",
+                    "frame": {
+                        "x": 1572,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0017",
+                    "frame": {
+                        "x": 0,
+                        "y": 1049,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0018",
+                    "frame": {
+                        "x": 0,
+                        "y": 2098,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0019",
+                    "frame": {
+                        "x": 1572,
+                        "y": 1049,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0020",
+                    "frame": {
+                        "x": 1572,
+                        "y": 2098,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "rightExitHit",
+                    "frame": {
+                        "x": 3460,
+                        "y": 0,
+                        "w": 282,
+                        "h": 1014
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 282,
+                        "h": 1014
+                    },
+                    "sourceSize": {
+                        "w": 282,
+                        "h": 1014
+                    }
+                },
+                {
+                    "filename": "upArrow",
+                    "frame": {
+                        "x": 3744,
+                        "y": 0,
+                        "w": 130,
+                        "h": 107
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 130,
+                        "h": 107
+                    },
+                    "sourceSize": {
+                        "w": 130,
+                        "h": 107
+                    }
+                },
+                {
+                    "filename": "upArrowDown",
+                    "frame": {
+                        "x": 3876,
+                        "y": 0,
+                        "w": 130,
+                        "h": 107
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 130,
+                        "h": 107
+                    },
+                    "sourceSize": {
+                        "w": 130,
+                        "h": 107
+                    }
+                },
+                {
+                    "filename": "upArrowHit",
+                    "frame": {
+                        "x": 3744,
+                        "y": 327,
+                        "w": 124,
+                        "h": 101
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 124,
+                        "h": 101
+                    },
+                    "sourceSize": {
+                        "w": 124,
+                        "h": 101
+                    }
+                },
+                {
+                    "filename": "upArrowOver",
+                    "frame": {
+                        "x": 3744,
+                        "y": 109,
+                        "w": 130,
+                        "h": 107
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 130,
+                        "h": 107
+                    },
+                    "sourceSize": {
+                        "w": 130,
+                        "h": 107
+                    }
+                }
+            ]
+        },
+        {
+            "image": "lock1.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1570,
+                "h": 2096
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "padlock/0021",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0022",
+                    "frame": {
+                        "x": 0,
+                        "y": 1049,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0023",
+                    "frame": {
+                        "x": 0,
+                        "y": 1049,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0024",
+                    "frame": {
+                        "x": 0,
+                        "y": 1049,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0025",
+                    "frame": {
+                        "x": 0,
+                        "y": 1049,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0026",
+                    "frame": {
+                        "x": 0,
+                        "y": 1049,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0027",
+                    "frame": {
+                        "x": 0,
+                        "y": 1049,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0028",
+                    "frame": {
+                        "x": 0,
+                        "y": 1049,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0029",
+                    "frame": {
+                        "x": 0,
+                        "y": 1049,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0030",
+                    "frame": {
+                        "x": 0,
+                        "y": 1049,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0031",
+                    "frame": {
+                        "x": 0,
+                        "y": 1049,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0032",
+                    "frame": {
+                        "x": 0,
+                        "y": 1049,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0033",
+                    "frame": {
+                        "x": 0,
+                        "y": 1049,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0034",
+                    "frame": {
+                        "x": 0,
+                        "y": 1049,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0035",
+                    "frame": {
+                        "x": 0,
+                        "y": 1049,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                },
+                {
+                    "filename": "padlock/0036",
+                    "frame": {
+                        "x": 0,
+                        "y": 1049,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1570,
+                        "h": 1047
+                    },
+                    "sourceSize": {
+                        "w": 1570,
+                        "h": 1047
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

@@ -1,0 +1,3464 @@
+{
+    "textures": [
+        {
+            "image": "cliff0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4000,
+                "h": 2258
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "clearingAExitHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 1747,
+                        "w": 335,
+                        "h": 289
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 335,
+                        "h": 289
+                    },
+                    "sourceSize": {
+                        "w": 335,
+                        "h": 289
+                    }
+                },
+                {
+                    "filename": "clearingBExitHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 1471,
+                        "w": 439,
+                        "h": 274
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 439,
+                        "h": 274
+                    },
+                    "sourceSize": {
+                        "w": 439,
+                        "h": 274
+                    }
+                },
+                {
+                    "filename": "cliffBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 988
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 988
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 988
+                    }
+                },
+                {
+                    "filename": "cliffBackgroundPart2",
+                    "frame": {
+                        "x": 520,
+                        "y": 990,
+                        "w": 75,
+                        "h": 988
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 75,
+                        "h": 988
+                    },
+                    "sourceSize": {
+                        "w": 75,
+                        "h": 988
+                    }
+                },
+                {
+                    "filename": "cliffExitHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 990,
+                        "w": 518,
+                        "h": 479
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 518,
+                        "h": 479
+                    },
+                    "sourceSize": {
+                        "w": 518,
+                        "h": 479
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0001",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0002",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0003",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0004",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0005",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0006",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0007",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0008",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0009",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0010",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0011",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0012",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0013",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0014",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0015",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0016",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0017",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0018",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0019",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0020",
+                    "frame": {
+                        "x": 337,
+                        "y": 1747,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 15,
+                        "y": 36,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0021",
+                    "frame": {
+                        "x": 337,
+                        "y": 1747,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 15,
+                        "y": 36,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0022",
+                    "frame": {
+                        "x": 135,
+                        "y": 2121,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 35,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0023",
+                    "frame": {
+                        "x": 135,
+                        "y": 2121,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 35,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0024",
+                    "frame": {
+                        "x": 135,
+                        "y": 2121,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 35,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0025",
+                    "frame": {
+                        "x": 337,
+                        "y": 1913,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0026",
+                    "frame": {
+                        "x": 337,
+                        "y": 1913,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0027",
+                    "frame": {
+                        "x": 337,
+                        "y": 1913,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0028",
+                    "frame": {
+                        "x": 337,
+                        "y": 1747,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 15,
+                        "y": 36,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0029",
+                    "frame": {
+                        "x": 337,
+                        "y": 1747,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 15,
+                        "y": 36,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0030",
+                    "frame": {
+                        "x": 135,
+                        "y": 2121,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 35,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0031",
+                    "frame": {
+                        "x": 135,
+                        "y": 2121,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 35,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0032",
+                    "frame": {
+                        "x": 135,
+                        "y": 2121,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 35,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0033",
+                    "frame": {
+                        "x": 337,
+                        "y": 1913,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0034",
+                    "frame": {
+                        "x": 337,
+                        "y": 1913,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0035",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0036",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0037",
+                    "frame": {
+                        "x": 0,
+                        "y": 2038,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0038",
+                    "frame": {
+                        "x": 0,
+                        "y": 2038,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0039",
+                    "frame": {
+                        "x": 0,
+                        "y": 2121,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0040",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0041",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0042",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0043",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0044",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0045",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0046",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0047",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0048",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0049",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0050",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0051",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0052",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0053",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0054",
+                    "frame": {
+                        "x": 337,
+                        "y": 1747,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 15,
+                        "y": 36,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0055",
+                    "frame": {
+                        "x": 337,
+                        "y": 1747,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 15,
+                        "y": 36,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0056",
+                    "frame": {
+                        "x": 135,
+                        "y": 2121,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 35,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0057",
+                    "frame": {
+                        "x": 135,
+                        "y": 2121,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 35,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0058",
+                    "frame": {
+                        "x": 135,
+                        "y": 2121,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 35,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0059",
+                    "frame": {
+                        "x": 337,
+                        "y": 1913,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0060",
+                    "frame": {
+                        "x": 337,
+                        "y": 1913,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0061",
+                    "frame": {
+                        "x": 337,
+                        "y": 1913,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0062",
+                    "frame": {
+                        "x": 337,
+                        "y": 1747,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 15,
+                        "y": 36,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0063",
+                    "frame": {
+                        "x": 337,
+                        "y": 1747,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 15,
+                        "y": 36,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0064",
+                    "frame": {
+                        "x": 135,
+                        "y": 2121,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 35,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0065",
+                    "frame": {
+                        "x": 135,
+                        "y": 2121,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 35,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0066",
+                    "frame": {
+                        "x": 135,
+                        "y": 2121,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 35,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0067",
+                    "frame": {
+                        "x": 337,
+                        "y": 1913,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0068",
+                    "frame": {
+                        "x": 337,
+                        "y": 1913,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0069",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0070",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0071",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0072",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0073",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0074",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0075",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0076",
+                    "frame": {
+                        "x": 0,
+                        "y": 2038,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0077",
+                    "frame": {
+                        "x": 0,
+                        "y": 2038,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0078",
+                    "frame": {
+                        "x": 0,
+                        "y": 2121,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0079",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0080",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0081",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0082",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0083",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0084",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0085",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0086",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0087",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0088",
+                    "frame": {
+                        "x": 337,
+                        "y": 1747,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 15,
+                        "y": 36,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0089",
+                    "frame": {
+                        "x": 337,
+                        "y": 1747,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 15,
+                        "y": 36,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0090",
+                    "frame": {
+                        "x": 135,
+                        "y": 2121,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 35,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0091",
+                    "frame": {
+                        "x": 135,
+                        "y": 2121,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 35,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0092",
+                    "frame": {
+                        "x": 135,
+                        "y": 2121,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 35,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0093",
+                    "frame": {
+                        "x": 337,
+                        "y": 1913,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0094",
+                    "frame": {
+                        "x": 337,
+                        "y": 1913,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0095",
+                    "frame": {
+                        "x": 337,
+                        "y": 1913,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0096",
+                    "frame": {
+                        "x": 337,
+                        "y": 1747,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 15,
+                        "y": 36,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0097",
+                    "frame": {
+                        "x": 337,
+                        "y": 1747,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 15,
+                        "y": 36,
+                        "w": 139,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0098",
+                    "frame": {
+                        "x": 135,
+                        "y": 2121,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 35,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0099",
+                    "frame": {
+                        "x": 135,
+                        "y": 2121,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 35,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0100",
+                    "frame": {
+                        "x": 135,
+                        "y": 2121,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 35,
+                        "w": 131,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0101",
+                    "frame": {
+                        "x": 337,
+                        "y": 1913,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0001/0102",
+                    "frame": {
+                        "x": 337,
+                        "y": 1913,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0002",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0003",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0004",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0005",
+                    "frame": {
+                        "x": 337,
+                        "y": 1830,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0006",
+                    "frame": {
+                        "x": 135,
+                        "y": 2038,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 36,
+                        "w": 133,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0007",
+                    "frame": {
+                        "x": 268,
+                        "y": 2121,
+                        "w": 132,
+                        "h": 80
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 20,
+                        "y": 35,
+                        "w": 132,
+                        "h": 80
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0008",
+                    "frame": {
+                        "x": 270,
+                        "y": 2038,
+                        "w": 131,
+                        "h": 80
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 21,
+                        "y": 34,
+                        "w": 131,
+                        "h": 80
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0009",
+                    "frame": {
+                        "x": 402,
+                        "y": 2120,
+                        "w": 129,
+                        "h": 78
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 23,
+                        "y": 34,
+                        "w": 129,
+                        "h": 78
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0010",
+                    "frame": {
+                        "x": 403,
+                        "y": 1996,
+                        "w": 127,
+                        "h": 77
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 33,
+                        "w": 127,
+                        "h": 77
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0011",
+                    "frame": {
+                        "x": 532,
+                        "y": 1980,
+                        "w": 125,
+                        "h": 76
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 32,
+                        "w": 125,
+                        "h": 76
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0012",
+                    "frame": {
+                        "x": 533,
+                        "y": 2058,
+                        "w": 123,
+                        "h": 75
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 29,
+                        "y": 32,
+                        "w": 123,
+                        "h": 75
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0013",
+                    "frame": {
+                        "x": 533,
+                        "y": 2135,
+                        "w": 122,
+                        "h": 74
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 31,
+                        "w": 122,
+                        "h": 74
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0014",
+                    "frame": {
+                        "x": 657,
+                        "y": 2135,
+                        "w": 120,
+                        "h": 73
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 33,
+                        "y": 30,
+                        "w": 120,
+                        "h": 73
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0015",
+                    "frame": {
+                        "x": 658,
+                        "y": 2058,
+                        "w": 118,
+                        "h": 72
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 35,
+                        "y": 29,
+                        "w": 118,
+                        "h": 72
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0016",
+                    "frame": {
+                        "x": 597,
+                        "y": 990,
+                        "w": 116,
+                        "h": 70
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 37,
+                        "y": 29,
+                        "w": 116,
+                        "h": 70
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0017",
+                    "frame": {
+                        "x": 597,
+                        "y": 1062,
+                        "w": 114,
+                        "h": 70
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 28,
+                        "w": 114,
+                        "h": 70
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0018",
+                    "frame": {
+                        "x": 597,
+                        "y": 1134,
+                        "w": 113,
+                        "h": 69
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 27,
+                        "w": 113,
+                        "h": 69
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0019",
+                    "frame": {
+                        "x": 597,
+                        "y": 1205,
+                        "w": 111,
+                        "h": 67
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 43,
+                        "y": 27,
+                        "w": 111,
+                        "h": 67
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0020",
+                    "frame": {
+                        "x": 597,
+                        "y": 1274,
+                        "w": 109,
+                        "h": 67
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 45,
+                        "y": 26,
+                        "w": 109,
+                        "h": 67
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0021",
+                    "frame": {
+                        "x": 597,
+                        "y": 1343,
+                        "w": 108,
+                        "h": 66
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 46,
+                        "y": 25,
+                        "w": 108,
+                        "h": 66
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0022",
+                    "frame": {
+                        "x": 597,
+                        "y": 1411,
+                        "w": 106,
+                        "h": 64
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 25,
+                        "w": 106,
+                        "h": 64
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0023",
+                    "frame": {
+                        "x": 705,
+                        "y": 1411,
+                        "w": 105,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 50,
+                        "y": 24,
+                        "w": 105,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0024",
+                    "frame": {
+                        "x": 597,
+                        "y": 1477,
+                        "w": 107,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 50,
+                        "y": 24,
+                        "w": 107,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0025",
+                    "frame": {
+                        "x": 707,
+                        "y": 1343,
+                        "w": 105,
+                        "h": 61
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 52,
+                        "y": 23,
+                        "w": 105,
+                        "h": 61
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0026",
+                    "frame": {
+                        "x": 708,
+                        "y": 1274,
+                        "w": 97,
+                        "h": 61
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 57,
+                        "y": 21,
+                        "w": 97,
+                        "h": 61
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0027",
+                    "frame": {
+                        "x": 710,
+                        "y": 1205,
+                        "w": 95,
+                        "h": 59
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 59,
+                        "y": 21,
+                        "w": 95,
+                        "h": 59
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0028",
+                    "frame": {
+                        "x": 402,
+                        "y": 2200,
+                        "w": 93,
+                        "h": 58
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 61,
+                        "y": 20,
+                        "w": 93,
+                        "h": 58
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0029",
+                    "frame": {
+                        "x": 712,
+                        "y": 1134,
+                        "w": 94,
+                        "h": 57
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 62,
+                        "y": 20,
+                        "w": 94,
+                        "h": 57
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0030",
+                    "frame": {
+                        "x": 713,
+                        "y": 1062,
+                        "w": 92,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 64,
+                        "y": 19,
+                        "w": 92,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0031",
+                    "frame": {
+                        "x": 268,
+                        "y": 2203,
+                        "w": 90,
+                        "h": 55
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 66,
+                        "y": 18,
+                        "w": 90,
+                        "h": 55
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0032",
+                    "frame": {
+                        "x": 0,
+                        "y": 2204,
+                        "w": 89,
+                        "h": 54
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 59,
+                        "y": 17,
+                        "w": 89,
+                        "h": 54
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0033",
+                    "frame": {
+                        "x": 715,
+                        "y": 990,
+                        "w": 89,
+                        "h": 54
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 52,
+                        "y": 16,
+                        "w": 89,
+                        "h": 54
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0034",
+                    "frame": {
+                        "x": 91,
+                        "y": 2205,
+                        "w": 87,
+                        "h": 53
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 46,
+                        "y": 15,
+                        "w": 87,
+                        "h": 53
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0035",
+                    "frame": {
+                        "x": 806,
+                        "y": 990,
+                        "w": 87,
+                        "h": 53
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 14,
+                        "w": 87,
+                        "h": 53
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0036",
+                    "frame": {
+                        "x": 180,
+                        "y": 2205,
+                        "w": 86,
+                        "h": 52
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 13,
+                        "w": 86,
+                        "h": 52
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0037",
+                    "frame": {
+                        "x": 807,
+                        "y": 1045,
+                        "w": 85,
+                        "h": 52
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 26,
+                        "y": 11,
+                        "w": 85,
+                        "h": 52
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0038",
+                    "frame": {
+                        "x": 807,
+                        "y": 1193,
+                        "w": 84,
+                        "h": 51
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 10,
+                        "w": 84,
+                        "h": 51
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0039",
+                    "frame": {
+                        "x": 808,
+                        "y": 1099,
+                        "w": 83,
+                        "h": 51
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 9,
+                        "w": 83,
+                        "h": 51
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0040",
+                    "frame": {
+                        "x": 807,
+                        "y": 1246,
+                        "w": 80,
+                        "h": 50
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 8,
+                        "w": 80,
+                        "h": 50
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0041",
+                    "frame": {
+                        "x": 441,
+                        "y": 1471,
+                        "w": 76,
+                        "h": 49
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 7,
+                        "w": 76,
+                        "h": 49
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0042",
+                    "frame": {
+                        "x": 441,
+                        "y": 1522,
+                        "w": 70,
+                        "h": 49
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 6,
+                        "w": 70,
+                        "h": 49
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0043",
+                    "frame": {
+                        "x": 497,
+                        "y": 2211,
+                        "w": 55,
+                        "h": 45
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 8,
+                        "w": 55,
+                        "h": 45
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0044",
+                    "frame": {
+                        "x": 554,
+                        "y": 2211,
+                        "w": 52,
+                        "h": 45
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 6,
+                        "w": 52,
+                        "h": 45
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0045",
+                    "frame": {
+                        "x": 472,
+                        "y": 1830,
+                        "w": 46,
+                        "h": 45
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 5,
+                        "w": 46,
+                        "h": 45
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0046",
+                    "frame": {
+                        "x": 360,
+                        "y": 2203,
+                        "w": 38,
+                        "h": 44
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 4,
+                        "w": 38,
+                        "h": 44
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0047",
+                    "frame": {
+                        "x": 403,
+                        "y": 2075,
+                        "w": 32,
+                        "h": 42
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 3,
+                        "w": 32,
+                        "h": 42
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0048",
+                    "frame": {
+                        "x": 808,
+                        "y": 1152,
+                        "w": 21,
+                        "h": 24
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 2,
+                        "w": 21,
+                        "h": 24
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0049",
+                    "frame": {
+                        "x": 831,
+                        "y": 1152,
+                        "w": 20,
+                        "h": 22
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 1,
+                        "w": 20,
+                        "h": 22
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0050",
+                    "frame": {
+                        "x": 853,
+                        "y": 1152,
+                        "w": 9,
+                        "h": 18
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 0,
+                        "w": 9,
+                        "h": 18
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0051",
+                    "frame": {
+                        "x": 710,
+                        "y": 1266,
+                        "w": 3,
+                        "h": 5
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 3,
+                        "h": 5
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0052",
+                    "frame": {
+                        "x": 658,
+                        "y": 2132,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0053",
+                    "frame": {
+                        "x": 658,
+                        "y": 2132,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0054",
+                    "frame": {
+                        "x": 658,
+                        "y": 2132,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0055",
+                    "frame": {
+                        "x": 658,
+                        "y": 2132,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0056",
+                    "frame": {
+                        "x": 658,
+                        "y": 2132,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                },
+                {
+                    "filename": "runningCrab/0057",
+                    "frame": {
+                        "x": 658,
+                        "y": 2132,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 117
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

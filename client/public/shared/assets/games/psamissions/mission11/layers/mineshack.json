@@ -1,0 +1,83 @@
+{
+    "textures": [
+        {
+            "image": "mineshack0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4000,
+                "h": 2919
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "mazePathHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 2678,
+                        "w": 361,
+                        "h": 241
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 361,
+                        "h": 241
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 241
+                    }
+                },
+                {
+                    "filename": "mineshackBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1337
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1337
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 1337
+                    }
+                },
+                {
+                    "filename": "mineshackBackgroundPart2",
+                    "frame": {
+                        "x": 0,
+                        "y": 1339,
+                        "w": 2411,
+                        "h": 1337
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 2411,
+                        "h": 1337
+                    },
+                    "sourceSize": {
+                        "w": 2411,
+                        "h": 1337
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

@@ -1,0 +1,3779 @@
+{
+    "textures": [
+        {
+            "image": "town0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 3969,
+                "h": 3952
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "ballBox",
+                    "frame": {
+                        "x": 640,
+                        "y": 3816,
+                        "w": 201,
+                        "h": 124
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 201,
+                        "h": 124
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 124
+                    }
+                },
+                {
+                    "filename": "coffeeDoor",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3705,
+                        "w": 117,
+                        "h": 187
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 117,
+                        "h": 187
+                    },
+                    "sourceSize": {
+                        "w": 117,
+                        "h": 187
+                    }
+                },
+                {
+                    "filename": "coffeeDoorDown",
+                    "frame": {
+                        "x": 2845,
+                        "y": 3724,
+                        "w": 117,
+                        "h": 207
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 117,
+                        "h": 207
+                    },
+                    "sourceSize": {
+                        "w": 117,
+                        "h": 207
+                    }
+                },
+                {
+                    "filename": "coffeeDoorHit",
+                    "frame": {
+                        "x": 3315,
+                        "y": 3724,
+                        "w": 120,
+                        "h": 190
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 120,
+                        "h": 190
+                    },
+                    "sourceSize": {
+                        "w": 120,
+                        "h": 190
+                    }
+                },
+                {
+                    "filename": "coffeeDoorOver",
+                    "frame": {
+                        "x": 2845,
+                        "y": 3724,
+                        "w": 117,
+                        "h": 207
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 117,
+                        "h": 207
+                    },
+                    "sourceSize": {
+                        "w": 117,
+                        "h": 207
+                    }
+                },
+                {
+                    "filename": "coffeeShop",
+                    "frame": {
+                        "x": 3595,
+                        "y": 2568,
+                        "w": 5,
+                        "h": 2
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 5,
+                        "h": 2
+                    },
+                    "sourceSize": {
+                        "w": 5,
+                        "h": 2
+                    }
+                },
+                {
+                    "filename": "coffeeTables",
+                    "frame": {
+                        "x": 0,
+                        "y": 1863,
+                        "w": 2926,
+                        "h": 811
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 2926,
+                        "h": 811
+                    },
+                    "sourceSize": {
+                        "w": 2926,
+                        "h": 811
+                    }
+                },
+                {
+                    "filename": "dockButtonHit",
+                    "frame": {
+                        "x": 2730,
+                        "y": 3156,
+                        "w": 601,
+                        "h": 566
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 601,
+                        "h": 566
+                    },
+                    "sourceSize": {
+                        "w": 601,
+                        "h": 566
+                    }
+                },
+                {
+                    "filename": "flagPole",
+                    "frame": {
+                        "x": 3956,
+                        "y": 2398,
+                        "w": 8,
+                        "h": 115
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 8,
+                        "h": 115
+                    },
+                    "sourceSize": {
+                        "w": 8,
+                        "h": 115
+                    }
+                },
+                {
+                    "filename": "fortsButtonHit",
+                    "frame": {
+                        "x": 3595,
+                        "y": 1863,
+                        "w": 365,
+                        "h": 533
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 365,
+                        "h": 533
+                    },
+                    "sourceSize": {
+                        "w": 365,
+                        "h": 533
+                    }
+                },
+                {
+                    "filename": "giftShopDoor",
+                    "frame": {
+                        "x": 3085,
+                        "y": 3724,
+                        "w": 113,
+                        "h": 206
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 113,
+                        "h": 206
+                    },
+                    "sourceSize": {
+                        "w": 113,
+                        "h": 206
+                    }
+                },
+                {
+                    "filename": "giftShopDoorDown",
+                    "frame": {
+                        "x": 2730,
+                        "y": 3724,
+                        "w": 113,
+                        "h": 228
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 113,
+                        "h": 228
+                    },
+                    "sourceSize": {
+                        "w": 113,
+                        "h": 228
+                    }
+                },
+                {
+                    "filename": "giftShopDoorHit",
+                    "frame": {
+                        "x": 3200,
+                        "y": 3724,
+                        "w": 113,
+                        "h": 204
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 113,
+                        "h": 204
+                    },
+                    "sourceSize": {
+                        "w": 113,
+                        "h": 204
+                    }
+                },
+                {
+                    "filename": "giftShopDoorOver",
+                    "frame": {
+                        "x": 2730,
+                        "y": 3724,
+                        "w": 113,
+                        "h": 228
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 113,
+                        "h": 228
+                    },
+                    "sourceSize": {
+                        "w": 113,
+                        "h": 228
+                    }
+                },
+                {
+                    "filename": "nightClubDoor",
+                    "frame": {
+                        "x": 0,
+                        "y": 2676,
+                        "w": 621,
+                        "h": 410
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 621,
+                        "h": 410
+                    },
+                    "sourceSize": {
+                        "w": 621,
+                        "h": 410
+                    }
+                },
+                {
+                    "filename": "nightClubDoorDown",
+                    "frame": {
+                        "x": 3333,
+                        "y": 3156,
+                        "w": 621,
+                        "h": 416
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 621,
+                        "h": 416
+                    },
+                    "sourceSize": {
+                        "w": 621,
+                        "h": 416
+                    }
+                },
+                {
+                    "filename": "nightClubDoorHit",
+                    "frame": {
+                        "x": 2964,
+                        "y": 3724,
+                        "w": 119,
+                        "h": 198
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 119,
+                        "h": 198
+                    },
+                    "sourceSize": {
+                        "w": 119,
+                        "h": 198
+                    }
+                },
+                {
+                    "filename": "nightClubDoorOver",
+                    "frame": {
+                        "x": 3333,
+                        "y": 3156,
+                        "w": 621,
+                        "h": 416
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 621,
+                        "h": 416
+                    },
+                    "sourceSize": {
+                        "w": 621,
+                        "h": 416
+                    }
+                },
+                {
+                    "filename": "nightClubSign/0001",
+                    "frame": {
+                        "x": 623,
+                        "y": 2676,
+                        "w": 686,
+                        "h": 318
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 686,
+                        "h": 318
+                    },
+                    "sourceSize": {
+                        "w": 686,
+                        "h": 318
+                    }
+                },
+                {
+                    "filename": "nightClubSign/0002",
+                    "frame": {
+                        "x": 1311,
+                        "y": 2676,
+                        "w": 686,
+                        "h": 318
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 686,
+                        "h": 318
+                    },
+                    "sourceSize": {
+                        "w": 686,
+                        "h": 318
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0001",
+                    "frame": {
+                        "x": 923,
+                        "y": 3920,
+                        "w": 41,
+                        "h": 24
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 0,
+                        "w": 41,
+                        "h": 24
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 30
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0002",
+                    "frame": {
+                        "x": 926,
+                        "y": 3894,
+                        "w": 41,
+                        "h": 24
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 0,
+                        "w": 41,
+                        "h": 24
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 30
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0003",
+                    "frame": {
+                        "x": 969,
+                        "y": 3894,
+                        "w": 40,
+                        "h": 24
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 0,
+                        "w": 40,
+                        "h": 24
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 30
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0004",
+                    "frame": {
+                        "x": 3595,
+                        "y": 2542,
+                        "w": 40,
+                        "h": 24
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 0,
+                        "w": 40,
+                        "h": 24
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 30
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0005",
+                    "frame": {
+                        "x": 3636,
+                        "y": 2515,
+                        "w": 40,
+                        "h": 24
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 0,
+                        "w": 40,
+                        "h": 24
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 30
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0006",
+                    "frame": {
+                        "x": 3595,
+                        "y": 2515,
+                        "w": 39,
+                        "h": 25
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 0,
+                        "w": 39,
+                        "h": 25
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 30
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0007",
+                    "frame": {
+                        "x": 883,
+                        "y": 3920,
+                        "w": 38,
+                        "h": 26
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 0,
+                        "w": 38,
+                        "h": 26
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 30
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0008",
+                    "frame": {
+                        "x": 843,
+                        "y": 3924,
+                        "w": 38,
+                        "h": 27
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 0,
+                        "w": 38,
+                        "h": 27
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 30
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0009",
+                    "frame": {
+                        "x": 3315,
+                        "y": 3916,
+                        "w": 36,
+                        "h": 30
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 0,
+                        "w": 36,
+                        "h": 30
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 30
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0010",
+                    "frame": {
+                        "x": 843,
+                        "y": 3894,
+                        "w": 37,
+                        "h": 28
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 0,
+                        "w": 37,
+                        "h": 28
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 30
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0011",
+                    "frame": {
+                        "x": 3398,
+                        "y": 3916,
+                        "w": 38,
+                        "h": 28
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 0,
+                        "w": 38,
+                        "h": 28
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 30
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0012",
+                    "frame": {
+                        "x": 3010,
+                        "y": 3924,
+                        "w": 41,
+                        "h": 27
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 0,
+                        "w": 41,
+                        "h": 27
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 30
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0013",
+                    "frame": {
+                        "x": 2964,
+                        "y": 3924,
+                        "w": 44,
+                        "h": 27
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 44,
+                        "h": 27
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 30
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0014",
+                    "frame": {
+                        "x": 3353,
+                        "y": 3916,
+                        "w": 43,
+                        "h": 25
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 43,
+                        "h": 25
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 30
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0015",
+                    "frame": {
+                        "x": 882,
+                        "y": 3894,
+                        "w": 42,
+                        "h": 24
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 0,
+                        "w": 42,
+                        "h": 24
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 30
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0016",
+                    "frame": {
+                        "x": 966,
+                        "y": 3920,
+                        "w": 41,
+                        "h": 24
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 0,
+                        "w": 41,
+                        "h": 24
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 30
+                    }
+                },
+                {
+                    "filename": "snowFort",
+                    "frame": {
+                        "x": 0,
+                        "y": 3854,
+                        "w": 149,
+                        "h": 77
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 149,
+                        "h": 77
+                    },
+                    "sourceSize": {
+                        "w": 149,
+                        "h": 77
+                    }
+                },
+                {
+                    "filename": "spotLight1/0001",
+                    "frame": {
+                        "x": 2081,
+                        "y": 3156,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 20,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0002",
+                    "frame": {
+                        "x": 2081,
+                        "y": 3156,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 20,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0003",
+                    "frame": {
+                        "x": 2081,
+                        "y": 3156,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 20,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0004",
+                    "frame": {
+                        "x": 2081,
+                        "y": 3156,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 20,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0005",
+                    "frame": {
+                        "x": 2081,
+                        "y": 3156,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 20,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0006",
+                    "frame": {
+                        "x": 2081,
+                        "y": 3156,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 20,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0007",
+                    "frame": {
+                        "x": 2081,
+                        "y": 3156,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 20,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0008",
+                    "frame": {
+                        "x": 2081,
+                        "y": 3156,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 20,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0009",
+                    "frame": {
+                        "x": 2081,
+                        "y": 3156,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 20,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0010",
+                    "frame": {
+                        "x": 2081,
+                        "y": 3156,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 20,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0011",
+                    "frame": {
+                        "x": 2081,
+                        "y": 3156,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 20,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0012",
+                    "frame": {
+                        "x": 2081,
+                        "y": 3156,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 20,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0013",
+                    "frame": {
+                        "x": 2081,
+                        "y": 3156,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 20,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0014",
+                    "frame": {
+                        "x": 2081,
+                        "y": 3156,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 20,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0015",
+                    "frame": {
+                        "x": 2081,
+                        "y": 3156,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 20,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0016",
+                    "frame": {
+                        "x": 2081,
+                        "y": 3156,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 20,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0017",
+                    "frame": {
+                        "x": 2081,
+                        "y": 3156,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 20,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0018",
+                    "frame": {
+                        "x": 2081,
+                        "y": 3156,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 20,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0019",
+                    "frame": {
+                        "x": 2081,
+                        "y": 3156,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 20,
+                        "w": 647,
+                        "h": 638
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0020",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0021",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0022",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0023",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0024",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0025",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0026",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0027",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0028",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0029",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0030",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0031",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0032",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0033",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0034",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0035",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0036",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0037",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0038",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0039",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0040",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0041",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0042",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0043",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0044",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0045",
+                    "frame": {
+                        "x": 1314,
+                        "y": 3156,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 112,
+                        "w": 765,
+                        "h": 547
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0046",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0047",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0048",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0049",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0050",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0051",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0052",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0053",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0054",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0055",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0056",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0057",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0058",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0059",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0060",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0061",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0062",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0063",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0064",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0065",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0066",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0067",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0068",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0069",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight1/0070",
+                    "frame": {
+                        "x": 640,
+                        "y": 3156,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 0,
+                        "w": 672,
+                        "h": 658
+                    },
+                    "sourceSize": {
+                        "w": 766,
+                        "h": 659
+                    }
+                },
+                {
+                    "filename": "spotLight2/0001",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0002",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0003",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0004",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0005",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0006",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0007",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0008",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0009",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0010",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0011",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0012",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0013",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0014",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0015",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0016",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0017",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0018",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0019",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0020",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0021",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0022",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0023",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0024",
+                    "frame": {
+                        "x": 0,
+                        "y": 3156,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 638,
+                        "h": 696
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0025",
+                    "frame": {
+                        "x": 2928,
+                        "y": 2572,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 125,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0026",
+                    "frame": {
+                        "x": 2928,
+                        "y": 2572,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 125,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0027",
+                    "frame": {
+                        "x": 2928,
+                        "y": 2572,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 125,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0028",
+                    "frame": {
+                        "x": 2928,
+                        "y": 2572,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 125,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0029",
+                    "frame": {
+                        "x": 2928,
+                        "y": 2572,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 125,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0030",
+                    "frame": {
+                        "x": 2928,
+                        "y": 2572,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 125,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0031",
+                    "frame": {
+                        "x": 2928,
+                        "y": 2572,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 125,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0032",
+                    "frame": {
+                        "x": 2928,
+                        "y": 2572,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 125,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0033",
+                    "frame": {
+                        "x": 2928,
+                        "y": 2572,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 125,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0034",
+                    "frame": {
+                        "x": 2928,
+                        "y": 2572,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 125,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0035",
+                    "frame": {
+                        "x": 2928,
+                        "y": 2572,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 125,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0036",
+                    "frame": {
+                        "x": 2928,
+                        "y": 2572,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 125,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0037",
+                    "frame": {
+                        "x": 2928,
+                        "y": 2572,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 125,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0038",
+                    "frame": {
+                        "x": 2928,
+                        "y": 2572,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 125,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0039",
+                    "frame": {
+                        "x": 2928,
+                        "y": 2572,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 125,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0040",
+                    "frame": {
+                        "x": 2928,
+                        "y": 2572,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 125,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0041",
+                    "frame": {
+                        "x": 2928,
+                        "y": 2572,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 125,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0042",
+                    "frame": {
+                        "x": 2928,
+                        "y": 2572,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 125,
+                        "w": 772,
+                        "h": 582
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0043",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0044",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0045",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0046",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0047",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0048",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0049",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0050",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0051",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0052",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0053",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0054",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0055",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0056",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0057",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0058",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0059",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0060",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0061",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0062",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0063",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0064",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0065",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0066",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0067",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0068",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0069",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "spotLight2/0070",
+                    "frame": {
+                        "x": 2928,
+                        "y": 1863,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 665,
+                        "h": 707
+                    },
+                    "sourceSize": {
+                        "w": 772,
+                        "h": 707
+                    }
+                },
+                {
+                    "filename": "townBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 3969,
+                        "h": 1051
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 3969,
+                        "h": 1051
+                    },
+                    "sourceSize": {
+                        "w": 3969,
+                        "h": 1051
+                    }
+                },
+                {
+                    "filename": "townFront",
+                    "frame": {
+                        "x": 0,
+                        "y": 1053,
+                        "w": 3896,
+                        "h": 808
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 3896,
+                        "h": 808
+                    },
+                    "sourceSize": {
+                        "w": 3896,
+                        "h": 808
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

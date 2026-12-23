@@ -1,0 +1,3748 @@
+{
+    "textures": [
+        {
+            "image": "lighthouse0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4096,
+                "h": 4095
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "barrel/0001",
+                    "frame": {
+                        "x": 2428,
+                        "y": 1863,
+                        "w": 249,
+                        "h": 271
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 249,
+                        "h": 271
+                    },
+                    "sourceSize": {
+                        "w": 249,
+                        "h": 271
+                    }
+                },
+                {
+                    "filename": "barrel/0002",
+                    "frame": {
+                        "x": 195,
+                        "y": 4094,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 249,
+                        "h": 271
+                    }
+                },
+                {
+                    "filename": "bassDrum/0001",
+                    "frame": {
+                        "x": 2365,
+                        "y": 2694,
+                        "w": 154,
+                        "h": 136
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 154,
+                        "h": 136
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 136
+                    }
+                },
+                {
+                    "filename": "bassDrum/0002",
+                    "frame": {
+                        "x": 3940,
+                        "y": 1863,
+                        "w": 155,
+                        "h": 136
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 0,
+                        "w": 155,
+                        "h": 136
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 136
+                    }
+                },
+                {
+                    "filename": "bassDrum/0003",
+                    "frame": {
+                        "x": 2521,
+                        "y": 2694,
+                        "w": 154,
+                        "h": 136
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 0,
+                        "w": 154,
+                        "h": 136
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 136
+                    }
+                },
+                {
+                    "filename": "bassDrum/0004",
+                    "frame": {
+                        "x": 3940,
+                        "y": 2001,
+                        "w": 155,
+                        "h": 136
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 155,
+                        "h": 136
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 136
+                    }
+                },
+                {
+                    "filename": "bassDrum/0005",
+                    "frame": {
+                        "x": 3864,
+                        "y": 2971,
+                        "w": 154,
+                        "h": 136
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 154,
+                        "h": 136
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 136
+                    }
+                },
+                {
+                    "filename": "bassDrum/0006",
+                    "frame": {
+                        "x": 2365,
+                        "y": 2694,
+                        "w": 154,
+                        "h": 136
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 154,
+                        "h": 136
+                    },
+                    "sourceSize": {
+                        "w": 157,
+                        "h": 136
+                    }
+                },
+                {
+                    "filename": "bassDrumButtonHit",
+                    "frame": {
+                        "x": 3898,
+                        "y": 3896,
+                        "w": 160,
+                        "h": 140
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 160,
+                        "h": 140
+                    },
+                    "sourceSize": {
+                        "w": 160,
+                        "h": 140
+                    }
+                },
+                {
+                    "filename": "beachDoor",
+                    "frame": {
+                        "x": 3561,
+                        "y": 3317,
+                        "w": 260,
+                        "h": 318
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 260,
+                        "h": 318
+                    },
+                    "sourceSize": {
+                        "w": 260,
+                        "h": 318
+                    }
+                },
+                {
+                    "filename": "beachDoorDown",
+                    "frame": {
+                        "x": 3823,
+                        "y": 3317,
+                        "w": 161,
+                        "h": 347
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 347
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 347
+                    }
+                },
+                {
+                    "filename": "beachDoorHit",
+                    "frame": {
+                        "x": 3823,
+                        "y": 3317,
+                        "w": 161,
+                        "h": 347
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 347
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 347
+                    }
+                },
+                {
+                    "filename": "beachDoorOver",
+                    "frame": {
+                        "x": 3823,
+                        "y": 3317,
+                        "w": 161,
+                        "h": 347
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 347
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 347
+                    }
+                },
+                {
+                    "filename": "bench",
+                    "frame": {
+                        "x": 2624,
+                        "y": 3999,
+                        "w": 107,
+                        "h": 94
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 107,
+                        "h": 94
+                    },
+                    "sourceSize": {
+                        "w": 107,
+                        "h": 94
+                    }
+                },
+                {
+                    "filename": "bottleButtonHit",
+                    "frame": {
+                        "x": 3561,
+                        "y": 3896,
+                        "w": 335,
+                        "h": 107
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 335,
+                        "h": 107
+                    },
+                    "sourceSize": {
+                        "w": 335,
+                        "h": 107
+                    }
+                },
+                {
+                    "filename": "cymbal/0001",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1127,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 10,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0002",
+                    "frame": {
+                        "x": 4028,
+                        "y": 3027,
+                        "w": 66,
+                        "h": 169
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 14,
+                        "y": 0,
+                        "w": 66,
+                        "h": 169
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0005",
+                    "frame": {
+                        "x": 2624,
+                        "y": 3838,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 10,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0006",
+                    "frame": {
+                        "x": 3940,
+                        "y": 2694,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 10,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0007",
+                    "frame": {
+                        "x": 3864,
+                        "y": 3109,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 10,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0008",
+                    "frame": {
+                        "x": 3946,
+                        "y": 3109,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 10,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0013",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1288,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 10,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0014",
+                    "frame": {
+                        "x": 3986,
+                        "y": 3270,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 10,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0015",
+                    "frame": {
+                        "x": 3986,
+                        "y": 3431,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 10,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0016",
+                    "frame": {
+                        "x": 4002,
+                        "y": 0,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 10,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0017",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1449,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 10,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0018",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1610,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 10,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal2/0002",
+                    "frame": {
+                        "x": 4020,
+                        "y": 2855,
+                        "w": 68,
+                        "h": 170
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 0,
+                        "w": 68,
+                        "h": 170
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0005",
+                    "frame": {
+                        "x": 4002,
+                        "y": 161,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0007",
+                    "frame": {
+                        "x": 4002,
+                        "y": 322,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0008",
+                    "frame": {
+                        "x": 4002,
+                        "y": 483,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0014",
+                    "frame": {
+                        "x": 4002,
+                        "y": 644,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0015",
+                    "frame": {
+                        "x": 4002,
+                        "y": 805,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0016",
+                    "frame": {
+                        "x": 4002,
+                        "y": 966,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 80,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2ButtonHit",
+                    "frame": {
+                        "x": 1846,
+                        "y": 2823,
+                        "w": 79,
+                        "h": 65
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 79,
+                        "h": 65
+                    },
+                    "sourceSize": {
+                        "w": 79,
+                        "h": 65
+                    }
+                },
+                {
+                    "filename": "cymbalButtonHit",
+                    "frame": {
+                        "x": 3986,
+                        "y": 3592,
+                        "w": 80,
+                        "h": 65
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 80,
+                        "h": 65
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 65
+                    }
+                },
+                {
+                    "filename": "fishButtonHit",
+                    "frame": {
+                        "x": 1496,
+                        "y": 3838,
+                        "w": 325,
+                        "h": 254
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 325,
+                        "h": 254
+                    },
+                    "sourceSize": {
+                        "w": 325,
+                        "h": 254
+                    }
+                },
+                {
+                    "filename": "floorDrum/0004",
+                    "frame": {
+                        "x": 3940,
+                        "y": 2855,
+                        "w": 67,
+                        "h": 101
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 0,
+                        "w": 67,
+                        "h": 101
+                    },
+                    "sourceSize": {
+                        "w": 75,
+                        "h": 101
+                    }
+                },
+                {
+                    "filename": "floorDrum/0005",
+                    "frame": {
+                        "x": 4022,
+                        "y": 2694,
+                        "w": 68,
+                        "h": 100
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 1,
+                        "w": 68,
+                        "h": 100
+                    },
+                    "sourceSize": {
+                        "w": 75,
+                        "h": 101
+                    }
+                },
+                {
+                    "filename": "floorDrumButtonHit",
+                    "frame": {
+                        "x": 2279,
+                        "y": 2790,
+                        "w": 71,
+                        "h": 100
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 71,
+                        "h": 100
+                    },
+                    "sourceSize": {
+                        "w": 71,
+                        "h": 100
+                    }
+                },
+                {
+                    "filename": "guitar/0001",
+                    "frame": {
+                        "x": 3561,
+                        "y": 3666,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "sourceSize": {
+                        "w": 265,
+                        "h": 228
+                    }
+                },
+                {
+                    "filename": "guitar/0002",
+                    "frame": {
+                        "x": 3561,
+                        "y": 3666,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "sourceSize": {
+                        "w": 265,
+                        "h": 228
+                    }
+                },
+                {
+                    "filename": "guitar/0003",
+                    "frame": {
+                        "x": 3828,
+                        "y": 3666,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "sourceSize": {
+                        "w": 265,
+                        "h": 228
+                    }
+                },
+                {
+                    "filename": "guitar/0004",
+                    "frame": {
+                        "x": 1823,
+                        "y": 3838,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "sourceSize": {
+                        "w": 265,
+                        "h": 228
+                    }
+                },
+                {
+                    "filename": "guitar/0005",
+                    "frame": {
+                        "x": 2090,
+                        "y": 3838,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "sourceSize": {
+                        "w": 265,
+                        "h": 228
+                    }
+                },
+                {
+                    "filename": "guitar/0006",
+                    "frame": {
+                        "x": 2357,
+                        "y": 3838,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "sourceSize": {
+                        "w": 265,
+                        "h": 228
+                    }
+                },
+                {
+                    "filename": "hiHat/0002",
+                    "frame": {
+                        "x": 557,
+                        "y": 4018,
+                        "w": 69,
+                        "h": 76
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 6,
+                        "w": 69,
+                        "h": 76
+                    },
+                    "sourceSize": {
+                        "w": 69,
+                        "h": 82
+                    }
+                },
+                {
+                    "filename": "hiHatButtonHit",
+                    "frame": {
+                        "x": 479,
+                        "y": 4018,
+                        "w": 76,
+                        "h": 77
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 76,
+                        "h": 77
+                    },
+                    "sourceSize": {
+                        "w": 76,
+                        "h": 77
+                    }
+                },
+                {
+                    "filename": "lighthouseBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1028
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1028
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 1028
+                    }
+                },
+                {
+                    "filename": "lighthouseBackgroundPart2",
+                    "frame": {
+                        "x": 0,
+                        "y": 1863,
+                        "w": 1600,
+                        "h": 1028
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1600,
+                        "h": 1028
+                    },
+                    "sourceSize": {
+                        "w": 1600,
+                        "h": 1028
+                    }
+                },
+                {
+                    "filename": "lighthouseFront",
+                    "frame": {
+                        "x": 0,
+                        "y": 1030,
+                        "w": 4000,
+                        "h": 831
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 831
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 831
+                    }
+                },
+                {
+                    "filename": "lighthouseFrontPart2",
+                    "frame": {
+                        "x": 0,
+                        "y": 2893,
+                        "w": 1576,
+                        "h": 627
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 119,
+                        "w": 1576,
+                        "h": 627
+                    },
+                    "sourceSize": {
+                        "w": 1576,
+                        "h": 831
+                    }
+                },
+                {
+                    "filename": "netButtonHit",
+                    "frame": {
+                        "x": 1602,
+                        "y": 2694,
+                        "w": 242,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 242,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 242,
+                        "h": 182
+                    }
+                },
+                {
+                    "filename": "piano/0001",
+                    "frame": {
+                        "x": 1083,
+                        "y": 3522,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0002",
+                    "frame": {
+                        "x": 1083,
+                        "y": 3522,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0003",
+                    "frame": {
+                        "x": 1083,
+                        "y": 3799,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0004",
+                    "frame": {
+                        "x": 661,
+                        "y": 3806,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0005",
+                    "frame": {
+                        "x": 1496,
+                        "y": 3561,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0006",
+                    "frame": {
+                        "x": 1909,
+                        "y": 3561,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0007",
+                    "frame": {
+                        "x": 2322,
+                        "y": 3561,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0008",
+                    "frame": {
+                        "x": 2701,
+                        "y": 1863,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0009",
+                    "frame": {
+                        "x": 1602,
+                        "y": 1863,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0010",
+                    "frame": {
+                        "x": 2015,
+                        "y": 1863,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0011",
+                    "frame": {
+                        "x": 1602,
+                        "y": 2140,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0012",
+                    "frame": {
+                        "x": 1602,
+                        "y": 2417,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0013",
+                    "frame": {
+                        "x": 2015,
+                        "y": 2140,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0014",
+                    "frame": {
+                        "x": 2015,
+                        "y": 2417,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0015",
+                    "frame": {
+                        "x": 2428,
+                        "y": 2140,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0016",
+                    "frame": {
+                        "x": 2428,
+                        "y": 2417,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0017",
+                    "frame": {
+                        "x": 2701,
+                        "y": 2694,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0018",
+                    "frame": {
+                        "x": 2841,
+                        "y": 2140,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0019",
+                    "frame": {
+                        "x": 3114,
+                        "y": 1863,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0020",
+                    "frame": {
+                        "x": 2841,
+                        "y": 2417,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0021",
+                    "frame": {
+                        "x": 2701,
+                        "y": 2971,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0022",
+                    "frame": {
+                        "x": 2701,
+                        "y": 3248,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0023",
+                    "frame": {
+                        "x": 2735,
+                        "y": 3525,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0024",
+                    "frame": {
+                        "x": 2735,
+                        "y": 3802,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0025",
+                    "frame": {
+                        "x": 3114,
+                        "y": 2694,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0026",
+                    "frame": {
+                        "x": 3254,
+                        "y": 2140,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0027",
+                    "frame": {
+                        "x": 3527,
+                        "y": 1863,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0028",
+                    "frame": {
+                        "x": 3254,
+                        "y": 2417,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0029",
+                    "frame": {
+                        "x": 3114,
+                        "y": 2971,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0030",
+                    "frame": {
+                        "x": 3114,
+                        "y": 3248,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0031",
+                    "frame": {
+                        "x": 3148,
+                        "y": 3525,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0032",
+                    "frame": {
+                        "x": 3148,
+                        "y": 3802,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0033",
+                    "frame": {
+                        "x": 3527,
+                        "y": 2694,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0034",
+                    "frame": {
+                        "x": 3667,
+                        "y": 2140,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0035",
+                    "frame": {
+                        "x": 3667,
+                        "y": 2417,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0036",
+                    "frame": {
+                        "x": 1083,
+                        "y": 3522,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0037",
+                    "frame": {
+                        "x": 1083,
+                        "y": 3522,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0038",
+                    "frame": {
+                        "x": 1083,
+                        "y": 3522,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0039",
+                    "frame": {
+                        "x": 1083,
+                        "y": 3522,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "piano/0040",
+                    "frame": {
+                        "x": 1083,
+                        "y": 3522,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 411,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 411,
+                        "h": 275
+                    }
+                },
+                {
+                    "filename": "pianoButtonHit",
+                    "frame": {
+                        "x": 661,
+                        "y": 3522,
+                        "w": 420,
+                        "h": 282
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 420,
+                        "h": 282
+                    },
+                    "sourceSize": {
+                        "w": 420,
+                        "h": 282
+                    }
+                },
+                {
+                    "filename": "ropeButton2Hit",
+                    "frame": {
+                        "x": 1846,
+                        "y": 2694,
+                        "w": 242,
+                        "h": 127
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 242,
+                        "h": 127
+                    },
+                    "sourceSize": {
+                        "w": 242,
+                        "h": 127
+                    }
+                },
+                {
+                    "filename": "ropeButtonHit",
+                    "frame": {
+                        "x": 2090,
+                        "y": 2694,
+                        "w": 273,
+                        "h": 94
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 273,
+                        "h": 94
+                    },
+                    "sourceSize": {
+                        "w": 273,
+                        "h": 94
+                    }
+                },
+                {
+                    "filename": "stairsButtonHit",
+                    "frame": {
+                        "x": 1578,
+                        "y": 2893,
+                        "w": 1121,
+                        "h": 666
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1121,
+                        "h": 666
+                    },
+                    "sourceSize": {
+                        "w": 1121,
+                        "h": 666
+                    }
+                },
+                {
+                    "filename": "suppliesButtonHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 3522,
+                        "w": 659,
+                        "h": 494
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 659,
+                        "h": 494
+                    },
+                    "sourceSize": {
+                        "w": 659,
+                        "h": 494
+                    }
+                },
+                {
+                    "filename": "tomTom/0001",
+                    "frame": {
+                        "x": 3660,
+                        "y": 4005,
+                        "w": 91,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 2,
+                        "w": 91,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 89
+                    }
+                },
+                {
+                    "filename": "tomTom/0002",
+                    "frame": {
+                        "x": 3561,
+                        "y": 4005,
+                        "w": 97,
+                        "h": 78
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 97,
+                        "h": 78
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 89
+                    }
+                },
+                {
+                    "filename": "tomTom/0003",
+                    "frame": {
+                        "x": 4002,
+                        "y": 1771,
+                        "w": 94,
+                        "h": 80
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 6,
+                        "w": 94,
+                        "h": 80
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 89
+                    }
+                },
+                {
+                    "filename": "tomTom/0004",
+                    "frame": {
+                        "x": 3753,
+                        "y": 4005,
+                        "w": 90,
+                        "h": 83
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 0,
+                        "w": 90,
+                        "h": 83
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 89
+                    }
+                },
+                {
+                    "filename": "tomTom/0006",
+                    "frame": {
+                        "x": 3660,
+                        "y": 4005,
+                        "w": 91,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 2,
+                        "w": 91,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 89
+                    }
+                },
+                {
+                    "filename": "tomTom/0007",
+                    "frame": {
+                        "x": 3660,
+                        "y": 4005,
+                        "w": 91,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 2,
+                        "w": 91,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 89
+                    }
+                },
+                {
+                    "filename": "tomTom/0008",
+                    "frame": {
+                        "x": 3660,
+                        "y": 4005,
+                        "w": 91,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 2,
+                        "w": 91,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 89
+                    }
+                },
+                {
+                    "filename": "tomTom/0009",
+                    "frame": {
+                        "x": 3660,
+                        "y": 4005,
+                        "w": 91,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 2,
+                        "w": 91,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 89
+                    }
+                },
+                {
+                    "filename": "tomTom/0010",
+                    "frame": {
+                        "x": 3660,
+                        "y": 4005,
+                        "w": 91,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 2,
+                        "w": 91,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 89
+                    }
+                },
+                {
+                    "filename": "tomTom2/0001",
+                    "frame": {
+                        "x": 100,
+                        "y": 4018,
+                        "w": 93,
+                        "h": 76
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 4,
+                        "w": 93,
+                        "h": 76
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 82
+                    }
+                },
+                {
+                    "filename": "tomTom2/0002",
+                    "frame": {
+                        "x": 0,
+                        "y": 4018,
+                        "w": 98,
+                        "h": 73
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 9,
+                        "w": 98,
+                        "h": 73
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 82
+                    }
+                },
+                {
+                    "filename": "tomTom2/0003",
+                    "frame": {
+                        "x": 195,
+                        "y": 4018,
+                        "w": 95,
+                        "h": 74
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 5,
+                        "w": 95,
+                        "h": 74
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 82
+                    }
+                },
+                {
+                    "filename": "tomTom2/0004",
+                    "frame": {
+                        "x": 292,
+                        "y": 4018,
+                        "w": 91,
+                        "h": 77
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 91,
+                        "h": 77
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 82
+                    }
+                },
+                {
+                    "filename": "tomTom2/0005",
+                    "frame": {
+                        "x": 385,
+                        "y": 4018,
+                        "w": 92,
+                        "h": 76
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 2,
+                        "w": 92,
+                        "h": 76
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 82
+                    }
+                },
+                {
+                    "filename": "tomTom2/0006",
+                    "frame": {
+                        "x": 100,
+                        "y": 4018,
+                        "w": 93,
+                        "h": 76
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 4,
+                        "w": 93,
+                        "h": 76
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 82
+                    }
+                },
+                {
+                    "filename": "tomTom2ButtonHit",
+                    "frame": {
+                        "x": 2187,
+                        "y": 2790,
+                        "w": 90,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 90,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 90,
+                        "h": 93
+                    }
+                },
+                {
+                    "filename": "tomTomButtonHit",
+                    "frame": {
+                        "x": 2090,
+                        "y": 2790,
+                        "w": 95,
+                        "h": 98
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 95,
+                        "h": 98
+                    },
+                    "sourceSize": {
+                        "w": 95,
+                        "h": 98
+                    }
+                },
+                {
+                    "filename": "wheelButtonHit",
+                    "frame": {
+                        "x": 3527,
+                        "y": 2971,
+                        "w": 335,
+                        "h": 344
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 335,
+                        "h": 344
+                    },
+                    "sourceSize": {
+                        "w": 335,
+                        "h": 344
+                    }
+                }
+            ]
+        },
+        {
+            "image": "lighthouse1.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1120,
+                "h": 1118
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "cymbal/0003",
+                    "frame": {
+                        "x": 888,
+                        "y": 874,
+                        "w": 69,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 12,
+                        "y": 9,
+                        "w": 69,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0004",
+                    "frame": {
+                        "x": 993,
+                        "y": 552,
+                        "w": 77,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 10,
+                        "w": 77,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0009",
+                    "frame": {
+                        "x": 729,
+                        "y": 782,
+                        "w": 78,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 10,
+                        "w": 78,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0010",
+                    "frame": {
+                        "x": 1044,
+                        "y": 230,
+                        "w": 76,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 10,
+                        "w": 76,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0011",
+                    "frame": {
+                        "x": 809,
+                        "y": 713,
+                        "w": 77,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 10,
+                        "w": 77,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0012",
+                    "frame": {
+                        "x": 729,
+                        "y": 943,
+                        "w": 78,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 10,
+                        "w": 78,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0019",
+                    "frame": {
+                        "x": 0,
+                        "y": 920,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 10,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0020",
+                    "frame": {
+                        "x": 753,
+                        "y": 552,
+                        "w": 78,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 10,
+                        "w": 78,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0021",
+                    "frame": {
+                        "x": 833,
+                        "y": 552,
+                        "w": 78,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 10,
+                        "w": 78,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0022",
+                    "frame": {
+                        "x": 81,
+                        "y": 920,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 10,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0023",
+                    "frame": {
+                        "x": 162,
+                        "y": 920,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 10,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0024",
+                    "frame": {
+                        "x": 243,
+                        "y": 920,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 10,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0025",
+                    "frame": {
+                        "x": 801,
+                        "y": 230,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 10,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0026",
+                    "frame": {
+                        "x": 882,
+                        "y": 230,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 10,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0027",
+                    "frame": {
+                        "x": 963,
+                        "y": 230,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 10,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0028",
+                    "frame": {
+                        "x": 801,
+                        "y": 391,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 10,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0029",
+                    "frame": {
+                        "x": 882,
+                        "y": 391,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 10,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal/0030",
+                    "frame": {
+                        "x": 963,
+                        "y": 391,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 10,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 169
+                    }
+                },
+                {
+                    "filename": "cymbal2/0001",
+                    "frame": {
+                        "x": 267,
+                        "y": 552,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0003",
+                    "frame": {
+                        "x": 967,
+                        "y": 713,
+                        "w": 74,
+                        "h": 163
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 7,
+                        "w": 74,
+                        "h": 163
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0004",
+                    "frame": {
+                        "x": 809,
+                        "y": 874,
+                        "w": 77,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 11,
+                        "w": 77,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0006",
+                    "frame": {
+                        "x": 267,
+                        "y": 713,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 11,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0009",
+                    "frame": {
+                        "x": 324,
+                        "y": 874,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0010",
+                    "frame": {
+                        "x": 888,
+                        "y": 713,
+                        "w": 77,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 11,
+                        "w": 77,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0011",
+                    "frame": {
+                        "x": 913,
+                        "y": 552,
+                        "w": 78,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 78,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0012",
+                    "frame": {
+                        "x": 348,
+                        "y": 552,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0013",
+                    "frame": {
+                        "x": 348,
+                        "y": 713,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0017",
+                    "frame": {
+                        "x": 405,
+                        "y": 874,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0018",
+                    "frame": {
+                        "x": 429,
+                        "y": 552,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0019",
+                    "frame": {
+                        "x": 429,
+                        "y": 713,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0020",
+                    "frame": {
+                        "x": 486,
+                        "y": 874,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0021",
+                    "frame": {
+                        "x": 567,
+                        "y": 460,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0022",
+                    "frame": {
+                        "x": 648,
+                        "y": 460,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0023",
+                    "frame": {
+                        "x": 510,
+                        "y": 621,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0024",
+                    "frame": {
+                        "x": 567,
+                        "y": 782,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0025",
+                    "frame": {
+                        "x": 591,
+                        "y": 621,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0026",
+                    "frame": {
+                        "x": 567,
+                        "y": 943,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0027",
+                    "frame": {
+                        "x": 648,
+                        "y": 782,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0028",
+                    "frame": {
+                        "x": 672,
+                        "y": 621,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0029",
+                    "frame": {
+                        "x": 648,
+                        "y": 943,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "cymbal2/0030",
+                    "frame": {
+                        "x": 267,
+                        "y": 552,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 79,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 170
+                    }
+                },
+                {
+                    "filename": "floorDrum/0001",
+                    "frame": {
+                        "x": 1044,
+                        "y": 391,
+                        "w": 69,
+                        "h": 98
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 3,
+                        "w": 69,
+                        "h": 98
+                    },
+                    "sourceSize": {
+                        "w": 75,
+                        "h": 101
+                    }
+                },
+                {
+                    "filename": "floorDrum/0002",
+                    "frame": {
+                        "x": 267,
+                        "y": 460,
+                        "w": 75,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 75,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 75,
+                        "h": 101
+                    }
+                },
+                {
+                    "filename": "floorDrum/0003",
+                    "frame": {
+                        "x": 1043,
+                        "y": 713,
+                        "w": 71,
+                        "h": 95
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 6,
+                        "w": 71,
+                        "h": 95
+                    },
+                    "sourceSize": {
+                        "w": 75,
+                        "h": 101
+                    }
+                },
+                {
+                    "filename": "floorDrum/0006",
+                    "frame": {
+                        "x": 1044,
+                        "y": 391,
+                        "w": 69,
+                        "h": 98
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 3,
+                        "w": 69,
+                        "h": 98
+                    },
+                    "sourceSize": {
+                        "w": 75,
+                        "h": 101
+                    }
+                },
+                {
+                    "filename": "guitar/0007",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "sourceSize": {
+                        "w": 265,
+                        "h": 228
+                    }
+                },
+                {
+                    "filename": "guitar/0008",
+                    "frame": {
+                        "x": 267,
+                        "y": 0,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "sourceSize": {
+                        "w": 265,
+                        "h": 228
+                    }
+                },
+                {
+                    "filename": "guitar/0009",
+                    "frame": {
+                        "x": 534,
+                        "y": 0,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "sourceSize": {
+                        "w": 265,
+                        "h": 228
+                    }
+                },
+                {
+                    "filename": "guitar/0010",
+                    "frame": {
+                        "x": 801,
+                        "y": 0,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "sourceSize": {
+                        "w": 265,
+                        "h": 228
+                    }
+                },
+                {
+                    "filename": "guitar/0011",
+                    "frame": {
+                        "x": 0,
+                        "y": 230,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "sourceSize": {
+                        "w": 265,
+                        "h": 228
+                    }
+                },
+                {
+                    "filename": "guitar/0012",
+                    "frame": {
+                        "x": 0,
+                        "y": 460,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "sourceSize": {
+                        "w": 265,
+                        "h": 228
+                    }
+                },
+                {
+                    "filename": "guitar/0013",
+                    "frame": {
+                        "x": 0,
+                        "y": 690,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "sourceSize": {
+                        "w": 265,
+                        "h": 228
+                    }
+                },
+                {
+                    "filename": "guitar/0014",
+                    "frame": {
+                        "x": 267,
+                        "y": 230,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "sourceSize": {
+                        "w": 265,
+                        "h": 228
+                    }
+                },
+                {
+                    "filename": "guitar/0015",
+                    "frame": {
+                        "x": 534,
+                        "y": 230,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 265,
+                        "h": 228
+                    },
+                    "sourceSize": {
+                        "w": 265,
+                        "h": 228
+                    }
+                },
+                {
+                    "filename": "guitarButtonHit",
+                    "frame": {
+                        "x": 959,
+                        "y": 878,
+                        "w": 80,
+                        "h": 134
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 80,
+                        "h": 134
+                    },
+                    "sourceSize": {
+                        "w": 80,
+                        "h": 134
+                    }
+                },
+                {
+                    "filename": "hiHat/0001",
+                    "frame": {
+                        "x": 901,
+                        "y": 1036,
+                        "w": 63,
+                        "h": 80
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 2,
+                        "w": 63,
+                        "h": 80
+                    },
+                    "sourceSize": {
+                        "w": 69,
+                        "h": 82
+                    }
+                },
+                {
+                    "filename": "hiHat/0003",
+                    "frame": {
+                        "x": 729,
+                        "y": 460,
+                        "w": 65,
+                        "h": 79
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 3,
+                        "w": 65,
+                        "h": 79
+                    },
+                    "sourceSize": {
+                        "w": 69,
+                        "h": 82
+                    }
+                },
+                {
+                    "filename": "hiHat/0004",
+                    "frame": {
+                        "x": 387,
+                        "y": 1035,
+                        "w": 60,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 0,
+                        "w": 60,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 69,
+                        "h": 82
+                    }
+                },
+                {
+                    "filename": "hiHat/0005",
+                    "frame": {
+                        "x": 324,
+                        "y": 1035,
+                        "w": 61,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 1,
+                        "w": 61,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 69,
+                        "h": 82
+                    }
+                },
+                {
+                    "filename": "hiHat/0006",
+                    "frame": {
+                        "x": 901,
+                        "y": 1036,
+                        "w": 63,
+                        "h": 80
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 2,
+                        "w": 63,
+                        "h": 80
+                    },
+                    "sourceSize": {
+                        "w": 69,
+                        "h": 82
+                    }
+                },
+                {
+                    "filename": "tomTom/0005",
+                    "frame": {
+                        "x": 809,
+                        "y": 1036,
+                        "w": 90,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 1,
+                        "w": 90,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 89
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

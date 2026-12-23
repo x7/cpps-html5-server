@@ -2620,7 +2620,7 @@
             "format": "RGBA8888",
             "size": {
                 "w": 2589,
-                "h": 2987
+                "h": 3245
             },
             "scale": 1,
             "frames": [
@@ -4239,6 +4239,27 @@
                     "sourceSize": {
                         "w": 336,
                         "h": 286
+                    }
+                },
+                {
+                    "filename": "giftShopDoorOver",
+                    "frame": {
+                        "x": 0,
+                        "y": 2991,
+                        "w": 166,
+                        "h": 254
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 166,
+                        "h": 254
+                    },
+                    "sourceSize": {
+                        "w": 166,
+                        "h": 254
                     }
                 }
             ]

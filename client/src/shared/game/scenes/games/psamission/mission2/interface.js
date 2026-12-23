@@ -1,6 +1,7 @@
 import { MissionInventory } from "../missionInventory.js";
 import { currentFrame, MissionLayer } from "../missionLayer.js";
 import { MissionMap } from "../missionMap.js";
+import { MissionPuffle } from "../missionPuffle.js";
 import { MissionQuestions } from "../missionQuestions.js";
 import { ITEMS } from "./items.js";
 
@@ -244,11 +245,9 @@ export class Mission2Guide extends MissionLayer {
     }
 }
 
-export class Mission2ShellLayer extends MissionLayer {
+export class Mission2ShellLayer extends MissionPuffle {
     create() {
-        // puffle
-        this.puffle = this.add.sprite(-196, -146, "puffle/0001");
-        this.puffle.labels = { stay: 1, hopLeft: 2, hopRight: 3, fedPuffle: 4 };
+        this.createPuffle(-196, -146);
 
         // eyelids
         this.eyelids = [
@@ -262,9 +261,6 @@ export class Mission2ShellLayer extends MissionLayer {
         });
 
         // Creating animations starts here
-        this.createAnimation("puffle/0001", 70);
-        this.createAnimation("puffle/0002", 8);
-        this.createAnimation("puffle/0003", 8);
         this.createAnimation("puffle/0004", 260);
         // Creating animations ends here
 
@@ -277,13 +273,6 @@ export class Mission2ShellLayer extends MissionLayer {
         this.onLoopFrame(this.puffle, 4, 183, () => this.playSound("snd131"));
         this.onLoopFrame(this.puffle, 4, 241, () => this.playSound("snd154"));
         this.onLoopFrame(this.puffle, 4, 260, () => this.breathedFire());
-
-        this.makeClickable(this.puffle);
-        this.puffle.on("pointerup", () => this.feedPuffle());
-
-        this.goto(this.puffle, "stay");
-        this.puffle.visible = false;
-        this.lastScreenX = null;
     }
 
     setPuffleX(x) {
@@ -292,10 +281,6 @@ export class Mission2ShellLayer extends MissionLayer {
 
     movePuffle(step) {
         this.puffle.x += step;
-    }
-
-    showPuffle(visible) {
-        this.puffle.visible = visible;
     }
 
     startSleep() {
@@ -347,27 +332,5 @@ export class Mission2ShellLayer extends MissionLayer {
             ease: "Sine.easeInOut",
             onComplete: () => this.game.lockControls(false)
         });
-    }
-
-    tick() {
-        const screenX = this.game.shell.screen.x;
-        const lastScreenX = this.lastScreenX ?? screenX;
-        if(currentFrame(this.puffle) === 4) {
-            return;
-        }
-
-        this.lastScreenX = screenX;
-        if(screenX === lastScreenX) {
-            this.hop("stay");
-            return;
-        }
-
-        this.hop(lastScreenX < screenX ? "hopLeft" : "hopRight");
-    }
-
-    hop(label) {
-        if(currentFrame(this.puffle) !== this.puffle.labels[label]) {
-            this.goto(this.puffle, label);
-        }
     }
 }

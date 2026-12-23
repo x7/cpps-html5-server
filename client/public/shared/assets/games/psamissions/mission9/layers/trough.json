@@ -1,0 +1,230 @@
+{
+    "textures": [
+        {
+            "image": "trough0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 2238,
+                "h": 1703
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "beam0",
+                    "frame": {
+                        "x": 2073,
+                        "y": 960,
+                        "w": 165,
+                        "h": 643
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 165,
+                        "h": 643
+                    },
+                    "sourceSize": {
+                        "w": 165,
+                        "h": 643
+                    }
+                },
+                {
+                    "filename": "beam1",
+                    "frame": {
+                        "x": 0,
+                        "y": 1272,
+                        "w": 640,
+                        "h": 167
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 640,
+                        "h": 167
+                    },
+                    "sourceSize": {
+                        "w": 640,
+                        "h": 167
+                    }
+                },
+                {
+                    "filename": "beam3",
+                    "frame": {
+                        "x": 1718,
+                        "y": 1127,
+                        "w": 164,
+                        "h": 485
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 164,
+                        "h": 485
+                    },
+                    "sourceSize": {
+                        "w": 164,
+                        "h": 485
+                    }
+                },
+                {
+                    "filename": "beam4",
+                    "frame": {
+                        "x": 1884,
+                        "y": 1607,
+                        "w": 94,
+                        "h": 96
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 94,
+                        "h": 96
+                    },
+                    "sourceSize": {
+                        "w": 94,
+                        "h": 96
+                    }
+                },
+                {
+                    "filename": "beam5",
+                    "frame": {
+                        "x": 1906,
+                        "y": 960,
+                        "w": 165,
+                        "h": 645
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 165,
+                        "h": 645
+                    },
+                    "sourceSize": {
+                        "w": 165,
+                        "h": 645
+                    }
+                },
+                {
+                    "filename": "leftExitHit",
+                    "frame": {
+                        "x": 1906,
+                        "y": 0,
+                        "w": 140,
+                        "h": 958
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 140,
+                        "h": 958
+                    },
+                    "sourceSize": {
+                        "w": 140,
+                        "h": 958
+                    }
+                },
+                {
+                    "filename": "pivot",
+                    "frame": {
+                        "x": 0,
+                        "y": 1614,
+                        "w": 77,
+                        "h": 78
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 77,
+                        "h": 78
+                    },
+                    "sourceSize": {
+                        "w": 77,
+                        "h": 78
+                    }
+                },
+                {
+                    "filename": "rightExitHit",
+                    "frame": {
+                        "x": 2048,
+                        "y": 0,
+                        "w": 140,
+                        "h": 958
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 140,
+                        "h": 958
+                    },
+                    "sourceSize": {
+                        "w": 140,
+                        "h": 958
+                    }
+                },
+                {
+                    "filename": "trough",
+                    "frame": {
+                        "x": 0,
+                        "y": 1127,
+                        "w": 1716,
+                        "h": 143
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1716,
+                        "h": 143
+                    },
+                    "sourceSize": {
+                        "w": 1716,
+                        "h": 143
+                    }
+                },
+                {
+                    "filename": "troughBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1904,
+                        "h": 1125
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1904,
+                        "h": 1125
+                    },
+                    "sourceSize": {
+                        "w": 1904,
+                        "h": 1125
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

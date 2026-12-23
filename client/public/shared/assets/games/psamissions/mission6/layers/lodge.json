@@ -1,0 +1,3758 @@
+{
+    "textures": [
+        {
+            "image": "lodge0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4000,
+                "h": 2987
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "armchairButtonHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 2576,
+                        "w": 482,
+                        "h": 381
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 482,
+                        "h": 381
+                    },
+                    "sourceSize": {
+                        "w": 482,
+                        "h": 381
+                    }
+                },
+                {
+                    "filename": "atticButtonHit",
+                    "frame": {
+                        "x": 1286,
+                        "y": 2241,
+                        "w": 209,
+                        "h": 523
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 209,
+                        "h": 523
+                    },
+                    "sourceSize": {
+                        "w": 209,
+                        "h": 523
+                    }
+                },
+                {
+                    "filename": "bookcaseButtonHit",
+                    "frame": {
+                        "x": 1015,
+                        "y": 2525,
+                        "w": 269,
+                        "h": 441
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 269,
+                        "h": 441
+                    },
+                    "sourceSize": {
+                        "w": 269,
+                        "h": 441
+                    }
+                },
+                {
+                    "filename": "candleButtonHit",
+                    "frame": {
+                        "x": 2902,
+                        "y": 2750,
+                        "w": 79,
+                        "h": 198
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 79,
+                        "h": 198
+                    },
+                    "sourceSize": {
+                        "w": 79,
+                        "h": 198
+                    }
+                },
+                {
+                    "filename": "candleHolder",
+                    "frame": {
+                        "x": 1286,
+                        "y": 2766,
+                        "w": 184,
+                        "h": 204
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 184,
+                        "h": 204
+                    },
+                    "sourceSize": {
+                        "w": 184,
+                        "h": 204
+                    }
+                },
+                {
+                    "filename": "chestButtonHit",
+                    "frame": {
+                        "x": 2251,
+                        "y": 2765,
+                        "w": 283,
+                        "h": 187
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 283,
+                        "h": 187
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 187
+                    }
+                },
+                {
+                    "filename": "clock",
+                    "frame": {
+                        "x": 1852,
+                        "y": 2481,
+                        "w": 191,
+                        "h": 396
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 191,
+                        "h": 396
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 470
+                    }
+                },
+                {
+                    "filename": "clockPart2",
+                    "frame": {
+                        "x": 3037,
+                        "y": 2111,
+                        "w": 127,
+                        "h": 95
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 896,
+                        "y": 375,
+                        "w": 127,
+                        "h": 95
+                    },
+                    "sourceSize": {
+                        "w": 1023,
+                        "h": 470
+                    }
+                },
+                {
+                    "filename": "clockWeights",
+                    "frame": {
+                        "x": 2814,
+                        "y": 2765,
+                        "w": 86,
+                        "h": 207
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 86,
+                        "h": 207
+                    },
+                    "sourceSize": {
+                        "w": 86,
+                        "h": 207
+                    }
+                },
+                {
+                    "filename": "coolBox",
+                    "frame": {
+                        "x": 503,
+                        "y": 1981,
+                        "w": 334,
+                        "h": 504
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 334,
+                        "h": 504
+                    },
+                    "sourceSize": {
+                        "w": 334,
+                        "h": 504
+                    }
+                },
+                {
+                    "filename": "couchButtonHit",
+                    "frame": {
+                        "x": 484,
+                        "y": 2576,
+                        "w": 529,
+                        "h": 259
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 529,
+                        "h": 259
+                    },
+                    "sourceSize": {
+                        "w": 529,
+                        "h": 259
+                    }
+                },
+                {
+                    "filename": "couchWall",
+                    "frame": {
+                        "x": 1081,
+                        "y": 2009,
+                        "w": 503,
+                        "h": 230
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 503,
+                        "h": 230
+                    },
+                    "sourceSize": {
+                        "w": 503,
+                        "h": 230
+                    }
+                },
+                {
+                    "filename": "cuckoo/0001",
+                    "frame": {
+                        "x": 873,
+                        "y": 2525,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 18,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0002",
+                    "frame": {
+                        "x": 873,
+                        "y": 2525,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 18,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0003",
+                    "frame": {
+                        "x": 873,
+                        "y": 2525,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 18,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0004",
+                    "frame": {
+                        "x": 873,
+                        "y": 2525,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 18,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0005",
+                    "frame": {
+                        "x": 873,
+                        "y": 2525,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 18,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0006",
+                    "frame": {
+                        "x": 873,
+                        "y": 2525,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 18,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0007",
+                    "frame": {
+                        "x": 873,
+                        "y": 2525,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 18,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0008",
+                    "frame": {
+                        "x": 873,
+                        "y": 2525,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 18,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0009",
+                    "frame": {
+                        "x": 873,
+                        "y": 2525,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 18,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0010",
+                    "frame": {
+                        "x": 2087,
+                        "y": 1981,
+                        "w": 66,
+                        "h": 68
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 18,
+                        "w": 66,
+                        "h": 68
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0011",
+                    "frame": {
+                        "x": 3042,
+                        "y": 2009,
+                        "w": 130,
+                        "h": 76
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 6,
+                        "w": 130,
+                        "h": 76
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0012",
+                    "frame": {
+                        "x": 2852,
+                        "y": 2666,
+                        "w": 200,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 0,
+                        "w": 200,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0013",
+                    "frame": {
+                        "x": 1852,
+                        "y": 2879,
+                        "w": 355,
+                        "h": 67
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 15,
+                        "w": 355,
+                        "h": 67
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0014",
+                    "frame": {
+                        "x": 2536,
+                        "y": 2765,
+                        "w": 276,
+                        "h": 79
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 3,
+                        "w": 276,
+                        "h": 79
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0015",
+                    "frame": {
+                        "x": 484,
+                        "y": 2904,
+                        "w": 280,
+                        "h": 79
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 3,
+                        "w": 280,
+                        "h": 79
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0016",
+                    "frame": {
+                        "x": 484,
+                        "y": 2904,
+                        "w": 280,
+                        "h": 79
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 3,
+                        "w": 280,
+                        "h": 79
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0017",
+                    "frame": {
+                        "x": 484,
+                        "y": 2904,
+                        "w": 280,
+                        "h": 79
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 3,
+                        "w": 280,
+                        "h": 79
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0018",
+                    "frame": {
+                        "x": 484,
+                        "y": 2904,
+                        "w": 280,
+                        "h": 79
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 3,
+                        "w": 280,
+                        "h": 79
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0019",
+                    "frame": {
+                        "x": 484,
+                        "y": 2904,
+                        "w": 280,
+                        "h": 79
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 3,
+                        "w": 280,
+                        "h": 79
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0020",
+                    "frame": {
+                        "x": 484,
+                        "y": 2904,
+                        "w": 280,
+                        "h": 79
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 3,
+                        "w": 280,
+                        "h": 79
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0021",
+                    "frame": {
+                        "x": 484,
+                        "y": 2837,
+                        "w": 356,
+                        "h": 65
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 17,
+                        "w": 356,
+                        "h": 65
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0022",
+                    "frame": {
+                        "x": 766,
+                        "y": 2904,
+                        "w": 224,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 0,
+                        "w": 224,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0023",
+                    "frame": {
+                        "x": 1586,
+                        "y": 1981,
+                        "w": 130,
+                        "h": 76
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 6,
+                        "w": 130,
+                        "h": 76
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0024",
+                    "frame": {
+                        "x": 809,
+                        "y": 2525,
+                        "w": 62,
+                        "h": 48
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 18,
+                        "w": 62,
+                        "h": 48
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0025",
+                    "frame": {
+                        "x": 922,
+                        "y": 2525,
+                        "w": 45,
+                        "h": 45
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 17,
+                        "w": 45,
+                        "h": 45
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0026",
+                    "frame": {
+                        "x": 873,
+                        "y": 2525,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 18,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "cuckoo/0027",
+                    "frame": {
+                        "x": 873,
+                        "y": 2525,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 18,
+                        "w": 47,
+                        "h": 46
+                    },
+                    "sourceSize": {
+                        "w": 361,
+                        "h": 86
+                    }
+                },
+                {
+                    "filename": "exitDoor",
+                    "frame": {
+                        "x": 2251,
+                        "y": 2330,
+                        "w": 199,
+                        "h": 368
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 199,
+                        "h": 368
+                    },
+                    "sourceSize": {
+                        "w": 199,
+                        "h": 368
+                    }
+                },
+                {
+                    "filename": "exitDoorDown",
+                    "frame": {
+                        "x": 2687,
+                        "y": 2324,
+                        "w": 163,
+                        "h": 439
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 163,
+                        "h": 439
+                    },
+                    "sourceSize": {
+                        "w": 163,
+                        "h": 439
+                    }
+                },
+                {
+                    "filename": "exitDoorHit",
+                    "frame": {
+                        "x": 2045,
+                        "y": 2481,
+                        "w": 204,
+                        "h": 369
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 204,
+                        "h": 369
+                    },
+                    "sourceSize": {
+                        "w": 204,
+                        "h": 369
+                    }
+                },
+                {
+                    "filename": "exitDoorOver",
+                    "frame": {
+                        "x": 2687,
+                        "y": 2324,
+                        "w": 163,
+                        "h": 439
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 163,
+                        "h": 439
+                    },
+                    "sourceSize": {
+                        "w": 163,
+                        "h": 439
+                    }
+                },
+                {
+                    "filename": "fire/0001",
+                    "frame": {
+                        "x": 2864,
+                        "y": 2009,
+                        "w": 176,
+                        "h": 100
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 3,
+                        "w": 176,
+                        "h": 100
+                    },
+                    "sourceSize": {
+                        "w": 184,
+                        "h": 105
+                    }
+                },
+                {
+                    "filename": "fire/0002",
+                    "frame": {
+                        "x": 2864,
+                        "y": 2009,
+                        "w": 176,
+                        "h": 100
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 3,
+                        "w": 176,
+                        "h": 100
+                    },
+                    "sourceSize": {
+                        "w": 184,
+                        "h": 105
+                    }
+                },
+                {
+                    "filename": "fire/0003",
+                    "frame": {
+                        "x": 2864,
+                        "y": 2111,
+                        "w": 171,
+                        "h": 98
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 4,
+                        "w": 171,
+                        "h": 98
+                    },
+                    "sourceSize": {
+                        "w": 184,
+                        "h": 105
+                    }
+                },
+                {
+                    "filename": "fire/0004",
+                    "frame": {
+                        "x": 2864,
+                        "y": 2111,
+                        "w": 171,
+                        "h": 98
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 4,
+                        "w": 171,
+                        "h": 98
+                    },
+                    "sourceSize": {
+                        "w": 184,
+                        "h": 105
+                    }
+                },
+                {
+                    "filename": "fire/0005",
+                    "frame": {
+                        "x": 2864,
+                        "y": 2211,
+                        "w": 174,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 13,
+                        "w": 174,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 184,
+                        "h": 105
+                    }
+                },
+                {
+                    "filename": "fire/0006",
+                    "frame": {
+                        "x": 2864,
+                        "y": 2211,
+                        "w": 174,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 13,
+                        "w": 174,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 184,
+                        "h": 105
+                    }
+                },
+                {
+                    "filename": "fire/0007",
+                    "frame": {
+                        "x": 2852,
+                        "y": 2566,
+                        "w": 180,
+                        "h": 98
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 7,
+                        "w": 180,
+                        "h": 98
+                    },
+                    "sourceSize": {
+                        "w": 184,
+                        "h": 105
+                    }
+                },
+                {
+                    "filename": "fire/0008",
+                    "frame": {
+                        "x": 2852,
+                        "y": 2566,
+                        "w": 180,
+                        "h": 98
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 7,
+                        "w": 180,
+                        "h": 98
+                    },
+                    "sourceSize": {
+                        "w": 184,
+                        "h": 105
+                    }
+                },
+                {
+                    "filename": "fire/0009",
+                    "frame": {
+                        "x": 2536,
+                        "y": 2846,
+                        "w": 172,
+                        "h": 103
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 0,
+                        "w": 172,
+                        "h": 103
+                    },
+                    "sourceSize": {
+                        "w": 184,
+                        "h": 105
+                    }
+                },
+                {
+                    "filename": "fire/0010",
+                    "frame": {
+                        "x": 2536,
+                        "y": 2846,
+                        "w": 172,
+                        "h": 103
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 0,
+                        "w": 172,
+                        "h": 103
+                    },
+                    "sourceSize": {
+                        "w": 184,
+                        "h": 105
+                    }
+                },
+                {
+                    "filename": "fireplaceBack",
+                    "frame": {
+                        "x": 2452,
+                        "y": 2641,
+                        "w": 220,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 220,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 220,
+                        "h": 89
+                    }
+                },
+                {
+                    "filename": "fireplaceButtonHit",
+                    "frame": {
+                        "x": 1752,
+                        "y": 2009,
+                        "w": 333,
+                        "h": 259
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 333,
+                        "h": 259
+                    },
+                    "sourceSize": {
+                        "w": 333,
+                        "h": 259
+                    }
+                },
+                {
+                    "filename": "fireplaceLogs",
+                    "frame": {
+                        "x": 503,
+                        "y": 2487,
+                        "w": 304,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 304,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 304,
+                        "h": 87
+                    }
+                },
+                {
+                    "filename": "fishingDoor",
+                    "frame": {
+                        "x": 3703,
+                        "y": 991,
+                        "w": 251,
+                        "h": 507
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 251,
+                        "h": 507
+                    },
+                    "sourceSize": {
+                        "w": 251,
+                        "h": 507
+                    }
+                },
+                {
+                    "filename": "fishingDoorDown",
+                    "frame": {
+                        "x": 3703,
+                        "y": 1500,
+                        "w": 251,
+                        "h": 507
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 251,
+                        "h": 507
+                    },
+                    "sourceSize": {
+                        "w": 251,
+                        "h": 507
+                    }
+                },
+                {
+                    "filename": "fishingDoorHit",
+                    "frame": {
+                        "x": 839,
+                        "y": 2009,
+                        "w": 240,
+                        "h": 514
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 240,
+                        "h": 514
+                    },
+                    "sourceSize": {
+                        "w": 240,
+                        "h": 514
+                    }
+                },
+                {
+                    "filename": "fishingDoorOver",
+                    "frame": {
+                        "x": 3703,
+                        "y": 1500,
+                        "w": 251,
+                        "h": 507
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 251,
+                        "h": 507
+                    },
+                    "sourceSize": {
+                        "w": 251,
+                        "h": 507
+                    }
+                },
+                {
+                    "filename": "hourHand",
+                    "frame": {
+                        "x": 1254,
+                        "y": 2297,
+                        "w": 26,
+                        "h": 7
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 26,
+                        "h": 7
+                    },
+                    "sourceSize": {
+                        "w": 26,
+                        "h": 7
+                    }
+                },
+                {
+                    "filename": "lampButton2Hit",
+                    "frame": {
+                        "x": 1081,
+                        "y": 2241,
+                        "w": 171,
+                        "h": 238
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 171,
+                        "h": 238
+                    },
+                    "sourceSize": {
+                        "w": 171,
+                        "h": 238
+                    }
+                },
+                {
+                    "filename": "lampButtonHit",
+                    "frame": {
+                        "x": 1081,
+                        "y": 2241,
+                        "w": 171,
+                        "h": 238
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 171,
+                        "h": 238
+                    },
+                    "sourceSize": {
+                        "w": 171,
+                        "h": 238
+                    }
+                },
+                {
+                    "filename": "lodgeBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 989
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 989
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 989
+                    }
+                },
+                {
+                    "filename": "lodgeBackgroundPart2",
+                    "frame": {
+                        "x": 0,
+                        "y": 991,
+                        "w": 2304,
+                        "h": 988
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 2304,
+                        "h": 988
+                    },
+                    "sourceSize": {
+                        "w": 2304,
+                        "h": 989
+                    }
+                },
+                {
+                    "filename": "lodgeWall",
+                    "frame": {
+                        "x": 2306,
+                        "y": 991,
+                        "w": 1395,
+                        "h": 648
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1395,
+                        "h": 648
+                    },
+                    "sourceSize": {
+                        "w": 1395,
+                        "h": 648
+                    }
+                },
+                {
+                    "filename": "minuteHand",
+                    "frame": {
+                        "x": 2536,
+                        "y": 2951,
+                        "w": 12,
+                        "h": 35
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 12,
+                        "h": 35
+                    },
+                    "sourceSize": {
+                        "w": 12,
+                        "h": 35
+                    }
+                },
+                {
+                    "filename": "mulletButtonHit",
+                    "frame": {
+                        "x": 1752,
+                        "y": 2270,
+                        "w": 403,
+                        "h": 209
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 403,
+                        "h": 209
+                    },
+                    "sourceSize": {
+                        "w": 403,
+                        "h": 209
+                    }
+                },
+                {
+                    "filename": "phone/0001",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0002",
+                    "frame": {
+                        "x": 2542,
+                        "y": 1641,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0003",
+                    "frame": {
+                        "x": 2452,
+                        "y": 2325,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0004",
+                    "frame": {
+                        "x": 2629,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 313
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 313
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0005",
+                    "frame": {
+                        "x": 2306,
+                        "y": 1641,
+                        "w": 234,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 234,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0006",
+                    "frame": {
+                        "x": 2542,
+                        "y": 1641,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0007",
+                    "frame": {
+                        "x": 2452,
+                        "y": 2325,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0008",
+                    "frame": {
+                        "x": 2629,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 313
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 313
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0009",
+                    "frame": {
+                        "x": 2306,
+                        "y": 1641,
+                        "w": 234,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 234,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0010",
+                    "frame": {
+                        "x": 2542,
+                        "y": 1641,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0011",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0012",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0013",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0014",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0015",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0016",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0017",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0018",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0019",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0020",
+                    "frame": {
+                        "x": 2542,
+                        "y": 1641,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0021",
+                    "frame": {
+                        "x": 2452,
+                        "y": 2325,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0022",
+                    "frame": {
+                        "x": 2629,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 313
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 313
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0023",
+                    "frame": {
+                        "x": 2306,
+                        "y": 1641,
+                        "w": 234,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 234,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0024",
+                    "frame": {
+                        "x": 2542,
+                        "y": 1641,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0025",
+                    "frame": {
+                        "x": 2452,
+                        "y": 2325,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0026",
+                    "frame": {
+                        "x": 2629,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 313
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 313
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0027",
+                    "frame": {
+                        "x": 2306,
+                        "y": 1641,
+                        "w": 234,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 234,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0028",
+                    "frame": {
+                        "x": 2542,
+                        "y": 1641,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0029",
+                    "frame": {
+                        "x": 2452,
+                        "y": 2325,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0030",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0031",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0032",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0033",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0034",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0035",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0036",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0037",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0038",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0039",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0040",
+                    "frame": {
+                        "x": 2542,
+                        "y": 1641,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0041",
+                    "frame": {
+                        "x": 2452,
+                        "y": 2325,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0042",
+                    "frame": {
+                        "x": 2629,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 313
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 313
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0043",
+                    "frame": {
+                        "x": 2306,
+                        "y": 1641,
+                        "w": 234,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 234,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0044",
+                    "frame": {
+                        "x": 2542,
+                        "y": 1641,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0045",
+                    "frame": {
+                        "x": 2452,
+                        "y": 2325,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0046",
+                    "frame": {
+                        "x": 2629,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 313
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 313
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0047",
+                    "frame": {
+                        "x": 2306,
+                        "y": 1641,
+                        "w": 234,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 234,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0048",
+                    "frame": {
+                        "x": 2542,
+                        "y": 1641,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0049",
+                    "frame": {
+                        "x": 2452,
+                        "y": 2325,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0050",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0051",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0052",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0053",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0054",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0055",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0056",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0057",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0058",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0059",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phone/0060",
+                    "frame": {
+                        "x": 2394,
+                        "y": 2009,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 233,
+                        "h": 314
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "phoneButtonHit",
+                    "frame": {
+                        "x": 2157,
+                        "y": 2009,
+                        "w": 235,
+                        "h": 319
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 235,
+                        "h": 319
+                    },
+                    "sourceSize": {
+                        "w": 235,
+                        "h": 319
+                    }
+                },
+                {
+                    "filename": "skiGearButtonHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 1981,
+                        "w": 501,
+                        "h": 593
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 501,
+                        "h": 593
+                    },
+                    "sourceSize": {
+                        "w": 501,
+                        "h": 593
+                    }
+                },
+                {
+                    "filename": "sofaButtonHit",
+                    "frame": {
+                        "x": 1497,
+                        "y": 2655,
+                        "w": 353,
+                        "h": 287
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 353,
+                        "h": 287
+                    },
+                    "sourceSize": {
+                        "w": 353,
+                        "h": 287
+                    }
+                },
+                {
+                    "filename": "tableLamp/0001",
+                    "frame": {
+                        "x": 2852,
+                        "y": 2324,
+                        "w": 168,
+                        "h": 240
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 42,
+                        "y": 172,
+                        "w": 168,
+                        "h": 240
+                    },
+                    "sourceSize": {
+                        "w": 253,
+                        "h": 412
+                    }
+                },
+                {
+                    "filename": "tableLamp/0002",
+                    "frame": {
+                        "x": 1497,
+                        "y": 2241,
+                        "w": 253,
+                        "h": 412
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 253,
+                        "h": 412
+                    },
+                    "sourceSize": {
+                        "w": 253,
+                        "h": 412
+                    }
+                },
+                {
+                    "filename": "umbrellasButtonHit",
+                    "frame": {
+                        "x": 2777,
+                        "y": 1641,
+                        "w": 113,
+                        "h": 364
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 113,
+                        "h": 364
+                    },
+                    "sourceSize": {
+                        "w": 113,
+                        "h": 364
+                    }
+                },
+                {
+                    "filename": "wallCandle/0001",
+                    "frame": {
+                        "x": 2273,
+                        "y": 2700,
+                        "w": 18,
+                        "h": 61
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 73,
+                        "w": 18,
+                        "h": 61
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0001/0001",
+                    "frame": {
+                        "x": 2273,
+                        "y": 2700,
+                        "w": 18,
+                        "h": 61
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 73,
+                        "w": 18,
+                        "h": 61
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0001/0002",
+                    "frame": {
+                        "x": 2273,
+                        "y": 2700,
+                        "w": 18,
+                        "h": 61
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 73,
+                        "w": 18,
+                        "h": 61
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0001/0003",
+                    "frame": {
+                        "x": 1472,
+                        "y": 2836,
+                        "w": 19,
+                        "h": 51
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 83,
+                        "w": 19,
+                        "h": 51
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0001/0004",
+                    "frame": {
+                        "x": 1472,
+                        "y": 2836,
+                        "w": 19,
+                        "h": 51
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 83,
+                        "w": 19,
+                        "h": 51
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0001/0005",
+                    "frame": {
+                        "x": 986,
+                        "y": 2525,
+                        "w": 15,
+                        "h": 48
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 86,
+                        "w": 15,
+                        "h": 48
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0001/0006",
+                    "frame": {
+                        "x": 986,
+                        "y": 2525,
+                        "w": 15,
+                        "h": 48
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 86,
+                        "w": 15,
+                        "h": 48
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0001/0007",
+                    "frame": {
+                        "x": 1472,
+                        "y": 2889,
+                        "w": 12,
+                        "h": 67
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 67,
+                        "w": 12,
+                        "h": 67
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0001/0008",
+                    "frame": {
+                        "x": 1472,
+                        "y": 2889,
+                        "w": 12,
+                        "h": 67
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 67,
+                        "w": 12,
+                        "h": 67
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0001/0009",
+                    "frame": {
+                        "x": 2306,
+                        "y": 1957,
+                        "w": 16,
+                        "h": 45
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 89,
+                        "w": 16,
+                        "h": 45
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0001/0010",
+                    "frame": {
+                        "x": 2306,
+                        "y": 1957,
+                        "w": 16,
+                        "h": 45
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 89,
+                        "w": 16,
+                        "h": 45
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0001/0011",
+                    "frame": {
+                        "x": 969,
+                        "y": 2525,
+                        "w": 15,
+                        "h": 49
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 85,
+                        "w": 15,
+                        "h": 49
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0001/0012",
+                    "frame": {
+                        "x": 969,
+                        "y": 2525,
+                        "w": 15,
+                        "h": 49
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 85,
+                        "w": 15,
+                        "h": 49
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0001/0013",
+                    "frame": {
+                        "x": 2293,
+                        "y": 2700,
+                        "w": 15,
+                        "h": 57
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 78,
+                        "w": 15,
+                        "h": 57
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0001/0014",
+                    "frame": {
+                        "x": 2293,
+                        "y": 2700,
+                        "w": 15,
+                        "h": 57
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 78,
+                        "w": 15,
+                        "h": 57
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0002",
+                    "frame": {
+                        "x": 992,
+                        "y": 2837,
+                        "w": 21,
+                        "h": 77
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 35,
+                        "w": 21,
+                        "h": 77
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0003",
+                    "frame": {
+                        "x": 992,
+                        "y": 2837,
+                        "w": 21,
+                        "h": 77
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 35,
+                        "w": 21,
+                        "h": 77
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0004",
+                    "frame": {
+                        "x": 842,
+                        "y": 2837,
+                        "w": 21,
+                        "h": 65
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 31,
+                        "w": 21,
+                        "h": 65
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0005",
+                    "frame": {
+                        "x": 842,
+                        "y": 2837,
+                        "w": 21,
+                        "h": 65
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 31,
+                        "w": 21,
+                        "h": 65
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0006",
+                    "frame": {
+                        "x": 1472,
+                        "y": 2766,
+                        "w": 18,
+                        "h": 68
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 23,
+                        "w": 18,
+                        "h": 68
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0007",
+                    "frame": {
+                        "x": 1472,
+                        "y": 2766,
+                        "w": 18,
+                        "h": 68
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 23,
+                        "w": 18,
+                        "h": 68
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0008",
+                    "frame": {
+                        "x": 992,
+                        "y": 2916,
+                        "w": 21,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 13,
+                        "w": 21,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0009",
+                    "frame": {
+                        "x": 992,
+                        "y": 2916,
+                        "w": 21,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 13,
+                        "w": 21,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0010",
+                    "frame": {
+                        "x": 2251,
+                        "y": 2700,
+                        "w": 20,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 12,
+                        "y": 14,
+                        "w": 20,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0011",
+                    "frame": {
+                        "x": 2251,
+                        "y": 2700,
+                        "w": 20,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 12,
+                        "y": 14,
+                        "w": 20,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0012",
+                    "frame": {
+                        "x": 1254,
+                        "y": 2241,
+                        "w": 24,
+                        "h": 54
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 9,
+                        "w": 24,
+                        "h": 54
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0013",
+                    "frame": {
+                        "x": 1254,
+                        "y": 2241,
+                        "w": 24,
+                        "h": 54
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 9,
+                        "w": 24,
+                        "h": 54
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0014",
+                    "frame": {
+                        "x": 809,
+                        "y": 2487,
+                        "w": 25,
+                        "h": 35
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 4,
+                        "w": 25,
+                        "h": 35
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0015",
+                    "frame": {
+                        "x": 809,
+                        "y": 2487,
+                        "w": 25,
+                        "h": 35
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 4,
+                        "w": 25,
+                        "h": 35
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0016",
+                    "frame": {
+                        "x": 3042,
+                        "y": 2087,
+                        "w": 18,
+                        "h": 20
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 0,
+                        "w": 18,
+                        "h": 20
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0017",
+                    "frame": {
+                        "x": 3042,
+                        "y": 2087,
+                        "w": 18,
+                        "h": 20
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 0,
+                        "w": 18,
+                        "h": 20
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0018",
+                    "frame": {
+                        "x": 1012,
+                        "y": 2553,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0019",
+                    "frame": {
+                        "x": 1012,
+                        "y": 2553,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0020",
+                    "frame": {
+                        "x": 1012,
+                        "y": 2553,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0021",
+                    "frame": {
+                        "x": 1012,
+                        "y": 2553,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0022",
+                    "frame": {
+                        "x": 1012,
+                        "y": 2553,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0023",
+                    "frame": {
+                        "x": 1012,
+                        "y": 2553,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0024",
+                    "frame": {
+                        "x": 1012,
+                        "y": 2553,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0025",
+                    "frame": {
+                        "x": 1012,
+                        "y": 2553,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0026",
+                    "frame": {
+                        "x": 1003,
+                        "y": 2553,
+                        "w": 7,
+                        "h": 21
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 113,
+                        "w": 7,
+                        "h": 21
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0027",
+                    "frame": {
+                        "x": 1003,
+                        "y": 2525,
+                        "w": 10,
+                        "h": 26
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 108,
+                        "w": 10,
+                        "h": 26
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0028",
+                    "frame": {
+                        "x": 2550,
+                        "y": 2951,
+                        "w": 12,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 100,
+                        "w": 12,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0029",
+                    "frame": {
+                        "x": 1081,
+                        "y": 2481,
+                        "w": 13,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 94,
+                        "w": 13,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                },
+                {
+                    "filename": "wallCandle/0030",
+                    "frame": {
+                        "x": 986,
+                        "y": 2525,
+                        "w": 15,
+                        "h": 48
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 86,
+                        "w": 15,
+                        "h": 48
+                    },
+                    "sourceSize": {
+                        "w": 32,
+                        "h": 135
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

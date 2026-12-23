@@ -1,0 +1,2982 @@
+{
+    "textures": [
+        {
+            "image": "cliffclose0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4096,
+                "h": 4096
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "cliffButtonHit",
+                    "frame": {
+                        "x": 1617,
+                        "y": 3439,
+                        "w": 681,
+                        "h": 634
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 681,
+                        "h": 634
+                    },
+                    "sourceSize": {
+                        "w": 681,
+                        "h": 634
+                    }
+                },
+                {
+                    "filename": "cliffcloseBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1526,
+                        "h": 968
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1526,
+                        "h": 968
+                    },
+                    "sourceSize": {
+                        "w": 1526,
+                        "h": 968
+                    }
+                },
+                {
+                    "filename": "downExitHit",
+                    "frame": {
+                        "x": 2300,
+                        "y": 3506,
+                        "w": 1081,
+                        "h": 136
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1081,
+                        "h": 136
+                    },
+                    "sourceSize": {
+                        "w": 1081,
+                        "h": 136
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0001",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0002",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0003",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0004",
+                    "frame": {
+                        "x": 3791,
+                        "y": 3870,
+                        "w": 48,
+                        "h": 156
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 252,
+                        "y": 865,
+                        "w": 48,
+                        "h": 156
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0005",
+                    "frame": {
+                        "x": 3727,
+                        "y": 3870,
+                        "w": 62,
+                        "h": 226
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 271,
+                        "y": 767,
+                        "w": 62,
+                        "h": 226
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0006",
+                    "frame": {
+                        "x": 3968,
+                        "y": 2164,
+                        "w": 121,
+                        "h": 318
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 269,
+                        "y": 716,
+                        "w": 121,
+                        "h": 318
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0012",
+                    "frame": {
+                        "x": 2987,
+                        "y": 3644,
+                        "w": 169,
+                        "h": 429
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 344,
+                        "y": 625,
+                        "w": 169,
+                        "h": 429
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0013",
+                    "frame": {
+                        "x": 3158,
+                        "y": 3644,
+                        "w": 169,
+                        "h": 429
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 346,
+                        "y": 622,
+                        "w": 169,
+                        "h": 429
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0014",
+                    "frame": {
+                        "x": 3927,
+                        "y": 1732,
+                        "w": 169,
+                        "h": 430
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 351,
+                        "y": 611,
+                        "w": 169,
+                        "h": 430
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0015",
+                    "frame": {
+                        "x": 2300,
+                        "y": 3644,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 359,
+                        "y": 593,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0016",
+                    "frame": {
+                        "x": 2300,
+                        "y": 3644,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 359,
+                        "y": 593,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0017",
+                    "frame": {
+                        "x": 2300,
+                        "y": 3644,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 359,
+                        "y": 593,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0018",
+                    "frame": {
+                        "x": 2300,
+                        "y": 3644,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 359,
+                        "y": 593,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0019",
+                    "frame": {
+                        "x": 2300,
+                        "y": 3644,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 359,
+                        "y": 593,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0020",
+                    "frame": {
+                        "x": 2300,
+                        "y": 3644,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 359,
+                        "y": 593,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0021",
+                    "frame": {
+                        "x": 2300,
+                        "y": 3644,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 359,
+                        "y": 593,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0022",
+                    "frame": {
+                        "x": 2300,
+                        "y": 3644,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 359,
+                        "y": 593,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0023",
+                    "frame": {
+                        "x": 2300,
+                        "y": 3644,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 359,
+                        "y": 593,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0024",
+                    "frame": {
+                        "x": 2300,
+                        "y": 3644,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 359,
+                        "y": 593,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0025",
+                    "frame": {
+                        "x": 2472,
+                        "y": 3644,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 361,
+                        "y": 621,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0026",
+                    "frame": {
+                        "x": 2816,
+                        "y": 3644,
+                        "w": 169,
+                        "h": 430
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 359,
+                        "y": 624,
+                        "w": 169,
+                        "h": 430
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0027",
+                    "frame": {
+                        "x": 2644,
+                        "y": 3644,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 351,
+                        "y": 632,
+                        "w": 170,
+                        "h": 431
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0028",
+                    "frame": {
+                        "x": 488,
+                        "y": 3534,
+                        "w": 165,
+                        "h": 541
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 339,
+                        "y": 620,
+                        "w": 165,
+                        "h": 541
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0029",
+                    "frame": {
+                        "x": 320,
+                        "y": 3534,
+                        "w": 166,
+                        "h": 541
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 322,
+                        "y": 639,
+                        "w": 166,
+                        "h": 541
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0030",
+                    "frame": {
+                        "x": 655,
+                        "y": 3534,
+                        "w": 165,
+                        "h": 541
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 301,
+                        "y": 664,
+                        "w": 165,
+                        "h": 541
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0031",
+                    "frame": {
+                        "x": 4009,
+                        "y": 0,
+                        "w": 84,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 312,
+                        "y": 696,
+                        "w": 84,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0032",
+                    "frame": {
+                        "x": 3968,
+                        "y": 2484,
+                        "w": 84,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 305,
+                        "y": 728,
+                        "w": 84,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0033",
+                    "frame": {
+                        "x": 4009,
+                        "y": 277,
+                        "w": 84,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 303,
+                        "y": 751,
+                        "w": 84,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0034",
+                    "frame": {
+                        "x": 4009,
+                        "y": 554,
+                        "w": 83,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 303,
+                        "y": 765,
+                        "w": 83,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0035",
+                    "frame": {
+                        "x": 3968,
+                        "y": 2761,
+                        "w": 84,
+                        "h": 274
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 302,
+                        "y": 770,
+                        "w": 84,
+                        "h": 274
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0036",
+                    "frame": {
+                        "x": 4009,
+                        "y": 831,
+                        "w": 84,
+                        "h": 274
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 306,
+                        "y": 753,
+                        "w": 84,
+                        "h": 274
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0037",
+                    "frame": {
+                        "x": 822,
+                        "y": 3545,
+                        "w": 163,
+                        "h": 540
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 283,
+                        "y": 713,
+                        "w": 163,
+                        "h": 540
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0038",
+                    "frame": {
+                        "x": 987,
+                        "y": 3545,
+                        "w": 160,
+                        "h": 543
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 303,
+                        "y": 628,
+                        "w": 160,
+                        "h": 543
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0039",
+                    "frame": {
+                        "x": 1149,
+                        "y": 3545,
+                        "w": 153,
+                        "h": 543
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 332,
+                        "y": 511,
+                        "w": 153,
+                        "h": 543
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0040",
+                    "frame": {
+                        "x": 3383,
+                        "y": 3506,
+                        "w": 342,
+                        "h": 582
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 354,
+                        "y": 371,
+                        "w": 342,
+                        "h": 582
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0042",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0043",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0044",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0045",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0046",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0047",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0048",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0049",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0050",
+                    "frame": {
+                        "x": 1304,
+                        "y": 3545,
+                        "w": 157,
+                        "h": 514
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 371,
+                        "y": 694,
+                        "w": 157,
+                        "h": 514
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0051",
+                    "frame": {
+                        "x": 0,
+                        "y": 3534,
+                        "w": 318,
+                        "h": 537
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 412,
+                        "y": 441,
+                        "w": 318,
+                        "h": 537
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0053",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0054",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0055",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0056",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0057",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0058",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0059",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0060",
+                    "frame": {
+                        "x": 1304,
+                        "y": 3545,
+                        "w": 157,
+                        "h": 514
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 371,
+                        "y": 694,
+                        "w": 157,
+                        "h": 514
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0061",
+                    "frame": {
+                        "x": 0,
+                        "y": 3534,
+                        "w": 318,
+                        "h": 537
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 412,
+                        "y": 441,
+                        "w": 318,
+                        "h": 537
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0063",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0064",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0065",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0066",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0067",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0068",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0069",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0070",
+                    "frame": {
+                        "x": 1304,
+                        "y": 3545,
+                        "w": 157,
+                        "h": 514
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 371,
+                        "y": 694,
+                        "w": 157,
+                        "h": 514
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0071",
+                    "frame": {
+                        "x": 0,
+                        "y": 3534,
+                        "w": 318,
+                        "h": 537
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 412,
+                        "y": 441,
+                        "w": 318,
+                        "h": 537
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0073",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0074",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0075",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0076",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0077",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0078",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0079",
+                    "frame": {
+                        "x": 4095,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0080",
+                    "frame": {
+                        "x": 3927,
+                        "y": 1250,
+                        "w": 165,
+                        "h": 480
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 364,
+                        "y": 900,
+                        "w": 165,
+                        "h": 480
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0081",
+                    "frame": {
+                        "x": 1463,
+                        "y": 3545,
+                        "w": 152,
+                        "h": 439
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 367,
+                        "y": 652,
+                        "w": 152,
+                        "h": 439
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0082",
+                    "frame": {
+                        "x": 3732,
+                        "y": 3227,
+                        "w": 364,
+                        "h": 641
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 318,
+                        "y": 416,
+                        "w": 364,
+                        "h": 641
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0085",
+                    "frame": {
+                        "x": 1782,
+                        "y": 1216,
+                        "w": 561,
+                        "h": 952
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 86,
+                        "y": 57,
+                        "w": 561,
+                        "h": 952
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0113",
+                    "frame": {
+                        "x": 3095,
+                        "y": 2360,
+                        "w": 635,
+                        "h": 1144
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 635,
+                        "h": 1144
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0114",
+                    "frame": {
+                        "x": 3303,
+                        "y": 0,
+                        "w": 704,
+                        "h": 1248
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 704,
+                        "h": 1248
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0115",
+                    "frame": {
+                        "x": 918,
+                        "y": 970,
+                        "w": 862,
+                        "h": 1245
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 862,
+                        "h": 1245
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0116",
+                    "frame": {
+                        "x": 0,
+                        "y": 2274,
+                        "w": 854,
+                        "h": 1258
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 854,
+                        "h": 1258
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0117",
+                    "frame": {
+                        "x": 2400,
+                        "y": 1216,
+                        "w": 830,
+                        "h": 1089
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 830,
+                        "h": 1089
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0118",
+                    "frame": {
+                        "x": 0,
+                        "y": 970,
+                        "w": 916,
+                        "h": 1302
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 916,
+                        "h": 1302
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0119",
+                    "frame": {
+                        "x": 2543,
+                        "y": 0,
+                        "w": 758,
+                        "h": 1211
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 758,
+                        "h": 1211
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0120",
+                    "frame": {
+                        "x": 3232,
+                        "y": 1250,
+                        "w": 693,
+                        "h": 1108
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 693,
+                        "h": 1108
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0121",
+                    "frame": {
+                        "x": 1782,
+                        "y": 0,
+                        "w": 759,
+                        "h": 1214
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 759,
+                        "h": 1214
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0122",
+                    "frame": {
+                        "x": 1617,
+                        "y": 2217,
+                        "w": 781,
+                        "h": 1220
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 781,
+                        "h": 1220
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0124",
+                    "frame": {
+                        "x": 856,
+                        "y": 2274,
+                        "w": 759,
+                        "h": 1269
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 759,
+                        "h": 1269
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0125",
+                    "frame": {
+                        "x": 2400,
+                        "y": 2307,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0126",
+                    "frame": {
+                        "x": 2400,
+                        "y": 2307,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0127",
+                    "frame": {
+                        "x": 2400,
+                        "y": 2307,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0128",
+                    "frame": {
+                        "x": 2400,
+                        "y": 2307,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0129",
+                    "frame": {
+                        "x": 2400,
+                        "y": 2307,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0130",
+                    "frame": {
+                        "x": 2400,
+                        "y": 2307,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0131",
+                    "frame": {
+                        "x": 2400,
+                        "y": 2307,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0132",
+                    "frame": {
+                        "x": 2400,
+                        "y": 2307,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0133",
+                    "frame": {
+                        "x": 2400,
+                        "y": 2307,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0134",
+                    "frame": {
+                        "x": 2400,
+                        "y": 2307,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0135",
+                    "frame": {
+                        "x": 2400,
+                        "y": 2307,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 693,
+                        "h": 1109
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "leftExitHit",
+                    "frame": {
+                        "x": 3732,
+                        "y": 2360,
+                        "w": 234,
+                        "h": 865
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 234,
+                        "h": 865
+                    },
+                    "sourceSize": {
+                        "w": 234,
+                        "h": 865
+                    }
+                },
+                {
+                    "filename": "rightExitHit",
+                    "frame": {
+                        "x": 1528,
+                        "y": 0,
+                        "w": 233,
+                        "h": 892
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 233,
+                        "h": 892
+                    },
+                    "sourceSize": {
+                        "w": 233,
+                        "h": 892
+                    }
+                }
+            ]
+        },
+        {
+            "image": "cliffclose1.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4068,
+                "h": 4084
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "grapplingHook/0007",
+                    "frame": {
+                        "x": 427,
+                        "y": 3592,
+                        "w": 135,
+                        "h": 352
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 275,
+                        "y": 662,
+                        "w": 135,
+                        "h": 352
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0008",
+                    "frame": {
+                        "x": 427,
+                        "y": 3210,
+                        "w": 147,
+                        "h": 380
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 291,
+                        "y": 623,
+                        "w": 147,
+                        "h": 380
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0009",
+                    "frame": {
+                        "x": 3830,
+                        "y": 2522,
+                        "w": 157,
+                        "h": 401
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 316,
+                        "y": 613,
+                        "w": 157,
+                        "h": 401
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0010",
+                    "frame": {
+                        "x": 3830,
+                        "y": 2103,
+                        "w": 163,
+                        "h": 417
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 333,
+                        "y": 618,
+                        "w": 163,
+                        "h": 417
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0011",
+                    "frame": {
+                        "x": 3830,
+                        "y": 1675,
+                        "w": 167,
+                        "h": 426
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 342,
+                        "y": 623,
+                        "w": 167,
+                        "h": 426
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0041",
+                    "frame": {
+                        "x": 3799,
+                        "y": 1042,
+                        "w": 269,
+                        "h": 631
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 494,
+                        "y": 339,
+                        "w": 269,
+                        "h": 631
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0052",
+                    "frame": {
+                        "x": 3653,
+                        "y": 3078,
+                        "w": 254,
+                        "h": 595
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 526,
+                        "y": 351,
+                        "w": 254,
+                        "h": 595
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0062",
+                    "frame": {
+                        "x": 3653,
+                        "y": 3078,
+                        "w": 254,
+                        "h": 595
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 526,
+                        "y": 351,
+                        "w": 254,
+                        "h": 595
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0072",
+                    "frame": {
+                        "x": 3653,
+                        "y": 3078,
+                        "w": 254,
+                        "h": 595
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 526,
+                        "y": 351,
+                        "w": 254,
+                        "h": 595
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0083",
+                    "frame": {
+                        "x": 0,
+                        "y": 3210,
+                        "w": 425,
+                        "h": 784
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 200,
+                        "y": 240,
+                        "w": 425,
+                        "h": 784
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0084",
+                    "frame": {
+                        "x": 1142,
+                        "y": 2114,
+                        "w": 576,
+                        "h": 904
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 126,
+                        "y": 135,
+                        "w": 576,
+                        "h": 904
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0086",
+                    "frame": {
+                        "x": 1720,
+                        "y": 2117,
+                        "w": 543,
+                        "h": 948
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 94,
+                        "y": 23,
+                        "w": 543,
+                        "h": 948
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0087",
+                    "frame": {
+                        "x": 2758,
+                        "y": 1113,
+                        "w": 528,
+                        "h": 1025
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 96,
+                        "y": 6,
+                        "w": 528,
+                        "h": 1025
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0088",
+                    "frame": {
+                        "x": 2909,
+                        "y": 0,
+                        "w": 551,
+                        "h": 1026
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 95,
+                        "y": 1,
+                        "w": 551,
+                        "h": 1026
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0089",
+                    "frame": {
+                        "x": 1114,
+                        "y": 1054,
+                        "w": 554,
+                        "h": 1002
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 75,
+                        "y": 0,
+                        "w": 554,
+                        "h": 1002
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0090",
+                    "frame": {
+                        "x": 2207,
+                        "y": 1113,
+                        "w": 549,
+                        "h": 1002
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 64,
+                        "y": 1,
+                        "w": 549,
+                        "h": 1002
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0091",
+                    "frame": {
+                        "x": 3462,
+                        "y": 0,
+                        "w": 541,
+                        "h": 1040
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 55,
+                        "y": 8,
+                        "w": 541,
+                        "h": 1040
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0092",
+                    "frame": {
+                        "x": 1833,
+                        "y": 0,
+                        "w": 544,
+                        "h": 1080
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 14,
+                        "w": 544,
+                        "h": 1080
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0093",
+                    "frame": {
+                        "x": 1670,
+                        "y": 1082,
+                        "w": 535,
+                        "h": 1030
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 36,
+                        "y": 23,
+                        "w": 535,
+                        "h": 1030
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0094",
+                    "frame": {
+                        "x": 2379,
+                        "y": 0,
+                        "w": 528,
+                        "h": 1111
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 30,
+                        "w": 528,
+                        "h": 1111
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0095",
+                    "frame": {
+                        "x": 582,
+                        "y": 1096,
+                        "w": 530,
+                        "h": 1059
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 39,
+                        "w": 530,
+                        "h": 1059
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0097",
+                    "frame": {
+                        "x": 2640,
+                        "y": 3117,
+                        "w": 489,
+                        "h": 967
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 20,
+                        "y": 54,
+                        "w": 489,
+                        "h": 967
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0098",
+                    "frame": {
+                        "x": 2151,
+                        "y": 3067,
+                        "w": 487,
+                        "h": 977
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 17,
+                        "y": 60,
+                        "w": 487,
+                        "h": 977
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0099",
+                    "frame": {
+                        "x": 3326,
+                        "y": 2087,
+                        "w": 502,
+                        "h": 989
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 15,
+                        "y": 66,
+                        "w": 502,
+                        "h": 989
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0100",
+                    "frame": {
+                        "x": 1117,
+                        "y": 3111,
+                        "w": 503,
+                        "h": 957
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 71,
+                        "w": 503,
+                        "h": 957
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0101",
+                    "frame": {
+                        "x": 3288,
+                        "y": 1042,
+                        "w": 509,
+                        "h": 1043
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 77,
+                        "w": 509,
+                        "h": 1043
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0102",
+                    "frame": {
+                        "x": 2814,
+                        "y": 2140,
+                        "w": 510,
+                        "h": 975
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 82,
+                        "w": 510,
+                        "h": 975
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0104",
+                    "frame": {
+                        "x": 3131,
+                        "y": 3117,
+                        "w": 520,
+                        "h": 909
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 91,
+                        "w": 520,
+                        "h": 909
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0105",
+                    "frame": {
+                        "x": 1622,
+                        "y": 3067,
+                        "w": 527,
+                        "h": 911
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 94,
+                        "w": 527,
+                        "h": 911
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0106",
+                    "frame": {
+                        "x": 581,
+                        "y": 3111,
+                        "w": 534,
+                        "h": 919
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 93,
+                        "w": 534,
+                        "h": 919
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0107",
+                    "frame": {
+                        "x": 2265,
+                        "y": 2140,
+                        "w": 547,
+                        "h": 915
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 88,
+                        "w": 547,
+                        "h": 915
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0108",
+                    "frame": {
+                        "x": 581,
+                        "y": 2164,
+                        "w": 559,
+                        "h": 945
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 82,
+                        "w": 559,
+                        "h": 945
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0109",
+                    "frame": {
+                        "x": 1267,
+                        "y": 0,
+                        "w": 564,
+                        "h": 1052
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 76,
+                        "w": 564,
+                        "h": 1052
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0110",
+                    "frame": {
+                        "x": 0,
+                        "y": 1096,
+                        "w": 580,
+                        "h": 1066
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 86,
+                        "w": 580,
+                        "h": 1066
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0111",
+                    "frame": {
+                        "x": 0,
+                        "y": 2164,
+                        "w": 579,
+                        "h": 1044
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 105,
+                        "w": 579,
+                        "h": 1044
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0112",
+                    "frame": {
+                        "x": 665,
+                        "y": 0,
+                        "w": 600,
+                        "h": 1041
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 127,
+                        "w": 600,
+                        "h": 1041
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0123",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 663,
+                        "h": 1094
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 128,
+                        "w": 663,
+                        "h": 1094
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                }
+            ]
+        },
+        {
+            "image": "cliffclose2.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1007,
+                "h": 932
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "grapplingHook/0096",
+                    "frame": {
+                        "x": 521,
+                        "y": 0,
+                        "w": 486,
+                        "h": 932
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 23,
+                        "y": 47,
+                        "w": 486,
+                        "h": 932
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                },
+                {
+                    "filename": "grapplingHook/0103",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 519,
+                        "h": 901
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 86,
+                        "w": 519,
+                        "h": 901
+                    },
+                    "sourceSize": {
+                        "w": 916,
+                        "h": 1430
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

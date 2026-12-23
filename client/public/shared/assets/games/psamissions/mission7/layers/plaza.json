@@ -1,0 +1,1112 @@
+{
+    "textures": [
+        {
+            "image": "plaza0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 3360,
+                "h": 3436
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "flagPole",
+                    "frame": {
+                        "x": 3346,
+                        "y": 1856,
+                        "w": 7,
+                        "h": 115
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 7,
+                        "h": 115
+                    },
+                    "sourceSize": {
+                        "w": 7,
+                        "h": 115
+                    }
+                },
+                {
+                    "filename": "forestButtonHit",
+                    "frame": {
+                        "x": 2742,
+                        "y": 1856,
+                        "w": 497,
+                        "h": 555
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 497,
+                        "h": 555
+                    },
+                    "sourceSize": {
+                        "w": 497,
+                        "h": 555
+                    }
+                },
+                {
+                    "filename": "fortsButtonHit",
+                    "frame": {
+                        "x": 485,
+                        "y": 2883,
+                        "w": 412,
+                        "h": 525
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 412,
+                        "h": 525
+                    },
+                    "sourceSize": {
+                        "w": 412,
+                        "h": 525
+                    }
+                },
+                {
+                    "filename": "manholeButtonHit",
+                    "frame": {
+                        "x": 3225,
+                        "y": 2413,
+                        "w": 129,
+                        "h": 49
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 129,
+                        "h": 49
+                    },
+                    "sourceSize": {
+                        "w": 129,
+                        "h": 49
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0001",
+                    "frame": {
+                        "x": 1213,
+                        "y": 3413,
+                        "w": 41,
+                        "h": 23
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 0,
+                        "w": 41,
+                        "h": 23
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 29
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0002",
+                    "frame": {
+                        "x": 1256,
+                        "y": 3413,
+                        "w": 41,
+                        "h": 23
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 0,
+                        "w": 41,
+                        "h": 23
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 29
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0003",
+                    "frame": {
+                        "x": 1299,
+                        "y": 3413,
+                        "w": 41,
+                        "h": 23
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 0,
+                        "w": 41,
+                        "h": 23
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 29
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0004",
+                    "frame": {
+                        "x": 1342,
+                        "y": 3413,
+                        "w": 41,
+                        "h": 23
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 0,
+                        "w": 41,
+                        "h": 23
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 29
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0005",
+                    "frame": {
+                        "x": 658,
+                        "y": 3410,
+                        "w": 40,
+                        "h": 24
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 0,
+                        "w": 40,
+                        "h": 24
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 29
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0006",
+                    "frame": {
+                        "x": 617,
+                        "y": 3410,
+                        "w": 39,
+                        "h": 25
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 0,
+                        "w": 39,
+                        "h": 25
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 29
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0007",
+                    "frame": {
+                        "x": 577,
+                        "y": 3410,
+                        "w": 38,
+                        "h": 26
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 0,
+                        "w": 38,
+                        "h": 26
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 29
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0008",
+                    "frame": {
+                        "x": 1129,
+                        "y": 3385,
+                        "w": 38,
+                        "h": 27
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 0,
+                        "w": 38,
+                        "h": 27
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 29
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0009",
+                    "frame": {
+                        "x": 1091,
+                        "y": 3384,
+                        "w": 36,
+                        "h": 29
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 0,
+                        "w": 36,
+                        "h": 29
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 29
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0010",
+                    "frame": {
+                        "x": 1129,
+                        "y": 3355,
+                        "w": 37,
+                        "h": 28
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 0,
+                        "w": 37,
+                        "h": 28
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 29
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0011",
+                    "frame": {
+                        "x": 1051,
+                        "y": 3384,
+                        "w": 38,
+                        "h": 28
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 0,
+                        "w": 38,
+                        "h": 28
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 29
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0012",
+                    "frame": {
+                        "x": 1051,
+                        "y": 3355,
+                        "w": 42,
+                        "h": 27
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 0,
+                        "w": 42,
+                        "h": 27
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 29
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0013",
+                    "frame": {
+                        "x": 485,
+                        "y": 3410,
+                        "w": 44,
+                        "h": 26
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 44,
+                        "h": 26
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 29
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0014",
+                    "frame": {
+                        "x": 531,
+                        "y": 3410,
+                        "w": 44,
+                        "h": 25
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 44,
+                        "h": 25
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 29
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0015",
+                    "frame": {
+                        "x": 1169,
+                        "y": 3413,
+                        "w": 42,
+                        "h": 23
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 0,
+                        "w": 42,
+                        "h": 23
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 29
+                    }
+                },
+                {
+                    "filename": "orangeFlag/0016",
+                    "frame": {
+                        "x": 1385,
+                        "y": 3413,
+                        "w": 41,
+                        "h": 23
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 0,
+                        "w": 41,
+                        "h": 23
+                    },
+                    "sourceSize": {
+                        "w": 44,
+                        "h": 29
+                    }
+                },
+                {
+                    "filename": "petShop",
+                    "frame": {
+                        "x": 0,
+                        "y": 1856,
+                        "w": 1902,
+                        "h": 729
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1902,
+                        "h": 729
+                    },
+                    "sourceSize": {
+                        "w": 1902,
+                        "h": 729
+                    }
+                },
+                {
+                    "filename": "petShopButtonHit",
+                    "frame": {
+                        "x": 3241,
+                        "y": 1856,
+                        "w": 103,
+                        "h": 177
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 103,
+                        "h": 177
+                    },
+                    "sourceSize": {
+                        "w": 103,
+                        "h": 177
+                    }
+                },
+                {
+                    "filename": "pizzaDoor",
+                    "frame": {
+                        "x": 2668,
+                        "y": 3117,
+                        "w": 167,
+                        "h": 208
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 167,
+                        "h": 208
+                    },
+                    "sourceSize": {
+                        "w": 167,
+                        "h": 208
+                    }
+                },
+                {
+                    "filename": "pizzaDoorDown",
+                    "frame": {
+                        "x": 2837,
+                        "y": 3117,
+                        "w": 167,
+                        "h": 208
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 167,
+                        "h": 208
+                    },
+                    "sourceSize": {
+                        "w": 167,
+                        "h": 208
+                    }
+                },
+                {
+                    "filename": "pizzaDoorHit",
+                    "frame": {
+                        "x": 2492,
+                        "y": 3117,
+                        "w": 174,
+                        "h": 215
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 174,
+                        "h": 215
+                    },
+                    "sourceSize": {
+                        "w": 174,
+                        "h": 215
+                    }
+                },
+                {
+                    "filename": "pizzaDoorOver",
+                    "frame": {
+                        "x": 2837,
+                        "y": 3117,
+                        "w": 167,
+                        "h": 208
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 167,
+                        "h": 208
+                    },
+                    "sourceSize": {
+                        "w": 167,
+                        "h": 208
+                    }
+                },
+                {
+                    "filename": "pizzaParlor",
+                    "frame": {
+                        "x": 2742,
+                        "y": 2413,
+                        "w": 481,
+                        "h": 554
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 481,
+                        "h": 554
+                    },
+                    "sourceSize": {
+                        "w": 481,
+                        "h": 554
+                    }
+                },
+                {
+                    "filename": "plazaBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 3360,
+                        "h": 937
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 3360,
+                        "h": 937
+                    },
+                    "sourceSize": {
+                        "w": 3360,
+                        "h": 937
+                    }
+                },
+                {
+                    "filename": "plazaFront",
+                    "frame": {
+                        "x": 0,
+                        "y": 939,
+                        "w": 3352,
+                        "h": 915
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 3352,
+                        "h": 915
+                    },
+                    "sourceSize": {
+                        "w": 3352,
+                        "h": 915
+                    }
+                },
+                {
+                    "filename": "snowButtonHit",
+                    "frame": {
+                        "x": 0,
+                        "y": 2587,
+                        "w": 2740,
+                        "h": 294
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 2740,
+                        "h": 294
+                    },
+                    "sourceSize": {
+                        "w": 2740,
+                        "h": 294
+                    }
+                },
+                {
+                    "filename": "snowFort",
+                    "frame": {
+                        "x": 899,
+                        "y": 3355,
+                        "w": 150,
+                        "h": 77
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 150,
+                        "h": 77
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 77
+                    }
+                },
+                {
+                    "filename": "stage",
+                    "frame": {
+                        "x": 1904,
+                        "y": 1856,
+                        "w": 668,
+                        "h": 597
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 668,
+                        "h": 597
+                    },
+                    "sourceSize": {
+                        "w": 668,
+                        "h": 597
+                    }
+                },
+                {
+                    "filename": "stageButton2Hit",
+                    "frame": {
+                        "x": 3241,
+                        "y": 2035,
+                        "w": 103,
+                        "h": 177
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 103,
+                        "h": 177
+                    },
+                    "sourceSize": {
+                        "w": 103,
+                        "h": 177
+                    }
+                },
+                {
+                    "filename": "stageButtonHit",
+                    "frame": {
+                        "x": 3241,
+                        "y": 2035,
+                        "w": 103,
+                        "h": 177
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 103,
+                        "h": 177
+                    },
+                    "sourceSize": {
+                        "w": 103,
+                        "h": 177
+                    }
+                },
+                {
+                    "filename": "stageFront",
+                    "frame": {
+                        "x": 0,
+                        "y": 2969,
+                        "w": 483,
+                        "h": 448
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 483,
+                        "h": 448
+                    },
+                    "sourceSize": {
+                        "w": 483,
+                        "h": 448
+                    }
+                },
+                {
+                    "filename": "stageLights/0001",
+                    "frame": {
+                        "x": 899,
+                        "y": 3207,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 529,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "stageLights/0002",
+                    "frame": {
+                        "x": 899,
+                        "y": 3207,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 529,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "stageLights/0003",
+                    "frame": {
+                        "x": 1421,
+                        "y": 2969,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 529,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "stageLights/0004",
+                    "frame": {
+                        "x": 1421,
+                        "y": 2969,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 529,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "stageLights/0005",
+                    "frame": {
+                        "x": 1430,
+                        "y": 3117,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 529,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "stageLights/0006",
+                    "frame": {
+                        "x": 1430,
+                        "y": 3117,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 529,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "stageLights/0007",
+                    "frame": {
+                        "x": 1952,
+                        "y": 2969,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 529,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "stageLights/0008",
+                    "frame": {
+                        "x": 1952,
+                        "y": 2969,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 529,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "stageLights/0009",
+                    "frame": {
+                        "x": 1430,
+                        "y": 3265,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 529,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "stageLights/0010",
+                    "frame": {
+                        "x": 1430,
+                        "y": 3265,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 529,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "stageLights/0011",
+                    "frame": {
+                        "x": 1961,
+                        "y": 3117,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 529,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "stageLights/0012",
+                    "frame": {
+                        "x": 1961,
+                        "y": 3117,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 529,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "stageLights/0013",
+                    "frame": {
+                        "x": 2483,
+                        "y": 2969,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 529,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "stageLights/0014",
+                    "frame": {
+                        "x": 2483,
+                        "y": 2969,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 529,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "stageLights/0015",
+                    "frame": {
+                        "x": 1961,
+                        "y": 3265,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 529,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "stageLights/0016",
+                    "frame": {
+                        "x": 1961,
+                        "y": 3265,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 529,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 529,
+                        "h": 146
+                    }
+                },
+                {
+                    "filename": "stageSign",
+                    "frame": {
+                        "x": 899,
+                        "y": 2969,
+                        "w": 520,
+                        "h": 236
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 520,
+                        "h": 236
+                    },
+                    "sourceSize": {
+                        "w": 520,
+                        "h": 236
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

@@ -1,0 +1,3770 @@
+{
+    "textures": [
+        {
+            "image": "shell0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4096,
+                "h": 4092
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "barrelBurst/0001",
+                    "frame": {
+                        "x": 3303,
+                        "y": 3506,
+                        "w": 155,
+                        "h": 185
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 523,
+                        "y": 323,
+                        "w": 155,
+                        "h": 185
+                    },
+                    "sourceSize": {
+                        "w": 1262,
+                        "h": 948
+                    }
+                },
+                {
+                    "filename": "barrelBurst/0002",
+                    "frame": {
+                        "x": 3460,
+                        "y": 3506,
+                        "w": 171,
+                        "h": 166
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 516,
+                        "y": 338,
+                        "w": 171,
+                        "h": 166
+                    },
+                    "sourceSize": {
+                        "w": 1262,
+                        "h": 948
+                    }
+                },
+                {
+                    "filename": "barrelBurst/0003",
+                    "frame": {
+                        "x": 3344,
+                        "y": 2422,
+                        "w": 202,
+                        "h": 166
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 499,
+                        "y": 352,
+                        "w": 202,
+                        "h": 166
+                    },
+                    "sourceSize": {
+                        "w": 1262,
+                        "h": 948
+                    }
+                },
+                {
+                    "filename": "barrelBurst/0004",
+                    "frame": {
+                        "x": 3084,
+                        "y": 1967,
+                        "w": 549,
+                        "h": 453
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 317,
+                        "y": 194,
+                        "w": 549,
+                        "h": 453
+                    },
+                    "sourceSize": {
+                        "w": 1262,
+                        "h": 948
+                    }
+                },
+                {
+                    "filename": "bighelpHit",
+                    "frame": {
+                        "x": 3042,
+                        "y": 0,
+                        "w": 1047,
+                        "h": 661
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1047,
+                        "h": 661
+                    },
+                    "sourceSize": {
+                        "w": 1048,
+                        "h": 662
+                    }
+                },
+                {
+                    "filename": "blocker/0001",
+                    "frame": {
+                        "x": 2669,
+                        "y": 4060,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "blocker/0002",
+                    "frame": {
+                        "x": 2669,
+                        "y": 4060,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "blocker2/0001",
+                    "frame": {
+                        "x": 2669,
+                        "y": 4060,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 962
+                    }
+                },
+                {
+                    "filename": "blocker2/0002",
+                    "frame": {
+                        "x": 2669,
+                        "y": 4060,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 962
+                    }
+                },
+                {
+                    "filename": "blockerButton",
+                    "frame": {
+                        "x": 1562,
+                        "y": 1922,
+                        "w": 1520,
+                        "h": 961
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 961
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "bubbleBottom",
+                    "frame": {
+                        "x": 3133,
+                        "y": 3009,
+                        "w": 774,
+                        "h": 123
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 774,
+                        "h": 123
+                    },
+                    "sourceSize": {
+                        "w": 774,
+                        "h": 123
+                    }
+                },
+                {
+                    "filename": "bubbleBottomWide",
+                    "frame": {
+                        "x": 3133,
+                        "y": 3134,
+                        "w": 774,
+                        "h": 123
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 774,
+                        "h": 123
+                    },
+                    "sourceSize": {
+                        "w": 774,
+                        "h": 123
+                    }
+                },
+                {
+                    "filename": "bubbleMiddle",
+                    "frame": {
+                        "x": 3303,
+                        "y": 3259,
+                        "w": 774,
+                        "h": 80
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 774,
+                        "h": 80
+                    },
+                    "sourceSize": {
+                        "w": 775,
+                        "h": 81
+                    }
+                },
+                {
+                    "filename": "bubbleTop",
+                    "frame": {
+                        "x": 3303,
+                        "y": 3341,
+                        "w": 774,
+                        "h": 59
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 774,
+                        "h": 59
+                    },
+                    "sourceSize": {
+                        "w": 774,
+                        "h": 60
+                    }
+                },
+                {
+                    "filename": "close/0001",
+                    "frame": {
+                        "x": 4037,
+                        "y": 3491,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1440,
+                        "y": 16,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "close/0002",
+                    "frame": {
+                        "x": 1611,
+                        "y": 2885,
+                        "w": 1520,
+                        "h": 961
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 961
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "closeBlocker",
+                    "frame": {
+                        "x": 1562,
+                        "y": 1922,
+                        "w": 1520,
+                        "h": 961
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 961
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "closeButton",
+                    "frame": {
+                        "x": 4037,
+                        "y": 3491,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 56,
+                        "h": 56
+                    }
+                },
+                {
+                    "filename": "closeButtonDown",
+                    "frame": {
+                        "x": 4037,
+                        "y": 3549,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 56,
+                        "h": 56
+                    }
+                },
+                {
+                    "filename": "closeButtonHit",
+                    "frame": {
+                        "x": 4037,
+                        "y": 3549,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 56,
+                        "h": 56
+                    }
+                },
+                {
+                    "filename": "closeButtonOver",
+                    "frame": {
+                        "x": 4037,
+                        "y": 3607,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 56,
+                        "h": 56
+                    }
+                },
+                {
+                    "filename": "closeCross",
+                    "frame": {
+                        "x": 4037,
+                        "y": 3491,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 56,
+                        "h": 56
+                    }
+                },
+                {
+                    "filename": "closeCrossDown",
+                    "frame": {
+                        "x": 4037,
+                        "y": 3549,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 56,
+                        "h": 56
+                    }
+                },
+                {
+                    "filename": "closeCrossHit",
+                    "frame": {
+                        "x": 4037,
+                        "y": 3549,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 56,
+                        "h": 56
+                    }
+                },
+                {
+                    "filename": "closeCrossOver",
+                    "frame": {
+                        "x": 4037,
+                        "y": 3607,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 56,
+                        "h": 56
+                    }
+                },
+                {
+                    "filename": "cursor/0001",
+                    "frame": {
+                        "x": 2669,
+                        "y": 4060,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 95,
+                        "h": 103
+                    }
+                },
+                {
+                    "filename": "cursor/0002",
+                    "frame": {
+                        "x": 2669,
+                        "y": 4060,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 95,
+                        "h": 103
+                    }
+                },
+                {
+                    "filename": "cursor/0003",
+                    "frame": {
+                        "x": 3296,
+                        "y": 3837,
+                        "w": 69,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 12,
+                        "y": 1,
+                        "w": 69,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 95,
+                        "h": 103
+                    }
+                },
+                {
+                    "filename": "cursor/0004",
+                    "frame": {
+                        "x": 4019,
+                        "y": 3402,
+                        "w": 72,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 17,
+                        "y": 4,
+                        "w": 72,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 95,
+                        "h": 103
+                    }
+                },
+                {
+                    "filename": "cursor/0005",
+                    "frame": {
+                        "x": 3461,
+                        "y": 3674,
+                        "w": 72,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 17,
+                        "y": 4,
+                        "w": 72,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 95,
+                        "h": 103
+                    }
+                },
+                {
+                    "filename": "cursor/0006",
+                    "frame": {
+                        "x": 1516,
+                        "y": 3894,
+                        "w": 87,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 8,
+                        "w": 87,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 95,
+                        "h": 103
+                    }
+                },
+                {
+                    "filename": "cursor/0007",
+                    "frame": {
+                        "x": 3981,
+                        "y": 2100,
+                        "w": 87,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 8,
+                        "w": 87,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 95,
+                        "h": 103
+                    }
+                },
+                {
+                    "filename": "cursor/0008",
+                    "frame": {
+                        "x": 3535,
+                        "y": 3674,
+                        "w": 78,
+                        "h": 77
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 25,
+                        "w": 78,
+                        "h": 77
+                    },
+                    "sourceSize": {
+                        "w": 95,
+                        "h": 103
+                    }
+                },
+                {
+                    "filename": "downArrow",
+                    "frame": {
+                        "x": 3344,
+                        "y": 2914,
+                        "w": 158,
+                        "h": 76
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 158,
+                        "h": 76
+                    },
+                    "sourceSize": {
+                        "w": 159,
+                        "h": 77
+                    }
+                },
+                {
+                    "filename": "downArrowDown",
+                    "frame": {
+                        "x": 1350,
+                        "y": 3894,
+                        "w": 164,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 164,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 165,
+                        "h": 83
+                    }
+                },
+                {
+                    "filename": "downArrowHit",
+                    "frame": {
+                        "x": 3303,
+                        "y": 3693,
+                        "w": 156,
+                        "h": 70
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 156,
+                        "h": 70
+                    },
+                    "sourceSize": {
+                        "w": 158,
+                        "h": 71
+                    }
+                },
+                {
+                    "filename": "downArrowOver",
+                    "frame": {
+                        "x": 3798,
+                        "y": 2366,
+                        "w": 164,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 164,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 165,
+                        "h": 83
+                    }
+                },
+                {
+                    "filename": "flashLight",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 3040,
+                        "h": 1920
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 3040,
+                        "h": 1920
+                    },
+                    "sourceSize": {
+                        "w": 3040,
+                        "h": 1920
+                    }
+                },
+                {
+                    "filename": "frameTop",
+                    "frame": {
+                        "x": 0,
+                        "y": 1922,
+                        "w": 1560,
+                        "h": 1000
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1560,
+                        "h": 1000
+                    },
+                    "sourceSize": {
+                        "w": 1560,
+                        "h": 1000
+                    }
+                },
+                {
+                    "filename": "goggles",
+                    "frame": {
+                        "x": 0,
+                        "y": 2924,
+                        "w": 1609,
+                        "h": 968
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1609,
+                        "h": 968
+                    },
+                    "sourceSize": {
+                        "w": 1609,
+                        "h": 968
+                    }
+                },
+                {
+                    "filename": "gPhone/0001",
+                    "frame": {
+                        "x": 3344,
+                        "y": 2590,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0001",
+                    "frame": {
+                        "x": 3633,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0002",
+                    "frame": {
+                        "x": 3635,
+                        "y": 1967,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0003",
+                    "frame": {
+                        "x": 3344,
+                        "y": 2752,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0004",
+                    "frame": {
+                        "x": 3635,
+                        "y": 2129,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0005",
+                    "frame": {
+                        "x": 3796,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0006",
+                    "frame": {
+                        "x": 3344,
+                        "y": 2752,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0007",
+                    "frame": {
+                        "x": 3633,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0008",
+                    "frame": {
+                        "x": 3635,
+                        "y": 1967,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0009",
+                    "frame": {
+                        "x": 3344,
+                        "y": 2752,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0010",
+                    "frame": {
+                        "x": 3635,
+                        "y": 2129,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0011",
+                    "frame": {
+                        "x": 3796,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0012",
+                    "frame": {
+                        "x": 3635,
+                        "y": 2129,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0013",
+                    "frame": {
+                        "x": 3344,
+                        "y": 2752,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0014",
+                    "frame": {
+                        "x": 3635,
+                        "y": 1967,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0015",
+                    "frame": {
+                        "x": 3633,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0016",
+                    "frame": {
+                        "x": 3635,
+                        "y": 2291,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0017",
+                    "frame": {
+                        "x": 3798,
+                        "y": 2204,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0018",
+                    "frame": {
+                        "x": 3133,
+                        "y": 3730,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0019",
+                    "frame": {
+                        "x": 3133,
+                        "y": 3730,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0020",
+                    "frame": {
+                        "x": 3798,
+                        "y": 2204,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0021",
+                    "frame": {
+                        "x": 3635,
+                        "y": 2291,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0022",
+                    "frame": {
+                        "x": 3633,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0023",
+                    "frame": {
+                        "x": 3635,
+                        "y": 1967,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0024",
+                    "frame": {
+                        "x": 3344,
+                        "y": 2752,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0025",
+                    "frame": {
+                        "x": 3635,
+                        "y": 2129,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0026",
+                    "frame": {
+                        "x": 3796,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0027",
+                    "frame": {
+                        "x": 3344,
+                        "y": 2752,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0028",
+                    "frame": {
+                        "x": 3633,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0029",
+                    "frame": {
+                        "x": 3344,
+                        "y": 2752,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0030",
+                    "frame": {
+                        "x": 3635,
+                        "y": 2129,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0031",
+                    "frame": {
+                        "x": 3796,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0032",
+                    "frame": {
+                        "x": 3344,
+                        "y": 2752,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0033",
+                    "frame": {
+                        "x": 3633,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0034",
+                    "frame": {
+                        "x": 3635,
+                        "y": 2291,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0035",
+                    "frame": {
+                        "x": 3798,
+                        "y": 2204,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0036",
+                    "frame": {
+                        "x": 3133,
+                        "y": 3730,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0037",
+                    "frame": {
+                        "x": 3133,
+                        "y": 3730,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0038",
+                    "frame": {
+                        "x": 3798,
+                        "y": 2204,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0039",
+                    "frame": {
+                        "x": 3635,
+                        "y": 2291,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0040",
+                    "frame": {
+                        "x": 3633,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0041",
+                    "frame": {
+                        "x": 3633,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0042",
+                    "frame": {
+                        "x": 3635,
+                        "y": 1967,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0043",
+                    "frame": {
+                        "x": 3344,
+                        "y": 2752,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0044",
+                    "frame": {
+                        "x": 3635,
+                        "y": 2129,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0045",
+                    "frame": {
+                        "x": 3796,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0046",
+                    "frame": {
+                        "x": 3344,
+                        "y": 2752,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0047",
+                    "frame": {
+                        "x": 3633,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0048",
+                    "frame": {
+                        "x": 3635,
+                        "y": 1967,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0049",
+                    "frame": {
+                        "x": 3344,
+                        "y": 2752,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0050",
+                    "frame": {
+                        "x": 3635,
+                        "y": 2129,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0051",
+                    "frame": {
+                        "x": 3796,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0052",
+                    "frame": {
+                        "x": 3344,
+                        "y": 2752,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0053",
+                    "frame": {
+                        "x": 3633,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0054",
+                    "frame": {
+                        "x": 3635,
+                        "y": 1967,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0055",
+                    "frame": {
+                        "x": 3344,
+                        "y": 2752,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0056",
+                    "frame": {
+                        "x": 3635,
+                        "y": 2129,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0057",
+                    "frame": {
+                        "x": 3796,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0058",
+                    "frame": {
+                        "x": 3635,
+                        "y": 2129,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0059",
+                    "frame": {
+                        "x": 3344,
+                        "y": 2752,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0060",
+                    "frame": {
+                        "x": 3635,
+                        "y": 1967,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0061",
+                    "frame": {
+                        "x": 3633,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0062",
+                    "frame": {
+                        "x": 3635,
+                        "y": 1967,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0063",
+                    "frame": {
+                        "x": 3344,
+                        "y": 2752,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0064",
+                    "frame": {
+                        "x": 3635,
+                        "y": 2129,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0065",
+                    "frame": {
+                        "x": 3796,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0066",
+                    "frame": {
+                        "x": 3635,
+                        "y": 2129,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0067",
+                    "frame": {
+                        "x": 3344,
+                        "y": 2752,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0068",
+                    "frame": {
+                        "x": 3635,
+                        "y": 1967,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0069",
+                    "frame": {
+                        "x": 3633,
+                        "y": 3506,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0070",
+                    "frame": {
+                        "x": 3635,
+                        "y": 2291,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0071",
+                    "frame": {
+                        "x": 3798,
+                        "y": 2204,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0072",
+                    "frame": {
+                        "x": 3133,
+                        "y": 3730,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0073",
+                    "frame": {
+                        "x": 3133,
+                        "y": 3730,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0074",
+                    "frame": {
+                        "x": 3798,
+                        "y": 2204,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "gPhone/0002/0075",
+                    "frame": {
+                        "x": 3635,
+                        "y": 2291,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 161,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "helpButton",
+                    "frame": {
+                        "x": 3961,
+                        "y": 2237,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 57,
+                        "h": 57
+                    }
+                },
+                {
+                    "filename": "helpButtonDown",
+                    "frame": {
+                        "x": 3961,
+                        "y": 2295,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 57,
+                        "h": 57
+                    }
+                },
+                {
+                    "filename": "helpButtonHit",
+                    "frame": {
+                        "x": 3367,
+                        "y": 3837,
+                        "w": 60,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 60,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "helpButtonOver",
+                    "frame": {
+                        "x": 3964,
+                        "y": 2353,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 57,
+                        "h": 57
+                    }
+                },
+                {
+                    "filename": "helpPanel",
+                    "frame": {
+                        "x": 3042,
+                        "y": 663,
+                        "w": 1038,
+                        "h": 652
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 1038,
+                        "h": 652
+                    },
+                    "sourceSize": {
+                        "w": 1038,
+                        "h": 653
+                    }
+                },
+                {
+                    "filename": "hzarrows/0001",
+                    "frame": {
+                        "x": 1611,
+                        "y": 3848,
+                        "w": 1484,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 1484,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1484,
+                        "h": 160
+                    }
+                },
+                {
+                    "filename": "leftArrow",
+                    "frame": {
+                        "x": 3959,
+                        "y": 3506,
+                        "w": 76,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 76,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 77,
+                        "h": 159
+                    }
+                },
+                {
+                    "filename": "leftArrowDown",
+                    "frame": {
+                        "x": 3981,
+                        "y": 1602,
+                        "w": 82,
+                        "h": 164
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 82,
+                        "h": 164
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 165
+                    }
+                },
+                {
+                    "filename": "leftArrowHit",
+                    "frame": {
+                        "x": 3507,
+                        "y": 2750,
+                        "w": 70,
+                        "h": 156
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 70,
+                        "h": 156
+                    },
+                    "sourceSize": {
+                        "w": 71,
+                        "h": 158
+                    }
+                },
+                {
+                    "filename": "leftArrowOver",
+                    "frame": {
+                        "x": 3981,
+                        "y": 1768,
+                        "w": 82,
+                        "h": 164
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 82,
+                        "h": 164
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 165
+                    }
+                },
+                {
+                    "filename": "noButton",
+                    "frame": {
+                        "x": 3303,
+                        "y": 3402,
+                        "w": 714,
+                        "h": 50
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 714,
+                        "h": 50
+                    },
+                    "sourceSize": {
+                        "w": 715,
+                        "h": 51
+                    }
+                },
+                {
+                    "filename": "noButtonDown",
+                    "frame": {
+                        "x": 3303,
+                        "y": 3454,
+                        "w": 714,
+                        "h": 50
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 714,
+                        "h": 50
+                    },
+                    "sourceSize": {
+                        "w": 715,
+                        "h": 51
+                    }
+                },
+                {
+                    "filename": "noButtonHit",
+                    "frame": {
+                        "x": 3303,
+                        "y": 3454,
+                        "w": 714,
+                        "h": 50
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 714,
+                        "h": 50
+                    },
+                    "sourceSize": {
+                        "w": 715,
+                        "h": 51
+                    }
+                },
+                {
+                    "filename": "noButtonOver",
+                    "frame": {
+                        "x": 3303,
+                        "y": 3454,
+                        "w": 714,
+                        "h": 50
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 714,
+                        "h": 50
+                    },
+                    "sourceSize": {
+                        "w": 715,
+                        "h": 51
+                    }
+                },
+                {
+                    "filename": "question/0001",
+                    "frame": {
+                        "x": 2669,
+                        "y": 4008,
+                        "w": 1313,
+                        "h": 50
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 1313,
+                        "h": 50
+                    },
+                    "sourceSize": {
+                        "w": 1315,
+                        "h": 51
+                    }
+                },
+                {
+                    "filename": "questionButton",
+                    "frame": {
+                        "x": 2669,
+                        "y": 4008,
+                        "w": 1313,
+                        "h": 50
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 1313,
+                        "h": 50
+                    },
+                    "sourceSize": {
+                        "w": 1315,
+                        "h": 51
+                    }
+                },
+                {
+                    "filename": "questionButtonDown",
+                    "frame": {
+                        "x": 1350,
+                        "y": 4008,
+                        "w": 1317,
+                        "h": 53
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1317,
+                        "h": 53
+                    },
+                    "sourceSize": {
+                        "w": 1317,
+                        "h": 54
+                    }
+                },
+                {
+                    "filename": "questionButtonHit",
+                    "frame": {
+                        "x": 1350,
+                        "y": 4008,
+                        "w": 1317,
+                        "h": 53
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1317,
+                        "h": 53
+                    },
+                    "sourceSize": {
+                        "w": 1317,
+                        "h": 54
+                    }
+                },
+                {
+                    "filename": "questionButtonOver",
+                    "frame": {
+                        "x": 1350,
+                        "y": 4008,
+                        "w": 1317,
+                        "h": 53
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1317,
+                        "h": 53
+                    },
+                    "sourceSize": {
+                        "w": 1317,
+                        "h": 54
+                    }
+                },
+                {
+                    "filename": "questionsBack",
+                    "frame": {
+                        "x": 0,
+                        "y": 3894,
+                        "w": 1348,
+                        "h": 198
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 1348,
+                        "h": 198
+                    },
+                    "sourceSize": {
+                        "w": 1349,
+                        "h": 199
+                    }
+                },
+                {
+                    "filename": "rightArrow",
+                    "frame": {
+                        "x": 3507,
+                        "y": 2590,
+                        "w": 76,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 76,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 77,
+                        "h": 159
+                    }
+                },
+                {
+                    "filename": "rightArrowDown",
+                    "frame": {
+                        "x": 3981,
+                        "y": 1934,
+                        "w": 82,
+                        "h": 164
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 82,
+                        "h": 164
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 165
+                    }
+                },
+                {
+                    "filename": "rightArrowHit",
+                    "frame": {
+                        "x": 3507,
+                        "y": 2750,
+                        "w": 70,
+                        "h": 156
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 70,
+                        "h": 156
+                    },
+                    "sourceSize": {
+                        "w": 71,
+                        "h": 158
+                    }
+                },
+                {
+                    "filename": "rightArrowOver",
+                    "frame": {
+                        "x": 3548,
+                        "y": 2422,
+                        "w": 82,
+                        "h": 164
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 1,
+                        "w": 82,
+                        "h": 164
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 165
+                    }
+                },
+                {
+                    "filename": "scanLine",
+                    "frame": {
+                        "x": 1350,
+                        "y": 4063,
+                        "w": 1583,
+                        "h": 10
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1583,
+                        "h": 10
+                    },
+                    "sourceSize": {
+                        "w": 1583,
+                        "h": 10
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0019",
+                    "frame": {
+                        "x": 3084,
+                        "y": 1317,
+                        "w": 735,
+                        "h": 648
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 785,
+                        "y": 313,
+                        "w": 735,
+                        "h": 648
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0020",
+                    "frame": {
+                        "x": 3133,
+                        "y": 2422,
+                        "w": 209,
+                        "h": 585
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 850,
+                        "y": 375,
+                        "w": 209,
+                        "h": 585
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0021",
+                    "frame": {
+                        "x": 3133,
+                        "y": 3259,
+                        "w": 168,
+                        "h": 469
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 890,
+                        "y": 491,
+                        "w": 168,
+                        "h": 469
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0022",
+                    "frame": {
+                        "x": 3981,
+                        "y": 1317,
+                        "w": 115,
+                        "h": 283
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 942,
+                        "y": 678,
+                        "w": 115,
+                        "h": 283
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0023",
+                    "frame": {
+                        "x": 3981,
+                        "y": 2184,
+                        "w": 64,
+                        "h": 51
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 995,
+                        "y": 910,
+                        "w": 64,
+                        "h": 51
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "stageBack",
+                    "frame": {
+                        "x": 3367,
+                        "y": 3837,
+                        "w": 60,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 60,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 60,
+                        "h": 63
+                    }
+                },
+                {
+                    "filename": "upArrow",
+                    "frame": {
+                        "x": 3632,
+                        "y": 2537,
+                        "w": 158,
+                        "h": 76
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 158,
+                        "h": 76
+                    },
+                    "sourceSize": {
+                        "w": 159,
+                        "h": 77
+                    }
+                },
+                {
+                    "filename": "upArrowDown",
+                    "frame": {
+                        "x": 3632,
+                        "y": 2453,
+                        "w": 164,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 164,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 165,
+                        "h": 83
+                    }
+                },
+                {
+                    "filename": "upArrowHit",
+                    "frame": {
+                        "x": 3296,
+                        "y": 3765,
+                        "w": 156,
+                        "h": 70
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 156,
+                        "h": 70
+                    },
+                    "sourceSize": {
+                        "w": 158,
+                        "h": 71
+                    }
+                },
+                {
+                    "filename": "upArrowOver",
+                    "frame": {
+                        "x": 3798,
+                        "y": 2450,
+                        "w": 164,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 164,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 165,
+                        "h": 83
+                    }
+                },
+                {
+                    "filename": "vtarrows/0001",
+                    "frame": {
+                        "x": 3821,
+                        "y": 1317,
+                        "w": 158,
+                        "h": 885
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 158,
+                        "h": 885
+                    },
+                    "sourceSize": {
+                        "w": 160,
+                        "h": 885
+                    }
+                },
+                {
+                    "filename": "yesButton",
+                    "frame": {
+                        "x": 3303,
+                        "y": 3402,
+                        "w": 714,
+                        "h": 50
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 714,
+                        "h": 50
+                    },
+                    "sourceSize": {
+                        "w": 715,
+                        "h": 51
+                    }
+                },
+                {
+                    "filename": "yesButtonDown",
+                    "frame": {
+                        "x": 3303,
+                        "y": 3454,
+                        "w": 714,
+                        "h": 50
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 714,
+                        "h": 50
+                    },
+                    "sourceSize": {
+                        "w": 715,
+                        "h": 51
+                    }
+                },
+                {
+                    "filename": "yesButtonHit",
+                    "frame": {
+                        "x": 3303,
+                        "y": 3454,
+                        "w": 714,
+                        "h": 50
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 714,
+                        "h": 50
+                    },
+                    "sourceSize": {
+                        "w": 715,
+                        "h": 51
+                    }
+                },
+                {
+                    "filename": "yesButtonOver",
+                    "frame": {
+                        "x": 3303,
+                        "y": 3454,
+                        "w": 714,
+                        "h": 50
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 714,
+                        "h": 50
+                    },
+                    "sourceSize": {
+                        "w": 715,
+                        "h": 51
+                    }
+                }
+            ]
+        },
+        {
+            "image": "shell1.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 3042,
+                "h": 3847
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "frameBottom",
+                    "frame": {
+                        "x": 1522,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "helpBlocker",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 961
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 961
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 962
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0001",
+                    "frame": {
+                        "x": 1522,
+                        "y": 962,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0002",
+                    "frame": {
+                        "x": 0,
+                        "y": 963,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0003",
+                    "frame": {
+                        "x": 1522,
+                        "y": 1924,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0004",
+                    "frame": {
+                        "x": 0,
+                        "y": 1925,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0005",
+                    "frame": {
+                        "x": 0,
+                        "y": 2887,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0006",
+                    "frame": {
+                        "x": 1522,
+                        "y": 2886,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                }
+            ]
+        },
+        {
+            "image": "shell2.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 3877,
+                "h": 3846
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "barrelBurst/0005",
+                    "frame": {
+                        "x": 1522,
+                        "y": 2886,
+                        "w": 1262,
+                        "h": 948
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1262,
+                        "h": 948
+                    },
+                    "sourceSize": {
+                        "w": 1262,
+                        "h": 948
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0007",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0008",
+                    "frame": {
+                        "x": 1522,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0009",
+                    "frame": {
+                        "x": 1522,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0010",
+                    "frame": {
+                        "x": 1522,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0011",
+                    "frame": {
+                        "x": 0,
+                        "y": 962,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0012",
+                    "frame": {
+                        "x": 1522,
+                        "y": 962,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0013",
+                    "frame": {
+                        "x": 0,
+                        "y": 1924,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0014",
+                    "frame": {
+                        "x": 0,
+                        "y": 2886,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0015",
+                    "frame": {
+                        "x": 1522,
+                        "y": 1924,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0018",
+                    "frame": {
+                        "x": 2786,
+                        "y": 2886,
+                        "w": 1091,
+                        "h": 697
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 429,
+                        "y": 264,
+                        "w": 1091,
+                        "h": 697
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                }
+            ]
+        },
+        {
+            "image": "shell3.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1520,
+                "h": 1521
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "sodaSplash/0016",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 764
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 196,
+                        "w": 1520,
+                        "h": 764
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                },
+                {
+                    "filename": "sodaSplash/0017",
+                    "frame": {
+                        "x": 0,
+                        "y": 766,
+                        "w": 1334,
+                        "h": 755
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 186,
+                        "y": 206,
+                        "w": 1334,
+                        "h": 755
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 961
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

@@ -32,6 +32,7 @@ export class MissionGame {
         this.inventoryRows = 0;
         this.roomChoice = 0;
         this.phoneCall = null;
+        this.arrivalTalk = null;
         this.lastFrames = {};
     }
 
@@ -130,6 +131,7 @@ export class MissionGame {
             return;
         }
 
+        this.arrivalTalk = null;
         this.prevX = this.shell.screen.x / 2;
         this.prevLocation = this.curLocation;
         if(!keepSounds) {
@@ -145,7 +147,41 @@ export class MissionGame {
         this.scene.enterRoom(where);
     }
 
+    talkOnArrival(delay, character, line) {
+        this.arrivalTalk = { delay: delay, character: character, line: line };
+    }
+
+    arrive(room) {
+        this.room = room;
+        room.enter();
+        if(this.arrivalTalk == null) {
+            return;
+        }
+
+        const { delay, character, line } = this.arrivalTalk;
+        this.arrivalTalk = null;
+        room.startDialogAfter(delay, character, line);
+    }
+
+    transporterBroken(place) {
+        if(this.mission.divertTransporter?.(this, place)) {
+            return true;
+        }
+
+        if(!this.mission.transporterBroken?.(this.state)) {
+            return false;
+        }
+
+        this.showMessage("inventory", "message10");
+
+        return true;
+    }
+
     goToHQ() {
+        if(this.transporterBroken("hq")) {
+            return;
+        }
+
         if(this.mission.rooms.hq == null) {
             this.showMessage("misc", "message10");
             return;
@@ -174,6 +210,10 @@ export class MissionGame {
     }
 
     joinSpyPhoneRoom() {
+        if(this.transporterBroken()) {
+            return;
+        }
+
         const { file, x = 0, y = 0 } = this.mission.spyPhoneLocations[this.roomChoice];
         this.goToRoom(file, x, y);
     }

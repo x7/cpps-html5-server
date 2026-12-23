@@ -1,0 +1,167 @@
+{
+    "textures": [
+        {
+            "image": "giftshopofficeclean0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4000,
+                "h": 3773
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "ceilingLight",
+                    "frame": {
+                        "x": 2907,
+                        "y": 3162,
+                        "w": 474,
+                        "h": 611
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2717,
+                        "y": 0,
+                        "w": 474,
+                        "h": 611
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 986
+                    }
+                },
+                {
+                    "filename": "ceilingLightPart2",
+                    "frame": {
+                        "x": 3902,
+                        "y": 1252,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 2088,
+                        "h": 986
+                    }
+                },
+                {
+                    "filename": "giftshopofficeBackground",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1250
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 4000,
+                        "h": 1250
+                    },
+                    "sourceSize": {
+                        "w": 4000,
+                        "h": 1250
+                    }
+                },
+                {
+                    "filename": "giftshopofficeBackgroundPart2",
+                    "frame": {
+                        "x": 0,
+                        "y": 1252,
+                        "w": 3162,
+                        "h": 1250
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 3162,
+                        "h": 1250
+                    },
+                    "sourceSize": {
+                        "w": 3162,
+                        "h": 1250
+                    }
+                },
+                {
+                    "filename": "officeDesk",
+                    "frame": {
+                        "x": 0,
+                        "y": 2504,
+                        "w": 3900,
+                        "h": 656
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 118,
+                        "y": 0,
+                        "w": 3900,
+                        "h": 656
+                    },
+                    "sourceSize": {
+                        "w": 4018,
+                        "h": 656
+                    }
+                },
+                {
+                    "filename": "officeDeskPart2",
+                    "frame": {
+                        "x": 3902,
+                        "y": 1252,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 18,
+                        "h": 257
+                    }
+                },
+                {
+                    "filename": "officeFurniture",
+                    "frame": {
+                        "x": 0,
+                        "y": 3162,
+                        "w": 2905,
+                        "h": 522
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 130,
+                        "w": 2905,
+                        "h": 522
+                    },
+                    "sourceSize": {
+                        "w": 2905,
+                        "h": 652
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

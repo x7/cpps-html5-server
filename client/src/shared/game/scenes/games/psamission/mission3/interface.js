@@ -12,7 +12,7 @@ export class Mission3Map extends MissionMap {
     }
 }
 
-export class Mission3Inventory extends MissionInventory {
+export class PhoneInventory extends MissionInventory {
     create() {
         super.create();
         const [phone] = this.slots;
@@ -21,7 +21,9 @@ export class Mission3Inventory extends MissionInventory {
         this.phoneRinging = this.addLoop(phone.x, phone.y, "ringing", 76);
         this.phoneRinging.visible = false;
     }
+}
 
+export class Mission3Inventory extends PhoneInventory {
     putAwayFlashLight() {
         const slot = this.slots.find((entry) => currentFrame(entry) === ITEMS.flashLightOn);
         if(slot != null) {
