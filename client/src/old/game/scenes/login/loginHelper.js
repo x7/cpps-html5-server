@@ -135,7 +135,7 @@ async function startSession(scene, player) {
     const session = new PlayerSession("old/");
     session.start(player);
 
-    const connected = await connect(session.getAccessToken()).then(() => true, () => false);
+    const connected = await connect(session.getAccessToken(), player.username).then(() => true, () => false);
     if(!connected) {
         session.stop();
         hideLoading(scene, () => {

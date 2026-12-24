@@ -24,6 +24,7 @@ public class IgnoreAddPacket implements PacketHandler {
         FriendRemovePacket.removeFriend(friend);
         FriendOperations.addIgnore(friend.schema(), friend.userId(), friend.targetId());
         FriendOperations.takeRequest(friend.schema(), friend.userId(), friend.targetId());
+        FriendOperations.takeRequest(friend.schema(), friend.targetId(), friend.userId());
         sendUpdate(friend, true);
     }
 

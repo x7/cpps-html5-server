@@ -23491,6 +23491,59 @@
           }
         }
       ]
+    },
+    {
+      "image": "playercard-locked.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 124,
+        "h": 250
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "playercard/slotLocked",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 124,
+            "h": 124
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 124,
+            "h": 124
+          },
+          "sourceSize": {
+            "w": 124,
+            "h": 124
+          }
+        },
+        {
+          "filename": "playercard/slotLockedOver",
+          "frame": {
+            "x": 0,
+            "y": 126,
+            "w": 124,
+            "h": 124
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 124,
+            "h": 124
+          },
+          "sourceSize": {
+            "w": 124,
+            "h": 124
+          }
+        }
+      ]
     }
   ],
   "meta": {

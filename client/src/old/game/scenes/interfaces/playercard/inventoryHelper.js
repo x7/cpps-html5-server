@@ -3,7 +3,8 @@ import { addLoadingSpinner } from '../../../../../shared/game/scenes/loadingSpin
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { loadItemIcon } from '../../../penguin/penguinClothing.js';
 import { sendUpdateClothingPacket } from '../../../../network/packets/penguin/updateClothingPacket.js';
-import { checkMember } from '../../../../../shared/game/membership/membership.js';
+import { showMembersOnly } from '../../../../../shared/game/membership/membership.js';
+import { fadeLockedIcon, isLockedItem } from '../../../../../shared/game/membership/lockedItems.js';
 
 const GRID_LEFT = 688;
 const GRID_TOP = 186;
@@ -90,38 +91,47 @@ function addInventorySlot(scene, position, item) {
     const x = GRID_LEFT + column * SLOT_SPACING;
     const y = GRID_TOP + row * SLOT_SPACING;
 
-    const slot = scene.add.image(x, y, "playercard", "playercard/slot");
+    const frame = isLockedItem(item) ? "playercard/slotLocked" : "playercard/slot";
+    const slot = scene.add.image(x, y, "playercard", frame);
     slot.setOrigin(0, 0);
     slot.setInteractive({ useHandCursor: true });
-    addButtonStates(slot, "playercard/slot");
+    addButtonStates(slot, frame);
     slot.on("pointerup", () => {
         wearItem(scene, item);
     });
 
     scene.inventoryGrid.add(slot);
-    addInventoryIcon(scene, slot, item.id);
+    addInventoryIcon(scene, slot, item);
 
     return slot;
 }
 
-function addInventoryIcon(scene, slot, itemId) {
-    const key = `icons_${itemId}`;
+function addInventoryIcon(scene, slot, item) {
+    const key = `icons_${item.id}`;
     const x = slot.x + SLOT_SIZE / 2;
     const y = slot.y + SLOT_SIZE / 2;
     const spinner = scene.textures.exists(key) ? null : addLoadingSpinner(scene, scene.inventoryGrid, x, y, LOADING_SPINNER);
 
-    loadItemIcon(scene, itemId, () => {
+    loadItemIcon(scene, item.id, () => {
         spinner?.destroy();
         if(!slot.active) {
             return;
         }
 
-        const icon = scene.add.image(x, y, key, `icons/${itemId}`);
+        const icon = scene.add.image(x, y, key, `icons/${item.id}`);
         scene.inventoryGrid.add(icon);
+        if(isLockedItem(item)) {
+            fadeLockedIcon(icon);
+        }
     });
 }
 
 function wearItem(scene, item) {
+    if(isLockedItem(item)) {
+        showMembersOnly(scene, "inventory_equip");
+        return;
+    }
+
     const type = ITEM_TYPES[item.type];
     // TODO: awards need their own packet
     if(type === "award") {
@@ -137,10 +147,6 @@ function wearItem(scene, item) {
 
     if(client.getItems()[slot] === item.id) {
         sendUpdateClothingPacket(slot, 0);
-        return;
-    }
-
-    if(item.member && !checkMember(scene, "inventory_equip")) {
         return;
     }
 

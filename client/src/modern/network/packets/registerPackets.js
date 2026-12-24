@@ -48,13 +48,16 @@ const TOPIC_PACKETS = [
     [packets.CLIENT_PUCK_MOVE, receivePuckPacket]
 ];
 
+const CONNECTION_PACKETS = {
+    "moderation": receiveModerationPacket,
+    "server_shutdown": receiveServerShutdownPacket,
+    "time_out": receiveTimeOutPacket
+};
+
 const USER_PACKETS = {
     "join_room": receiveJoinRoomPacket,
     "join_server": receiveJoinServerPacket,
     "banned_message": receiveBannedMessagePacket,
-    "moderation": receiveModerationPacket,
-    "server_shutdown": receiveServerShutdownPacket,
-    "time_out": receiveTimeOutPacket,
     "warning": receiveWarningPacket,
     "inventory": receiveInventoryPacket,
     "buy_item": receiveBuyItemPacket,
@@ -103,7 +106,15 @@ export function subscribePackets(manager, username, serverId) {
         manager.subscribeToServer(packetName);
     }
 
-    for(const [queue, callback] of Object.entries(USER_PACKETS)) {
+    subscribeQueues(manager, username, USER_PACKETS);
+}
+
+export function subscribeConnectionPackets(manager, username) {
+    subscribeQueues(manager, username, CONNECTION_PACKETS);
+}
+
+function subscribeQueues(manager, username, queues) {
+    for(const [queue, callback] of Object.entries(queues)) {
         manager.subscribeUserQueue(username, queue, callback);
     }
 }

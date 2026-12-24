@@ -9,6 +9,8 @@ import { getFindMessage } from "../../../../shared/game/friends/findHelper.js";
 import { getDisplayName } from "../../../../shared/game/penguin/displayNames.js";
 import { openModeratorTab, showModeratorTab } from "../../../../shared/game/moderator/moderatorTab.js";
 
+const MAX_FRIENDS = 100;
+
 export function sendGetFriendsPacket() {
     sendGatewayPacket(PACKET_GET_FRIENDS);
 }
@@ -90,7 +92,7 @@ export function receiveFindPlayerPacket(response) {
 }
 
 export function receiveFriendErrorPacket(response) {
-    displayError({ key: parsePacket(response.body).errorKey });
+    displayError({ key: parsePacket(response.body).errorKey, replacements: { "%number%": MAX_FRIENDS } });
 }
 
 export function sendModeratorPlayerPacket(username) {

@@ -61,7 +61,7 @@ function receivePuffleBuyInfoPacket(response) {
 function receivePuffleUpdatePacket(response) {
     const packet = parsePacket(response.body);
     if(packet.errorKey != null) {
-        displayError({ key: packet.errorKey, replacements: { "%number%": packet.max } });
+        displayError({ key: packet.errorKey, replacements: { "%number%": packet.max, "%type%": "this item" } });
         return;
     }
 

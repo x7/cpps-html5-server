@@ -97,6 +97,11 @@ public class ModernPuffleManager {
         int cost = item.path("cost").asInt();
         Integer coins = null;
         if(cost > 0 && !ModernPuffleOperations.getItems(penguin.getId()).containsKey(itemId)) {
+            if(ModernPuffleShop.isMembersOnly(penguin, item)) {
+                sendError(penguin, ErrorKey.NOT_MEMBER);
+                return;
+            }
+
             coins = ModernPuffleOperations.buyItem(penguin.getId(), itemId, 1, cost, ModernPuffleShop.MAX_ITEMS);
             if(coins < 0) {
                 sendError(penguin, ErrorKey.NOT_ENOUGH_COINS);

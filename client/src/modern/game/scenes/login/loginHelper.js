@@ -93,7 +93,7 @@ export async function login({ username, password, scene }) {
         const session = new PlayerSession("");
         session.start(response.data);
 
-        await connect(session.getAccessToken()).catch((error) => {
+        await connect(session.getAccessToken(), accountName).catch((error) => {
             session.stop();
             throw error;
         });

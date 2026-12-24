@@ -72,7 +72,7 @@ function setupTile(tile, server) {
 async function joinServer(server) {
 	displayLogoLoading(SCENE_SERVER_SELECTION);
 	const client = ClientPenguin.getClient();
-	const connected = await connectToServer(getManager(), server, (address) => connect(client.getToken(), address)).then(() => true, () => false);
+	const connected = await connectToServer(getManager(), server, (address) => connect(client.getToken(), client.username, address)).then(() => true, () => false);
 	if(!connected) {
 		removeLoading({
 			currentScene: SCENE_SERVER_SELECTION,

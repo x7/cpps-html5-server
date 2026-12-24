@@ -60,6 +60,10 @@ public class FriendOperations {
         return Query.update(schema, sql, userId, requesterId) > 0;
     }
 
+    public static boolean hasRequest(String schema, int userId, int requesterId) {
+        return Query.getInt(schema, "SELECT COUNT(*) FROM friend_requests WHERE user_id = ? AND requester_id = ?", 0, userId, requesterId) > 0;
+    }
+
     public static boolean takeRequest(String schema, int userId, int requesterId) {
         return Query.update(schema, "DELETE FROM friend_requests WHERE user_id = ? AND requester_id = ?", userId, requesterId) > 0;
     }

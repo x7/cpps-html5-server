@@ -2,7 +2,7 @@ import { Client } from '@stomp/stompjs';
 import { NetworkManager } from '../../shared/network/networkManager.js';
 import { CLIENT_TOPIC } from './topics.js';
 import packetRegistry from './packets/packetRegistry.js';
-import { registerPackets } from './packets/registerPackets.js';
+import { registerPackets, subscribeConnectionPackets } from './packets/registerPackets.js';
 import { registerAllNetworkListeners } from './connection/connectionListeners.js';
 import { createPacket } from './packets/packetUtil.js';
 import eventEmitter from '../util/eventEmitter';
@@ -11,7 +11,7 @@ import { getServerHost, getWebSocketUrl } from "../../shared/network/serverUrl";
 let client = null;
 let clientManager = null;
 
-export function connect(token, address = getServerHost()) {
+export function connect(token, username, address = getServerHost()) {
     return new Promise((resolve, reject) => {
         client = new Client({
             brokerURL: getWebSocketUrl(address),
@@ -33,6 +33,7 @@ export function connect(token, address = getServerHost()) {
         eventEmitter.removeAllListeners("websocket_failed");
 
         eventEmitter.on("websocket_connected", () => {
+            subscribeConnectionPackets(clientManager, username);
             resolve();
         });
 

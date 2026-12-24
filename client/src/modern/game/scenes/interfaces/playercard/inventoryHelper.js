@@ -4,7 +4,8 @@ import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { loadClothingTexture } from "../../../../../shared/game/penguin/clothingHelper.js";
 import { addLoadingSpinner } from "../../../../../shared/game/scenes/loadingSpinner.js";
 import { sendUpdateClothingPacket } from "../../../../network/packets/penguin/updateClothingPacket";
-import { checkMember } from "../../../../../shared/game/membership/membership.js";
+import { showMembersOnly } from "../../../../../shared/game/membership/membership.js";
+import { fadeLockedIcon, isLockedItem } from "../../../../../shared/game/membership/lockedItems.js";
 
 const LOADING_SPINNER = { texture: "load", frame: "load/spinner0001", animation: "load_spinner_animation" };
 
@@ -16,7 +17,7 @@ export function createInventoryGrid(scene, parent) {
 }
 
 export function setInventoryItems(scene, items) {
-    scene.inventoryItems = items.map((item) => ({ id: item.id, type: INVENTORY_TYPES[item.type] }));
+    scene.inventoryItems = items.map((item) => ({ id: item.id, type: INVENTORY_TYPES[item.type], member: item.member }));
     drawInventory(scene);
 }
 
@@ -81,33 +82,42 @@ function addInventorySlot(scene, index, item) {
         return;
     }
 
-    const slot = scene.add.image(x, y, "playercard", "playercard/inventorySlot");
+    const frame = isLockedItem(item) ? "playercard/inventorySlotLocked" : "playercard/inventorySlot";
+    const slot = scene.add.image(x, y, "playercard", frame);
     slot.setInteractive({ useHandCursor: true });
-    addButtonStates(slot, "playercard/inventorySlot");
+    addButtonStates(slot, frame);
     slot.on("pointerup", () => {
         wearItem(scene, item);
     });
 
     scene.inventoryGrid.add(slot);
-    addInventoryIcon(scene, slot, item.id);
+    addInventoryIcon(scene, slot, item);
 }
 
-function addInventoryIcon(scene, slot, itemId) {
-    const key = `icons_${itemId}`;
+function addInventoryIcon(scene, slot, item) {
+    const key = `icons_${item.id}`;
     const spinner = scene.textures.exists(key) ? null : addLoadingSpinner(scene, scene.inventoryGrid, slot.x, slot.y, LOADING_SPINNER);
 
-    loadClothingTexture(scene, key, `assets/clothing/icons/${itemId}.json`, "assets/clothing/icons", () => {
+    loadClothingTexture(scene, key, `assets/clothing/icons/${item.id}.json`, "assets/clothing/icons", () => {
         spinner?.destroy();
         if(!slot.active) {
             return;
         }
 
-        const icon = scene.add.image(slot.x, slot.y, key, `icons/${itemId}`);
+        const icon = scene.add.image(slot.x, slot.y, key, `icons/${item.id}`);
         scene.inventoryGrid.add(icon);
+        if(isLockedItem(item)) {
+            fadeLockedIcon(icon);
+        }
     });
 }
 
 function wearItem(scene, item) {
+    if(isLockedItem(item)) {
+        showMembersOnly(scene, "inventory_equip");
+        return;
+    }
+
     const slot = INVENTORY_TYPE_SLOTS[item.type] ?? item.type;
     // TODO: awards need their own packet
     if(slot === "other") {
@@ -123,10 +133,6 @@ function wearItem(scene, item) {
     const worn = client.getItems()[slot] === item.id;
     if(worn) {
         sendUpdateClothingPacket(slot, 0);
-        return;
-    }
-
-    if(item.member && !checkMember(scene, "inventory_equip")) {
         return;
     }
 

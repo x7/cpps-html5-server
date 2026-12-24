@@ -44,6 +44,12 @@ const TOPIC_PACKETS = [
     [packets.CLIENT_PUCK_MOVE, receivePuckPacket]
 ];
 
+const CONNECTION_PACKETS = {
+    "moderation": receiveModerationPacket,
+    "server_shutdown": receiveServerShutdownPacket,
+    "time_out": receiveTimeOutPacket
+};
+
 const USER_PACKETS = {
     "join_server": receiveJoinServerPacket,
     "join_room": receiveJoinRoomPacket,
@@ -67,9 +73,6 @@ const USER_PACKETS = {
     "moderator_player": receiveModeratorPlayerPacket,
     "ignore_update": receiveIgnoreUpdatePacket,
     "banned_message": receiveBannedMessagePacket,
-    "moderation": receiveModerationPacket,
-    "server_shutdown": receiveServerShutdownPacket,
-    "time_out": receiveTimeOutPacket,
     "igloo_list": receiveIglooListPacket,
     "buy_igloo_item": receiveBuyIglooItemPacket,
     "furniture_list": receiveFurnitureListPacket,
@@ -108,7 +111,15 @@ export function subscribePackets(manager, username, serverId) {
         manager.subscribeToServer(packetName);
     }
 
-    for(const [queue, callback] of Object.entries(USER_PACKETS)) {
+    subscribeQueues(manager, username, USER_PACKETS);
+}
+
+export function subscribeConnectionPackets(manager, username) {
+    subscribeQueues(manager, username, CONNECTION_PACKETS);
+}
+
+function subscribeQueues(manager, username, queues) {
+    for(const [queue, callback] of Object.entries(queues)) {
         manager.subscribeUserQueue(OLD_USER + username, queue, callback);
     }
 }

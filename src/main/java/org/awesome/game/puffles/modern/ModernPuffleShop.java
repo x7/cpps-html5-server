@@ -76,7 +76,7 @@ public class ModernPuffleShop {
             return ErrorKey.ITEM_NOT_EXIST;
         }
 
-        if(puffle.path("member").asBoolean() && !penguin.isMember()) {
+        if(isMembersOnly(penguin, puffle)) {
             return ErrorKey.NOT_MEMBER;
         }
 
@@ -145,7 +145,7 @@ public class ModernPuffleShop {
             return ErrorKey.ITEM_NOT_EXIST;
         }
 
-        if(item.path("member").asBoolean() && !penguin.isMember()) {
+        if(isMembersOnly(penguin, item)) {
             return ErrorKey.NOT_MEMBER;
         }
 
@@ -163,6 +163,10 @@ public class ModernPuffleShop {
         }
 
         return isHat(item) ? ErrorKey.MAX_PUFFLE_HAT_ITEM : ErrorKey.MAX_PUFFLE_CARE_ITEM;
+    }
+
+    static boolean isMembersOnly(PenguinData penguin, JsonNode item) {
+        return item.path("member").asBoolean() && !penguin.isMember();
     }
 
     private static int getMaxItems(JsonNode item) {

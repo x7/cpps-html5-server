@@ -17,12 +17,13 @@ public class FriendAcceptPacket implements PacketHandler {
     @Override
     public void handle(Packet packet) {
         FriendPacket friend = FriendPacket.fromPacket(packet);
-        if(friend == null || !FriendOperations.takeRequest(friend.schema(), friend.userId(), friend.targetId())) {
+        if(friend == null || !FriendOperations.hasRequest(friend.schema(), friend.userId(), friend.targetId())) {
             return;
         }
 
         if(isFull(friend, friend.userId()) || isFull(friend, friend.targetId())) {
             friend.reply("friend_error", Map.of("errorKey", ErrorKey.BUDDY_LIMIT.getKey()));
+            friend.reply("friend_request", FriendManager.createPlayer(friend.target()));
             return;
         }
 
@@ -30,6 +31,7 @@ public class FriendAcceptPacket implements PacketHandler {
             return;
         }
 
+        FriendOperations.takeRequest(friend.schema(), friend.userId(), friend.targetId());
         FriendOperations.takeRequest(friend.schema(), friend.targetId(), friend.userId());
 
         Map<String, Object> newFriend = FriendManager.createFriend(friend.world(), friend.username(), friend.targetName());

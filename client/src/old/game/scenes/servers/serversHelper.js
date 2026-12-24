@@ -121,7 +121,7 @@ async function joinWorld(scene, world) {
 
     showLoading(scene, "Joining " + world.name);
     const client = ClientPenguin.getClient();
-    const connected = await connectToServer(getManager(), world, (address) => connect(client.getToken(), address)).then(() => true, () => false);
+    const connected = await connectToServer(getManager(), world, (address) => connect(client.getToken(), client.getUsername(), address)).then(() => true, () => false);
     if(!connected) {
         hideLoading(scene, () => {
             displayError({ key: SERVER_CONNECTION_FAILED });
