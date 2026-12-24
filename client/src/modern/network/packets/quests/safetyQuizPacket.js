@@ -2,8 +2,8 @@ import { setSafetyQuizReward } from "../../../game/scenes/interfaces/safetyquiz/
 import { PACKET_SAFETY_QUIZ } from "../../packetTypes";
 import { parsePacket, sendGatewayPacket } from "../packetUtil";
 
-export function sendSafetyQuizPacket(collect) {
-    sendGatewayPacket(PACKET_SAFETY_QUIZ, { "collect": collect });
+export function sendSafetyQuizPacket(collect, answers = []) {
+    sendGatewayPacket(PACKET_SAFETY_QUIZ, { "collect": collect, "answers": answers });
 }
 
 function receiveSafetyQuizPacket(response) {

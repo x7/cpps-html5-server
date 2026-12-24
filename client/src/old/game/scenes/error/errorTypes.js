@@ -34,6 +34,7 @@ export const CREATE_NAME_SHORT = "create_name_short";
 // Interface errors start here
 export const FEATURE_NOT_ADDED = "feature_not_added";
 export const BUDDY_LIMIT = "buddy_limit";
+export const BUDDY_LIMIT_OTHER = "buddy_limit_other";
 // Interface errors end here
 
 // Catalog errors start here

@@ -66,6 +66,7 @@ public enum ErrorKey {
     DUPLICATE_IGLOO("duplicate_igloo"),
     DUPLICATE_FLOOR("duplicate_floor"),
     BUDDY_LIMIT("buddy_limit"),
+    BUDDY_LIMIT_OTHER("buddy_limit_other"),
     PUFFLE_LIMIT_M("puffle_limit_m"),
     PUFFLE_LIMIT_NM("puffle_limit_nm"),
     MAX_PUFFLE_CARE_ITEM("max_puffle_care_item"),

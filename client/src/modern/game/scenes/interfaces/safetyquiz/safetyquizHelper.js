@@ -55,6 +55,7 @@ export function startQuiz(scene) {
     showScreen(scene, "quiz");
     scene.currentQuestion = 0;
     scene.allCorrect = true;
+    scene.pickedAnswers = [];
 
     for(let i = 1; i <= TOTAL_QUESTIONS; i++) {
         scene.dots[i - 1].setFrame("safetyquiz/progress/dot" + i + "_number");
@@ -92,6 +93,7 @@ export function answerQuestion(scene, number) {
     const question = scene.currentQuestion;
     const answer = scene.answers[number - 1];
     const dot = scene.dots[question - 1];
+    scene.pickedAnswers.push(number);
 
     for(const other of scene.answers) {
         other.input.enabled = false;
@@ -140,7 +142,7 @@ function showRewardButton(scene, name) {
 
 export function collectReward(scene) {
     hasSafetyQuizReward = true;
-    sendSafetyQuizPacket(true);
+    sendSafetyQuizPacket(true, scene.pickedAnswers);
     scene.safetyquiz_reward.stop();
     scene.safetyquiz_reward.setFrame("safetyquiz/rewardCheck");
     showRewardButton(scene, "done");

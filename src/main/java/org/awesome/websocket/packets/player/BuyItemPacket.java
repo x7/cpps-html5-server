@@ -7,6 +7,7 @@ import org.awesome.dto.ItemData;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.mascots.MascotManager;
+import org.awesome.game.quests.SafetyQuiz;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
@@ -40,7 +41,7 @@ public class BuyItemPacket implements PacketHandler {
     }
 
     private ErrorKey checkPurchase(String schema, PenguinData penguin, ItemData item) {
-        if(item == null) {
+        if(item == null || item.id() == SafetyQuiz.SWEATER) {
             return ErrorKey.ITEM_NOT_EXIST;
         }
 

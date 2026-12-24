@@ -64,6 +64,7 @@ export const ALL_POWER_CARDS = "all_power_cards";
 
 // Buddies, puffles, igloo and stamps errors start here
 export const BUDDY_LIMIT = "buddy_limit";
+export const BUDDY_LIMIT_OTHER = "buddy_limit_other";
 export const PUFFLE_LIMIT_M = "puffle_limit_m";
 export const PUFFLE_LIMIT_NM = "puffle_limit_nm";
 export const MAX_IGLOO_FURNITURE_ERROR = "max_igloo_furniture_error";

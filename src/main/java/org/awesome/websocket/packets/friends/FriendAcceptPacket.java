@@ -21,8 +21,9 @@ public class FriendAcceptPacket implements PacketHandler {
             return;
         }
 
-        if(isFull(friend, friend.userId()) || isFull(friend, friend.targetId())) {
-            friend.reply("friend_error", Map.of("errorKey", ErrorKey.BUDDY_LIMIT.getKey()));
+        ErrorKey error = findError(friend);
+        if(error != null) {
+            friend.reply("friend_error", Map.of("errorKey", error.getKey()));
             friend.reply("friend_request", FriendManager.createPlayer(friend.target()));
             return;
         }
@@ -41,6 +42,14 @@ public class FriendAcceptPacket implements PacketHandler {
         Map<String, Object> acceptedFriend = FriendManager.createFriend(friend.world(), friend.targetName(), friend.username());
         acceptedFriend.put("accepted", true);
         friend.sendToTarget("friend_add", acceptedFriend);
+    }
+
+    private ErrorKey findError(FriendPacket friend) {
+        if(isFull(friend, friend.userId())) {
+            return ErrorKey.BUDDY_LIMIT;
+        }
+
+        return isFull(friend, friend.targetId()) ? ErrorKey.BUDDY_LIMIT_OTHER : null;
     }
 
     private boolean isFull(FriendPacket friend, int userId) {
