@@ -1,9 +1,10 @@
 import { isKeyDown } from "../movie/movieGameHelper.js";
 import { checkHazards, checkLanding, checkTile, hurtPlayer } from "./jetpackCollisions.js";
 import { updateHazards, updateTiles } from "./jetpackMap.js";
-import { moveBy, sendStamp } from "./jetpackGame.js";
+import { moveBy } from "./jetpackGame.js";
 import { DOWN, LEFT, RIGHT, UP } from "../keys.js";
 import { STAMPS } from "./jetpackEffects.js";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 
 function followWithCamera(scene, player) {
     const world = scene.gameState.world;
@@ -216,7 +217,7 @@ function pickCrashScene(scene) {
     }
 
     if(state.hazardTileX === 3) {
-        sendStamp(scene, STAMPS.crash);
+        earnStamp(STAMPS.crash);
     }
 
     if(state.hazardTileX >= 9 && state.hazardTileX < 18) {

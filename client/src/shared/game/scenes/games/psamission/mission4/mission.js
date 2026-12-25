@@ -18,6 +18,7 @@ import { SportShopRoom } from "./rooms/sportshop.js";
 
 export const MISSION_4 = {
     name: "mission4",
+    number: 4,
     firstRoom: "hq",
     startX: -560,
     medalItemId: 808,

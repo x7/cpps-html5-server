@@ -179,13 +179,14 @@ public class CardGame {
 
         sendPlayedPowers(cards);
         if(winner >= 0) {
-            players[winner].wonCards().add(pickedCards[winner]);
+            players[winner].scoreCard(pickedCards[winner]);
             applyScoredPower(winner, cards[winner].power());
         }
 
         Map<String, Object> judgeMove = createMove("judge", winner, List.of());
         judgeMove.put("cards", List.of(pickedCards[0].toData(), pickedCards[1].toData()));
         sendToBoth(judgeMove);
+        CardStamps.onCardsShown(world, players, cards);
         startNextRound();
 
         List<Integer> winningSet = winner < 0 ? null : CardRules.findWinningSet(players[winner].wonCards());
@@ -246,6 +247,7 @@ public class CardGame {
         over = true;
         sendToBoth(Map.of("type", "over", "winseat", winner, "ids", winningCards));
         CardJitsuProgress.onGameOver(world, players, winner);
+        CardStamps.onWin(world, players[winner], players[1 - winner], winningCards);
     }
 
     private void send(CardPlayer player, Map<String, Object> message) {

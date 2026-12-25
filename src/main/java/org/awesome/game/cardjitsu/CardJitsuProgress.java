@@ -18,12 +18,14 @@ public class CardJitsuProgress {
         boolean beatSensei = players[0].isBot() && winner == players[1].seat();
         if(beatSensei) {
             becomeNinja(world, players[1]);
+            CardStamps.onRank(world, players[1]);
             return;
         }
 
         for(CardPlayer player : players) {
             if(!player.isBot()) {
                 addExperience(world, player, player.seat() == winner ? WIN_EXPERIENCE : LOSS_EXPERIENCE);
+                CardStamps.onRank(world, player);
             }
         }
     }

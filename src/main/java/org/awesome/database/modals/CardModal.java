@@ -28,6 +28,9 @@ public class CardModal {
             ALTER TABLE ninja ADD COLUMN IF NOT EXISTS fire_progress INTEGER NOT NULL DEFAULT 0;
             ALTER TABLE ninja ADD COLUMN IF NOT EXISTS water_rank INTEGER NOT NULL DEFAULT 0;
             ALTER TABLE ninja ADD COLUMN IF NOT EXISTS water_progress INTEGER NOT NULL DEFAULT 0;
+            ALTER TABLE ninja ADD COLUMN IF NOT EXISTS wins INTEGER NOT NULL DEFAULT 0;
+            ALTER TABLE ninja ADD COLUMN IF NOT EXISTS fire_wins INTEGER NOT NULL DEFAULT 0;
+            ALTER TABLE ninja ADD COLUMN IF NOT EXISTS water_wins INTEGER NOT NULL DEFAULT 0;
         """;
 
         TableSetup.run(connection, sql);

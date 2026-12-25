@@ -28,6 +28,7 @@ import { UndergroundGiftShopRoom } from "./rooms/uggift.js";
 
 export const MISSION_8 = {
     name: "mission8",
+    number: 8,
     firstRoom: "gadgetroom",
     startX: -1480,
     medalItemId: 817,

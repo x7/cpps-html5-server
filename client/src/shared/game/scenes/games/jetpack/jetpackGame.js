@@ -262,8 +262,7 @@ export function rootOf(scene, clip, path) {
 export function resetGameState(scene) {
     scene.gameState = {
         startTime: performance.now(),
-        invulnerableUntil: null,
-        stamps: []
+        invulnerableUntil: null
     };
 }
 
@@ -279,14 +278,6 @@ export function endInvulnerability(scene) {
 
 export function getTimer(scene) {
     return performance.now() - scene.gameState.startTime;
-}
-
-export function sendStamp(scene, id) {
-    // TODO: stamps are not saved anywhere yet
-    const stamps = scene.gameState.stamps;
-    if(!stamps.includes(id)) {
-        stamps.push(id);
-    }
 }
 
 export function moveBy(clip, x, y) {

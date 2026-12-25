@@ -1,9 +1,17 @@
+import { earnStamp } from "../../../minigames/gameStamps.js";
 import { fishFlees, grayfishFlees, hazardHit } from "./icefishingFish.js";
 import { gameOver } from "./icefishingMenus.js";
-import { find, mouseY, setText } from "./icefishingGame.js";
+import { STAMPS, find, getTimer, mouseY, setText } from "./icefishingGame.js";
+
+const FAST_CATCH_TIME = 300000;
+const FAST_CATCH_FISH = 63;
 
 export function catchFish(scene) {
-    scene.gameState.fishCaught++;
+    const state = scene.gameState;
+    state.fishCaught++;
+    if(state.fishCaught === FAST_CATCH_FISH && getTimer(scene) - state.fishingStart <= FAST_CATCH_TIME) {
+        earnStamp(STAMPS.flyFisher);
+    }
 }
 
 export function updateHook(scene) {

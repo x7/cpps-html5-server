@@ -48,7 +48,7 @@ class ModernPsaMissionScene extends PsaMissionScene {
 
     finish(medals) {
         const client = this.getClient();
-        sendPsaRewardPacket(medals > 30);
+        sendPsaRewardPacket(this.mission.number, medals > 30);
         client.setEpfMedals(client.getEpfMedals() + medals, client.getEpfCareerMedals() + medals);
     }
 

@@ -32,29 +32,40 @@ public class MinigameManager {
         }
 
         Player player = room.getPlayer(username);
-        sessions.put(world.getUser(username), new GameSession(gameId, room.getRoomName(), (int) player.getX(), (int) player.getY(), false));
+        sessions.put(world.getUser(username), new GameSession(gameId, room.getRoomName(), (int) player.getX(), (int) player.getY()));
         LeaveRoomPacket.leaveRoom(server, room, username);
     }
 
     public static void gameOver(GameWorld world, String username, int score) {
         GameSession session = sessions.get(world.getUser(username));
         if(session == null) {
-            awardCoins(world, username, Math.max(WaddleManager.takePayout(world, username), 0), 0, false);
+            awardCoins(world, username, Math.max(WaddleManager.takePayout(world, username), 0), 0, List.of(), false);
             return;
         }
 
         JsonNode game = getGame(session.game());
         int stampGroup = game.path("stampGroup").asInt();
         if(session.paid() || score < 0 || score >= MAX_GAME_SCORE) {
-            awardCoins(world, username, 0, stampGroup, false);
+            awardCoins(world, username, 0, stampGroup, session.earnedStamps(), false);
             return;
         }
 
         sessions.put(world.getUser(username), session.payOut());
-        awardCoins(world, username, game.path("scoreIsCoins").asBoolean() ? score : score / 10, stampGroup, false);
+        awardCoins(world, username, game.path("scoreIsCoins").asBoolean() ? score : score / 10, stampGroup, session.earnedStamps(), false);
     }
 
-    public static void awardCoins(GameWorld world, String username, int coins, int stampGroup, boolean table) {
+    public static void earnStamp(GameWorld world, String username, int stampId) {
+        GameSession session = sessions.get(world.getUser(username));
+        if(session == null || !getGameStamps(world, getGame(session.game()).path("stampGroup").asInt()).contains(stampId)) {
+            return;
+        }
+
+        if(world.getStampManager().giveStamp(world, username, stampId)) {
+            session.earnedStamps().add(stampId);
+        }
+    }
+
+    public static void awardCoins(GameWorld world, String username, int coins, int stampGroup, List<Integer> earnedStamps, boolean table) {
         PenguinData penguin = PenguinOperations.getPenguinByUsername(world.getSchema(), username);
         if(penguin == null) {
             return;
@@ -69,8 +80,7 @@ public class MinigameManager {
         Map<String, Object> response = new HashMap<>();
         response.put("coins", PenguinOperations.addCoins(world.getSchema(), penguin.getId(), earned));
         response.put("earned", earned);
-        // TODO: game stamps earned this session, once games save their stamps
-        response.put("stamps", List.of());
+        response.put("stamps", earnedStamps);
         response.put("gameStamps", ownedGameStamps.size());
         response.put("totalGameStamps", gameStamps.size());
         response.put("gameStampList", gameStamps);

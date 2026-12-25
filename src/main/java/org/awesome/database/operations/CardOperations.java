@@ -41,6 +41,15 @@ public class CardOperations {
         return ninja;
     }
 
+    public static int addWin(String schema, int userId, String column) {
+        String sql = """
+            INSERT INTO ninja (user_id, %1$s) VALUES (?, 1)
+            ON CONFLICT (user_id) DO UPDATE SET %1$s = ninja.%1$s + 1 RETURNING %1$s
+        """.formatted(column);
+
+        return Query.getFirst(schema, sql, row -> row.getInt(1), userId);
+    }
+
     public static void setNinja(String schema, int userId, int rank, int progress) {
         String sql = "INSERT INTO ninja (user_id, rank, progress) VALUES (?, ?, ?) ON CONFLICT (user_id) DO UPDATE SET rank = EXCLUDED.rank, progress = EXCLUDED.progress";
 

@@ -10,6 +10,7 @@ import { MENU_BUTTONS, menuFrames } from "./aquagrabberMenus.js";
 import { addPuffleCalls, setupPuffle } from "./aquagrabberPuffle.js";
 import { SODA_SEAS_FRAMES } from "./aquagrabberSodaSeas.js";
 import { CRATER_FRAMES, SPRITE_FRAMES } from "./aquagrabberSprites.js";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 
 function createLevelClips(world, level) {
     world.createEmpty("tiles_mc", 1);
@@ -112,11 +113,11 @@ function createRootVars(scene) {
         hurtPlayer: () => hurtPlayer(game),
         addSFX: (name, loops, volume, delay) => addSFX(scene, name, loops, volume, delay),
         stopAllSounds: () => stopAllSounds(scene),
-        sendStamp: (id) => scene.sendStamp(id),
+        sendStamp: earnStamp,
         detectAchievement: (id) => {
             if(game["achievement" + id + "Done"] == false) {
                 game["achievement" + id + "Done"] = true;
-                scene.sendStamp(id);
+                earnStamp(id);
             }
         },
         playerReset: () => playerReset(scene, root()),

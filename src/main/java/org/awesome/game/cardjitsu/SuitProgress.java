@@ -13,11 +13,15 @@ public class SuitProgress {
     private final String suit;
     private final List<Integer> rankExperience;
     private final List<Integer> rankItems;
+    private final Map<Integer, Integer> rankStamps;
+    private final Map<Integer, Integer> winStamps;
 
-    public SuitProgress(String suit, List<Integer> rankExperience, List<Integer> rankItems) {
+    public SuitProgress(String suit, List<Integer> rankExperience, List<Integer> rankItems, Map<Integer, Integer> rankStamps, Map<Integer, Integer> winStamps) {
         this.suit = suit;
         this.rankExperience = rankExperience;
         this.rankItems = rankItems;
+        this.rankStamps = rankStamps;
+        this.winStamps = winStamps;
     }
 
     public int getRank(String schema, int userId) {
@@ -56,6 +60,13 @@ public class SuitProgress {
         int[] ninja = CardOperations.getSuitNinja(world.getSchema(), player.userId(), suit);
         if(ninja[0] == FULL_SUIT_RANK) {
             rankUp(world, player, ninja[0], ninja[1]);
+        }
+    }
+
+    public void giveStamps(GameWorld world, CardPlayer player, boolean won) {
+        CardStamps.giveReached(world, player, getRank(world.getSchema(), player.userId()), rankStamps);
+        if(won) {
+            CardStamps.giveReached(world, player, CardOperations.addWin(world.getSchema(), player.userId(), suit + "_wins"), winStamps);
         }
     }
 

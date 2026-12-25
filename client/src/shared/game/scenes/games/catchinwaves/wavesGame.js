@@ -1,7 +1,7 @@
 import { getClip } from "../timeline/player/missingClip.js";
 import { playSound } from "../timeline/timelineGameHelper.js";
 import { resetCounts, runCompetition, runFreestyle, runSurvival } from "./wavesChallenges.js";
-import { random, earnStamp, STAMPS, placeInterface, placePlayer, placeShark, placeWorld, placeSurfaces, clearWorld, camera } from "./wavesHelper.js";
+import { random, STAMPS, placeInterface, placePlayer, placeShark, placeWorld, placeSurfaces, clearWorld, camera } from "./wavesHelper.js";
 import { JUDGE_COUNT, showJudgeScores, updateJudgeScores } from "./wavesJudges.js";
 import { airborne, landing, rippleScale, tube } from "./wavesLanding.js";
 import { balanceCheck, riskAndDanger, movement, puffleSteering, surfaceState, verticalMove, waveMove, followMouse } from "./wavesPlayer.js";
@@ -9,6 +9,7 @@ import { showResetCutscene, showWaveCutscene, playerFrame, puffleFrame, scoring 
 import { resetTips, showTips } from "./wavesTips.js";
 import { checkTricks, countHeldCombo } from "./wavesTricks.js";
 import { placeDebris } from "./wavesWater.js";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 
 const NORMAL_BOARD = { speedBoost: 0, frame: 0 };
 const SURFBOARDS = {
@@ -214,7 +215,6 @@ export function startGameplay(scene) {
     const game = scene.gameState;
     Object.assign(game, GAME_START);
     game.tricksDone = new Set();
-    game.stamps = new Set();
     resetPlaystyleState(game);
     if(game.sharkAttack == true) {
         placeShark(game);
@@ -227,7 +227,7 @@ export function startGameplay(scene) {
     game.lastPlayerY = getClip(game.root, "player").y;
     placeInterface(game);
     if(game.hasPuffle == true) {
-        earnStamp(game, STAMPS.puffleSurfin);
+        earnStamp(STAMPS.puffleSurfin);
     }
 
     game.root.onEnterFrame = () => mainLoop(game);
@@ -373,11 +373,11 @@ function playstyleTick(game, view) {
 
     const height = view.player.y - (view.water.y - view.map.y);
     if(height < -375) {
-        earnStamp(game, STAMPS.easyJump);
+        earnStamp(STAMPS.easyJump);
     }
 
     if(height < -900) {
-        earnStamp(game, STAMPS.highJump);
+        earnStamp(STAMPS.highJump);
     }
 }
 
@@ -441,7 +441,7 @@ function endSurvival(game) {
     game.coinsCountTotal = game.coinsCountEarned + game.prizeBonusCount;
     if(game.wave4Complete == true) {
         game.coinsCountTotal += 500;
-        earnStamp(game, STAMPS.survivor);
+        earnStamp(STAMPS.survivor);
         game.root.gotoAndStop("endsurvivalgood");
     }
 
@@ -457,7 +457,7 @@ function endSurvival(game) {
 function awardPlace(game, place) {
     game.prizeBonusCount = place.prize;
     if(place === PODIUM[0]) {
-        earnStamp(game, STAMPS.firstPlace);
+        earnStamp(STAMPS.firstPlace);
     }
 
     game.root.gotoAndStop(place.screen);
@@ -485,7 +485,7 @@ function endCompetition(game) {
 function showEndPuffle(game) {
     const endscreen = getClip(game.root, "endscreen");
     if(game.hasPuffle == true) {
-        earnStamp(game, STAMPS.podiumPuffle);
+        earnStamp(STAMPS.podiumPuffle);
         endscreen.gotoAndStop("haspuffle");
 
         return;

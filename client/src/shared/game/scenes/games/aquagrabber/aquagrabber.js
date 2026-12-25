@@ -19,8 +19,6 @@ export class AquaGrabberScene extends MovieGameScene {
     }
 
     startGame(movieHolder) {
-        // TODO: stamps only last for this session, nothing gets sent to the server yet
-        this.stamps = new Set();
         this.sfx = new Map();
         this.sfxTimer = null;
         startGame(this, movieHolder);
@@ -33,13 +31,5 @@ export class AquaGrabberScene extends MovieGameScene {
         const stageBackground = this.add.rectangle(0, 0, this.ui.width, this.ui.height, Phaser.Display.Color.HexStringToColor(this.ui.background).color);
         stageBackground.setOrigin(0, 0);
         this.children.sendToBack(stageBackground);
-    }
-
-    sendStamp(id) {
-        this.stamps.add(id);
-    }
-
-    hasStamp(id) {
-        return this.stamps.has(id);
     }
 }

@@ -4,6 +4,7 @@ import { setFrameRate, Timer } from "./pufflescapeHud.js";
 import { getNextLevel, reloadLevel, startNextLevel } from "./pufflescapeLevel.js";
 import { TOTAL_LEVELS, showLevelSelect } from "./pufflescapeLevelSelect.js";
 import { pauseGame, resumeGame } from "./pufflescapePauseScreen.js";
+import { earnStamp } from "../../../../../shared/game/minigames/gameStamps.js";
 
 const POP_IN_DELAY = 500;
 const LEVEL_STAMPS = { 4: 432, 8: 433, 12: 434, 17: 435, 22: 436 };
@@ -169,12 +170,9 @@ export function showWinScreen(game) {
     pauseGame(game);
     winPanel.clip.getPart("winningPuffle").gotoAndStop(game.puffle.colors.currentLabel);
     winPanel.clip.getPart("nextLevelButton").visible = !isLast && !isChallenge && name !== "LevelFrozenWater";
-    if(stamp != null) {
-        game.stamps.add(stamp);
-    }
-
+    earnStamp(stamp);
     if(isLast) {
-        game.stamps.add(LAST_LEVEL_STAMP);
+        earnStamp(LAST_LEVEL_STAMP);
     }
 }
 
@@ -206,7 +204,7 @@ export function showFinalScreen(game) {
     showScreen(game, winScreenFinal);
     finalPanel.clip.getPart("winningPuffle").gotoAndStop(game.puffle.colors.currentLabel);
     pauseGame(game);
-    game.stamps.add(LAST_LEVEL_STAMP);
+    earnStamp(LAST_LEVEL_STAMP);
 }
 
 function hideFinalScreen(game) {

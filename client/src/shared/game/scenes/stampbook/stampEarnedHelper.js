@@ -10,39 +10,36 @@ const SOUND_DELAY = 420;
 const TIME_ON_SCREEN = 1540;
 
 const queue = [];
+let isOpen = false;
 
-export function queueStampEarned(scene, stamp) {
-    queue.push({ stamp, shown: false });
-    playNextStamp(scene);
+export function queueStampEarned(sceneManager, sceneKey, stamp) {
+    queue.push(stamp);
+    if(isOpen) {
+        return;
+    }
+
+    isOpen = true;
+    sceneManager.game.scene.start(sceneKey, { launchScene: true });
 }
 
 export function playNextStamp(scene) {
-    if(!scene?.stampEarned || scene.stampEarnedPlaying || queue.length === 0) {
+    if(queue.length === 0) {
+        isOpen = false;
+        scene.scene.stop();
         return;
     }
 
-    const next = queue.shift();
+    const stamp = queue.shift();
     const { root, panel, icon, text } = scene.stampEarned;
-    const badge = CATEGORY_BADGES[next.stamp.category] ?? "activities";
+    const badge = CATEGORY_BADGES[stamp.category] ?? "activities";
 
-    icon.setFrame(`stampearned/${badge}/${Math.max(next.stamp.rank, 1)}`);
-    text.setText(next.stamp.name);
-    root.visible = true;
-    scene.stampEarnedPlaying = true;
-
-    scene.stampEarnedStop = () => {
-        queue.unshift(next);
-        scene.stampEarnedPlaying = false;
-    };
-    scene.events.once("shutdown", scene.stampEarnedStop);
-
-    if(next.shown) {
-        panel.y = SHOWN_Y;
-        slideOut(scene);
-        return;
-    }
-
+    icon.setFrame(`stampearned/${badge}/${Math.max(stamp.rank, 1)}`);
+    text.setText(stamp.name);
     panel.y = HIDDEN_Y;
+    root.visible = true;
+    scene.sys.setVisible(true);
+    scene.scene.bringToTop();
+
     scene.time.delayedCall(SOUND_DELAY, () => {
         playStampSound(scene);
     });
@@ -54,7 +51,6 @@ export function playNextStamp(scene) {
         duration: 290,
         ease: "Quad.Out",
         onComplete: () => {
-            next.shown = true;
             slideOut(scene);
         }
     });
@@ -69,16 +65,10 @@ function slideOut(scene) {
         ease: "Quad.In",
         completeDelay: 210,
         onComplete: () => {
-            finishStamp(scene);
+            scene.stampEarned.root.visible = false;
+            playNextStamp(scene);
         }
     });
-}
-
-function finishStamp(scene) {
-    scene.stampEarned.root.visible = false;
-    scene.stampEarnedPlaying = false;
-    scene.events.off("shutdown", scene.stampEarnedStop);
-    playNextStamp(scene);
 }
 
 function playStampSound(scene) {

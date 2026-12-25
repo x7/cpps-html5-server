@@ -4,6 +4,8 @@ import { getColorTint } from '../../../penguin/penguin.js';
 import { endMinigame, showRoom, startMinigame } from '../gameHelper.js';
 import { SCENE_GAME_CART_SURFER } from '../../sceneNames.js';
 
+const BLACK_PUFFLE_HAND = 752;
+
 export class CartSurferScene extends SharedCartSurferScene {
 	constructor() {
 		super(SCENE_GAME_CART_SURFER);
@@ -19,6 +21,10 @@ export class CartSurferScene extends SharedCartSurferScene {
 
 	showWorld() {
 		showRoom(this);
+	}
+
+	hasPuffle() {
+		return ClientPenguin.getClient().getItems().hand === BLACK_PUFFLE_HAND;
 	}
 
 	getBodyColor() {

@@ -1,4 +1,5 @@
 import shop from "../../../gamedata/games/systemdefender/shop.json";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 import { playSound } from "../movie/movieGameHelper.js";
 import { getBounds } from "../movie/moviePlayer.js";
 import { hitEnemies } from "./defenderEnemies.js";
@@ -6,6 +7,7 @@ import { finishBuying } from "./defenderHud.js";
 
 const CELL_SIZE = 42;
 const BUILD_TIME = 1900;
+const ALL_SPOTS_STAMP = 308;
 
 export function findBuildSpots(points) {
     return new Set(points.map(({ x, y }) => getSpotName(snap(x + CELL_SIZE / 2), snap(y + CELL_SIZE / 2))));
@@ -131,6 +133,9 @@ function buildTower(game, tower) {
     game.towersBuilt++;
     playSound(game.scene, "towerDropped");
     finishBuying(game, shop[tower.type].cost);
+    if(game.buildSpots.size === 0) {
+        earnStamp(ALL_SPOTS_STAMP);
+    }
 }
 
 function addRangeToggle({ clip, rangeClip }) {
@@ -146,6 +151,7 @@ export function upgradeTower(game, tower) {
     const { x, y } = tower.clip;
     tower.clip.remove();
     tower.upgrades++;
+    game.hasUpgraded = true;
     tower.readyAt = game.time + BUILD_TIME;
     tower.clip = addTowerClip(game, tower.type, tower.upgrades);
     tower.clip.setPosition(x, y);

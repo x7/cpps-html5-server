@@ -24,6 +24,7 @@ export const PACKET_IGNORE_ADD = "ignore_add";
 export const PACKET_IGNORE_REMOVE = "ignore_remove";
 export const PACKET_REPORT_PLAYER = "report_player";
 export const PACKET_GET_STAMPS = "get_stamps";
+export const PACKET_EARN_STAMP = "earn_stamp";
 export const PACKET_GET_RECENT_STAMPS = "get_recent_stamps";
 export const PACKET_GET_STAMPBOOK_COVER = "get_stampbook_cover";
 export const PACKET_SET_STAMPBOOK_COVER = "set_stampbook_cover";

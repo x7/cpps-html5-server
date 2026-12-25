@@ -14,6 +14,8 @@ public class FirePlayer extends CardPlayer {
     private static final int START_ENERGY = 6;
 
     private int energy = START_ENERGY;
+    private int wonEnergy;
+    private boolean lostEnergy;
     private int space;
     private int place;
     private boolean synced;
@@ -27,8 +29,22 @@ public class FirePlayer extends CardPlayer {
         return energy;
     }
 
-    public void addEnergy(int amount) {
-        energy += amount;
+    public void winEnergy() {
+        energy++;
+        wonEnergy++;
+    }
+
+    public void loseEnergy() {
+        energy--;
+        lostEnergy = true;
+    }
+
+    public int wonEnergy() {
+        return wonEnergy;
+    }
+
+    public boolean hasLostEnergy() {
+        return lostEnergy;
     }
 
     public int space() {

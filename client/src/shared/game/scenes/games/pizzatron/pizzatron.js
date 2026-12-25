@@ -13,7 +13,6 @@ export class PizzatronScene extends MovieGameScene {
     }
 
     startGame(movieHolder) {
-        this.stamps = [];
         this.loopSound = null;
         this.movie = createGame(this, movieHolder);
     }

@@ -234,6 +234,7 @@ public class FireGame {
             "places", getPlaces()
         );
         watchers.forEach(player -> send(player, result));
+        battle.players().forEach(player -> FireProgress.onBattle(world, player));
         finishedPlayers.forEach(this::finish);
 
         if(getPlayingPlayers().isEmpty()) {

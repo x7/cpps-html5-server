@@ -13,6 +13,7 @@ import { TelescopeRoom } from "./rooms/telescope.js";
 
 export const MISSION_1 = {
     name: "mission1",
+    number: 1,
     firstRoom: "auntarctic",
     startX: -200,
     medalItemId: 801,

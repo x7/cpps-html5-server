@@ -1,7 +1,8 @@
 import { getText } from "../timeline/timelineGameHelper.js";
 import { getClip } from "../timeline/player/missingClip.js";
 import { hitTestPoint } from "../timeline/player/timelineHits.js";
-import { earnStamp, STAMPS } from "./wavesHelper.js";
+import { STAMPS } from "./wavesHelper.js";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 
 const TIPS = [
     { flag: "completedNothing", text: "tips_steer", helper: "still", check: checkSteering },
@@ -179,7 +180,7 @@ function checkComplete(game) {
     finishTip(game);
     delete game.finalTipWait;
     game.completedTips = true;
-    earnStamp(game, STAMPS.graduate);
+    earnStamp(STAMPS.graduate);
 }
 
 function chooseTip(game, tip) {

@@ -1,10 +1,24 @@
 import levelData from "../../../gamedata/games/icefishing/levels.json";
 import symbols from "../../../gamedata/games/icefishing/symbols.json";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 import { playSound, startMovie } from "../movie/movieGameHelper.js";
 import { getLocaleText } from "../movie/moviePlayer.js";
 import { bigFishHit, crabHit, fishDrop, sharkDistance } from "./icefishingFish.js";
 import { getWorm, hookEmptied, lineMask, lineScale, updateHook } from "./icefishingHook.js";
 import * as menus from "./icefishingMenus.js";
+
+export const STAMPS = {
+    snackAttack: 372,
+    shockKing: 374,
+    fishtastic: 376,
+    wormWin: 378,
+    crabCuts: 380,
+    afishionado: 382,
+    grayGoodies: 384,
+    prizeMullet: 386,
+    flyFisher: 388,
+    aceAngler: 390
+};
 
 export function startGame(scene, movieHolder) {
     startMovie(scene, movieHolder, {
@@ -41,6 +55,7 @@ function startFishing(scene, clip) {
         isBigFishCaught: false,
         consecutiveFishCaught: 0,
         hasLostLife: false,
+        fishingStart: getTimer(scene),
         gameRunning: true,
         icepoint: 122,
         hookEmpty: true,
@@ -83,8 +98,28 @@ function startFishing(scene, clip) {
     };
 }
 
-// TODO: stamps (snack attack, shock king, fishtastic, worm win, crab cuts...) are not tracked
+function earnMulletStamps({ jellyFishHitCount, linesCutByCrab, greyFishCaught, hasLostLife }) {
+    earnStamp(STAMPS.prizeMullet);
+    if(jellyFishHitCount >= 3) {
+        earnStamp(STAMPS.shockKing);
+    }
+
+    if(linesCutByCrab >= 3) {
+        earnStamp(STAMPS.crabCuts);
+    }
+
+    if(hasLostLife) {
+        return;
+    }
+
+    earnStamp(STAMPS.wormWin);
+    if(greyFishCaught >= 15) {
+        earnStamp(STAMPS.aceAngler);
+    }
+}
+
 function stopGame(scene, clip) {
+    earnMulletStamps(scene.gameState);
     clip.stop();
 }
 
@@ -280,7 +315,7 @@ export function fillText(textId, values) {
     return values.reduce((text, value, i) => text.replace(`%${i}`, value), getLocaleText(textId));
 }
 
-function getTimer(scene) {
+export function getTimer(scene) {
     return performance.now() - scene.gameState.startTime;
 }
 

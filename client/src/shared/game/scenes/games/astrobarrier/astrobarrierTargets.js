@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { moveSprite, playSound } from "./astrobarrierHelper.js";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 
 const NEVER_HIT = ["secret", "train"];
 
@@ -107,7 +108,7 @@ function canHit(scene, target, bullet) {
 export function hitTargets(scene, bullet) {
     const hitList = scene.targets.filter((target) => canHit(scene, target, bullet) && overlaps(bullet, target.sprite));
     for(const target of hitList) {
-        HIT_HANDLERS[target.data.type]?.(scene, target);
+        HIT_HANDLERS[target.data.type]?.(scene, target, bullet === scene.turretBullet);
     }
 
     return hitList.length > 0;
@@ -147,16 +148,29 @@ const HIT_HANDLERS = {
         scene.gameState.score += 25;
         playSound(scene, "yellowHit", 0.6);
     },
-    extraLife: (scene, target) => {
+    extraLife: (scene, target, byTurret) => {
         if(target.hit || scene.gameState.hits > 0) {
             scoreHit(scene, target, { frame: 2, score: 25, sound: "barrierHit", volume: 0.6 });
             return;
         }
 
         scene.gameState.lives++;
+        scene.gameState.extraLives++;
+        if(byTurret) {
+            earnStamp(55);
+        }
+
+        if(scene.gameState.extraLives === 8) {
+            earnStamp(61);
+        }
+
         scoreHit(scene, target, { frame: 3, score: 100, sound: "oneup", volume: 1 });
     },
-    orangeSwitch: (scene, target) => {
+    orangeSwitch: (scene, target, byTurret) => {
+        if(!byTurret && scene.gameState.screen === "playing") {
+            scene.gameState.totalShots--;
+        }
+
         if(target.frame === 2) {
             return;
         }

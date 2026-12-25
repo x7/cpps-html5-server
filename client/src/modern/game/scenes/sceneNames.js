@@ -61,6 +61,7 @@ export const SCENE_INTERFACE_NINJA_PROGRESS = "InterfaceNinjaProgressScene";
 export const SCENE_INTERFACE_PLAYER_CARD = "InterfacePlayerCardScene";
 export const SCENE_INTERFACE_FRIENDS = "InterfaceFriendsScene";
 export const SCENE_INTERFACE_STAMP_BOOK = "InterfaceStampBookScene";
+export const SCENE_INTERFACE_STAMP_EARNED = "InterfaceStampEarnedScene";
 export const SCENE_INTERFACE_MAIL = "InterfaceMailScene";
 export const SCENE_INTERFACE_POSTCARDS = "InterfacePostcardsScene";
 export const SCENE_INTERFACE_NEWSPAPER = "InterfaceNewspaperScene";

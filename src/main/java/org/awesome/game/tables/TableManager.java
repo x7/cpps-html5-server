@@ -8,6 +8,7 @@ import org.awesome.websocket.Messenger;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 public class TableManager {
@@ -124,7 +125,9 @@ public class TableManager {
         sendToTable(table, "table_over", result);
         int[] payouts = table.getPayouts();
         for(int seat = 0; seat < payouts.length; seat++) {
-            MinigameManager.awardCoins(world, table.playerAt(seat), payouts[seat], 0, true);
+            String player = table.playerAt(seat);
+            List<Integer> newStamps = table.getEarnedStamps().stream().filter(stamp -> world.getStampManager().giveStamp(world, player, stamp)).toList();
+            MinigameManager.awardCoins(world, player, payouts[seat], table.getStampGroup(), newStamps, true);
         }
 
         closeTable(table);

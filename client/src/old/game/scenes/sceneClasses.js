@@ -49,6 +49,7 @@ import { InterfacePuffleScene } from "./interfaces/puffle/puffleWidget.js";
 import { InterfaceScriptScene } from "./interfaces/script/scriptWidget.js";
 import { InterfaceSettingsScene } from "./interfaces/settings/settings.js";
 import { InterfaceStampBookScene } from "./interfaces/stampbook/stampbook.js";
+import { InterfaceStampEarnedScene } from "./interfaces/stampearned/stampEarned.js";
 import { InterfaceMailScene } from "./interfaces/mail/mail.js";
 import { InterfacePostcardsScene } from "./interfaces/mail/postcards.js";
 import { InterfaceNewspaperScene } from "./interfaces/newspaper/newspaper.js";
@@ -172,6 +173,7 @@ export const classScenes = {
     "interfacescriptscene": InterfaceScriptScene,
     "interfacesettingsscene": InterfaceSettingsScene,
     "interfacestampbookscene": InterfaceStampBookScene,
+    "interfacestampearnedscene": InterfaceStampEarnedScene,
     "interfacemailscene": InterfaceMailScene,
     "interfacepostcardsscene": InterfacePostcardsScene,
     "interfacenewspaperscene": InterfaceNewspaperScene,

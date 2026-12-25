@@ -3,6 +3,7 @@ import { playSound, startMovie, stopSound, playMusicClips } from "../movie/movie
 import { getLocaleText, resolvePath } from "../movie/moviePlayer.js";
 import { CANDY_ORDERS, checkEnd, loadPizzas, makeOrder, placePizza, removePizza, updateOrderMarks } from "./pizzatronOrders.js";
 import { CANDY_BINS, DROP_FIRST, DROP_LAST, moveDrops, overflowSauce, pickIngredient, updateBase, updateStrength, useIngredient } from "./pizzatronToppings.js";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 
 export const PIZZA_DEPTH = 1;
 
@@ -51,11 +52,6 @@ export function named(scene, path) {
 
 export function pick(game, choice) {
     return game.candyMODE ? choice.candy : choice.normal;
-}
-
-export function sendStamp(scene, id) {
-    // TODO: stamps are not saved anywhere yet
-    scene.stamps.push(id);
 }
 
 function createFrameScripts(scene) {
@@ -116,7 +112,7 @@ function gameFrame(scene, clip) {
     placePizza(scene);
 
     if(game.candyMODE) {
-        sendStamp(scene, scene.ui.stamps.candy);
+        earnStamp(scene.ui.stamps.candy);
         for(const [name, frame] of Object.entries(CANDY_BINS)) {
             clip.child(name).gotoAndStop(frame);
         }

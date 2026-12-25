@@ -1,8 +1,10 @@
 import { setCartState } from "./cartsurferGame.js";
+import { countMove, countTrick, recoverFromWobble } from "./cartsurferStamps.js";
 
 const MOVES_ENDING_STANCE = ["grind", "spin", "lean"];
 
 const MAX_MOVE_FRAMES = { grind: 28, slide: 32 };
+const WOBBLE_FRAMES = { grind: 18, slide: 22, lean: 28 };
 
 const TRICK_SCORES = {
     olie: 20,
@@ -55,7 +57,6 @@ const KEY_ACTIONS = {
     }
 };
 
-// TODO: stamps (tricks in a row, wobbling, puffle) are not tracked
 const ACTIONS = {
     move: (scene, ride, name) => {
         ride.isMove = true;
@@ -64,6 +65,7 @@ const ACTIONS = {
     trick: (scene, ride, name) => {
         ride.isTrick = true;
         ride.trick = name;
+        ride.trickKey = ride.keyDown;
     },
     stance: (scene, ride, name) => {
         ride.stance = name;
@@ -119,6 +121,10 @@ export function checkMoveTime(ride) {
     return isGrindTooLong ? "midCrash" : null;
 }
 
+export function isMoveWobbling({ move, moveFrames }) {
+    return moveFrames >= WOBBLE_FRAMES[move];
+}
+
 export function showPoints({ gameState }, points) {
     gameState.pointFrame = 2;
     gameState.pointPlaying = true;
@@ -132,7 +138,7 @@ export function finishTrick(scene) {
         return;
     }
 
-    const { trick, lastTrick } = ride;
+    const { trick, lastTrick, trickKey } = ride;
     const fullScore = TRICK_SCORES[trick];
     ride.isTrick = false;
     ride.trick = null;
@@ -140,6 +146,9 @@ export function finishTrick(scene) {
     ride.stance = trick === "olie" || trick === "handstand" ? "surfing" : "none";
     setCartState(scene, cartForStance(ride.stance));
     showPoints(scene, lastTrick === trick ? Math.floor(fullScore / 2) : fullScore);
+    countTrick(scene, trick, trickKey);
+    recoverFromWobble(scene, ride);
+    ride.isWobbling = false;
 }
 
 export function stopMove(scene, ride) {
@@ -151,12 +160,15 @@ export function stopMove(scene, ride) {
     }
 
     if(isMove) {
+        countMove(scene, move, ride.keyDown);
+        recoverFromWobble(scene, ride);
         ride.isMove = false;
         ride.move = null;
         ride.moveFrames = 0;
         setCartState(scene, cartForStance(ride.stance));
     }
 
+    ride.isWobbling = false;
     if(MOVES_ENDING_STANCE.includes(move)) {
         resetStance(scene);
     }

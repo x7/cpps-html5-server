@@ -20,7 +20,6 @@ class LaunchGame extends LaunchLevel {
         this.puffles = readPuffles(scene.puffles);
         this.roomId = "petshop";
         this.cannonId = 0;
-        this.stamps = [];
         this.windowShown = false;
         this.musicTrack = "none";
     }

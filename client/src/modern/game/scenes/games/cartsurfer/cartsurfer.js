@@ -3,6 +3,8 @@ import { getColorTint } from "../../../penguin/penguinClothing";
 import { endMinigame, showRoom, startMinigame } from "../gameHelper";
 import { SCENE_GAME_CART_SURFER } from "../../sceneNames";
 
+const BLACK_PUFFLE = 2;
+
 export class CartSurferScene extends SharedCartSurferScene {
     constructor() {
         super(SCENE_GAME_CART_SURFER);
@@ -18,6 +20,10 @@ export class CartSurferScene extends SharedCartSurferScene {
 
     showWorld() {
         showRoom(this);
+    }
+
+    hasPuffle() {
+        return this.sceneManager.getCurrentScene().client.getPuffle()?.type === BLACK_PUFFLE;
     }
 
     getBodyColor() {

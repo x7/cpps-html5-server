@@ -4,6 +4,7 @@ import { config, libraries, localize, makeButton, newPart, placePart } from "./p
 import { loadLevel } from "./pufflescapeLevel.js";
 import { showInstructions } from "./pufflescapePauseScreen.js";
 import { checkMember } from "../../../../../shared/game/membership/membership.js";
+import { hasStamp } from "../../../../../shared/game/minigames/gameStamps.js";
 
 const TEXTS = ["levelselect_part1_text", "levelselect_part2_text", "levelselect_part3_text", "levelselect_instructions_button_text"];
 
@@ -56,7 +57,7 @@ function addInstructionsButton(game, button) {
 export function fillLevelSelect(game) {
     const { levelSelect, normalLevelIcons, levelIcons } = game.ui;
     const firstTab = levelSelect.panel.getPart("tab0");
-    const unlocks = Object.entries(LEVELS_UNLOCKED_BY_STAMP).filter(([stamp]) => game.stamps.has(Number(stamp)));
+    const unlocks = Object.entries(LEVELS_UNLOCKED_BY_STAMP).filter(([stamp]) => hasStamp(Number(stamp)));
     levelSelect.unlockedLevels = Math.max(0, ...unlocks.map(([, levels]) => levels));
     levelSelect.currentTab = firstTab;
     for(let i = 0; i < config.acts.length; i++) {

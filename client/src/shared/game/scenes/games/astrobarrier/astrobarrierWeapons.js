@@ -68,6 +68,10 @@ export function fireShot(scene) {
     }
 
     gameState.ammo--;
+    if(gameState.screen === "playing") {
+        gameState.totalShots++;
+    }
+
     shot.flying = true;
     scene.bullet.setFrame("astrobarrier/bullet2");
     playSound(scene, "shoot", 0.6);

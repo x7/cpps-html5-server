@@ -1,4 +1,5 @@
 import levels from "../../../gamedata/games/systemdefender/levels.json";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 import { loadGroups, playMusic, playSound, releaseGroups, startMovie, stopMusic } from "../movie/movieGameHelper.js";
 import { hitCpu, moveEnemies } from "./defenderEnemies.js";
 import { createHud, hideMenu, updateRadar } from "./defenderHud.js";
@@ -6,6 +7,9 @@ import { bindButton, showEndScreen, showStartScreen } from "./defenderMenus.js";
 import { startStory, updateStory } from "./defenderStory.js";
 import { findBuildSpots, fireTowers, moveHeldTower, removeTowers } from "./defenderTowers.js";
 import { moveHeldUpgrades, removeUpgrades } from "./defenderUpgrades.js";
+
+const LEVEL_STAMPS = { tutorial: 298, level1: 320, level2: 322, level3: 324, level4: 326, level5: 328, level6: 443 };
+const ONE_CANNON_STAMP = 304;
 
 export function createGame(scene, parent) {
     const movie = startMovie(scene, parent, {
@@ -36,6 +40,7 @@ export function startLevel(game, levelName) {
         killed: 0,
         towersBuilt: 0,
         cpuHits: 0,
+        hasUpgraded: false,
         towers: [],
         enemies: [],
         upgrades: [],
@@ -80,9 +85,21 @@ function updateBattle(game) {
     }
 }
 
-// TODO: I need to add stamps will do it soon 
+function earnLevelStamps({ levelName, towers }) {
+    const types = new Set(towers.map((tower) => tower.type));
+    if(levelName !== "tutorial" && types.size === 1) {
+        earnStamp(ONE_CANNON_STAMP);
+    }
+
+    earnStamp(LEVEL_STAMPS[levelName]);
+}
+
 export function endLevel(game, won) {
     game.playing = false;
+    if(won) {
+        earnLevelStamps(game);
+    }
+
     for(const enemy of game.enemies) {
         enemy.clip.remove();
     }

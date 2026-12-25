@@ -126,11 +126,11 @@ public class FireBattle {
     private void addResult(FirePlayer player, String result) {
         results.add(result);
         if(result.equals(LOST)) {
-            player.addEnergy(-1);
+            player.loseEnergy();
         }
 
         if(result.equals(WON_ENERGY)) {
-            player.addEnergy(1);
+            player.winEnergy();
         }
     }
 }

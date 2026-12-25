@@ -23,6 +23,15 @@ public class TreasureTable extends Table {
     private static final int GEM_PIECE = 3;
     private static final int RARE_GEM = 4;
 
+    private static final int STAMP_GROUP = 56;
+    private static final int GEM_SKILLS = 414;
+    private static final int COLLECTOR = 416;
+    private static final int IN_THE_ROUGH = 418;
+    private static final int GEM_EXPERT = 420;
+    private static final int GEM_PRO = 422;
+    private static final int EXPERT_TURNS = 6;
+    private static final int PRO_TURNS = 7;
+
     private final int[][] treasures = new int[SIZE][SIZE];
     private final List<Integer> moves = new ArrayList<>();
 
@@ -73,22 +82,69 @@ public class TreasureTable extends Table {
         return new int[] { total, total };
     }
 
-    private int getTreasureValue(int row, int column) {
-        int treasure = treasures[row][column];
-        if(treasure == COIN && isDug(row, column)) {
-            return 1;
+    @Override
+    public int getStampGroup() {
+        return STAMP_GROUP;
+    }
+
+    @Override
+    public List<Integer> getEarnedStamps() {
+        List<Integer> stamps = new ArrayList<>();
+        addStamp(stamps, GEM_SKILLS, countGems(TURNS) >= 2);
+        addStamp(stamps, COLLECTOR, countFound(COIN, TURNS) >= 8);
+        addStamp(stamps, IN_THE_ROUGH, countFound(RARE_GEM, TURNS) > 0);
+        addStamp(stamps, GEM_EXPERT, countGems(EXPERT_TURNS) > 0);
+        addStamp(stamps, GEM_PRO, countGems(PRO_TURNS) >= 2);
+
+        return stamps;
+    }
+
+    private static void addStamp(List<Integer> stamps, int stampId, boolean earned) {
+        if(earned) {
+            stamps.add(stampId);
+        }
+    }
+
+    private int countGems(int turns) {
+        return countFound(GEM, turns) + countFound(RARE_GEM, turns);
+    }
+
+    private int countFound(int treasure, int turns) {
+        List<Integer> firstMoves = moves.subList(0, turns);
+        int found = 0;
+        for(int cell = 0; cell < SIZE * SIZE; cell++) {
+            int row = cell / SIZE;
+            int column = cell % SIZE;
+            if(treasures[row][column] == treasure && isFound(row, column, firstMoves)) {
+                found++;
+            }
         }
 
-        boolean gem = treasure == GEM || treasure == RARE_GEM;
-        if(!gem || !isDug(row, column) || !isDug(row + 1, column + 1)) {
+        return found;
+    }
+
+    private int getTreasureValue(int row, int column) {
+        if(!isFound(row, column, moves)) {
             return 0;
         }
 
-        return treasure == RARE_GEM ? RARE_GEM_VALUE : GEM_VALUE;
+        return switch(treasures[row][column]) {
+            case COIN -> 1;
+            case GEM -> GEM_VALUE;
+            case RARE_GEM -> RARE_GEM_VALUE;
+            default -> 0;
+        };
     }
 
-    private boolean isDug(int row, int column) {
-        return moves.contains(row) && moves.contains(SIZE + column);
+    private boolean isFound(int row, int column, List<Integer> madeMoves) {
+        int treasure = treasures[row][column];
+        boolean gem = treasure == GEM || treasure == RARE_GEM;
+
+        return isDug(row, column, madeMoves) && (!gem || isDug(row + 1, column + 1, madeMoves));
+    }
+
+    private static boolean isDug(int row, int column, List<Integer> madeMoves) {
+        return madeMoves.contains(row) && madeMoves.contains(SIZE + column);
     }
 
     @Override

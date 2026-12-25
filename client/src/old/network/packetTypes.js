@@ -19,6 +19,7 @@ export const PACKET_IGNORE_REMOVE = "old_ignore_remove";
 export const PACKET_REPORT_PLAYER = "old_report_player";
 export const PACKET_GET_PLAYER = "old_get_player";
 export const PACKET_GET_STAMPS = "old_get_stamps";
+export const PACKET_EARN_STAMP = "old_earn_stamp";
 export const PACKET_GET_RECENT_STAMPS = "old_get_recent_stamps";
 export const PACKET_GET_STAMPBOOK_COVER = "old_get_stampbook_cover";
 export const PACKET_SET_STAMPBOOK_COVER = "old_set_stampbook_cover";

@@ -183,9 +183,8 @@ function getPointPose(frame) {
 }
 
 function getMessageScale(frame) {
-    const { readyFrame, waitFrame, restartDoneFrame, endFrame } = messages;
-    const growing = Math.max(0, waitFrame - frame) / (waitFrame - readyFrame);
-    const shrinking = Math.max(0, frame - restartDoneFrame) / (endFrame - 1 - restartDoneFrame);
+    const growing = Math.max(0, 60 - frame) / 10;
+    const shrinking = Math.max(0, frame - 65) / 5;
 
     return 1 - 0.5 * (growing ** 2 + shrinking ** 2);
 }

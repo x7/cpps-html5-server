@@ -123,8 +123,8 @@ function goodLanding(game, view) {
 
     game.flipsMade = Math.round(game.flipAngle / 360);
     game.totalFlips += game.flipsMade;
-    earnStampsFor(game, game.flipsMade, FLIP_STAMPS);
-    earnStampsFor(game, game.spinsInCurrentJump, SPIN_STAMPS);
+    earnStampsFor(game.flipsMade, FLIP_STAMPS);
+    earnStampsFor(game.spinsInCurrentJump, SPIN_STAMPS);
     landingSound(game);
     addFlipPoints(game);
     landingPopup(game, view);
@@ -134,7 +134,7 @@ function goodLanding(game, view) {
 
     if(game.grindPoints > 0) {
         checkDoneTrick(game, "grind");
-        earnStampsFor(game, game.pointsPopupCount, GRIND_STAMPS);
+        earnStampsFor(game.pointsPopupCount, GRIND_STAMPS);
     }
 
     if(game.flipsMade > 0) {
@@ -395,7 +395,7 @@ function cashTube(game) {
     }
 
     checkDoneTrick(game, "shootingthetube");
-    earnStampsFor(game, game.tubePoints, TUBE_STAMPS);
+    earnStampsFor(game.tubePoints, TUBE_STAMPS);
 }
 
 export function tube(game, view) {

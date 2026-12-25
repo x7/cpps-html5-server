@@ -8,8 +8,8 @@ export function sendGetPhonePacket() {
     sendGatewayPacket(PACKET_GET_EPF_PHONE);
 }
 
-export function sendPsaRewardPacket(extraTask) {
-    sendGatewayPacket(PACKET_PSA_REWARD, { "extra": extraTask });
+export function sendPsaRewardPacket(mission, extraTask) {
+    sendGatewayPacket(PACKET_PSA_REWARD, { "mission": mission, "extra": extraTask });
 }
 
 export function sendBuyEpfItemPacket(itemId) {

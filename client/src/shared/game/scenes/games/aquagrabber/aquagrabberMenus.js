@@ -3,6 +3,7 @@ import { getLocaleText, localizeText, random } from "../movie/moviePlayer.js";
 import { blowDots, dotTick } from "./aquagrabberCreatures.js";
 import { LEVELS } from "./aquagrabberLevels.js";
 import { checkMember } from "../../../membership/membership.js";
+import { hasStamp } from "../../../minigames/gameStamps.js";
 
 const CONSOLE = "art.consoleGeneral.console";
 
@@ -34,7 +35,7 @@ function setTask(scene, menu) {
     showTask(console, false);
     vars.taskN = 1;
     let index = 1;
-    while(scene.hasStamp(vars.tasks[index - 1])) {
+    while(hasStamp(vars.tasks[index - 1])) {
         vars.taskN = index + 1;
         console.child("lights.light" + index).gotoAndStop("open");
         index++;
@@ -44,7 +45,7 @@ function setTask(scene, menu) {
         console.child("lights.light" + index).gotoAndStop("locked");
     }
 
-    if(scene.hasStamp(vars.tasks[4])) {
+    if(hasStamp(vars.tasks[4])) {
         vars.taskN = 1;
     }
 
@@ -57,7 +58,7 @@ function setTask(scene, menu) {
 
 function tasksBefore(scene, vars) {
     for(let index = 1; index < vars.taskN; index++) {
-        if(!scene.hasStamp(vars.tasks[index - 1])) {
+        if(!hasStamp(vars.tasks[index - 1])) {
             return false;
         }
     }
@@ -234,7 +235,7 @@ function loadingScreen(scene, clip) {
     clip.child("levelbuttons")?.gotoAndStop(vars.levelNum);
     clip.child("loadingConsole")?.gotoAndStop(vars.levelNum);
     clip.child("levelbuttons.title.movingTitle.titlesplash.title")?.load("title");
-    while(!scene.hasStamp(vars.tasks[vars.taskN - 1]) && vars.taskN > 1) {
+    while(!hasStamp(vars.tasks[vars.taskN - 1]) && vars.taskN > 1) {
         vars.taskN--;
     }
 
@@ -248,7 +249,7 @@ function loadingScreen(scene, clip) {
     console.child("selectedlight").gotoAndStop(vars.taskN);
     console.child("smallscreens.map").gotoAndStop(vars.levelNum);
     let index = 1;
-    while(scene.hasStamp(vars.tasks[index - 1])) {
+    while(hasStamp(vars.tasks[index - 1])) {
         console.child("lights.light" + index).gotoAndStop("open");
         index++;
     }

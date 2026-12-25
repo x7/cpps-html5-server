@@ -1,6 +1,7 @@
 import { hitTestPoint, random } from "../movie/moviePlayer.js";
-import { named, PIZZA_DEPTH, sendStamp, vars } from "./pizzatronGame.js";
+import { named, PIZZA_DEPTH, vars } from "./pizzatronGame.js";
 import { SPLAT_FIRST } from "./pizzatronToppings.js";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 
 const MAX_ORDERS = 40;
 export const CANDY_ORDERS = 24;
@@ -139,11 +140,11 @@ function servePizza(scene, game, popup) {
 
     const streakStamp = scene.ui.stamps.streaks[game.consecutivePizzas];
     if(streakStamp != null) {
-        sendStamp(scene, streakStamp);
+        earnStamp(streakStamp);
     }
 
     if(game.candyMODE && game.consecutivePizzas === MAX_ORDERS) {
-        sendStamp(scene, scene.ui.stamps.candyPerfect);
+        earnStamp(scene.ui.stamps.candyPerfect);
     }
 
     game.handicap += 1;
@@ -165,7 +166,7 @@ function countOrder(scene, game) {
 
     game.orderCounts[position]++;
     if(game.orderCounts[position] === 3) {
-        sendStamp(scene, rows[position].stamp);
+        earnStamp(rows[position].stamp);
     }
 }
 
@@ -174,7 +175,7 @@ function failPizza(scene, game) {
     game.handicap -= 1;
     game.failures += 1;
     if(game.failures === 3 && game.messOfKitchen) {
-        sendStamp(scene, scene.ui.stamps.foodFiasco);
+        earnStamp(scene.ui.stamps.foodFiasco);
     }
 }
 

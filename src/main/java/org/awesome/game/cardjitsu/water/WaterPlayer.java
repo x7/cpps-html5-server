@@ -20,6 +20,8 @@ public class WaterPlayer extends CardPlayer {
     private DealtCard chosenCard;
     private int dealtCards;
     private int place;
+    private int closeCalls;
+    private int clearedStones;
 
     public WaterPlayer(String username, String displayName, int userId, int seat, int color, int rank, List<Card> ownedCards) {
         super(username, displayName, userId, seat, color, rank, ownedCards);
@@ -90,6 +92,22 @@ public class WaterPlayer extends CardPlayer {
 
     public void setPlace(int place) {
         this.place = place;
+    }
+
+    public int closeCalls() {
+        return closeCalls;
+    }
+
+    public void addCloseCall() {
+        closeCalls++;
+    }
+
+    public int clearedStones() {
+        return clearedStones;
+    }
+
+    public void addClearedStones(int amount) {
+        clearedStones += amount;
     }
 
     public boolean isRacing() {

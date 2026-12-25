@@ -13,6 +13,7 @@ import { SportShopRoom } from "./rooms/sportshop.js";
 
 export const MISSION_2 = {
     name: "mission2",
+    number: 2,
     firstRoom: "sportshop",
     startX: -320,
     medalItemId: 803,

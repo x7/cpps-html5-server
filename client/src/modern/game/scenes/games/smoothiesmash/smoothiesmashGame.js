@@ -1,3 +1,4 @@
+import { earnStamp } from "../../../../../shared/game/minigames/gameStamps.js";
 import { DOWN, LEFT, RIGHT, UP } from "../../../../../shared/game/scenes/games/keys.js";
 import { render } from "../../../../../shared/game/scenes/games/movie/movieGameHelper.js";
 import { findNamedChild, random, releaseGroup } from "../../../../../shared/game/scenes/games/movie/moviePlayer.js";
@@ -9,6 +10,12 @@ import { createBackground, createHud, haltBackground, showHud, showKitchen, addC
 import { addPlayer } from "./smoothiesmashPlayer.js";
 
 const KEYS = { [LEFT]: "left", [UP]: "up", [RIGHT]: "right", [DOWN]: "down" };
+const MINUTE = 60 * FPS;
+const RECIPE_STAMPS = { 5: 450, 10: 454, 20: 458, 30: 462 };
+const CUSTOMER_STAMPS = { rockhopper: 451, auntarctic: 452, herbert: 453 };
+const COMBO_STAMPS = { 10: 455, 20: 459, 50: 463 };
+const SURVIVAL_STAMPS = { 2: 456, 4: 460, 8: 464 };
+const NO_DAMAGE_STAMPS = { 2: 457, 3: 461, 4: 465 };
 const TITLES = { [NORMAL]: "Time's up. Great job!", [SURVIVAL]: "Awesome Skills!" };
 
 export function createGame(scene) {
@@ -95,8 +102,10 @@ function startGame(game, mode) {
         bounceType: "fruit",
         ingredient: 0,
         combo: 0,
+        recipesDone: 0,
         health: 100,
         timePlayed: 0,
+        timeSinceHit: 0,
         timeLimit: TIME_LIMIT,
         clockTime: CLOCK_TIME,
         scoreTime: FPS,
@@ -292,6 +301,9 @@ function updateGame(game) {
 }
 
 function updateSurvival(game) {
+    game.timeSinceHit++;
+    earnStamp(SURVIVAL_STAMPS[game.timePlayed / MINUTE]);
+    earnStamp(NO_DAMAGE_STAMPS[game.timeSinceHit / MINUTE]);
     game.scoreTime--;
     if(game.scoreTime <= 0) {
         game.scoreTime = FPS;
@@ -353,11 +365,13 @@ export function changeHealth(game, amount) {
 }
 
 export function hurtPlayer(game) {
+    game.timeSinceHit = 0;
     changeHealth(game, -20);
 }
 
 export function addCombo(game, fruit) {
     game.combo++;
+    earnStamp(COMBO_STAMPS[game.combo]);
     setComboMeter(game);
 
     const level = Math.min(game.combo, MAX_COMBO);
@@ -394,6 +408,7 @@ function pickOrder(current) {
 }
 
 function startOrder(game, order) {
+    game.order = order;
     game.nextOrder = pickOrder(order);
     game.recipe = order.fruits;
     game.nextRecipe = game.nextOrder.fruits;
@@ -415,7 +430,9 @@ export function fillRecipe(game) {
         return;
     }
 
-    // TODO: recipe, combo and survival stamps, once games save their stamps
+    game.recipesDone++;
+    earnStamp(RECIPE_STAMPS[game.recipesDone]);
+    earnStamp(CUSTOMER_STAMPS[game.order.customer]);
     serveCustomer(game);
     if(game.nextDrop > game.recipe.length) {
         game.nextDrop -= game.recipe.length;

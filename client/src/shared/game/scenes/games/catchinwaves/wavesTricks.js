@@ -1,7 +1,8 @@
 import { A, D, DOWN, LEFT, RIGHT, S, UP, W } from "../keys.js";
 import { getClip } from "../timeline/player/missingClip.js";
-import { isKeyDown, earnStamp, STAMPS } from "./wavesHelper.js";
+import { isKeyDown, STAMPS } from "./wavesHelper.js";
 import { holdTick, showPopup } from "./wavesLanding.js";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 
 const TRICK_KEYS = {
     wave: [W, UP],
@@ -168,9 +169,9 @@ function showWeakAdvancedTrick(scene) {
 
 export function checkDoneTrick(game, trickType) {
     game.tricksDone.add(trickType);
-    earnStamp(game, STAMPS.firstTrick);
+    earnStamp(STAMPS.firstTrick);
     if(game.tricksDone.size >= 13) {
-        earnStamp(game, STAMPS.trickStar);
+        earnStamp(STAMPS.trickStar);
     }
 }
 

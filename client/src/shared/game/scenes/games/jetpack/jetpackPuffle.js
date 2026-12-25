@@ -1,8 +1,9 @@
 import { random } from "../movie/moviePlayer.js";
 import { cellAt, collectPickup, getTileClip } from "./jetpackCollisions.js";
-import { getTimer, moveBy, sendStamp } from "./jetpackGame.js";
+import { getTimer, moveBy } from "./jetpackGame.js";
 import { STAMPS } from "./jetpackEffects.js";
 import { canCollect, TILES } from "./jetpackMap.js";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 
 export function setupPuffle(scene) {
     const state = scene.gameState;
@@ -18,7 +19,7 @@ export function setupPuffle(scene) {
     puffleClip.x = world.startX;
     puffleClip.y = world.startY;
     puffleClip.onEnterFrame = () => updatePuffle(scene, puffleClip);
-    sendStamp(scene, STAMPS.pufflePilot);
+    earnStamp(STAMPS.pufflePilot);
 }
 
 function updatePuffle(scene, puffleClip) {
@@ -173,11 +174,11 @@ function collectWithPuffle(scene) {
     const column = state.puffle.tile.column;
     collectPickup(scene, cellAt(scene, row, column)?.tile, row, column, getTileClip(scene, row, column), true);
     if(state.puffleCoins >= 200) {
-        sendStamp(scene, STAMPS.puffleBonus);
+        earnStamp(STAMPS.puffleBonus);
     }
 
     if(state.puffleCoins >= 450) {
-        sendStamp(scene, STAMPS.pufflePlus);
+        earnStamp(STAMPS.pufflePlus);
     }
 }
 

@@ -16,6 +16,7 @@ import { VaultLockRoom, VaultRoom } from "./rooms/vault.js";
 
 export const MISSION_3 = {
     name: "mission3",
+    number: 3,
     firstRoom: "giftshop",
     startX: -2960,
     medalItemId: 805,

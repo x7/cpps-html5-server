@@ -77,6 +77,7 @@ import { InterfaceNinjaProgressScene } from "./interfaces/ninjaprogress/ninjaPro
 import { InterfacePlayerCardScene } from "./interfaces/playercard/playerCard.js";
 import { InterfaceFriendsScene } from "./interfaces/friends/friends.js";
 import { InterfaceStampBookScene } from "./interfaces/stampbook/stampbook.js";
+import { InterfaceStampEarnedScene } from "./interfaces/stampearned/stampEarned.js";
 import { InterfaceMailScene } from "./interfaces/mail/mail.js";
 import { InterfacePostcardsScene } from "./interfaces/mail/postcards.js";
 import { InterfaceChatLogScene } from "./interfaces/chatlog/chatLog.js";
@@ -290,6 +291,7 @@ export const classScenes = {
     "interfaceplayercardscene": InterfacePlayerCardScene,
     "interfacefriendsscene": InterfaceFriendsScene,
     "interfacestampbookscene": InterfaceStampBookScene,
+    "interfacestampearnedscene": InterfaceStampEarnedScene,
     "interfacemailscene": InterfaceMailScene,
     "interfacepostcardsscene": InterfacePostcardsScene,
     "interfacechatlogscene": InterfaceChatLogScene,

@@ -22,7 +22,7 @@ export function createStamp(scene, stamp, x, y, getDescriptionSpot) {
     return image;
 }
 
-function showDescription(scene, stamp, x, y) {
+export function showDescription(scene, stamp, x, y) {
     scene.descBox.setPosition(x, y);
     scene.descTitle.setText(stamp.name);
 

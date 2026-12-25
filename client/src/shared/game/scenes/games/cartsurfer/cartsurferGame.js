@@ -1,6 +1,7 @@
 import mines from "../../../gamedata/games/cartsurfer/mines.json";
-import { checkMoveTime, finishTrick, handleAction, resetStance, showPoints, stopMove } from "./cartsurferMoves.js";
+import { checkMoveTime, finishTrick, handleAction, isMoveWobbling, resetStance, showPoints, stopMove } from "./cartsurferMoves.js";
 import { drawGame, getCart, getTrackItems, LAST_POINT_FRAME } from "./cartsurferView.js";
+import { countCorner, earnScoreStamps, newTrickCounts } from "./cartsurferStamps.js";
 import { SPACE } from "../keys.js";
 
 const FRAME_DURATION = 1000 / 24;
@@ -27,6 +28,7 @@ export function resetGameState(scene) {
         currentSegment: 0,
         lastSafeSegment: 0,
         ride: null,
+        tricks: newTrickCounts(),
         isListening: false,
         isRiding: false,
         isGameOver: false,
@@ -60,7 +62,8 @@ function startRide(scene) {
         stance: "none",
         keyDown: null,
         points: 0,
-        bonusPoints: 0
+        bonusPoints: 0,
+        isWobbling: false
     };
     state.currentSegment = state.lastSafeSegment;
     state.isListening = true;
@@ -130,9 +133,12 @@ function updateRide(scene, ride) {
         return;
     }
 
-    const { segments, currentSegment } = scene.gameState;
+    ride.isWobbling = ride.isWobbling || isMoveWobbling(ride);
+
+    const { segments, currentSegment, tricks } = scene.gameState;
     const cornerKey = segments[currentSegment] === "rightCorner" ? "right" : "left";
     if(ride.isCorner && (ride.isTrick || ride.keyDown !== cornerKey)) {
+        tricks.flipsInRow = 0;
         crash(scene, "midCrash");
     }
 }
@@ -193,6 +199,7 @@ function stopCorner(scene) {
         return;
     }
 
+    countCorner(scene);
     if(ride.move === "grind" || ride.move === "slide") {
         ride.bonusPoints = 10;
         return;
@@ -295,6 +302,7 @@ function updateScore({ gameState, scoreFront, scoreBack }) {
     const shownScore = String(gameState.shownScore);
     scoreFront.setText(shownScore);
     scoreBack.setText(shownScore.padStart(6, "0"));
+    earnScoreStamps(gameState.score);
 }
 
 function playFrame(scene) {

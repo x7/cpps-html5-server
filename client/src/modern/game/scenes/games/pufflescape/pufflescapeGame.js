@@ -16,7 +16,6 @@ const GRAVITY = 9.8;
 const STEP_ITERATIONS = 10;
 
 export function createGame(scene, layer, puffleColors) {
-    const { client } = scene.sceneManager.getCurrentScene();
     const game = {
         scene: scene,
         actionQueue: [],
@@ -38,7 +37,6 @@ export function createGame(scene, layer, puffleColors) {
         currentLevelInfo: null,
         loadingLevel: null,
         screenshot: null,
-        stamps: new Set(client.getStamps()),
         ui: {
             finalScore: { normalCollectables: 0, totalNormalCollectables: 21, hardCollectable: false, timeToComplete: null },
             levelIcons: {},

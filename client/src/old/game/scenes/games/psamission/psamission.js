@@ -40,7 +40,7 @@ class OldPsaMissionScene extends PsaMissionScene {
 
 	finish(medals) {
 		const client = ClientPenguin.getClient();
-		sendPsaRewardPacket(medals > 30);
+		sendPsaRewardPacket(this.mission.number, medals > 30);
 		client.setEpfMedals(client.getEpfMedals() + medals, client.getEpfCareerMedals() + medals);
 	}
 

@@ -1,10 +1,16 @@
 import enemyTypes from "../../../gamedata/games/systemdefender/enemies.json";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 import { playSound } from "../movie/movieGameHelper.js";
 import { endLevel } from "./defenderGame.js";
 import { addEnergy } from "./defenderHud.js";
 import { dropEnergy, dropUpgrade } from "./defenderUpgrades.js";
 
 const CPU_HEALTH = 15;
+const STAMPS = {
+    garbageDisposal: 300,
+    noUpgrades: { 100: 302, 250: 310 },
+    noDamage: { 100: 306, 250: 312 }
+};
 
 export function addEnemy(game, { type, health, speed }, dropsUpgrade) {
     const holder = game.engine.child("enemies");
@@ -87,6 +93,7 @@ function killEnemy(game, enemy) {
     const { clip } = enemy;
     game.enemies = game.enemies.filter((other) => other !== enemy);
     game.killed++;
+    earnKillStamps(game);
     addEnergy(game, 10);
     if(enemy.dropsUpgrade) {
         dropUpgrade(game, clip.x, clip.y);
@@ -102,6 +109,20 @@ function killEnemy(game, enemy) {
             clip.remove();
         }
     };
+}
+
+function earnKillStamps({ killed, hasUpgraded, cpuHits }) {
+    if(killed === 100) {
+        earnStamp(STAMPS.garbageDisposal);
+    }
+
+    if(!hasUpgraded) {
+        earnStamp(STAMPS.noUpgrades[killed]);
+    }
+
+    if(cpuHits === 0) {
+        earnStamp(STAMPS.noDamage[killed]);
+    }
 }
 
 export function hitCpu(game) {

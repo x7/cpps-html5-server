@@ -170,6 +170,7 @@ function newGameState() {
         tries: 1,
         firstTries: 0,
         firstTryPoints: 0,
+        blocksPlaced: new Set(),
         countdown: 1000,
         countdownFrame: 0,
         timeBonus: 0,

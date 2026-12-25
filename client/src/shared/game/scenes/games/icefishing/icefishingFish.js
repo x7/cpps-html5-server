@@ -1,7 +1,8 @@
+import { earnStamp } from "../../../minigames/gameStamps.js";
 import { playSound } from "../movie/movieGameHelper.js";
 import { getLocaleText, hitTest } from "../movie/moviePlayer.js";
 import { catchFish, fleeFromHook, hookMove, lineCut } from "./icefishingHook.js";
-import { distance, fillText, find, mouseY, setText } from "./icefishingGame.js";
+import { STAMPS, distance, fillText, find, mouseY, setText } from "./icefishingGame.js";
 
 export function hazardHit(scene) {
     const level = scene.gameState.level;
@@ -137,6 +138,7 @@ function sharkHit(scene) {
 
 function feedTheShark(scene) {
     scene.gameState.consecutiveFishCaught = 0;
+    earnStamp(STAMPS.snackAttack);
     playSound(scene, "shark");
 }
 
@@ -223,6 +225,20 @@ function addFish(scene, color) {
     state.orangeFishTotal++;
 }
 
+function earnCatchStamps({ consecutiveFishCaught, greyFishCaught }) {
+    if(greyFishCaught === 15) {
+        earnStamp(STAMPS.grayGoodies);
+    }
+
+    if(consecutiveFishCaught === 15) {
+        earnStamp(STAMPS.fishtastic);
+    }
+
+    if(consecutiveFishCaught === 45) {
+        earnStamp(STAMPS.afishionado);
+    }
+}
+
 export function fishDrop(scene) {
     const state = scene.gameState;
     const hook = find(scene, "hook");
@@ -245,6 +261,8 @@ export function fishDrop(scene) {
     if(color === "gray") {
         state.greyFishCaught++;
     }
+
+    earnCatchStamps(state);
 
     hook.gotoAndStop(2);
     addFish(scene, color);

@@ -1,3 +1,4 @@
+import { earnStamp } from "../../../minigames/gameStamps.js";
 import { getClip } from "../timeline/player/missingClip.js";
 import { SURFACES } from "./wavesWater.js";
 
@@ -34,15 +35,10 @@ export function random(range) {
     return Math.floor(Math.random() * range);
 }
 
-// TODO: stamps only last for this game, nothing gets sent to the server yet
-export function earnStamp(game, stamp) {
-    game.stamps.add(stamp);
-}
-
-export function earnStampsFor(game, amount, rewards) {
+export function earnStampsFor(amount, rewards) {
     for(const [needed, stamp] of Object.entries(rewards)) {
         if(amount >= Number(needed)) {
-            earnStamp(game, stamp);
+            earnStamp(stamp);
         }
     }
 }

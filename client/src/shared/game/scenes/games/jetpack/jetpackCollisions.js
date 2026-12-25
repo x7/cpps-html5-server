@@ -1,7 +1,8 @@
 import { hitTest, hitTestPoint } from "../movie/moviePlayer.js";
-import { getTimer, moveBy, sendStamp } from "./jetpackGame.js";
+import { getTimer, moveBy } from "./jetpackGame.js";
 import { FUEL_RANK_STAMPS, STAMPS } from "./jetpackEffects.js";
 import { canCollect, getCollectedTile, getWind, TILES } from "./jetpackMap.js";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 
 export function cellAt(scene, row, column) {
     return scene.gameState.world.tiles[row]?.[column];
@@ -100,15 +101,15 @@ function collectFuel(scene, emptyStamp) {
     }
 
     if(state.fuelEmpty && state.gravity >= 5) {
-        sendStamp(scene, emptyStamp);
+        earnStamp(emptyStamp);
     }
 }
 
 function sendFuelStamps(scene) {
     const state = scene.gameState;
-    sendStamp(scene, FUEL_RANK_STAMPS[state.levelNum]);
+    earnStamp(FUEL_RANK_STAMPS[state.levelNum]);
     if(state.levelNum === 5 && state.fuelCollectedTotal === scene.ui.totals.fuel) {
-        sendStamp(scene, STAMPS.fuelCommand);
+        earnStamp(STAMPS.fuelCommand);
     }
 }
 
@@ -118,7 +119,7 @@ function collectCoins(scene, amount, earnsStamp) {
     state.sounds.coin.start();
     state.coinsCollected += amount;
     if(earnsStamp) {
-        sendStamp(scene, STAMPS.kerching);
+        earnStamp(STAMPS.kerching);
     }
 }
 
@@ -129,12 +130,12 @@ function collectLife(scene) {
     state.sounds.lifeUp.start();
     state.livesCollected++;
     if(state.livesCollected === 2) {
-        sendStamp(scene, STAMPS.oneUpLeader);
+        earnStamp(STAMPS.oneUpLeader);
         return;
     }
 
     if(state.livesCollected === scene.ui.totals.lives) {
-        sendStamp(scene, STAMPS.oneUpCaptain);
+        earnStamp(STAMPS.oneUpCaptain);
     }
 }
 
@@ -260,7 +261,7 @@ export function checkLanding(scene, player) {
 
     state.landed = state.landing && hitTest(hazard?.child("landingPad"), hit);
     if(state.landed && state.hazardTileX <= 1 && state.hasLeftPad && !state.earnedLiftOff) {
-        sendStamp(scene, STAMPS.liftOff);
+        earnStamp(STAMPS.liftOff);
         state.earnedLiftOff = true;
     }
 
@@ -297,7 +298,7 @@ function finishLevel(scene, player) {
     if(state.levelNum === 5) {
         root.gotoAndStop("gameComplete");
         root.play();
-        sendStamp(scene, STAMPS.jetPack5);
+        earnStamp(STAMPS.jetPack5);
         state.levelNum = 1;
         scene.saveProgress({ level: 1 });
 

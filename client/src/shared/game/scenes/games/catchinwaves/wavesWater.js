@@ -1,6 +1,7 @@
 import { getClip } from "../timeline/player/missingClip.js";
 import { hitTestClip, hitTestPoint } from "../timeline/player/timelineHits.js";
-import { random, earnStamp, STAMPS } from "./wavesHelper.js";
+import { random, STAMPS } from "./wavesHelper.js";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 
 export const SURFACES = [
     { name: "watersurface", driftSpeed: 1, riseSpeed: 0.5 },
@@ -263,7 +264,7 @@ function sharkMove(game, shark, player) {
 }
 
 export function runSharkChase(game) {
-    earnStamp(game, STAMPS.shark);
+    earnStamp(STAMPS.shark);
     const shark = getClip(game.root, "shark");
     const player = getClip(game.root, "player");
     getClip(game.root, "wave").x -= 6;

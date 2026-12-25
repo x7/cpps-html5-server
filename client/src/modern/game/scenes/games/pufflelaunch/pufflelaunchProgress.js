@@ -1,3 +1,5 @@
+import { earnStamp } from "../../../../../shared/game/minigames/gameStamps.js";
+
 export const LEVELS_PER_AREA = 12;
 export const SLOW_MOTION_REWARD = 11;
 const TIME_GOALS = [35 * 60, 25 * 60, 18 * 60];
@@ -157,8 +159,7 @@ export class LaunchProgress {
 
     detectAchievement(id) {
         this["achievement" + id + "Done"] = true;
-        // TODO: stamps are only collected here, nothing saves them yet
-        this.stamps.push(id);
+        earnStamp(id);
     }
 
     unlockNext() {

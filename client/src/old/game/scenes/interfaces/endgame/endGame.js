@@ -4,6 +4,7 @@ import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
 import { fitTitle, getStampFrame } from '../../../../../shared/game/minigames/minigames.js';
 import { closeEndGame, getCoinsText, getInfoText, setGauge, showEndFrame } from "./endGameHelper.js";
+import { setupStampList, showStampPage } from "./endGameStamps.js";
 import { SCENE_END_GAME } from '../../sceneNames.js';
 
 const TITLE_WIDTH = 530;
@@ -27,6 +28,13 @@ export class EndGameScene extends BaseScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "endgame",
 			paths: ["assets/interfaces/endgame/endgame.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "endgameStamps",
+			paths: ["assets/interfaces/endgame/stamps.json"]
 		});
 
 		this.assetManager.load({
@@ -136,7 +144,56 @@ export class EndGameScene extends BaseScene {
 		// endCloseButton
 		const endCloseButton = this.add.image(1077.2, 132.1, "endgame", "close");
 
-		// TODO: stamp list with the newly earned stamps once games save their stamps
+		// endStampList
+		const endStampList = this.add.container(0, 666);
+
+		// stampListBg
+		const stampListBg = this.add.image(770.5, -1, "endgameStamps", "list/1");
+		endStampList.add(stampListBg);
+
+		// stampItems
+		const stampItems = this.add.container(0, 0);
+		endStampList.add(stampItems);
+
+		// stampPrev
+		const stampPrev = this.add.image(481, -5, "endgame", "arrow");
+		stampPrev.angle = 90;
+		stampPrev.visible = false;
+		endStampList.add(stampPrev);
+
+		// stampNext
+		const stampNext = this.add.image(1059.3, -5, "endgame", "arrow");
+		stampNext.angle = -90;
+		stampNext.visible = false;
+		endStampList.add(stampNext);
+
+		// descBox
+		const descBox = this.add.container(0, 0);
+		descBox.visible = false;
+
+		// descLeft
+		const descLeft = this.add.image(0, 0, "endgameStamps", "descLeft");
+		descBox.add(descLeft);
+
+		// descMiddle
+		const descMiddle = this.add.image(111.9, 0, "endgameStamps", "descMiddle");
+		descBox.add(descMiddle);
+
+		// descRight
+		const descRight = this.add.image(116, 0, "endgameStamps", "descRight");
+		descBox.add(descRight);
+
+		// descBadge
+		const descBadge = this.add.image(116, 0, "endgameStamps", "descBadge");
+		descBox.add(descBadge);
+
+		// descTitle
+		const descTitle = this.add.text(22.9, 22.7, "", { fontFamily: "cpBurbankSmallBold", fontSize: "26px", color: "#000000" });
+		descBox.add(descTitle);
+
+		// descText
+		const descText = this.add.text(23, 58.7, "", { fontFamily: "cpBurbankSmall", fontSize: "22px", color: "#595959", wordWrap: { width: 248 } });
+		descBox.add(descText);
 
 		// Setting global instances starts here
 		this.endView = {
@@ -146,22 +203,40 @@ export class EndGameScene extends BaseScene {
 			title: endTitle,
 			coins: endCoins,
 			stamps: endStamps,
+			stampList: endStampList,
 			info: endInfo,
 			howtoButton: endHowtoButton,
 			howtoText: endHowtoText,
 			close: endCloseButton
 		};
+		this.stampListBg = stampListBg;
+		this.stampItems = stampItems;
+		this.stampPrev = stampPrev;
+		this.stampNext = stampNext;
+		this.descBox = descBox;
+		this.descMiddle = descMiddle;
+		this.descRight = descRight;
+		this.descBadge = descBadge;
+		this.descTitle = descTitle;
+		this.descText = descText;
 		// Setting global instances ends here
 
 		// Setting all interactives sprites starts here
 		endBlock.setInteractive();
 		endHowtoButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		endCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		stampPrev.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		stampNext.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
 		addButtonStates(endHowtoButton, "howto");
 		addButtonStates(endCloseButton, "close");
+		addButtonStates(stampPrev, "arrow");
+		addButtonStates(stampNext, "arrow");
+
+		stampPrev.on("pointerup", () => showStampPage(this, this.stampPage - 1));
+		stampNext.on("pointerup", () => showStampPage(this, this.stampPage + 1));
 
 		// TODO: how-to page content lives in prompts/end_game_howto.swf, not archived yet
 		endHowtoButton.on("pointerup", () => {
@@ -185,6 +260,7 @@ export class EndGameScene extends BaseScene {
 			setGauge(this, packet);
 		}
 
+		setupStampList(this, packet.stamps);
 		showEndFrame(this, this.endFrame);
 		this.sceneManager.sendToTop(this.sys.settings.key);
 	}

@@ -4,8 +4,18 @@ import { hideMessage, playSound, showEndScreen, showMessage, showScreen, updateH
 import { recordMotion, restoreMotion, smoothMotion, getPathTicks, buildLevel, findTarget, hitTargets, overlaps, positionTarget, updateTargets } from "./astrobarrierTargets.js";
 import { fireShot, moveShip, moveShot, moveTurretShot, setupWeapons, stopShot, updateTurret } from "./astrobarrierWeapons.js";
 import { checkMember } from "../../../membership/membership.js";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 
 const MEMBER_LEVEL = 5;
+const EXPERT_LEVEL = "secret2-10";
+const EXPERT_HITS = 5;
+
+const PERFECT_STAMPS = {
+    5: { stamp: 52, shots: 15 },
+    10: { stamp: 57, shots: 32 },
+    20: { stamp: 58, shots: 71 },
+    30: { stamp: 60, shots: 112 }
+};
 
 const { levels } = levelData;
 const FRAME_DURATION = 1000 / 24;
@@ -20,6 +30,10 @@ function newGameState() {
         score: 0,
         savedScore: 0,
         levelsStarted: 1,
+        totalShots: 0,
+        extraLives: 0,
+        hasRestarted: false,
+        foundSecret: false,
         secretSet: 0,
         shots: 8,
         hitsNeeded: 4,
@@ -76,6 +90,7 @@ function resetLevel(scene) {
     const { gameState } = scene;
     gameState.score = gameState.savedScore;
     gameState.lives--;
+    gameState.hasRestarted = true;
     enterLevel(scene, gameState.levelId);
 }
 
@@ -107,6 +122,7 @@ function getNextLevelId(gameState) {
 
     gameState.secretSet = 0;
     if(secretSet === 1) {
+        earnStamp(56);
         gameState.level = 16;
 
         return "intro16";
@@ -162,6 +178,7 @@ function checkShot(scene) {
 
     const isBlocked = hitTargets(scene, scene.bullet);
     if(hitSecret(scene, scene.bullet, 1)) {
+        scene.gameState.foundSecret = true;
         return;
     }
 
@@ -178,6 +195,7 @@ function checkTurretShot(scene) {
 
     const isBlocked = hitTargets(scene, turretBullet);
     if(hitSecret(scene, turretBullet, 2)) {
+        earnStamp(54);
         return;
     }
 
@@ -208,8 +226,37 @@ function showRestart(scene, text) {
     showMessage(scene, text, false);
 }
 
+function earnLevelStamps({ level, levelsStarted, totalShots, hasRestarted }) {
+    if(level !== levelsStarted) {
+        return;
+    }
+
+    if(level === 5) {
+        earnStamp(51);
+    }
+
+    if(level === 40) {
+        earnStamp(53);
+    }
+
+    const perfect = PERFECT_STAMPS[level];
+    if(perfect != null && totalShots <= perfect.shots && !hasRestarted) {
+        earnStamp(perfect.stamp);
+    }
+}
+
+function finishExpertLevels(scene) {
+    if(scene.gameState.foundSecret && scene.gameState.levelsStarted === 45) {
+        earnStamp(62);
+    }
+
+    earnStamp(59);
+    winGame(scene);
+}
+
 function clearLevel(scene) {
     const { gameState } = scene;
+    earnLevelStamps(gameState);
     gameState.levelCleared = true;
     gameState.screen = "message";
 
@@ -235,6 +282,11 @@ function clearLevel(scene) {
 function checkProgress(scene) {
     const { gameState } = scene;
     if(gameState.levelCleared) {
+        return;
+    }
+
+    if(gameState.levelId === EXPERT_LEVEL && gameState.hits === EXPERT_HITS) {
+        finishExpertLevels(scene);
         return;
     }
 

@@ -1,4 +1,5 @@
 import { TABLE_GAMES, getMinigame } from "./minigames.js";
+import { resetGameStamps } from "./gameStamps.js";
 
 export function createMinigameFlow(deps) {
     let lastRoom = null;
@@ -8,6 +9,7 @@ export function createMinigameFlow(deps) {
     function start(scene) {
         lastRoom = deps.getCurrentRoom();
         deps.setCurrentRoom(null);
+        resetGameStamps();
         deps.sendJoinGame(getMinigame(scene.sys.settings.key).room);
     }
 

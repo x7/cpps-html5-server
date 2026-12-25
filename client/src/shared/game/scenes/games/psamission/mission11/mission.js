@@ -31,6 +31,7 @@ function randomPath(length) {
 
 export const MISSION_11 = {
     name: "mission11",
+    number: 11,
     firstRoom: "hq",
     startX: -1850,
     medalItemId: 8007,

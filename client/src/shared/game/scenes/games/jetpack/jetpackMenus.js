@@ -1,8 +1,8 @@
 import { createSound, loadGroups, playMusicClips, releaseGroups, stopAllSounds, stopMusic } from "../movie/movieGameHelper.js";
 import { getLocaleText } from "../movie/moviePlayer.js";
-import { sendStamp } from "./jetpackGame.js";
 import { STAMPS } from "./jetpackEffects.js";
 import { checkMember } from "../../../membership/membership.js";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 
 function prefetchLevel(scene) {
     const state = scene.gameState;
@@ -135,8 +135,8 @@ export function gameCompleteFrame(scene, clip) {
     clearLevel(scene, clip);
     if(state.totalCoins === 0 && !state.continued) {
         clip.gotoAndStop("superBonus");
-        sendStamp(scene, STAMPS.acePilot);
-        sendStamp(scene, STAMPS.kerching);
+        earnStamp(STAMPS.acePilot);
+        earnStamp(STAMPS.kerching);
 
         return;
     }
@@ -203,7 +203,7 @@ export function tallyTotal(scene, clip) {
 export function coinStamp(scene) {
     const state = scene.gameState;
     if(state.totalCoins >= scene.ui.totals.gameCoins && !state.earnedCoinStamp) {
-        sendStamp(scene, STAMPS.kerching);
+        earnStamp(STAMPS.kerching);
         state.earnedCoinStamp = true;
     }
 }

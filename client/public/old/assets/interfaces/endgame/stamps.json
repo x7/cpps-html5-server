@@ -1,0 +1,2687 @@
+{
+  "textures": [
+    {
+      "image": "stamps0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1706,
+        "h": 1596
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "descBadge",
+          "frame": {
+            "x": 0,
+            "y": 1159,
+            "w": 32,
+            "h": 28
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 32,
+            "y": 62,
+            "w": 32,
+            "h": 28
+          },
+          "sourceSize": {
+            "w": 64,
+            "h": 90
+          }
+        },
+        {
+          "filename": "descLeft",
+          "frame": {
+            "x": 893,
+            "y": 0,
+            "w": 112,
+            "h": 170
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 112,
+            "y": 170,
+            "w": 112,
+            "h": 170
+          },
+          "sourceSize": {
+            "w": 224,
+            "h": 340
+          }
+        },
+        {
+          "filename": "descMiddle",
+          "frame": {
+            "x": 1575,
+            "y": 134,
+            "w": 2,
+            "h": 157
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 157,
+            "w": 2,
+            "h": 157
+          },
+          "sourceSize": {
+            "w": 4,
+            "h": 314
+          }
+        },
+        {
+          "filename": "descRight",
+          "frame": {
+            "x": 1579,
+            "y": 0,
+            "w": 46,
+            "h": 157
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 46,
+            "y": 157,
+            "w": 46,
+            "h": 157
+          },
+          "sourceSize": {
+            "w": 92,
+            "h": 314
+          }
+        },
+        {
+          "filename": "list/1",
+          "frame": {
+            "x": 0,
+            "y": 184,
+            "w": 278,
+            "h": 175
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 118,
+            "y": 6,
+            "w": 278,
+            "h": 175
+          },
+          "sourceSize": {
+            "w": 507,
+            "h": 190
+          }
+        },
+        {
+          "filename": "list/2",
+          "frame": {
+            "x": 509,
+            "y": 0,
+            "w": 382,
+            "h": 190
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 64,
+            "y": 0,
+            "w": 382,
+            "h": 190
+          },
+          "sourceSize": {
+            "w": 507,
+            "h": 190
+          }
+        },
+        {
+          "filename": "list/3",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 507,
+            "h": 182
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 2,
+            "w": 507,
+            "h": 182
+          },
+          "sourceSize": {
+            "w": 507,
+            "h": 190
+          }
+        },
+        {
+          "filename": "stamp/37",
+          "frame": {
+            "x": 1007,
+            "y": 0,
+            "w": 141,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 141,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 142,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/38",
+          "frame": {
+            "x": 1150,
+            "y": 0,
+            "w": 141,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 141,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 142,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/39",
+          "frame": {
+            "x": 1293,
+            "y": 0,
+            "w": 141,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 141,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 142,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/40",
+          "frame": {
+            "x": 1566,
+            "y": 533,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/41",
+          "frame": {
+            "x": 1436,
+            "y": 0,
+            "w": 141,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 141,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 142,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/42",
+          "frame": {
+            "x": 422,
+            "y": 458,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/43",
+          "frame": {
+            "x": 142,
+            "y": 463,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/44",
+          "frame": {
+            "x": 0,
+            "y": 494,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/45",
+          "frame": {
+            "x": 564,
+            "y": 458,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/46",
+          "frame": {
+            "x": 706,
+            "y": 458,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/47",
+          "frame": {
+            "x": 848,
+            "y": 458,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/48",
+          "frame": {
+            "x": 990,
+            "y": 534,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/49",
+          "frame": {
+            "x": 1132,
+            "y": 534,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/50",
+          "frame": {
+            "x": 1274,
+            "y": 534,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/51",
+          "frame": {
+            "x": 1433,
+            "y": 134,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/52",
+          "frame": {
+            "x": 1433,
+            "y": 267,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/53",
+          "frame": {
+            "x": 430,
+            "y": 192,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/54",
+          "frame": {
+            "x": 572,
+            "y": 192,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/55",
+          "frame": {
+            "x": 714,
+            "y": 192,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/56",
+          "frame": {
+            "x": 280,
+            "y": 184,
+            "w": 148,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 0,
+            "w": 148,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 158
+          }
+        },
+        {
+          "filename": "stamp/57",
+          "frame": {
+            "x": 856,
+            "y": 192,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/58",
+          "frame": {
+            "x": 998,
+            "y": 268,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/59",
+          "frame": {
+            "x": 1140,
+            "y": 268,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/60",
+          "frame": {
+            "x": 1282,
+            "y": 268,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/61",
+          "frame": {
+            "x": 1424,
+            "y": 400,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/62",
+          "frame": {
+            "x": 1566,
+            "y": 400,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/63",
+          "frame": {
+            "x": 0,
+            "y": 627,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/64",
+          "frame": {
+            "x": 426,
+            "y": 591,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/65",
+          "frame": {
+            "x": 568,
+            "y": 591,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/66",
+          "frame": {
+            "x": 710,
+            "y": 591,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/67",
+          "frame": {
+            "x": 852,
+            "y": 667,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/68",
+          "frame": {
+            "x": 994,
+            "y": 667,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/69",
+          "frame": {
+            "x": 1136,
+            "y": 667,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/70",
+          "frame": {
+            "x": 1278,
+            "y": 799,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/71",
+          "frame": {
+            "x": 1420,
+            "y": 799,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/72",
+          "frame": {
+            "x": 1136,
+            "y": 933,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/73",
+          "frame": {
+            "x": 1278,
+            "y": 1065,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/74",
+          "frame": {
+            "x": 1420,
+            "y": 1065,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/75",
+          "frame": {
+            "x": 1562,
+            "y": 1065,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/76",
+          "frame": {
+            "x": 0,
+            "y": 1198,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/77",
+          "frame": {
+            "x": 0,
+            "y": 1026,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/78",
+          "frame": {
+            "x": 0,
+            "y": 1331,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/79",
+          "frame": {
+            "x": 0,
+            "y": 1464,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/80",
+          "frame": {
+            "x": 142,
+            "y": 1198,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/81",
+          "frame": {
+            "x": 142,
+            "y": 995,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/82",
+          "frame": {
+            "x": 142,
+            "y": 1331,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/83",
+          "frame": {
+            "x": 142,
+            "y": 1464,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/84",
+          "frame": {
+            "x": 284,
+            "y": 1198,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/85",
+          "frame": {
+            "x": 284,
+            "y": 990,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/86",
+          "frame": {
+            "x": 284,
+            "y": 1331,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/87",
+          "frame": {
+            "x": 284,
+            "y": 1464,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/88",
+          "frame": {
+            "x": 426,
+            "y": 990,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/89",
+          "frame": {
+            "x": 568,
+            "y": 990,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/91",
+          "frame": {
+            "x": 710,
+            "y": 990,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/92",
+          "frame": {
+            "x": 852,
+            "y": 1066,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/93",
+          "frame": {
+            "x": 1291,
+            "y": 134,
+            "w": 140,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/94",
+          "frame": {
+            "x": 1562,
+            "y": 799,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/95",
+          "frame": {
+            "x": 284,
+            "y": 724,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/96",
+          "frame": {
+            "x": 142,
+            "y": 729,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/97",
+          "frame": {
+            "x": 0,
+            "y": 760,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/98",
+          "frame": {
+            "x": 426,
+            "y": 724,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/99",
+          "frame": {
+            "x": 568,
+            "y": 724,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/100",
+          "frame": {
+            "x": 710,
+            "y": 724,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/101",
+          "frame": {
+            "x": 852,
+            "y": 800,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/102",
+          "frame": {
+            "x": 994,
+            "y": 800,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/103",
+          "frame": {
+            "x": 1136,
+            "y": 800,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/104",
+          "frame": {
+            "x": 1278,
+            "y": 932,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/105",
+          "frame": {
+            "x": 1420,
+            "y": 932,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/106",
+          "frame": {
+            "x": 1562,
+            "y": 932,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/107",
+          "frame": {
+            "x": 284,
+            "y": 857,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/108",
+          "frame": {
+            "x": 142,
+            "y": 862,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/109",
+          "frame": {
+            "x": 0,
+            "y": 893,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/110",
+          "frame": {
+            "x": 426,
+            "y": 857,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/111",
+          "frame": {
+            "x": 568,
+            "y": 857,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/112",
+          "frame": {
+            "x": 710,
+            "y": 857,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/113",
+          "frame": {
+            "x": 852,
+            "y": 933,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/114",
+          "frame": {
+            "x": 994,
+            "y": 933,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/130",
+          "frame": {
+            "x": 994,
+            "y": 1066,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/131",
+          "frame": {
+            "x": 1136,
+            "y": 1066,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/132",
+          "frame": {
+            "x": 426,
+            "y": 1123,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/133",
+          "frame": {
+            "x": 568,
+            "y": 1123,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/134",
+          "frame": {
+            "x": 710,
+            "y": 1123,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/135",
+          "frame": {
+            "x": 1278,
+            "y": 1198,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/136",
+          "frame": {
+            "x": 1420,
+            "y": 1198,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/137",
+          "frame": {
+            "x": 1562,
+            "y": 1198,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/138",
+          "frame": {
+            "x": 426,
+            "y": 1331,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/139",
+          "frame": {
+            "x": 426,
+            "y": 1331,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/140",
+          "frame": {
+            "x": 426,
+            "y": 1464,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/141",
+          "frame": {
+            "x": 568,
+            "y": 1331,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/142",
+          "frame": {
+            "x": 568,
+            "y": 1464,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/144",
+          "frame": {
+            "x": 710,
+            "y": 1331,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/145",
+          "frame": {
+            "x": 710,
+            "y": 1464,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/146",
+          "frame": {
+            "x": 852,
+            "y": 1331,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/147",
+          "frame": {
+            "x": 852,
+            "y": 1464,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/148",
+          "frame": {
+            "x": 994,
+            "y": 1199,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/149",
+          "frame": {
+            "x": 1136,
+            "y": 1199,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/150",
+          "frame": {
+            "x": 994,
+            "y": 1332,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/151",
+          "frame": {
+            "x": 994,
+            "y": 1465,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/152",
+          "frame": {
+            "x": 1136,
+            "y": 1332,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/153",
+          "frame": {
+            "x": 1136,
+            "y": 1465,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/154",
+          "frame": {
+            "x": 1278,
+            "y": 1331,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/155",
+          "frame": {
+            "x": 1278,
+            "y": 1464,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/156",
+          "frame": {
+            "x": 1420,
+            "y": 1331,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/157",
+          "frame": {
+            "x": 1562,
+            "y": 1331,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/202",
+          "frame": {
+            "x": 1416,
+            "y": 666,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/203",
+          "frame": {
+            "x": 1558,
+            "y": 666,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/204",
+          "frame": {
+            "x": 284,
+            "y": 591,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/205",
+          "frame": {
+            "x": 142,
+            "y": 596,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/206",
+          "frame": {
+            "x": 430,
+            "y": 325,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/208",
+          "frame": {
+            "x": 280,
+            "y": 330,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/210",
+          "frame": {
+            "x": 0,
+            "y": 361,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/212",
+          "frame": {
+            "x": 572,
+            "y": 325,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/214",
+          "frame": {
+            "x": 714,
+            "y": 325,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/216",
+          "frame": {
+            "x": 856,
+            "y": 325,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/218",
+          "frame": {
+            "x": 998,
+            "y": 401,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/220",
+          "frame": {
+            "x": 1007,
+            "y": 134,
+            "w": 140,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/222",
+          "frame": {
+            "x": 1140,
+            "y": 401,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/224",
+          "frame": {
+            "x": 1282,
+            "y": 401,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/226",
+          "frame": {
+            "x": 1149,
+            "y": 134,
+            "w": 140,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        },
+        {
+          "filename": "stamp/228",
+          "frame": {
+            "x": 1424,
+            "y": 533,
+            "w": 140,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 132
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

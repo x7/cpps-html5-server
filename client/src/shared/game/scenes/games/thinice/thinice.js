@@ -238,6 +238,15 @@ export class ThinIceScene extends BaseScene {
 
         endGroup.add([endBackground, solvedStagesLabel, solvedStagesValue, firstTriesLabel, firstTriesValue, coinBagsLabel, coinBagsValue, iceMeltedLabel, iceMeltedValue, timeBonusLabel, timeBonusValue, scoreLabel, scoreValue, coinsLabel, coinsValue]);
 
+        // endGetCoins
+        const endGetCoins = addZone(this, endGroup, { x: 910, y: 800, w: 281, h: 47 });
+
+        // endMemberContinue
+        const endMemberContinue = this.add.image(309, 796, "thinicemember", "thinice/memberContinue");
+        endMemberContinue.setOrigin(0, 0);
+        endMemberContinue.setInteractive({ pixelPerfect: true, useHandCursor: true });
+        endGroup.add(endMemberContinue);
+
         const endValues = {
             solvedStages: solvedStagesValue,
             firstTries: firstTriesValue,
@@ -249,15 +258,6 @@ export class ThinIceScene extends BaseScene {
             timeBonusLabel: timeBonusLabel,
             memberContinue: endMemberContinue
         };
-
-        // endGetCoins
-        const endGetCoins = addZone(this, endGroup, { x: 910, y: 800, w: 281, h: 47 });
-
-        // endMemberContinue
-        const endMemberContinue = this.add.image(309, 796, "thinicemember", "thinice/memberContinue");
-        endMemberContinue.setOrigin(0, 0);
-        endMemberContinue.setInteractive({ pixelPerfect: true, useHandCursor: true });
-        endGroup.add(endMemberContinue);
 
         // closeButton
         const closeButton = this.add.image(1356, 78, "thinice", "thinice/close");

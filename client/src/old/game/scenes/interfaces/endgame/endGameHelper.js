@@ -17,6 +17,7 @@ export function showEndFrame(scene, frame) {
 	view.frame.setFrame(`frame/${frame}`);
 	setPiecesVisible([view.title, view.coins], !isHowto);
 	setPiecesVisible([view.stamps], !isHowto && frame !== "noStamps");
+	setPiecesVisible([view.stampList], frame === "progress" || frame === "congrats");
 	setPiecesVisible([view.gaugeBar, view.gaugeText], hasGauge);
 	setPiecesVisible([view.howtoButton, view.howtoText], frame === "noNewStamps");
 	setPiecesVisible([view.info], frame === "congrats" || frame === "completed");
@@ -27,6 +28,7 @@ export function showEndFrame(scene, frame) {
 	}
 
 	placePieces(view, WINDOW_TOP[frame] ?? FULL_WINDOW_TOP);
+	view.stampList.y = frame === "congrats" ? 581 : 666;
 	placeInfo(view.info, frame);
 }
 

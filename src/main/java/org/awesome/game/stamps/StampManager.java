@@ -54,15 +54,23 @@ public class StampManager {
             return;
         }
 
+        giveStamp(world, username, stampId);
+    }
+
+    public boolean giveStamp(GameWorld world, String username, int stampId) {
         PenguinData penguin = PenguinOperations.getPenguinByUsername(world.getSchema(), username);
         JsonNode stamp = getStamp(stampId);
         if(penguin == null || stamp == null || (stamp.get("member").asBoolean() && !penguin.isMember())) {
-            return;
+            return false;
         }
 
-        if(StampOperations.addStamp(world.getSchema(), penguin.getId(), stampId)) {
-            Messenger.sendToPlayer(world, username, "stamp_earned", Map.of("stamp_id", stampId));
+        if(!StampOperations.addStamp(world.getSchema(), penguin.getId(), stampId)) {
+            return false;
         }
+
+        Messenger.sendToPlayer(world, username, "stamp_earned", Map.of("stamp_id", stampId));
+
+        return true;
     }
 
     public void onJoinServer(GameWorld world, String username, int age) {

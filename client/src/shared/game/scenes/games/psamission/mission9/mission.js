@@ -28,6 +28,7 @@ import { WeldRoom } from "./rooms/weld.js";
 
 export const MISSION_9 = {
     name: "mission9",
+    number: 9,
     firstRoom: "gadgetroom",
     startX: -1480,
     medalItemId: 819,

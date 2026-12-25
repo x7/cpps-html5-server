@@ -137,6 +137,7 @@ public class WaterGame {
         }
 
         racingPlayers.forEach(player -> send(player, Map.of("type", "row", "cells", board.getNewestRow())));
+        getRacingPlayers().stream().filter(player -> board.isEdge(player.cell())).forEach(WaterPlayer::addCloseCall);
         if(getActivePlayers().isEmpty()) {
             end();
         }
@@ -165,13 +166,19 @@ public class WaterGame {
     }
 
     void throwCard(WaterPlayer player, Card card, WaterCell cell) {
+        boolean wasEmpty = cell.isEmpty();
+        List<WaterCell> changedCells = board.play(card, cell);
         sendToRacing(Map.of(
             "type", "throw",
             "seat", player.seat(),
             "element", card.element(),
             "cell", cell.id(),
-            "cells", WaterBoard.getCellData(board.play(card, cell))
+            "cells", WaterBoard.getCellData(changedCells)
         ));
+
+        int emptyCells = (int) changedCells.stream().filter(WaterCell::isEmpty).count();
+        player.addClearedStones(wasEmpty ? emptyCells - 1 : emptyCells);
+        WaterProgress.onStonesCleared(world, player);
     }
 
     public void move(WaterPlayer player, int cellId) {
@@ -225,14 +232,16 @@ public class WaterGame {
             return;
         }
 
-        if(getSensei() == null) {
-            WaterProgress.onFinished(world, player, players.size(), fell);
-            return;
+        boolean againstSensei = getSensei() != null;
+        if(!againstSensei) {
+            WaterProgress.addExperience(world, player, players.size(), fell);
         }
 
-        if(place == 1) {
+        if(againstSensei && place == 1) {
             WaterProgress.PROGRESS.beatSensei(world, player);
         }
+
+        WaterProgress.giveStamps(world, player, fell);
     }
 
     public void leave(WaterPlayer player) {

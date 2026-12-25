@@ -1,6 +1,7 @@
 import { playSound } from "../movie/movieGameHelper.js";
 import { hitTestPoint, random } from "../movie/moviePlayer.js";
-import { named, pick, sendStamp, vars } from "./pizzatronGame.js";
+import { named, pick, vars } from "./pizzatronGame.js";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 
 export const DROP_FIRST = 1001;
 export const DROP_LAST = 1010;
@@ -293,7 +294,7 @@ function checkMessOfKitchen(scene, game) {
     game.messOfKitchen = true;
     if(game.failures === 3) {
         game.earnedFoodFiasco = true;
-        sendStamp(scene, scene.ui.stamps.foodFiasco);
+        earnStamp(scene.ui.stamps.foodFiasco);
     }
 }
 

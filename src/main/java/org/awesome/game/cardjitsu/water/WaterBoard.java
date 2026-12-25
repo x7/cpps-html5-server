@@ -50,6 +50,10 @@ public class WaterBoard {
         return rows.size() > MAX_ROWS ? rows.remove(0) : List.of();
     }
 
+    public boolean isEdge(WaterCell cell) {
+        return rows.size() == MAX_ROWS && rows.get(0).contains(cell);
+    }
+
     public int columns() {
         return columns;
     }

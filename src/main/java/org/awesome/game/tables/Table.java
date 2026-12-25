@@ -39,6 +39,14 @@ public abstract class Table {
 
     protected abstract void clearBoard();
 
+    public int getStampGroup() {
+        return 0;
+    }
+
+    public List<Integer> getEarnedStamps() {
+        return List.of();
+    }
+
     public Server server() {
         return server;
     }

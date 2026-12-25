@@ -2,10 +2,23 @@ import levelData from "../../../gamedata/games/thinice/levels.json";
 import { DIRECTIONS, drawBlock, drawPlayer, drawTile, playSound, recordMotion, showScreen, smoothMotion, updateArrows, updateHud } from "./thiniceHelper.js";
 import { buildLevel, HIDDEN_POSITION, openSecretArea, resetLevel, setBlock, setPlayer, setTile, TILES, UNDER_KEY } from "./thiniceLevel.js";
 import { isMember } from "../../../membership/membership.js";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 
 const directionNames = Object.keys(DIRECTIONS);
 const FRAME_DURATION = 1000 / 23;
 const NON_MEMBER_LAST_LEVEL = 10;
+const BAG_STAMPS = { 1: 63, 3: 64, 6: 65, 10: 67, 33: 70 };
+const ICE_FOR_STAMP = 480;
+
+const BLOCK_GOALS = {
+    13: { x: 276, y: 180 },
+    14: { x: 204, y: 372 },
+    15: { x: 180, y: 276 },
+    16: { x: 372, y: 372 },
+    17: { x: 348, y: 84 },
+    18: { x: 180, y: 108 },
+    19: { x: 324, y: 132 }
+};
 
 function getTilePosition(x, y) {
     return { column: Math.floor((x - 156) / 24), row: Math.floor((y - 60) / 24) };
@@ -136,6 +149,7 @@ function takePickup(scene) {
     if(game.currentTile === TILES.coinBag) {
         setTile(scene, game.tileY, game.tileX, TILES.ice);
         game.bags++;
+        earnStamp(BAG_STAMPS[game.totalBags + game.bags]);
         playSound(scene, "coinBag", 1);
     }
 
@@ -184,6 +198,10 @@ function enterExit(scene) {
     if(game.level === lastLevel) {
         game.timeBonus = game.solved === levelData.levels.length ? game.countdown * 6 : 0;
         game.score = calculateScore(game);
+        if(game.solved === levelData.levels.length) {
+            earnStamp(71);
+        }
+
         endGame(scene);
 
         return true;
@@ -222,6 +240,10 @@ function meltCurrentTile(scene) {
         setTile(scene, game.tileY, game.tileX, TILES.water);
         game.melted++;
         game.iceMelted++;
+        if(game.totalIceMelted + game.iceMelted === ICE_FOR_STAMP) {
+            earnStamp(68);
+        }
+
         playSound(scene, "melt", 0.4);
     }
 
@@ -233,6 +255,7 @@ function meltCurrentTile(scene) {
 
     if(getNeighbor(game, "down") === TILES.secretSwitch) {
         openSecretArea(scene);
+        earnStamp(66);
     }
 }
 
@@ -304,6 +327,18 @@ function moveBlock(scene) {
     drawBlock(scene);
 }
 
+function checkBlockGoal(game) {
+    const goal = BLOCK_GOALS[game.level];
+    if(goal == null || game.blockX !== goal.x || game.blockY !== goal.y) {
+        return;
+    }
+
+    game.blocksPlaced.add(game.level);
+    if(game.blocksPlaced.size === Object.keys(BLOCK_GOALS).length) {
+        earnStamp(69);
+    }
+}
+
 function calculateScore(game) {
     const bagPoints = (game.bags + game.totalBags) * 100;
 
@@ -368,6 +403,7 @@ function playFrame(scene) {
     game.slideCooldown = Math.max(0, game.slideCooldown - 1);
     movePlayer(scene);
     moveBlock(scene);
+    checkBlockGoal(game);
     updateScore(game);
     updateCountdown(game);
     updateHud(scene);

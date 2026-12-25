@@ -24,6 +24,7 @@ import { TownRoom } from "./rooms/town.js";
 
 export const MISSION_7 = {
     name: "mission7",
+    number: 7,
     firstRoom: "hq",
     startX: -1910,
     medalItemId: 815,

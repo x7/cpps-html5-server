@@ -7,6 +7,7 @@ import { buildNextLevel, firstSetup, getInfo, showSaved, updateColor, volcanoFra
 import { chooseMemberTheme, chooseTheme, climateSelectionFrame, countScore, fitLabel, gameOverInfo, handleEndGame, hideInstructions, hudFrame, introFrame, introLabel, introPopupDone, localeLabel, menuFrame, rescueRating, scaleText, seaButtonFrame, setBackdrop, showInstructions, showWindow, stageCompleteFrame, stageCompleteInfo } from "./pufflerescueMenus.js";
 import { forceSide, readInput, waterCheck } from "./pufflerescueMovement.js";
 import { createPartScripts } from "./pufflerescueParts.js";
+import { earnStamp } from "../../../minigames/gameStamps.js";
 
 export function startGame(scene, movieHolder) {
     const engine = createEngine(scene);
@@ -51,7 +52,7 @@ function createEngine(scene) {
         player: () => playerClip(scene),
         tileAt: (column, row) => tileAt(scene, column, row),
         isRoot: (clip) => clip != null && clip === rootClip(scene),
-        sendStamp: (id) => sendStamp(scene, id)
+        sendStamp: earnStamp
     };
 }
 
@@ -278,7 +279,6 @@ function createButtonActions(scene, engine) {
 export function resetGameState(scene) {
     scene.gameState = {
         keyListeners: [],
-        stamps: [],
         windowShown: false,
         gameAlreadyEnded: false
     };
@@ -298,11 +298,6 @@ export function playerClip(scene) {
 
 export function tileAt(scene, column, row) {
     return holder(scene).child(`environment.tiles.t_${column}_${row}`);
-}
-
-function sendStamp(scene, id) {
-    // TODO: stamps are only collected here, nothing saves them yet
-    scene.gameState.stamps.push(id);
 }
 
 export function findAngle(game, fromX, fromY, toX, toY) {
@@ -449,7 +444,7 @@ export function achievementUnlocked(scene, name, posX, posY) {
     game[info.flag] = true;
     game.achievementdescrip = info.text;
     if(info.stamp != null) {
-        sendStamp(scene, info.stamp);
+        earnStamp(info.stamp);
     }
 
     if(name === "lightupballoons") {

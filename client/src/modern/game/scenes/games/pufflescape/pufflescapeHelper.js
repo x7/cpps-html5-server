@@ -6,6 +6,11 @@ import { wrapText } from "../../../../../shared/game/scenes/games/timeline/flash
 import { getTime } from "./pufflescapeHud.js";
 import { CLIP_SETUPS } from "./pufflescapeLevel.js";
 import { showFinalScore, showWinScore } from "./pufflescapeWinScreen.js";
+import { earnStamp } from "../../../../../shared/game/minigames/gameStamps.js";
+
+const LEVELS_PER_SET = 8;
+const NORMAL_SETS = [0, 16, 32];
+const CHALLENGE_SETS = [8, 24, 40];
 
 const ATLASES = ["Main", "locale_en"];
 const FONTS = ["cpBurbankSmall", "cpBurbankSmallBold", "BurbankSmallBold", "CCFaceFront", "cpCCComicrazy"];
@@ -261,22 +266,35 @@ export function updateScore(game, name, score) {
     levelIcons[name].updateScore(score);
     game.scene.saveLevel(name, levelIcons[name].score);
     showScore(game, score);
-    addStamps(game, score);
+    earnLevelStamps(game, score);
     levelSelect.coins = countCoins(Object.values(levelIcons));
 }
 
-function addStamps({ currentLevel, stamps }, { normalCollectables, totalNormalCollectables, hardCollectable }) {
+function earnLevelStamps({ currentLevel, ui }, { normalCollectables, totalNormalCollectables, hardCollectable }) {
     if(!currentLevel.isChallenge && hardCollectable) {
-        stamps.add(427);
+        earnStamp(427);
     }
 
     if(currentLevel.isChallenge && normalCollectables === totalNormalCollectables) {
-        stamps.add(430);
+        earnStamp(430);
     }
 
     if(currentLevel.isChallenge && normalCollectables > 0) {
-        stamps.add(429);
+        earnStamp(429);
     }
+
+    const icons = Object.values(ui.levelIcons);
+    if(NORMAL_SETS.some((first) => isSetFinished(icons, first))) {
+        earnStamp(428);
+    }
+
+    if(CHALLENGE_SETS.some((first) => isSetFinished(icons, first))) {
+        earnStamp(431);
+    }
+}
+
+function isSetFinished(icons, first) {
+    return icons.slice(first, first + LEVELS_PER_SET).every(({ score }) => score.normalCollectables === score.totalNormalCollectables);
 }
 
 function countCoins(icons) {

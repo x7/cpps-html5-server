@@ -25,6 +25,7 @@ export const SCENE_INTERFACE_PUFFLE = "InterfacePuffleScene";
 export const SCENE_INTERFACE_SCRIPT = "InterfaceScriptScene";
 export const SCENE_INTERFACE_SETTINGS = "InterfaceSettingsScene";
 export const SCENE_INTERFACE_STAMP_BOOK = "InterfaceStampBookScene";
+export const SCENE_INTERFACE_STAMP_EARNED = "InterfaceStampEarnedScene";
 export const SCENE_INTERFACE_MAIL = "InterfaceMailScene";
 export const SCENE_INTERFACE_POSTCARDS = "InterfacePostcardsScene";
 export const SCENE_INTERFACE_NEWSPAPER = "InterfaceNewspaperScene";

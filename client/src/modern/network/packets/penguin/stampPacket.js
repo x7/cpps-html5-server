@@ -1,19 +1,25 @@
 import { ClientPenguin } from "../../../game/penguin/clientPenguin";
 import { getColorTint } from "../../../game/penguin/penguinClothing";
+import { getSceneManager } from "../../../main.js";
 import { getOpenScene } from "../../../game/scenes/sceneHelper";
-import { SCENE_INTERFACE, SCENE_INTERFACE_STAMP_BOOK } from "../../../game/scenes/sceneNames";
+import { SCENE_INTERFACE_STAMP_BOOK, SCENE_INTERFACE_STAMP_EARNED } from "../../../game/scenes/sceneNames";
 import { isSameUsername } from "../../../../shared/game/penguin/displayNames.js";
 import { showRecentStamps } from "../../../../shared/game/scenes/stampbook/recentStamps.js";
 import { setOwnedStamps } from "../../../../shared/game/scenes/stampbook/stampbookHelper.js";
 import { setCover } from "../../../../shared/game/scenes/stampbook/stampbookCover.js";
 import { findStamp } from "../../../../shared/game/scenes/stampbook/stampCounts.js";
 import { queueStampEarned } from "../../../../shared/game/scenes/stampbook/stampEarnedHelper.js";
+import { setGameStamps } from "../../../../shared/game/minigames/gameStamps.js";
 import stampsData from "../../../game/gamedata/interfaces/stamps.json";
-import { PACKET_GET_RECENT_STAMPS, PACKET_GET_STAMPBOOK_COVER, PACKET_GET_STAMPS, PACKET_SET_STAMPBOOK_COVER } from "../../packetTypes";
+import { PACKET_EARN_STAMP, PACKET_GET_RECENT_STAMPS, PACKET_GET_STAMPBOOK_COVER, PACKET_GET_STAMPS, PACKET_SET_STAMPBOOK_COVER } from "../../packetTypes";
 import { parsePacket, sendGatewayPacket } from "../packetUtil";
 
 export function sendGetStampsPacket(username) {
     sendGatewayPacket(PACKET_GET_STAMPS, { "target": username });
+}
+
+export function sendEarnStampPacket(stampId) {
+    sendGatewayPacket(PACKET_EARN_STAMP, { "stamp_id": stampId });
 }
 
 export function sendGetRecentStampsPacket() {
@@ -27,6 +33,11 @@ export function sendGetStampbookCoverPacket(username) {
 export function sendSetStampbookCoverPacket(cover) {
     sendGatewayPacket(PACKET_SET_STAMPBOOK_COVER, cover);
 }
+
+setGameStamps({
+    sendEarnStamp: sendEarnStampPacket,
+    getStamps: () => ClientPenguin.getClient().getStamps()
+});
 
 export function receiveStampbookCoverPacket(response) {
     const packet = parsePacket(response.body);
@@ -45,7 +56,7 @@ export function receiveStampEarnedPacket(response) {
         return;
     }
 
-    queueStampEarned(getOpenScene(SCENE_INTERFACE), stamp);
+    queueStampEarned(getSceneManager(), SCENE_INTERFACE_STAMP_EARNED, stamp);
 }
 
 export function receiveStampsPacket(response) {
