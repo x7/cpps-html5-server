@@ -1,6 +1,8 @@
 package org.awesome.game.cardjitsu;
 
 import org.awesome.dto.Player;
+import org.awesome.game.cardjitsu.snow.SnowManager;
+import org.awesome.game.cardjitsu.snow.SnowProgress;
 import org.awesome.game.waddles.WaddleManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
@@ -14,7 +16,8 @@ public class SenseiVisits {
     private static final Map<String, String> GAMES_BY_ROOM = Map.of(
         WaddleManager.DOJO_ROOM, WaddleManager.CARD,
         WaddleManager.FIRE_DOJO_ROOM, WaddleManager.FIRE,
-        WaddleManager.WATER_DOJO_ROOM, WaddleManager.WATER
+        WaddleManager.WATER_DOJO_ROOM, WaddleManager.WATER,
+        SnowManager.SNOW_DOJO_ROOM, SnowProgress.SUIT
     );
 
     private static final Map<String, Visit> visits = new ConcurrentHashMap<>();

@@ -1,8 +1,10 @@
 import { showFeatureNotAdded } from "../../error/errorHelper";
-import { SCENE_GAME_PROMPT } from "../../sceneNames";
+import { SCENE_GAME_CARD_JITSU_SNOW, SCENE_GAME_PROMPT } from "../../sceneNames";
 import { isNewTriggerEntry } from "./triggerHelper";
 
-const GAME_SCENES = {};
+const GAME_SCENES = {
+    "snowdojo_card_jitsu_snow_game_trigger": SCENE_GAME_CARD_JITSU_SNOW
+};
 
 export function onGameTrigger(scene, game) {
     if(!isNewTriggerEntry(scene, game)) {

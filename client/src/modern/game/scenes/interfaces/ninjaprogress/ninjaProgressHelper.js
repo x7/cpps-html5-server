@@ -61,17 +61,11 @@ export function createProgressWindow(scene, parent, data) {
 
     parent.add([notPlayed, detail]);
 
-    const entry = { notPlayed: notPlayed, detail: detail, played: null, items: [], hasPlayed: false, showDetail: false };
+    const createItems = data.name === "snow" ? createSnowItems : createEarnedItems;
+    const items = createItems(scene, detail, data);
+    const played = createPlayedView(scene, parent, data);
+    const entry = { notPlayed: notPlayed, detail: detail, played: played, items: items, hasPlayed: false, showDetail: false };
     scene.windows[data.name] = entry;
-
-    if(data.name === "snow") {
-        createScrollList(scene, detail, SCROLL_LISTS.snowItems);
-    }
-
-    if(data.rewards != null) {
-        entry.items = createEarnedItems(scene, detail, data);
-        entry.played = createPlayedView(scene, parent, data);
-    }
 
     const left = position.x + 7;
     const right = position.x + notPlayedImage.width;
@@ -91,10 +85,7 @@ function updateWindow(entry) {
     const front = !entry.showDetail;
     entry.detail.visible = entry.showDetail;
     entry.notPlayed.visible = front && !entry.hasPlayed;
-
-    if(entry.played != null) {
-        entry.played.view.visible = front && entry.hasPlayed;
-    }
+    entry.played.view.visible = front && entry.hasPlayed;
 }
 
 function createPlayedView(scene, parent, data) {
@@ -106,7 +97,7 @@ function createPlayedView(scene, parent, data) {
     background.setOrigin(0, 0);
     view.add(background);
 
-    addBoxText(scene, view, offsetBox(layout.titleBox, position), "Next Reward", { font: "CandombeCyr", size: 24, color: "#240a03" });
+    const title = addBoxText(scene, view, offsetBox(layout.titleBox, position), "Next Reward", { font: "CandombeCyr", size: 24, color: "#240a03" });
     const count = addBoxText(scene, view, offsetBox(layout.countBox, position), "0/" + data.total, { font: "cpBurbankSmall", size: data.progressSize, color: "#240a03" });
 
     const reward = scene.add.image(position.x + layout.reward.x, position.y + layout.reward.y, data.atlas, `ninjaprogress/${data.rewards[0]}`);
@@ -126,7 +117,7 @@ function createPlayedView(scene, parent, data) {
     view.visible = false;
     parent.add(view);
 
-    return { view: view, count: count, reward: reward, bar: [track, fill, percent], fill: fill, percent: percent };
+    return { view: view, title: title, count: count, reward: reward, bar: [track, fill, percent], fill: fill, percent: percent };
 }
 
 // the arrow is part of the window art, the text goes right before it
@@ -142,10 +133,11 @@ function offsetBox(box, position) {
 
 function setPlayedView(played, data, rank, progress) {
     const lastReward = data.rewards.length - 1;
+    played.title.visible = rank < data.rewards.length;
     played.count.text = getRankText(data, rank);
     played.reward.setFrame(`ninjaprogress/${data.rewards[Math.min(rank, lastReward)]}`);
     for(const object of played.bar) {
-        object.visible = rank < lastReward;
+        object.visible = rank < (data.barRanks ?? data.total);
     }
 
     const full = played.fill.frame.width;
@@ -169,6 +161,19 @@ function createEarnedItems(scene, parent, { atlas, items, position }) {
     });
 }
 
+function createSnowItems(scene, parent, { atlas, items }) {
+    const layout = SCROLL_LISTS.snowItems;
+    const scroll = createScrollList(scene, parent, layout);
+    const icons = items.map((frame) => addListImage(scene, parent, layout, atlas, frame));
+    for(const icon of icons) {
+        icon.visible = false;
+    }
+
+    scroll.images.push(...icons);
+
+    return icons;
+}
+
 export function setWindowRank(scene, name, { hasStarted, rank, progress }) {
     const data = WINDOWS.find((window) => window.name === name);
     const entry = scene.windows[name];
@@ -181,16 +186,21 @@ export function setWindowRank(scene, name, { hasStarted, rank, progress }) {
     });
 }
 
+function addListImage(scene, parent, { position, view }, atlas, frame) {
+    const image = scene.add.image(position.x, position.y, atlas, "ninjaprogress/" + frame);
+    image.setOrigin(0, 0);
+    image.view = view;
+    image.startY = position.y;
+    image.clipLeft = 0;
+    parent.add(image);
+
+    return image;
+}
+
 export function createScrollList(scene, parent, data) {
     const view = data.view;
     const track = data.track;
-
-    const list = scene.add.image(data.position.x, data.position.y, "ninjaprogress", "ninjaprogress/" + data.frame);
-    list.setOrigin(0, 0);
-    list.view = view;
-    list.startY = data.position.y;
-    list.clipLeft = 0;
-    parent.add(list);
+    const list = addListImage(scene, parent, data, "ninjaprogress", data.frame);
 
     const bar = scene.add.image(track.x, track.top, "ninjaprogress", "ninjaprogress/scrollBar");
     bar.setOrigin(0, 0);
@@ -198,7 +208,7 @@ export function createScrollList(scene, parent, data) {
     parent.add(bar);
 
     const scroll = {
-        list: list,
+        images: [list],
         bar: bar,
         amount: 0,
         top: track.top,
@@ -225,13 +235,17 @@ export function createScrollList(scene, parent, data) {
     });
 
     scrollTo(scroll, 0);
+
+    return scroll;
 }
 
 function scrollTo(scroll, amount) {
     scroll.amount = Phaser.Math.Clamp(amount, 0, 1);
     scroll.bar.y = scroll.top + (scroll.bottom - scroll.top) * scroll.amount;
-    scroll.list.y = scroll.list.startY - scroll.range * scroll.amount;
-    clipImage(scroll.list, scroll.list.clipLeft);
+    for(const image of scroll.images) {
+        image.y = image.startY - scroll.range * scroll.amount;
+        clipImage(image, image.clipLeft);
+    }
 }
 
 export function setPanel(scene, panel, instant = false) {

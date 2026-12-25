@@ -1,0 +1,5970 @@
+{
+    "textures": [
+        {
+            "image": "scrap0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1962,
+                "h": 1963
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "scrap_attack/01",
+                    "frame": {
+                        "x": 1476,
+                        "y": 320,
+                        "w": 111,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 111,
+                        "y": 179,
+                        "w": 111,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/02",
+                    "frame": {
+                        "x": 1532,
+                        "y": 792,
+                        "w": 107,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 111,
+                        "y": 179,
+                        "w": 107,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/03",
+                    "frame": {
+                        "x": 1750,
+                        "y": 792,
+                        "w": 93,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 111,
+                        "y": 179,
+                        "w": 93,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/04",
+                    "frame": {
+                        "x": 1551,
+                        "y": 1411,
+                        "w": 75,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 109,
+                        "y": 179,
+                        "w": 75,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/05",
+                    "frame": {
+                        "x": 1628,
+                        "y": 1411,
+                        "w": 75,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 109,
+                        "y": 179,
+                        "w": 75,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/06",
+                    "frame": {
+                        "x": 1624,
+                        "y": 1000,
+                        "w": 101,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 83,
+                        "y": 179,
+                        "w": 101,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/07",
+                    "frame": {
+                        "x": 1616,
+                        "y": 1312,
+                        "w": 87,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 97,
+                        "y": 179,
+                        "w": 87,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/08",
+                    "frame": {
+                        "x": 1472,
+                        "y": 1420,
+                        "w": 77,
+                        "h": 99
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 107,
+                        "y": 177,
+                        "w": 77,
+                        "h": 99
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/09",
+                    "frame": {
+                        "x": 1891,
+                        "y": 1430,
+                        "w": 69,
+                        "h": 101
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 116,
+                        "y": 175,
+                        "w": 69,
+                        "h": 101
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/10",
+                    "frame": {
+                        "x": 1440,
+                        "y": 1098,
+                        "w": 95,
+                        "h": 103
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 130,
+                        "y": 173,
+                        "w": 95,
+                        "h": 103
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/11",
+                    "frame": {
+                        "x": 792,
+                        "y": 815,
+                        "w": 129,
+                        "h": 139
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 132,
+                        "y": 137,
+                        "w": 129,
+                        "h": 139
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/12",
+                    "frame": {
+                        "x": 919,
+                        "y": 621,
+                        "w": 129,
+                        "h": 139
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 132,
+                        "y": 137,
+                        "w": 129,
+                        "h": 139
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/13",
+                    "frame": {
+                        "x": 698,
+                        "y": 1344,
+                        "w": 129,
+                        "h": 169
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 132,
+                        "y": 107,
+                        "w": 129,
+                        "h": 169
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/14",
+                    "frame": {
+                        "x": 699,
+                        "y": 170,
+                        "w": 129,
+                        "h": 195
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 131,
+                        "y": 81,
+                        "w": 129,
+                        "h": 195
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/15",
+                    "frame": {
+                        "x": 643,
+                        "y": 681,
+                        "w": 129,
+                        "h": 207
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 131,
+                        "y": 69,
+                        "w": 129,
+                        "h": 207
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/16",
+                    "frame": {
+                        "x": 519,
+                        "y": 1129,
+                        "w": 129,
+                        "h": 217
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 131,
+                        "y": 59,
+                        "w": 129,
+                        "h": 217
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/17",
+                    "frame": {
+                        "x": 418,
+                        "y": 1387,
+                        "w": 129,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 131,
+                        "y": 57,
+                        "w": 129,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/18",
+                    "frame": {
+                        "x": 386,
+                        "y": 1164,
+                        "w": 131,
+                        "h": 221
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 129,
+                        "y": 55,
+                        "w": 131,
+                        "h": 221
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/19",
+                    "frame": {
+                        "x": 235,
+                        "y": 1164,
+                        "w": 149,
+                        "h": 223
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 129,
+                        "y": 53,
+                        "w": 149,
+                        "h": 223
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/20",
+                    "frame": {
+                        "x": 490,
+                        "y": 906,
+                        "w": 131,
+                        "h": 221
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 129,
+                        "y": 55,
+                        "w": 131,
+                        "h": 221
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/21",
+                    "frame": {
+                        "x": 742,
+                        "y": 1676,
+                        "w": 117,
+                        "h": 213
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 132,
+                        "y": 63,
+                        "w": 117,
+                        "h": 213
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/22",
+                    "frame": {
+                        "x": 468,
+                        "y": 681,
+                        "w": 173,
+                        "h": 223
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 65,
+                        "y": 53,
+                        "w": 173,
+                        "h": 223
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/23",
+                    "frame": {
+                        "x": 0,
+                        "y": 1422,
+                        "w": 155,
+                        "h": 239
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 43,
+                        "y": 37,
+                        "w": 155,
+                        "h": 239
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/24",
+                    "frame": {
+                        "x": 263,
+                        "y": 481,
+                        "w": 175,
+                        "h": 263
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 13,
+                        "w": 175,
+                        "h": 263
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/25",
+                    "frame": {
+                        "x": 0,
+                        "y": 255,
+                        "w": 215,
+                        "h": 277
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 0,
+                        "w": 215,
+                        "h": 277
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/26",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 237,
+                        "h": 253
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 23,
+                        "w": 237,
+                        "h": 253
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/27",
+                    "frame": {
+                        "x": 879,
+                        "y": 1888,
+                        "w": 101,
+                        "h": 73
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 83,
+                        "y": 203,
+                        "w": 101,
+                        "h": 73
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/28",
+                    "frame": {
+                        "x": 982,
+                        "y": 1888,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 83,
+                        "y": 205,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/29",
+                    "frame": {
+                        "x": 609,
+                        "y": 1676,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 83,
+                        "y": 205,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/30",
+                    "frame": {
+                        "x": 476,
+                        "y": 393,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 83,
+                        "y": 205,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/31",
+                    "frame": {
+                        "x": 1788,
+                        "y": 1437,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 83,
+                        "y": 205,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/32",
+                    "frame": {
+                        "x": 1313,
+                        "y": 1693,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 83,
+                        "y": 205,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/33",
+                    "frame": {
+                        "x": 1313,
+                        "y": 1693,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 83,
+                        "y": 205,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/34",
+                    "frame": {
+                        "x": 1313,
+                        "y": 1693,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 83,
+                        "y": 205,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/35",
+                    "frame": {
+                        "x": 1313,
+                        "y": 1693,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 83,
+                        "y": 205,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/36",
+                    "frame": {
+                        "x": 1313,
+                        "y": 1693,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 83,
+                        "y": 205,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/37",
+                    "frame": {
+                        "x": 1313,
+                        "y": 1693,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 83,
+                        "y": 205,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/38",
+                    "frame": {
+                        "x": 1313,
+                        "y": 1693,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 83,
+                        "y": 205,
+                        "w": 101,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/39",
+                    "frame": {
+                        "x": 1589,
+                        "y": 322,
+                        "w": 103,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 81,
+                        "y": 205,
+                        "w": 103,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/40",
+                    "frame": {
+                        "x": 1705,
+                        "y": 1500,
+                        "w": 81,
+                        "h": 83
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 103,
+                        "y": 193,
+                        "w": 81,
+                        "h": 83
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/41",
+                    "frame": {
+                        "x": 1475,
+                        "y": 891,
+                        "w": 115,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 71,
+                        "y": 187,
+                        "w": 115,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/42",
+                    "frame": {
+                        "x": 1050,
+                        "y": 545,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 55,
+                        "y": 183,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/43",
+                    "frame": {
+                        "x": 1050,
+                        "y": 640,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 55,
+                        "y": 183,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/44",
+                    "frame": {
+                        "x": 1151,
+                        "y": 735,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 55,
+                        "y": 183,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/45",
+                    "frame": {
+                        "x": 1120,
+                        "y": 353,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 55,
+                        "y": 183,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/46",
+                    "frame": {
+                        "x": 1120,
+                        "y": 353,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 55,
+                        "y": 183,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/47",
+                    "frame": {
+                        "x": 1120,
+                        "y": 353,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 55,
+                        "y": 183,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/48",
+                    "frame": {
+                        "x": 1120,
+                        "y": 353,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 55,
+                        "y": 183,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/49",
+                    "frame": {
+                        "x": 1120,
+                        "y": 353,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 55,
+                        "y": 183,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/50",
+                    "frame": {
+                        "x": 1120,
+                        "y": 353,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 55,
+                        "y": 183,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/51",
+                    "frame": {
+                        "x": 1120,
+                        "y": 353,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 55,
+                        "y": 183,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/52",
+                    "frame": {
+                        "x": 1120,
+                        "y": 353,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 55,
+                        "y": 183,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/53",
+                    "frame": {
+                        "x": 1120,
+                        "y": 353,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 55,
+                        "y": 183,
+                        "w": 131,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/54",
+                    "frame": {
+                        "x": 1280,
+                        "y": 478,
+                        "w": 133,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 53,
+                        "y": 187,
+                        "w": 133,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/55",
+                    "frame": {
+                        "x": 1863,
+                        "y": 501,
+                        "w": 95,
+                        "h": 91
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 89,
+                        "y": 185,
+                        "w": 95,
+                        "h": 91
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/56",
+                    "frame": {
+                        "x": 1723,
+                        "y": 1302,
+                        "w": 89,
+                        "h": 95
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 113,
+                        "y": 181,
+                        "w": 89,
+                        "h": 95
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/57",
+                    "frame": {
+                        "x": 1725,
+                        "y": 0,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 113,
+                        "y": 179,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_attack/58",
+                    "frame": {
+                        "x": 1107,
+                        "y": 1241,
+                        "w": 111,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 111,
+                        "y": 179,
+                        "w": 111,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 283,
+                        "h": 285
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "scrap_impact/01",
+                    "frame": {
+                        "x": 1005,
+                        "y": 142,
+                        "w": 145,
+                        "h": 123
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 28,
+                        "w": 145,
+                        "h": 123
+                    },
+                    "sourceSize": {
+                        "w": 221,
+                        "h": 185
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.8125
+                    }
+                },
+                {
+                    "filename": "scrap_impact/02",
+                    "frame": {
+                        "x": 567,
+                        "y": 1754,
+                        "w": 173,
+                        "h": 157
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 26,
+                        "y": 9,
+                        "w": 173,
+                        "h": 157
+                    },
+                    "sourceSize": {
+                        "w": 221,
+                        "h": 185
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.8125
+                    }
+                },
+                {
+                    "filename": "scrap_impact/03",
+                    "frame": {
+                        "x": 157,
+                        "y": 1422,
+                        "w": 203,
+                        "h": 179
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 0,
+                        "w": 203,
+                        "h": 179
+                    },
+                    "sourceSize": {
+                        "w": 221,
+                        "h": 185
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.8125
+                    }
+                },
+                {
+                    "filename": "scrap_impact/04",
+                    "frame": {
+                        "x": 476,
+                        "y": 210,
+                        "w": 221,
+                        "h": 181
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 3,
+                        "w": 221,
+                        "h": 181
+                    },
+                    "sourceSize": {
+                        "w": 221,
+                        "h": 185
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.8125
+                    }
+                },
+                {
+                    "filename": "scrap_impact/05",
+                    "frame": {
+                        "x": 830,
+                        "y": 154,
+                        "w": 173,
+                        "h": 121
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 30,
+                        "y": 39,
+                        "w": 173,
+                        "h": 121
+                    },
+                    "sourceSize": {
+                        "w": 221,
+                        "h": 185
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.8125
+                    }
+                },
+                {
+                    "filename": "scrap_impact/06",
+                    "frame": {
+                        "x": 829,
+                        "y": 1344,
+                        "w": 183,
+                        "h": 117
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 24,
+                        "y": 36,
+                        "w": 183,
+                        "h": 117
+                    },
+                    "sourceSize": {
+                        "w": 221,
+                        "h": 185
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.8125
+                    }
+                },
+                {
+                    "filename": "scrap_impact/07",
+                    "frame": {
+                        "x": 0,
+                        "y": 1849,
+                        "w": 179,
+                        "h": 112
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 44,
+                        "w": 179,
+                        "h": 112
+                    },
+                    "sourceSize": {
+                        "w": 221,
+                        "h": 185
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.8125
+                    }
+                },
+                {
+                    "filename": "scrap_impact/08",
+                    "frame": {
+                        "x": 579,
+                        "y": 393,
+                        "w": 27,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 127,
+                        "y": 75,
+                        "w": 27,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 221,
+                        "h": 185
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.8125
+                    }
+                },
+                {
+                    "filename": "scrap_impact/09",
+                    "frame": {
+                        "x": 861,
+                        "y": 1888,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 221,
+                        "h": 185
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.8125
+                    }
+                },
+                {
+                    "filename": "scrap_impact/10",
+                    "frame": {
+                        "x": 864,
+                        "y": 1888,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 221,
+                        "h": 185
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.8125
+                    }
+                },
+                {
+                    "filename": "scrap_impact/11",
+                    "frame": {
+                        "x": 864,
+                        "y": 1888,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 221,
+                        "h": 185
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.8125
+                    }
+                },
+                {
+                    "filename": "scrap_impact/12",
+                    "frame": {
+                        "x": 864,
+                        "y": 1888,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 221,
+                        "h": 185
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.8125
+                    }
+                },
+                {
+                    "filename": "scrap_impact/13",
+                    "frame": {
+                        "x": 864,
+                        "y": 1888,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 221,
+                        "h": 185
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.8125
+                    }
+                },
+                {
+                    "filename": "scrap_field/01",
+                    "frame": {
+                        "x": 1515,
+                        "y": 225,
+                        "w": 65,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 15,
+                        "w": 65,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 117,
+                        "h": 120
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "scrap_field/02",
+                    "frame": {
+                        "x": 1527,
+                        "y": 1204,
+                        "w": 99,
+                        "h": 98
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 11,
+                        "w": 99,
+                        "h": 98
+                    },
+                    "sourceSize": {
+                        "w": 117,
+                        "h": 120
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "scrap_field/03",
+                    "frame": {
+                        "x": 1278,
+                        "y": 577,
+                        "w": 111,
+                        "h": 108
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 4,
+                        "w": 111,
+                        "h": 108
+                    },
+                    "sourceSize": {
+                        "w": 117,
+                        "h": 120
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "scrap_field/04",
+                    "frame": {
+                        "x": 1301,
+                        "y": 0,
+                        "w": 115,
+                        "h": 118
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 115,
+                        "h": 118
+                    },
+                    "sourceSize": {
+                        "w": 117,
+                        "h": 120
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "scrap_field/05",
+                    "frame": {
+                        "x": 1406,
+                        "y": 208,
+                        "w": 107,
+                        "h": 110
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 10,
+                        "w": 107,
+                        "h": 110
+                    },
+                    "sourceSize": {
+                        "w": 117,
+                        "h": 120
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "scrap_field/06",
+                    "frame": {
+                        "x": 1582,
+                        "y": 225,
+                        "w": 5,
+                        "h": 4
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 62,
+                        "y": 45,
+                        "w": 5,
+                        "h": 4
+                    },
+                    "sourceSize": {
+                        "w": 117,
+                        "h": 120
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "scrap_field/07",
+                    "frame": {
+                        "x": 861,
+                        "y": 1888,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 117,
+                        "h": 120
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "scrap_daze/01",
+                    "frame": {
+                        "x": 1280,
+                        "y": 353,
+                        "w": 97,
+                        "h": 123
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 24,
+                        "y": 46,
+                        "w": 97,
+                        "h": 123
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 181
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_daze/02",
+                    "frame": {
+                        "x": 861,
+                        "y": 1667,
+                        "w": 97,
+                        "h": 121
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 23,
+                        "y": 49,
+                        "w": 97,
+                        "h": 121
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 181
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_daze/03",
+                    "frame": {
+                        "x": 1307,
+                        "y": 208,
+                        "w": 97,
+                        "h": 123
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 21,
+                        "y": 48,
+                        "w": 97,
+                        "h": 123
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 181
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_daze/04",
+                    "frame": {
+                        "x": 1379,
+                        "y": 333,
+                        "w": 95,
+                        "h": 125
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 21,
+                        "y": 47,
+                        "w": 95,
+                        "h": 125
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 181
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_daze/05",
+                    "frame": {
+                        "x": 1037,
+                        "y": 1011,
+                        "w": 97,
+                        "h": 129
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 20,
+                        "y": 45,
+                        "w": 97,
+                        "h": 129
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 181
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_daze/06",
+                    "frame": {
+                        "x": 1014,
+                        "y": 1296,
+                        "w": 91,
+                        "h": 127
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 46,
+                        "w": 91,
+                        "h": 127
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 181
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_daze/07",
+                    "frame": {
+                        "x": 1183,
+                        "y": 577,
+                        "w": 93,
+                        "h": 129
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 43,
+                        "w": 93,
+                        "h": 129
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 181
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_daze/08",
+                    "frame": {
+                        "x": 1094,
+                        "y": 870,
+                        "w": 97,
+                        "h": 127
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 24,
+                        "y": 44,
+                        "w": 97,
+                        "h": 127
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 181
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_daze/09",
+                    "frame": {
+                        "x": 1183,
+                        "y": 448,
+                        "w": 95,
+                        "h": 127
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 28,
+                        "y": 43,
+                        "w": 95,
+                        "h": 127
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 181
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_daze/10",
+                    "frame": {
+                        "x": 859,
+                        "y": 1171,
+                        "w": 103,
+                        "h": 127
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 21,
+                        "y": 41,
+                        "w": 103,
+                        "h": 127
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 181
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_daze/11",
+                    "frame": {
+                        "x": 823,
+                        "y": 1044,
+                        "w": 105,
+                        "h": 125
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 43,
+                        "w": 105,
+                        "h": 125
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 181
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_daze/12",
+                    "frame": {
+                        "x": 989,
+                        "y": 886,
+                        "w": 103,
+                        "h": 123
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 20,
+                        "y": 45,
+                        "w": 103,
+                        "h": 123
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 181
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/01",
+                    "frame": {
+                        "x": 830,
+                        "y": 277,
+                        "w": 97,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 29,
+                        "y": 81,
+                        "w": 97,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/02",
+                    "frame": {
+                        "x": 1628,
+                        "y": 1210,
+                        "w": 93,
+                        "h": 100
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 69,
+                        "w": 93,
+                        "h": 100
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/03",
+                    "frame": {
+                        "x": 1152,
+                        "y": 138,
+                        "w": 135,
+                        "h": 116
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 60,
+                        "w": 135,
+                        "h": 116
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/04",
+                    "frame": {
+                        "x": 1519,
+                        "y": 998,
+                        "w": 103,
+                        "h": 98
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 22,
+                        "y": 71,
+                        "w": 103,
+                        "h": 98
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/05",
+                    "frame": {
+                        "x": 1299,
+                        "y": 1593,
+                        "w": 105,
+                        "h": 98
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 20,
+                        "y": 71,
+                        "w": 105,
+                        "h": 98
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/06",
+                    "frame": {
+                        "x": 822,
+                        "y": 503,
+                        "w": 161,
+                        "h": 116
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 53,
+                        "w": 161,
+                        "h": 116
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/07",
+                    "frame": {
+                        "x": 810,
+                        "y": 367,
+                        "w": 163,
+                        "h": 134
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 35,
+                        "w": 163,
+                        "h": 134
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/08",
+                    "frame": {
+                        "x": 623,
+                        "y": 906,
+                        "w": 167,
+                        "h": 162
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 12,
+                        "w": 167,
+                        "h": 162
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/09",
+                    "frame": {
+                        "x": 650,
+                        "y": 1070,
+                        "w": 171,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 19,
+                        "w": 171,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/10",
+                    "frame": {
+                        "x": 645,
+                        "y": 393,
+                        "w": 163,
+                        "h": 156
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 13,
+                        "w": 163,
+                        "h": 156
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/11",
+                    "frame": {
+                        "x": 788,
+                        "y": 1515,
+                        "w": 145,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 19,
+                        "w": 145,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/12",
+                    "frame": {
+                        "x": 975,
+                        "y": 277,
+                        "w": 139,
+                        "h": 134
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 35,
+                        "w": 139,
+                        "h": 134
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/13",
+                    "frame": {
+                        "x": 1030,
+                        "y": 762,
+                        "w": 119,
+                        "h": 106
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 26,
+                        "y": 63,
+                        "w": 119,
+                        "h": 106
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/14",
+                    "frame": {
+                        "x": 861,
+                        "y": 1790,
+                        "w": 121,
+                        "h": 96
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 73,
+                        "w": 121,
+                        "h": 96
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/15",
+                    "frame": {
+                        "x": 984,
+                        "y": 1766,
+                        "w": 105,
+                        "h": 102
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 23,
+                        "y": 80,
+                        "w": 105,
+                        "h": 102
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/16",
+                    "frame": {
+                        "x": 1889,
+                        "y": 1324,
+                        "w": 73,
+                        "h": 104
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 37,
+                        "y": 72,
+                        "w": 73,
+                        "h": 104
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/17",
+                    "frame": {
+                        "x": 1822,
+                        "y": 1220,
+                        "w": 83,
+                        "h": 102
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 34,
+                        "y": 71,
+                        "w": 83,
+                        "h": 102
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/18",
+                    "frame": {
+                        "x": 1406,
+                        "y": 1320,
+                        "w": 93,
+                        "h": 98
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 71,
+                        "w": 93,
+                        "h": 98
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/19",
+                    "frame": {
+                        "x": 1725,
+                        "y": 1101,
+                        "w": 99,
+                        "h": 98
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 71,
+                        "w": 99,
+                        "h": 98
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/20",
+                    "frame": {
+                        "x": 1077,
+                        "y": 1665,
+                        "w": 109,
+                        "h": 98
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 71,
+                        "w": 109,
+                        "h": 98
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/21",
+                    "frame": {
+                        "x": 1091,
+                        "y": 1765,
+                        "w": 109,
+                        "h": 98
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 71,
+                        "w": 109,
+                        "h": 98
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_hit/22",
+                    "frame": {
+                        "x": 1091,
+                        "y": 1865,
+                        "w": 109,
+                        "h": 98
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 71,
+                        "w": 109,
+                        "h": 98
+                    },
+                    "sourceSize": {
+                        "w": 195,
+                        "h": 184
+                    },
+                    "pivot": {
+                        "x": 0.40625,
+                        "y": 0.9375
+                    }
+                },
+                {
+                    "filename": "scrap_idle/01",
+                    "frame": {
+                        "x": 1836,
+                        "y": 0,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/02",
+                    "frame": {
+                        "x": 1725,
+                        "y": 99,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/03",
+                    "frame": {
+                        "x": 1836,
+                        "y": 99,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/04",
+                    "frame": {
+                        "x": 1641,
+                        "y": 792,
+                        "w": 107,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 34,
+                        "w": 107,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/05",
+                    "frame": {
+                        "x": 1725,
+                        "y": 198,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 30,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/06",
+                    "frame": {
+                        "x": 1836,
+                        "y": 198,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 29,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/07",
+                    "frame": {
+                        "x": 1704,
+                        "y": 297,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 29,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/08",
+                    "frame": {
+                        "x": 1815,
+                        "y": 297,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/09",
+                    "frame": {
+                        "x": 1641,
+                        "y": 396,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/10",
+                    "frame": {
+                        "x": 1752,
+                        "y": 396,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/11",
+                    "frame": {
+                        "x": 1641,
+                        "y": 495,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/12",
+                    "frame": {
+                        "x": 1752,
+                        "y": 495,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/13",
+                    "frame": {
+                        "x": 1186,
+                        "y": 1098,
+                        "w": 111,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 30,
+                        "y": 34,
+                        "w": 111,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/14",
+                    "frame": {
+                        "x": 1169,
+                        "y": 1340,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/15",
+                    "frame": {
+                        "x": 1220,
+                        "y": 1197,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/16",
+                    "frame": {
+                        "x": 1280,
+                        "y": 1296,
+                        "w": 107,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 34,
+                        "w": 107,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/17",
+                    "frame": {
+                        "x": 1299,
+                        "y": 1028,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/18",
+                    "frame": {
+                        "x": 1364,
+                        "y": 885,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/19",
+                    "frame": {
+                        "x": 1421,
+                        "y": 767,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/20",
+                    "frame": {
+                        "x": 1512,
+                        "y": 659,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/21",
+                    "frame": {
+                        "x": 1169,
+                        "y": 1439,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/22",
+                    "frame": {
+                        "x": 1331,
+                        "y": 1127,
+                        "w": 107,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 34,
+                        "w": 107,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/23",
+                    "frame": {
+                        "x": 1169,
+                        "y": 1538,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/24",
+                    "frame": {
+                        "x": 1188,
+                        "y": 1637,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/25",
+                    "frame": {
+                        "x": 1251,
+                        "y": 929,
+                        "w": 111,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 30,
+                        "y": 34,
+                        "w": 111,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/26",
+                    "frame": {
+                        "x": 1202,
+                        "y": 1736,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/27",
+                    "frame": {
+                        "x": 1202,
+                        "y": 1835,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/28",
+                    "frame": {
+                        "x": 1623,
+                        "y": 594,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/29",
+                    "frame": {
+                        "x": 1734,
+                        "y": 594,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/30",
+                    "frame": {
+                        "x": 1308,
+                        "y": 786,
+                        "w": 111,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 30,
+                        "y": 34,
+                        "w": 111,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/31",
+                    "frame": {
+                        "x": 1399,
+                        "y": 668,
+                        "w": 111,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 30,
+                        "y": 34,
+                        "w": 111,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/32",
+                    "frame": {
+                        "x": 1506,
+                        "y": 560,
+                        "w": 111,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 29,
+                        "y": 34,
+                        "w": 111,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/33",
+                    "frame": {
+                        "x": 1845,
+                        "y": 594,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/34",
+                    "frame": {
+                        "x": 1410,
+                        "y": 984,
+                        "w": 107,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 34,
+                        "w": 107,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/35",
+                    "frame": {
+                        "x": 1528,
+                        "y": 419,
+                        "w": 111,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 29,
+                        "y": 34,
+                        "w": 111,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/36",
+                    "frame": {
+                        "x": 1071,
+                        "y": 1142,
+                        "w": 113,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 34,
+                        "w": 113,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/37",
+                    "frame": {
+                        "x": 1136,
+                        "y": 999,
+                        "w": 113,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 28,
+                        "y": 34,
+                        "w": 113,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/38",
+                    "frame": {
+                        "x": 1193,
+                        "y": 830,
+                        "w": 113,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 34,
+                        "w": 113,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/39",
+                    "frame": {
+                        "x": 1280,
+                        "y": 1395,
+                        "w": 107,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 28,
+                        "y": 34,
+                        "w": 107,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/40",
+                    "frame": {
+                        "x": 1280,
+                        "y": 1494,
+                        "w": 107,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 34,
+                        "w": 107,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/41",
+                    "frame": {
+                        "x": 1623,
+                        "y": 693,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/42",
+                    "frame": {
+                        "x": 1515,
+                        "y": 126,
+                        "w": 111,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 34,
+                        "w": 111,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/43",
+                    "frame": {
+                        "x": 1845,
+                        "y": 693,
+                        "w": 111,
+                        "h": 95
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 36,
+                        "w": 111,
+                        "h": 95
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/44",
+                    "frame": {
+                        "x": 1525,
+                        "y": 0,
+                        "w": 113,
+                        "h": 95
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 36,
+                        "w": 113,
+                        "h": 95
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/45",
+                    "frame": {
+                        "x": 1589,
+                        "y": 225,
+                        "w": 113,
+                        "h": 95
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 36,
+                        "w": 113,
+                        "h": 95
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/46",
+                    "frame": {
+                        "x": 1284,
+                        "y": 687,
+                        "w": 113,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 34,
+                        "w": 113,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/47",
+                    "frame": {
+                        "x": 1054,
+                        "y": 1425,
+                        "w": 113,
+                        "h": 99
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 26,
+                        "y": 32,
+                        "w": 113,
+                        "h": 99
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/48",
+                    "frame": {
+                        "x": 935,
+                        "y": 1564,
+                        "w": 115,
+                        "h": 99
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 24,
+                        "y": 32,
+                        "w": 115,
+                        "h": 99
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/49",
+                    "frame": {
+                        "x": 935,
+                        "y": 1463,
+                        "w": 117,
+                        "h": 99
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 23,
+                        "y": 32,
+                        "w": 117,
+                        "h": 99
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/50",
+                    "frame": {
+                        "x": 960,
+                        "y": 1665,
+                        "w": 115,
+                        "h": 99
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 32,
+                        "w": 115,
+                        "h": 99
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/51",
+                    "frame": {
+                        "x": 1052,
+                        "y": 1564,
+                        "w": 115,
+                        "h": 99
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 32,
+                        "w": 115,
+                        "h": 99
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/52",
+                    "frame": {
+                        "x": 1391,
+                        "y": 569,
+                        "w": 113,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 34,
+                        "w": 113,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_idle/53",
+                    "frame": {
+                        "x": 1734,
+                        "y": 693,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 34,
+                        "w": 109,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "scrap_ko/01",
+                    "frame": {
+                        "x": 1415,
+                        "y": 460,
+                        "w": 111,
+                        "h": 98
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 113,
+                        "y": 78,
+                        "w": 111,
+                        "h": 98
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/02",
+                    "frame": {
+                        "x": 645,
+                        "y": 551,
+                        "w": 175,
+                        "h": 128
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 87,
+                        "y": 58,
+                        "w": 175,
+                        "h": 128
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/03",
+                    "frame": {
+                        "x": 418,
+                        "y": 1608,
+                        "w": 189,
+                        "h": 144
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 73,
+                        "y": 42,
+                        "w": 189,
+                        "h": 144
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/04",
+                    "frame": {
+                        "x": 741,
+                        "y": 0,
+                        "w": 159,
+                        "h": 152
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 60,
+                        "y": 34,
+                        "w": 159,
+                        "h": 152
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/05",
+                    "frame": {
+                        "x": 392,
+                        "y": 1761,
+                        "w": 173,
+                        "h": 162
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 55,
+                        "y": 32,
+                        "w": 173,
+                        "h": 162
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/06",
+                    "frame": {
+                        "x": 203,
+                        "y": 1761,
+                        "w": 187,
+                        "h": 150
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 50,
+                        "y": 36,
+                        "w": 187,
+                        "h": 150
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/07",
+                    "frame": {
+                        "x": 609,
+                        "y": 1528,
+                        "w": 177,
+                        "h": 146
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 63,
+                        "y": 40,
+                        "w": 177,
+                        "h": 146
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/08",
+                    "frame": {
+                        "x": 549,
+                        "y": 1348,
+                        "w": 147,
+                        "h": 178
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 97,
+                        "y": 8,
+                        "w": 147,
+                        "h": 178
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/09",
+                    "frame": {
+                        "x": 902,
+                        "y": 0,
+                        "w": 147,
+                        "h": 140
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 89,
+                        "y": 47,
+                        "w": 147,
+                        "h": 140
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/10",
+                    "frame": {
+                        "x": 1051,
+                        "y": 0,
+                        "w": 129,
+                        "h": 136
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 87,
+                        "y": 51,
+                        "w": 129,
+                        "h": 136
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/11",
+                    "frame": {
+                        "x": 774,
+                        "y": 681,
+                        "w": 143,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 83,
+                        "y": 55,
+                        "w": 143,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/12",
+                    "frame": {
+                        "x": 985,
+                        "y": 413,
+                        "w": 133,
+                        "h": 130
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 91,
+                        "y": 57,
+                        "w": 133,
+                        "h": 130
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/13",
+                    "frame": {
+                        "x": 1418,
+                        "y": 0,
+                        "w": 105,
+                        "h": 124
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 63,
+                        "w": 105,
+                        "h": 124
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/14",
+                    "frame": {
+                        "x": 930,
+                        "y": 1044,
+                        "w": 105,
+                        "h": 124
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 63,
+                        "w": 105,
+                        "h": 124
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/15",
+                    "frame": {
+                        "x": 923,
+                        "y": 762,
+                        "w": 105,
+                        "h": 122
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 65,
+                        "w": 105,
+                        "h": 122
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/16",
+                    "frame": {
+                        "x": 964,
+                        "y": 1170,
+                        "w": 105,
+                        "h": 124
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 63,
+                        "w": 105,
+                        "h": 124
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/17",
+                    "frame": {
+                        "x": 1182,
+                        "y": 0,
+                        "w": 117,
+                        "h": 124
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 107,
+                        "y": 63,
+                        "w": 117,
+                        "h": 124
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/18",
+                    "frame": {
+                        "x": 0,
+                        "y": 1663,
+                        "w": 201,
+                        "h": 184
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 51,
+                        "y": 23,
+                        "w": 201,
+                        "h": 184
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/19",
+                    "frame": {
+                        "x": 241,
+                        "y": 758,
+                        "w": 225,
+                        "h": 200
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 16,
+                        "w": 225,
+                        "h": 200
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/20",
+                    "frame": {
+                        "x": 0,
+                        "y": 1210,
+                        "w": 233,
+                        "h": 210
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 37,
+                        "y": 11,
+                        "w": 233,
+                        "h": 210
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/21",
+                    "frame": {
+                        "x": 506,
+                        "y": 0,
+                        "w": 233,
+                        "h": 168
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 28,
+                        "y": 43,
+                        "w": 233,
+                        "h": 168
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/22",
+                    "frame": {
+                        "x": 440,
+                        "y": 481,
+                        "w": 203,
+                        "h": 198
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 18,
+                        "w": 203,
+                        "h": 198
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/23",
+                    "frame": {
+                        "x": 0,
+                        "y": 986,
+                        "w": 223,
+                        "h": 222
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 18,
+                        "w": 223,
+                        "h": 222
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/24",
+                    "frame": {
+                        "x": 0,
+                        "y": 758,
+                        "w": 239,
+                        "h": 226
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 21,
+                        "y": 18,
+                        "w": 239,
+                        "h": 226
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/25",
+                    "frame": {
+                        "x": 217,
+                        "y": 255,
+                        "w": 257,
+                        "h": 224
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 21,
+                        "w": 257,
+                        "h": 224
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/26",
+                    "frame": {
+                        "x": 0,
+                        "y": 534,
+                        "w": 261,
+                        "h": 222
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 22,
+                        "w": 261,
+                        "h": 222
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/27",
+                    "frame": {
+                        "x": 239,
+                        "y": 0,
+                        "w": 265,
+                        "h": 208
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 36,
+                        "w": 265,
+                        "h": 208
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/28",
+                    "frame": {
+                        "x": 225,
+                        "y": 986,
+                        "w": 263,
+                        "h": 176
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 52,
+                        "w": 263,
+                        "h": 176
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/29",
+                    "frame": {
+                        "x": 203,
+                        "y": 1603,
+                        "w": 213,
+                        "h": 156
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 51,
+                        "y": 73,
+                        "w": 213,
+                        "h": 156
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/30",
+                    "frame": {
+                        "x": 650,
+                        "y": 1222,
+                        "w": 207,
+                        "h": 120
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 51,
+                        "y": 88,
+                        "w": 207,
+                        "h": 120
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/31",
+                    "frame": {
+                        "x": 1116,
+                        "y": 267,
+                        "w": 189,
+                        "h": 84
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 69,
+                        "y": 122,
+                        "w": 189,
+                        "h": 84
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/32",
+                    "frame": {
+                        "x": 792,
+                        "y": 956,
+                        "w": 195,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 63,
+                        "y": 122,
+                        "w": 195,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/33",
+                    "frame": {
+                        "x": 1289,
+                        "y": 126,
+                        "w": 175,
+                        "h": 80
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 59,
+                        "y": 122,
+                        "w": 175,
+                        "h": 80
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/34",
+                    "frame": {
+                        "x": 1389,
+                        "y": 1525,
+                        "w": 133,
+                        "h": 58
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 55,
+                        "y": 122,
+                        "w": 133,
+                        "h": 58
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/35",
+                    "frame": {
+                        "x": 742,
+                        "y": 1891,
+                        "w": 135,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 53,
+                        "y": 122,
+                        "w": 135,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/36",
+                    "frame": {
+                        "x": 608,
+                        "y": 393,
+                        "w": 35,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 153,
+                        "y": 122,
+                        "w": 35,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/37",
+                    "frame": {
+                        "x": 549,
+                        "y": 1528,
+                        "w": 57,
+                        "h": 58
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 137,
+                        "y": 121,
+                        "w": 57,
+                        "h": 58
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/38",
+                    "frame": {
+                        "x": 1871,
+                        "y": 1533,
+                        "w": 77,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 126,
+                        "y": 124,
+                        "w": 77,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/39",
+                    "frame": {
+                        "x": 1640,
+                        "y": 0,
+                        "w": 83,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 121,
+                        "y": 122,
+                        "w": 83,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/40",
+                    "frame": {
+                        "x": 1788,
+                        "y": 1510,
+                        "w": 81,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 123,
+                        "y": 121,
+                        "w": 81,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/41",
+                    "frame": {
+                        "x": 1331,
+                        "y": 1226,
+                        "w": 87,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 119,
+                        "y": 120,
+                        "w": 87,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/42",
+                    "frame": {
+                        "x": 822,
+                        "y": 621,
+                        "w": 95,
+                        "h": 50
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 115,
+                        "y": 119,
+                        "w": 95,
+                        "h": 50
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/43",
+                    "frame": {
+                        "x": 829,
+                        "y": 1463,
+                        "w": 99,
+                        "h": 46
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 113,
+                        "y": 117,
+                        "w": 99,
+                        "h": 46
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_ko/44",
+                    "frame": {
+                        "x": 864,
+                        "y": 1888,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "scrap_move/01",
+                    "frame": {
+                        "x": 1788,
+                        "y": 895,
+                        "w": 99,
+                        "h": 101
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 35,
+                        "w": 99,
+                        "h": 101
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "scrap_move/02",
+                    "frame": {
+                        "x": 1592,
+                        "y": 891,
+                        "w": 97,
+                        "h": 105
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 35,
+                        "w": 97,
+                        "h": 105
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "scrap_move/03",
+                    "frame": {
+                        "x": 1628,
+                        "y": 97,
+                        "w": 95,
+                        "h": 113
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 28,
+                        "y": 35,
+                        "w": 95,
+                        "h": 113
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "scrap_move/04",
+                    "frame": {
+                        "x": 1826,
+                        "y": 1101,
+                        "w": 81,
+                        "h": 117
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 34,
+                        "w": 81,
+                        "h": 117
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "scrap_move/05",
+                    "frame": {
+                        "x": 1889,
+                        "y": 895,
+                        "w": 71,
+                        "h": 121
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 51,
+                        "y": 33,
+                        "w": 71,
+                        "h": 121
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "scrap_move/06",
+                    "frame": {
+                        "x": 1440,
+                        "y": 1203,
+                        "w": 85,
+                        "h": 115
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 40,
+                        "y": 34,
+                        "w": 85,
+                        "h": 115
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "scrap_move/07",
+                    "frame": {
+                        "x": 1814,
+                        "y": 1324,
+                        "w": 73,
+                        "h": 111
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 30,
+                        "y": 35,
+                        "w": 73,
+                        "h": 111
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "scrap_move/08",
+                    "frame": {
+                        "x": 1634,
+                        "y": 1099,
+                        "w": 89,
+                        "h": 109
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 22,
+                        "y": 35,
+                        "w": 89,
+                        "h": 109
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "scrap_move/09",
+                    "frame": {
+                        "x": 1691,
+                        "y": 891,
+                        "w": 95,
+                        "h": 107
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 21,
+                        "y": 37,
+                        "w": 95,
+                        "h": 107
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "scrap_move/10",
+                    "frame": {
+                        "x": 1863,
+                        "y": 396,
+                        "w": 99,
+                        "h": 103
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 17,
+                        "y": 35,
+                        "w": 99,
+                        "h": 103
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "scrap_move/11",
+                    "frame": {
+                        "x": 1845,
+                        "y": 790,
+                        "w": 101,
+                        "h": 103
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 17,
+                        "y": 33,
+                        "w": 101,
+                        "h": 103
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "scrap_move/12",
+                    "frame": {
+                        "x": 1537,
+                        "y": 1099,
+                        "w": 95,
+                        "h": 103
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 33,
+                        "w": 95,
+                        "h": 103
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "scrap_move/13",
+                    "frame": {
+                        "x": 1527,
+                        "y": 1304,
+                        "w": 87,
+                        "h": 105
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 35,
+                        "y": 32,
+                        "w": 87,
+                        "h": 105
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "scrap_move/14",
+                    "frame": {
+                        "x": 1389,
+                        "y": 1420,
+                        "w": 81,
+                        "h": 103
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 44,
+                        "y": 35,
+                        "w": 81,
+                        "h": 103
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "scrap_move/15",
+                    "frame": {
+                        "x": 1705,
+                        "y": 1399,
+                        "w": 81,
+                        "h": 99
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 37,
+                        "y": 37,
+                        "w": 81,
+                        "h": 99
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "scrap_move/16",
+                    "frame": {
+                        "x": 1725,
+                        "y": 1201,
+                        "w": 95,
+                        "h": 99
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 29,
+                        "y": 37,
+                        "w": 95,
+                        "h": 99
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "scrap_move/17",
+                    "frame": {
+                        "x": 1788,
+                        "y": 998,
+                        "w": 99,
+                        "h": 101
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 35,
+                        "w": 99,
+                        "h": 101
+                    },
+                    "sourceSize": {
+                        "w": 161,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "scrap_projectile_side/01",
+                    "frame": {
+                        "x": 1005,
+                        "y": 267,
+                        "w": 57,
+                        "h": 8
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 2,
+                        "w": 57,
+                        "h": 8
+                    },
+                    "sourceSize": {
+                        "w": 57,
+                        "h": 14
+                    },
+                    "pivot": {
+                        "x": -0.8125,
+                        "y": 4.65625
+                    }
+                },
+                {
+                    "filename": "scrap_projectile_side/02",
+                    "frame": {
+                        "x": 1389,
+                        "y": 1288,
+                        "w": 49,
+                        "h": 12
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 0,
+                        "w": 49,
+                        "h": 12
+                    },
+                    "sourceSize": {
+                        "w": 57,
+                        "h": 14
+                    },
+                    "pivot": {
+                        "x": -0.8125,
+                        "y": 4.65625
+                    }
+                },
+                {
+                    "filename": "scrap_projectile_side/03",
+                    "frame": {
+                        "x": 1331,
+                        "y": 1288,
+                        "w": 35,
+                        "h": 6
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 7,
+                        "w": 35,
+                        "h": 6
+                    },
+                    "sourceSize": {
+                        "w": 57,
+                        "h": 14
+                    },
+                    "pivot": {
+                        "x": -0.8125,
+                        "y": 4.65625
+                    }
+                },
+                {
+                    "filename": "scrap_projectile_side/04",
+                    "frame": {
+                        "x": 867,
+                        "y": 1888,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 57,
+                        "h": 14
+                    },
+                    "pivot": {
+                        "x": -0.8125,
+                        "y": 4.65625
+                    }
+                },
+                {
+                    "filename": "scrap_projectile_up/01",
+                    "frame": {
+                        "x": 1299,
+                        "y": 1127,
+                        "w": 9,
+                        "h": 67
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 5,
+                        "w": 9,
+                        "h": 67
+                    },
+                    "sourceSize": {
+                        "w": 15,
+                        "h": 73
+                    },
+                    "pivot": {
+                        "x": 0.375,
+                        "y": 1.9375
+                    }
+                },
+                {
+                    "filename": "scrap_projectile_up/02",
+                    "frame": {
+                        "x": 1289,
+                        "y": 208,
+                        "w": 15,
+                        "h": 57
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 15,
+                        "h": 57
+                    },
+                    "sourceSize": {
+                        "w": 15,
+                        "h": 73
+                    },
+                    "pivot": {
+                        "x": 0.375,
+                        "y": 1.9375
+                    }
+                },
+                {
+                    "filename": "scrap_projectile_up/03",
+                    "frame": {
+                        "x": 519,
+                        "y": 1348,
+                        "w": 9,
+                        "h": 37
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 11,
+                        "w": 9,
+                        "h": 37
+                    },
+                    "sourceSize": {
+                        "w": 15,
+                        "h": 73
+                    },
+                    "pivot": {
+                        "x": 0.375,
+                        "y": 1.9375
+                    }
+                },
+                {
+                    "filename": "scrap_projectile_up/04",
+                    "frame": {
+                        "x": 870,
+                        "y": 1888,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 15,
+                        "h": 73
+                    },
+                    "pivot": {
+                        "x": 0.375,
+                        "y": 1.9375
+                    }
+                },
+                {
+                    "filename": "scrap_projectile_angle/01",
+                    "frame": {
+                        "x": 1889,
+                        "y": 1018,
+                        "w": 70,
+                        "h": 66
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 11,
+                        "w": 70,
+                        "h": 66
+                    },
+                    "sourceSize": {
+                        "w": 72,
+                        "h": 78
+                    },
+                    "pivot": {
+                        "x": -0.46875,
+                        "y": 1.90625
+                    }
+                },
+                {
+                    "filename": "scrap_projectile_angle/02",
+                    "frame": {
+                        "x": 923,
+                        "y": 886,
+                        "w": 64,
+                        "h": 64
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 2,
+                        "w": 64,
+                        "h": 64
+                    },
+                    "sourceSize": {
+                        "w": 72,
+                        "h": 78
+                    },
+                    "pivot": {
+                        "x": -0.46875,
+                        "y": 1.90625
+                    }
+                },
+                {
+                    "filename": "scrap_projectile_angle/03",
+                    "frame": {
+                        "x": 1251,
+                        "y": 1028,
+                        "w": 46,
+                        "h": 44
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 2,
+                        "w": 46,
+                        "h": 44
+                    },
+                    "sourceSize": {
+                        "w": 72,
+                        "h": 78
+                    },
+                    "pivot": {
+                        "x": -0.46875,
+                        "y": 1.90625
+                    }
+                },
+                {
+                    "filename": "scrap_projectile_angle/04",
+                    "frame": {
+                        "x": 1186,
+                        "y": 1197,
+                        "w": 32,
+                        "h": 34
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 0,
+                        "w": 32,
+                        "h": 34
+                    },
+                    "sourceSize": {
+                        "w": 72,
+                        "h": 78
+                    },
+                    "pivot": {
+                        "x": -0.46875,
+                        "y": 1.90625
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

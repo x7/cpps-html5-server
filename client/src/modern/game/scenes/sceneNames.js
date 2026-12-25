@@ -163,6 +163,7 @@ export const SCENE_GAME_CARD_JITSU_FIRE = "CardJitsuFireScene";
 export const SCENE_GAME_FIRE_SENSEI = "FireSenseiScene";
 export const SCENE_GAME_CARD_JITSU_WATER = "CardJitsuWaterScene";
 export const SCENE_GAME_WATER_SENSEI = "WaterSenseiScene";
+export const SCENE_GAME_CARD_JITSU_SNOW = "CardJitsuSnowScene";
 export const SCENE_GAME_FIND_FOUR = "FindFourScene";
 export const SCENE_GAME_MANCALA = "MancalaScene";
 export const SCENE_GAME_TREASURE_HUNT = "TreasureHuntScene";

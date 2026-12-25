@@ -1,0 +1,95 @@
+{
+    "textures": [
+        {
+            "image": "crag0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1254,
+                "h": 1033
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "rock/01",
+                    "frame": {
+                        "x": 1154,
+                        "y": 0,
+                        "w": 100,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 100,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 100,
+                        "h": 93
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1
+                    }
+                },
+                {
+                    "filename": "ground/01",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1152,
+                        "h": 720
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1152,
+                        "h": 720
+                    },
+                    "sourceSize": {
+                        "w": 1152,
+                        "h": 720
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.0
+                    }
+                },
+                {
+                    "filename": "front/01",
+                    "frame": {
+                        "x": 0,
+                        "y": 722,
+                        "w": 1152,
+                        "h": 311
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 16,
+                        "w": 1152,
+                        "h": 311
+                    },
+                    "sourceSize": {
+                        "w": 1152,
+                        "h": 327
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.90625
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

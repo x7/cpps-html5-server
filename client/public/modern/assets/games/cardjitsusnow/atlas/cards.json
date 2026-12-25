@@ -1,0 +1,545 @@
+{
+    "textures": [
+        {
+            "image": "cards0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 972,
+                "h": 836
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "blocker/01",
+                    "frame": {
+                        "x": 742,
+                        "y": 257,
+                        "w": 164,
+                        "h": 177
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 17,
+                        "w": 164,
+                        "h": 177
+                    },
+                    "sourceSize": {
+                        "w": 274,
+                        "h": 274
+                    },
+                    "pivot": {
+                        "x": 0.07143,
+                        "y": 0.07143
+                    }
+                },
+                {
+                    "filename": "glow/01",
+                    "frame": {
+                        "x": 516,
+                        "y": 0,
+                        "w": 242,
+                        "h": 255
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 12,
+                        "w": 242,
+                        "h": 255
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.1194,
+                        "y": 0.10884
+                    }
+                },
+                {
+                    "filename": "glow/02",
+                    "frame": {
+                        "x": 516,
+                        "y": 0,
+                        "w": 242,
+                        "h": 255
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 12,
+                        "w": 242,
+                        "h": 255
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.1194,
+                        "y": 0.10884
+                    }
+                },
+                {
+                    "filename": "glow/03",
+                    "frame": {
+                        "x": 502,
+                        "y": 272,
+                        "w": 238,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 8,
+                        "w": 238,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.1194,
+                        "y": 0.10884
+                    }
+                },
+                {
+                    "filename": "glow/04",
+                    "frame": {
+                        "x": 502,
+                        "y": 272,
+                        "w": 238,
+                        "h": 260
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 8,
+                        "w": 238,
+                        "h": 260
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.1194,
+                        "y": 0.10884
+                    }
+                },
+                {
+                    "filename": "glow/05",
+                    "frame": {
+                        "x": 734,
+                        "y": 534,
+                        "w": 238,
+                        "h": 258
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 10,
+                        "w": 238,
+                        "h": 258
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.1194,
+                        "y": 0.10884
+                    }
+                },
+                {
+                    "filename": "glow/06",
+                    "frame": {
+                        "x": 734,
+                        "y": 534,
+                        "w": 238,
+                        "h": 258
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 10,
+                        "w": 238,
+                        "h": 258
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.1194,
+                        "y": 0.10884
+                    }
+                },
+                {
+                    "filename": "glow/07",
+                    "frame": {
+                        "x": 497,
+                        "y": 557,
+                        "w": 235,
+                        "h": 262
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 9,
+                        "w": 235,
+                        "h": 262
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.1194,
+                        "y": 0.10884
+                    }
+                },
+                {
+                    "filename": "glow/08",
+                    "frame": {
+                        "x": 497,
+                        "y": 557,
+                        "w": 235,
+                        "h": 262
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 9,
+                        "w": 235,
+                        "h": 262
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.1194,
+                        "y": 0.10884
+                    }
+                },
+                {
+                    "filename": "glow/09",
+                    "frame": {
+                        "x": 254,
+                        "y": 557,
+                        "w": 241,
+                        "h": 264
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 6,
+                        "w": 241,
+                        "h": 264
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.1194,
+                        "y": 0.10884
+                    }
+                },
+                {
+                    "filename": "glow/10",
+                    "frame": {
+                        "x": 254,
+                        "y": 557,
+                        "w": 241,
+                        "h": 264
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 6,
+                        "w": 241,
+                        "h": 264
+                    },
+                    "sourceSize": {
+                        "w": 255,
+                        "h": 280
+                    },
+                    "pivot": {
+                        "x": 0.1194,
+                        "y": 0.10884
+                    }
+                },
+                {
+                    "filename": "revive/01",
+                    "frame": {
+                        "x": 257,
+                        "y": 0,
+                        "w": 257,
+                        "h": 270
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 35,
+                        "y": 36,
+                        "w": 257,
+                        "h": 270
+                    },
+                    "sourceSize": {
+                        "w": 326,
+                        "h": 459
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.51613
+                    }
+                },
+                {
+                    "filename": "revive/02",
+                    "frame": {
+                        "x": 257,
+                        "y": 0,
+                        "w": 257,
+                        "h": 270
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 35,
+                        "y": 36,
+                        "w": 257,
+                        "h": 270
+                    },
+                    "sourceSize": {
+                        "w": 326,
+                        "h": 459
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.51613
+                    }
+                },
+                {
+                    "filename": "revive/03",
+                    "frame": {
+                        "x": 0,
+                        "y": 561,
+                        "w": 252,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 32,
+                        "w": 252,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 326,
+                        "h": 459
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.51613
+                    }
+                },
+                {
+                    "filename": "revive/04",
+                    "frame": {
+                        "x": 0,
+                        "y": 561,
+                        "w": 252,
+                        "h": 275
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 32,
+                        "w": 252,
+                        "h": 275
+                    },
+                    "sourceSize": {
+                        "w": 326,
+                        "h": 459
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.51613
+                    }
+                },
+                {
+                    "filename": "revive/05",
+                    "frame": {
+                        "x": 250,
+                        "y": 282,
+                        "w": 250,
+                        "h": 273
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 33,
+                        "w": 250,
+                        "h": 273
+                    },
+                    "sourceSize": {
+                        "w": 326,
+                        "h": 459
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.51613
+                    }
+                },
+                {
+                    "filename": "revive/06",
+                    "frame": {
+                        "x": 250,
+                        "y": 282,
+                        "w": 250,
+                        "h": 273
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 33,
+                        "w": 250,
+                        "h": 273
+                    },
+                    "sourceSize": {
+                        "w": 326,
+                        "h": 459
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.51613
+                    }
+                },
+                {
+                    "filename": "revive/07",
+                    "frame": {
+                        "x": 0,
+                        "y": 282,
+                        "w": 248,
+                        "h": 277
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 40,
+                        "y": 32,
+                        "w": 248,
+                        "h": 277
+                    },
+                    "sourceSize": {
+                        "w": 326,
+                        "h": 459
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.51613
+                    }
+                },
+                {
+                    "filename": "revive/08",
+                    "frame": {
+                        "x": 0,
+                        "y": 282,
+                        "w": 248,
+                        "h": 277
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 40,
+                        "y": 32,
+                        "w": 248,
+                        "h": 277
+                    },
+                    "sourceSize": {
+                        "w": 326,
+                        "h": 459
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.51613
+                    }
+                },
+                {
+                    "filename": "revive/09",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 255,
+                        "h": 280
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 29,
+                        "w": 255,
+                        "h": 280
+                    },
+                    "sourceSize": {
+                        "w": 326,
+                        "h": 459
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.51613
+                    }
+                },
+                {
+                    "filename": "revive/10",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 255,
+                        "h": 280
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 29,
+                        "w": 255,
+                        "h": 280
+                    },
+                    "sourceSize": {
+                        "w": 326,
+                        "h": 459
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.51613
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

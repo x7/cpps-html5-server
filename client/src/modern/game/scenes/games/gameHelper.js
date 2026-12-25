@@ -13,6 +13,8 @@ export function hideRoom(scene) {
         otherScene.sys.setVisible(false);
         scene.hiddenScenes.push(otherScene);
     }
+
+    scene.game.domContainer.style.display = "none";
 }
 
 export function showRoom(scene) {
@@ -23,6 +25,8 @@ export function showRoom(scene) {
     for(const hiddenScene of scene.hiddenScenes) {
         hiddenScene.sys.setVisible(true);
     }
+
+    scene.game.domContainer.style.display = "";
 }
 
 let minigames = null;

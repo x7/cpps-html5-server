@@ -78,8 +78,7 @@ export class EndGameScene extends BaseScene {
 		const endGaugeBar = this.add.image(760, 514, "endgame", "gaugeBar");
 
 		// endGaugeMask
-		const endGaugeMask = new Phaser.GameObjects.Rectangle(this, 521.6, 494, 476.8, 40, 0xffffff);
-		endGaugeMask.setOrigin(0, 0);
+		const endGaugeMask = new Phaser.GameObjects.Image(this, 760, 514, "endgame", "gaugeBar");
 		endGaugeBar.enableFilters();
 		endGaugeBar.filters.external.addMask(endGaugeMask);
 

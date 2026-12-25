@@ -1,0 +1,4045 @@
+{
+    "textures": [
+        {
+            "image": "sly0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1289,
+                "h": 1288
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "sly_attack/01",
+                    "frame": {
+                        "x": 247,
+                        "y": 1165,
+                        "w": 77,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 63,
+                        "y": 57,
+                        "w": 77,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/02",
+                    "frame": {
+                        "x": 827,
+                        "y": 1003,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 67,
+                        "y": 55,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/03",
+                    "frame": {
+                        "x": 827,
+                        "y": 1003,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 67,
+                        "y": 55,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/04",
+                    "frame": {
+                        "x": 405,
+                        "y": 1144,
+                        "w": 75,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 69,
+                        "y": 55,
+                        "w": 75,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/05",
+                    "frame": {
+                        "x": 405,
+                        "y": 1144,
+                        "w": 75,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 69,
+                        "y": 55,
+                        "w": 75,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/06",
+                    "frame": {
+                        "x": 702,
+                        "y": 1014,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 55,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/07",
+                    "frame": {
+                        "x": 702,
+                        "y": 1014,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 55,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/08",
+                    "frame": {
+                        "x": 951,
+                        "y": 924,
+                        "w": 75,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 77,
+                        "y": 55,
+                        "w": 75,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/09",
+                    "frame": {
+                        "x": 951,
+                        "y": 924,
+                        "w": 75,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 77,
+                        "y": 55,
+                        "w": 75,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/10",
+                    "frame": {
+                        "x": 452,
+                        "y": 876,
+                        "w": 85,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 68,
+                        "y": 53,
+                        "w": 85,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/11",
+                    "frame": {
+                        "x": 355,
+                        "y": 900,
+                        "w": 85,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 68,
+                        "y": 53,
+                        "w": 85,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/12",
+                    "frame": {
+                        "x": 355,
+                        "y": 900,
+                        "w": 85,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 68,
+                        "y": 53,
+                        "w": 85,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/13",
+                    "frame": {
+                        "x": 355,
+                        "y": 900,
+                        "w": 85,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 68,
+                        "y": 53,
+                        "w": 85,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/14",
+                    "frame": {
+                        "x": 355,
+                        "y": 900,
+                        "w": 85,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 68,
+                        "y": 53,
+                        "w": 85,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/15",
+                    "frame": {
+                        "x": 355,
+                        "y": 900,
+                        "w": 85,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 68,
+                        "y": 53,
+                        "w": 85,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/16",
+                    "frame": {
+                        "x": 355,
+                        "y": 900,
+                        "w": 85,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 68,
+                        "y": 53,
+                        "w": 85,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/17",
+                    "frame": {
+                        "x": 355,
+                        "y": 900,
+                        "w": 85,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 68,
+                        "y": 53,
+                        "w": 85,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/18",
+                    "frame": {
+                        "x": 355,
+                        "y": 900,
+                        "w": 85,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 68,
+                        "y": 53,
+                        "w": 85,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/19",
+                    "frame": {
+                        "x": 426,
+                        "y": 535,
+                        "w": 133,
+                        "h": 139
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 79,
+                        "y": 3,
+                        "w": 133,
+                        "h": 139
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/20",
+                    "frame": {
+                        "x": 306,
+                        "y": 545,
+                        "w": 107,
+                        "h": 139
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 87,
+                        "y": 3,
+                        "w": 107,
+                        "h": 139
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/21",
+                    "frame": {
+                        "x": 155,
+                        "y": 664,
+                        "w": 107,
+                        "h": 139
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 87,
+                        "y": 3,
+                        "w": 107,
+                        "h": 139
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/22",
+                    "frame": {
+                        "x": 155,
+                        "y": 664,
+                        "w": 107,
+                        "h": 139
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 87,
+                        "y": 3,
+                        "w": 107,
+                        "h": 139
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/23",
+                    "frame": {
+                        "x": 155,
+                        "y": 664,
+                        "w": 107,
+                        "h": 139
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 87,
+                        "y": 3,
+                        "w": 107,
+                        "h": 139
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/24",
+                    "frame": {
+                        "x": 0,
+                        "y": 406,
+                        "w": 199,
+                        "h": 127
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 17,
+                        "w": 199,
+                        "h": 127
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/25",
+                    "frame": {
+                        "x": 780,
+                        "y": 489,
+                        "w": 129,
+                        "h": 95
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 47,
+                        "w": 129,
+                        "h": 95
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/26",
+                    "frame": {
+                        "x": 1147,
+                        "y": 586,
+                        "w": 129,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 57,
+                        "w": 129,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/27",
+                    "frame": {
+                        "x": 1147,
+                        "y": 673,
+                        "w": 129,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 57,
+                        "w": 129,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/28",
+                    "frame": {
+                        "x": 561,
+                        "y": 610,
+                        "w": 129,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 57,
+                        "w": 129,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/29",
+                    "frame": {
+                        "x": 121,
+                        "y": 805,
+                        "w": 119,
+                        "h": 77
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 65,
+                        "w": 119,
+                        "h": 77
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/30",
+                    "frame": {
+                        "x": 121,
+                        "y": 805,
+                        "w": 119,
+                        "h": 77
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 65,
+                        "w": 119,
+                        "h": 77
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/31",
+                    "frame": {
+                        "x": 121,
+                        "y": 805,
+                        "w": 119,
+                        "h": 77
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 65,
+                        "w": 119,
+                        "h": 77
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/32",
+                    "frame": {
+                        "x": 121,
+                        "y": 805,
+                        "w": 119,
+                        "h": 77
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 65,
+                        "w": 119,
+                        "h": 77
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/33",
+                    "frame": {
+                        "x": 121,
+                        "y": 805,
+                        "w": 119,
+                        "h": 77
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 65,
+                        "w": 119,
+                        "h": 77
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/34",
+                    "frame": {
+                        "x": 121,
+                        "y": 805,
+                        "w": 119,
+                        "h": 77
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 65,
+                        "w": 119,
+                        "h": 77
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/35",
+                    "frame": {
+                        "x": 911,
+                        "y": 489,
+                        "w": 101,
+                        "h": 83
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 59,
+                        "w": 101,
+                        "h": 83
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/36",
+                    "frame": {
+                        "x": 121,
+                        "y": 884,
+                        "w": 93,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 40,
+                        "y": 53,
+                        "w": 93,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/37",
+                    "frame": {
+                        "x": 121,
+                        "y": 884,
+                        "w": 93,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 40,
+                        "y": 53,
+                        "w": 93,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/38",
+                    "frame": {
+                        "x": 1028,
+                        "y": 924,
+                        "w": 79,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 56,
+                        "y": 61,
+                        "w": 79,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/39",
+                    "frame": {
+                        "x": 1028,
+                        "y": 924,
+                        "w": 79,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 56,
+                        "y": 61,
+                        "w": 79,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/40",
+                    "frame": {
+                        "x": 1028,
+                        "y": 924,
+                        "w": 79,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 56,
+                        "y": 61,
+                        "w": 79,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/41",
+                    "frame": {
+                        "x": 1028,
+                        "y": 924,
+                        "w": 79,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 56,
+                        "y": 61,
+                        "w": 79,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/42",
+                    "frame": {
+                        "x": 1028,
+                        "y": 924,
+                        "w": 79,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 56,
+                        "y": 61,
+                        "w": 79,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/43",
+                    "frame": {
+                        "x": 180,
+                        "y": 1006,
+                        "w": 79,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 56,
+                        "y": 55,
+                        "w": 79,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/44",
+                    "frame": {
+                        "x": 180,
+                        "y": 1006,
+                        "w": 79,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 56,
+                        "y": 55,
+                        "w": 79,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/45",
+                    "frame": {
+                        "x": 180,
+                        "y": 1006,
+                        "w": 79,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 56,
+                        "y": 55,
+                        "w": 79,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/46",
+                    "frame": {
+                        "x": 180,
+                        "y": 1006,
+                        "w": 79,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 56,
+                        "y": 55,
+                        "w": 79,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/47",
+                    "frame": {
+                        "x": 482,
+                        "y": 1170,
+                        "w": 73,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 61,
+                        "y": 61,
+                        "w": 73,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/48",
+                    "frame": {
+                        "x": 557,
+                        "y": 1170,
+                        "w": 67,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 67,
+                        "y": 63,
+                        "w": 67,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/49",
+                    "frame": {
+                        "x": 557,
+                        "y": 1170,
+                        "w": 67,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 67,
+                        "y": 63,
+                        "w": 67,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/50",
+                    "frame": {
+                        "x": 442,
+                        "y": 967,
+                        "w": 79,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 63,
+                        "y": 56,
+                        "w": 79,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_attack/51",
+                    "frame": {
+                        "x": 247,
+                        "y": 1165,
+                        "w": 77,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 63,
+                        "y": 57,
+                        "w": 77,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 219,
+                        "h": 153
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "sly_daze/01",
+                    "frame": {
+                        "x": 264,
+                        "y": 800,
+                        "w": 89,
+                        "h": 110
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 8,
+                        "w": 89,
+                        "h": 110
+                    },
+                    "sourceSize": {
+                        "w": 107,
+                        "h": 120
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_daze/02",
+                    "frame": {
+                        "x": 357,
+                        "y": 790,
+                        "w": 93,
+                        "h": 108
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 10,
+                        "w": 93,
+                        "h": 108
+                    },
+                    "sourceSize": {
+                        "w": 107,
+                        "h": 120
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_daze/03",
+                    "frame": {
+                        "x": 681,
+                        "y": 697,
+                        "w": 93,
+                        "h": 110
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 8,
+                        "w": 93,
+                        "h": 110
+                    },
+                    "sourceSize": {
+                        "w": 107,
+                        "h": 120
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_daze/04",
+                    "frame": {
+                        "x": 877,
+                        "y": 685,
+                        "w": 93,
+                        "h": 110
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 8,
+                        "w": 93,
+                        "h": 110
+                    },
+                    "sourceSize": {
+                        "w": 107,
+                        "h": 120
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_daze/05",
+                    "frame": {
+                        "x": 1145,
+                        "y": 760,
+                        "w": 97,
+                        "h": 112
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 6,
+                        "w": 97,
+                        "h": 112
+                    },
+                    "sourceSize": {
+                        "w": 107,
+                        "h": 120
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_daze/06",
+                    "frame": {
+                        "x": 776,
+                        "y": 704,
+                        "w": 91,
+                        "h": 112
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 6,
+                        "w": 91,
+                        "h": 112
+                    },
+                    "sourceSize": {
+                        "w": 107,
+                        "h": 120
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_daze/07",
+                    "frame": {
+                        "x": 510,
+                        "y": 760,
+                        "w": 89,
+                        "h": 114
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 4,
+                        "w": 89,
+                        "h": 114
+                    },
+                    "sourceSize": {
+                        "w": 107,
+                        "h": 120
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_daze/08",
+                    "frame": {
+                        "x": 264,
+                        "y": 686,
+                        "w": 91,
+                        "h": 112
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 6,
+                        "w": 91,
+                        "h": 112
+                    },
+                    "sourceSize": {
+                        "w": 107,
+                        "h": 120
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_daze/09",
+                    "frame": {
+                        "x": 869,
+                        "y": 797,
+                        "w": 85,
+                        "h": 114
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 12,
+                        "y": 4,
+                        "w": 85,
+                        "h": 114
+                    },
+                    "sourceSize": {
+                        "w": 107,
+                        "h": 120
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_daze/10",
+                    "frame": {
+                        "x": 780,
+                        "y": 586,
+                        "w": 95,
+                        "h": 116
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 2,
+                        "w": 95,
+                        "h": 116
+                    },
+                    "sourceSize": {
+                        "w": 107,
+                        "h": 120
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_daze/11",
+                    "frame": {
+                        "x": 1015,
+                        "y": 344,
+                        "w": 97,
+                        "h": 114
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 4,
+                        "w": 97,
+                        "h": 114
+                    },
+                    "sourceSize": {
+                        "w": 107,
+                        "h": 120
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_daze/12",
+                    "frame": {
+                        "x": 415,
+                        "y": 676,
+                        "w": 93,
+                        "h": 112
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 6,
+                        "w": 93,
+                        "h": 112
+                    },
+                    "sourceSize": {
+                        "w": 107,
+                        "h": 120
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_hit/01",
+                    "frame": {
+                        "x": 85,
+                        "y": 1161,
+                        "w": 79,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 51,
+                        "w": 79,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 167,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sly_hit/02",
+                    "frame": {
+                        "x": 1026,
+                        "y": 578,
+                        "w": 119,
+                        "h": 99
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 30,
+                        "y": 37,
+                        "w": 119,
+                        "h": 99
+                    },
+                    "sourceSize": {
+                        "w": 167,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sly_hit/03",
+                    "frame": {
+                        "x": 155,
+                        "y": 545,
+                        "w": 149,
+                        "h": 117
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 30,
+                        "w": 149,
+                        "h": 117
+                    },
+                    "sourceSize": {
+                        "w": 167,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sly_hit/04",
+                    "frame": {
+                        "x": 1015,
+                        "y": 477,
+                        "w": 137,
+                        "h": 99
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 37,
+                        "w": 137,
+                        "h": 99
+                    },
+                    "sourceSize": {
+                        "w": 167,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sly_hit/05",
+                    "frame": {
+                        "x": 0,
+                        "y": 690,
+                        "w": 133,
+                        "h": 111
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 17,
+                        "y": 30,
+                        "w": 133,
+                        "h": 111
+                    },
+                    "sourceSize": {
+                        "w": 167,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sly_hit/06",
+                    "frame": {
+                        "x": 1154,
+                        "y": 477,
+                        "w": 117,
+                        "h": 107
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 33,
+                        "y": 29,
+                        "w": 117,
+                        "h": 107
+                    },
+                    "sourceSize": {
+                        "w": 167,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sly_hit/07",
+                    "frame": {
+                        "x": 601,
+                        "y": 809,
+                        "w": 83,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 42,
+                        "y": 39,
+                        "w": 83,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 167,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sly_hit/08",
+                    "frame": {
+                        "x": 604,
+                        "y": 1039,
+                        "w": 65,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 56,
+                        "y": 39,
+                        "w": 65,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 167,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sly_hit/09",
+                    "frame": {
+                        "x": 0,
+                        "y": 1018,
+                        "w": 93,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 55,
+                        "w": 93,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 167,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sly_hit/10",
+                    "frame": {
+                        "x": 0,
+                        "y": 1187,
+                        "w": 83,
+                        "h": 81
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 37,
+                        "y": 55,
+                        "w": 83,
+                        "h": 81
+                    },
+                    "sourceSize": {
+                        "w": 167,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sly_hit/11",
+                    "frame": {
+                        "x": 166,
+                        "y": 1161,
+                        "w": 79,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 51,
+                        "w": 79,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 167,
+                        "h": 161
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sly_idle/01",
+                    "frame": {
+                        "x": 300,
+                        "y": 991,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/02",
+                    "frame": {
+                        "x": 300,
+                        "y": 991,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/03",
+                    "frame": {
+                        "x": 300,
+                        "y": 991,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/04",
+                    "frame": {
+                        "x": 300,
+                        "y": 991,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/05",
+                    "frame": {
+                        "x": 300,
+                        "y": 991,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/06",
+                    "frame": {
+                        "x": 300,
+                        "y": 991,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/07",
+                    "frame": {
+                        "x": 300,
+                        "y": 991,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/08",
+                    "frame": {
+                        "x": 300,
+                        "y": 991,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/09",
+                    "frame": {
+                        "x": 300,
+                        "y": 991,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/10",
+                    "frame": {
+                        "x": 300,
+                        "y": 991,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 0,
+                        "w": 81,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/11",
+                    "frame": {
+                        "x": 621,
+                        "y": 953,
+                        "w": 79,
+                        "h": 84
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 1,
+                        "w": 79,
+                        "h": 84
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/12",
+                    "frame": {
+                        "x": 523,
+                        "y": 998,
+                        "w": 79,
+                        "h": 84
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 1,
+                        "w": 79,
+                        "h": 84
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/13",
+                    "frame": {
+                        "x": 692,
+                        "y": 610,
+                        "w": 81,
+                        "h": 84
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 1,
+                        "w": 81,
+                        "h": 84
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/14",
+                    "frame": {
+                        "x": 782,
+                        "y": 871,
+                        "w": 85,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 85,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/15",
+                    "frame": {
+                        "x": 782,
+                        "y": 871,
+                        "w": 85,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 85,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/16",
+                    "frame": {
+                        "x": 782,
+                        "y": 871,
+                        "w": 85,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 85,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/17",
+                    "frame": {
+                        "x": 782,
+                        "y": 871,
+                        "w": 85,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 85,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/18",
+                    "frame": {
+                        "x": 782,
+                        "y": 871,
+                        "w": 85,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 85,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/19",
+                    "frame": {
+                        "x": 782,
+                        "y": 871,
+                        "w": 85,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 85,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/20",
+                    "frame": {
+                        "x": 782,
+                        "y": 871,
+                        "w": 85,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 85,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/21",
+                    "frame": {
+                        "x": 782,
+                        "y": 871,
+                        "w": 85,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 85,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/22",
+                    "frame": {
+                        "x": 782,
+                        "y": 871,
+                        "w": 85,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 85,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/23",
+                    "frame": {
+                        "x": 0,
+                        "y": 1101,
+                        "w": 81,
+                        "h": 84
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 1,
+                        "w": 81,
+                        "h": 84
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/24",
+                    "frame": {
+                        "x": 383,
+                        "y": 1058,
+                        "w": 79,
+                        "h": 84
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 1,
+                        "w": 79,
+                        "h": 84
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_idle/25",
+                    "frame": {
+                        "x": 261,
+                        "y": 1079,
+                        "w": 79,
+                        "h": 84
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 1,
+                        "w": 79,
+                        "h": 84
+                    },
+                    "sourceSize": {
+                        "w": 91,
+                        "h": 86
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sly_ko/01",
+                    "frame": {
+                        "x": 326,
+                        "y": 1165,
+                        "w": 77,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 96,
+                        "y": 65,
+                        "w": 77,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/02",
+                    "frame": {
+                        "x": 911,
+                        "y": 578,
+                        "w": 113,
+                        "h": 105
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 97,
+                        "y": 45,
+                        "w": 113,
+                        "h": 105
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/03",
+                    "frame": {
+                        "x": 625,
+                        "y": 485,
+                        "w": 153,
+                        "h": 123
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 69,
+                        "y": 31,
+                        "w": 153,
+                        "h": 123
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/04",
+                    "frame": {
+                        "x": 868,
+                        "y": 344,
+                        "w": 145,
+                        "h": 143
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 88,
+                        "y": 24,
+                        "w": 145,
+                        "h": 143
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/05",
+                    "frame": {
+                        "x": 0,
+                        "y": 535,
+                        "w": 153,
+                        "h": 153
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 85,
+                        "y": 21,
+                        "w": 153,
+                        "h": 153
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/06",
+                    "frame": {
+                        "x": 1123,
+                        "y": 161,
+                        "w": 166,
+                        "h": 155
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 25,
+                        "w": 166,
+                        "h": 155
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/07",
+                    "frame": {
+                        "x": 1123,
+                        "y": 318,
+                        "w": 163,
+                        "h": 157
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 68,
+                        "y": 29,
+                        "w": 163,
+                        "h": 157
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/08",
+                    "frame": {
+                        "x": 1157,
+                        "y": 0,
+                        "w": 127,
+                        "h": 121
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 59,
+                        "y": 55,
+                        "w": 127,
+                        "h": 121
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/09",
+                    "frame": {
+                        "x": 0,
+                        "y": 803,
+                        "w": 119,
+                        "h": 123
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 58,
+                        "y": 54,
+                        "w": 119,
+                        "h": 123
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/10",
+                    "frame": {
+                        "x": 1026,
+                        "y": 679,
+                        "w": 117,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 56,
+                        "y": 57,
+                        "w": 117,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/11",
+                    "frame": {
+                        "x": 972,
+                        "y": 774,
+                        "w": 109,
+                        "h": 91
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 64,
+                        "y": 59,
+                        "w": 109,
+                        "h": 91
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/12",
+                    "frame": {
+                        "x": 626,
+                        "y": 1138,
+                        "w": 65,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 108,
+                        "y": 63,
+                        "w": 65,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/13",
+                    "frame": {
+                        "x": 693,
+                        "y": 1103,
+                        "w": 65,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 108,
+                        "y": 63,
+                        "w": 65,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/14",
+                    "frame": {
+                        "x": 693,
+                        "y": 1103,
+                        "w": 65,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 108,
+                        "y": 63,
+                        "w": 65,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/15",
+                    "frame": {
+                        "x": 626,
+                        "y": 1138,
+                        "w": 65,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 108,
+                        "y": 63,
+                        "w": 65,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/16",
+                    "frame": {
+                        "x": 693,
+                        "y": 1192,
+                        "w": 65,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 108,
+                        "y": 63,
+                        "w": 65,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/17",
+                    "frame": {
+                        "x": 1133,
+                        "y": 874,
+                        "w": 95,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 80,
+                        "y": 63,
+                        "w": 95,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/18",
+                    "frame": {
+                        "x": 444,
+                        "y": 368,
+                        "w": 179,
+                        "h": 165
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 46,
+                        "y": 17,
+                        "w": 179,
+                        "h": 165
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/19",
+                    "frame": {
+                        "x": 918,
+                        "y": 161,
+                        "w": 203,
+                        "h": 181
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 10,
+                        "w": 203,
+                        "h": 181
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/20",
+                    "frame": {
+                        "x": 233,
+                        "y": 213,
+                        "w": 209,
+                        "h": 189
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 30,
+                        "y": 6,
+                        "w": 209,
+                        "h": 189
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/21",
+                    "frame": {
+                        "x": 444,
+                        "y": 215,
+                        "w": 209,
+                        "h": 151
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 38,
+                        "y": 34,
+                        "w": 209,
+                        "h": 151
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/22",
+                    "frame": {
+                        "x": 677,
+                        "y": 191,
+                        "w": 189,
+                        "h": 183
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 51,
+                        "y": 10,
+                        "w": 189,
+                        "h": 183
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/23",
+                    "frame": {
+                        "x": 460,
+                        "y": 0,
+                        "w": 215,
+                        "h": 213
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 43,
+                        "y": 6,
+                        "w": 215,
+                        "h": 213
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/24",
+                    "frame": {
+                        "x": 237,
+                        "y": 0,
+                        "w": 221,
+                        "h": 211
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 35,
+                        "y": 9,
+                        "w": 221,
+                        "h": 211
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/25",
+                    "frame": {
+                        "x": 0,
+                        "y": 203,
+                        "w": 231,
+                        "h": 201
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 31,
+                        "y": 15,
+                        "w": 231,
+                        "h": 201
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/26",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 235,
+                        "h": 201
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 28,
+                        "y": 15,
+                        "w": 235,
+                        "h": 201
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/27",
+                    "frame": {
+                        "x": 677,
+                        "y": 0,
+                        "w": 239,
+                        "h": 189
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 27,
+                        "w": 239,
+                        "h": 189
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/28",
+                    "frame": {
+                        "x": 918,
+                        "y": 0,
+                        "w": 237,
+                        "h": 159
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 43,
+                        "w": 237,
+                        "h": 159
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/29",
+                    "frame": {
+                        "x": 233,
+                        "y": 404,
+                        "w": 191,
+                        "h": 139
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 34,
+                        "y": 63,
+                        "w": 191,
+                        "h": 139
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/30",
+                    "frame": {
+                        "x": 625,
+                        "y": 376,
+                        "w": 187,
+                        "h": 107
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 76,
+                        "w": 187,
+                        "h": 107
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/31",
+                    "frame": {
+                        "x": 510,
+                        "y": 697,
+                        "w": 169,
+                        "h": 61
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 40,
+                        "y": 121,
+                        "w": 169,
+                        "h": 61
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/32",
+                    "frame": {
+                        "x": 956,
+                        "y": 867,
+                        "w": 175,
+                        "h": 55
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 128,
+                        "w": 175,
+                        "h": 55
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/33",
+                    "frame": {
+                        "x": 686,
+                        "y": 818,
+                        "w": 156,
+                        "h": 51
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 62,
+                        "y": 127,
+                        "w": 156,
+                        "h": 51
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/34",
+                    "frame": {
+                        "x": 85,
+                        "y": 1248,
+                        "w": 120,
+                        "h": 39
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 102,
+                        "y": 119,
+                        "w": 120,
+                        "h": 39
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/35",
+                    "frame": {
+                        "x": 702,
+                        "y": 959,
+                        "w": 123,
+                        "h": 53
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 101,
+                        "y": 109,
+                        "w": 123,
+                        "h": 53
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/36",
+                    "frame": {
+                        "x": 1028,
+                        "y": 1007,
+                        "w": 71,
+                        "h": 57
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 109,
+                        "y": 101,
+                        "w": 71,
+                        "h": 57
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/37",
+                    "frame": {
+                        "x": 173,
+                        "y": 1095,
+                        "w": 75,
+                        "h": 57
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 109,
+                        "y": 100,
+                        "w": 75,
+                        "h": 57
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/38",
+                    "frame": {
+                        "x": 405,
+                        "y": 1233,
+                        "w": 73,
+                        "h": 55
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 109,
+                        "y": 101,
+                        "w": 73,
+                        "h": 55
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/39",
+                    "frame": {
+                        "x": 1109,
+                        "y": 963,
+                        "w": 77,
+                        "h": 53
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 108,
+                        "y": 100,
+                        "w": 77,
+                        "h": 53
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/40",
+                    "frame": {
+                        "x": 1188,
+                        "y": 963,
+                        "w": 85,
+                        "h": 45
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 104,
+                        "y": 98,
+                        "w": 85,
+                        "h": 45
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/41",
+                    "frame": {
+                        "x": 1188,
+                        "y": 1010,
+                        "w": 87,
+                        "h": 41
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 103,
+                        "y": 97,
+                        "w": 87,
+                        "h": 41
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_ko/42",
+                    "frame": {
+                        "x": 216,
+                        "y": 909,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.65625
+                    }
+                },
+                {
+                    "filename": "sly_move/01",
+                    "frame": {
+                        "x": 95,
+                        "y": 1069,
+                        "w": 76,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 3,
+                        "w": 76,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 94
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "sly_move/02",
+                    "frame": {
+                        "x": 482,
+                        "y": 1084,
+                        "w": 74,
+                        "h": 84
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 8,
+                        "w": 74,
+                        "h": 84
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 94
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "sly_move/03",
+                    "frame": {
+                        "x": 482,
+                        "y": 1084,
+                        "w": 74,
+                        "h": 84
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 18,
+                        "y": 8,
+                        "w": 74,
+                        "h": 84
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 94
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "sly_move/04",
+                    "frame": {
+                        "x": 869,
+                        "y": 913,
+                        "w": 80,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 4,
+                        "w": 80,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 94
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "sly_move/05",
+                    "frame": {
+                        "x": 216,
+                        "y": 912,
+                        "w": 82,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 12,
+                        "y": 0,
+                        "w": 82,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 94
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "sly_move/06",
+                    "frame": {
+                        "x": 216,
+                        "y": 912,
+                        "w": 82,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 12,
+                        "y": 0,
+                        "w": 82,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 94
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "sly_move/07",
+                    "frame": {
+                        "x": 0,
+                        "y": 928,
+                        "w": 94,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 2,
+                        "w": 94,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 94
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "sly_move/08",
+                    "frame": {
+                        "x": 686,
+                        "y": 871,
+                        "w": 94,
+                        "h": 80
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 10,
+                        "w": 94,
+                        "h": 80
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 94
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "sly_move/09",
+                    "frame": {
+                        "x": 686,
+                        "y": 871,
+                        "w": 94,
+                        "h": 80
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 10,
+                        "w": 94,
+                        "h": 80
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 94
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "sly_move/10",
+                    "frame": {
+                        "x": 539,
+                        "y": 908,
+                        "w": 80,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 4,
+                        "w": 80,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 94
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "sly_move/11",
+                    "frame": {
+                        "x": 96,
+                        "y": 975,
+                        "w": 82,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 12,
+                        "y": 0,
+                        "w": 82,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 94
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "sly_move/12",
+                    "frame": {
+                        "x": 96,
+                        "y": 975,
+                        "w": 82,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 12,
+                        "y": 0,
+                        "w": 82,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 98,
+                        "h": 94
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.03125
+                    }
+                },
+                {
+                    "filename": "sly_projectile/01",
+                    "frame": {
+                        "x": 464,
+                        "y": 1058,
+                        "w": 24,
+                        "h": 23
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 5,
+                        "w": 24,
+                        "h": 23
+                    },
+                    "sourceSize": {
+                        "w": 34,
+                        "h": 33
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 2.09375
+                    }
+                },
+                {
+                    "filename": "sly_projectile/02",
+                    "frame": {
+                        "x": 490,
+                        "y": 1058,
+                        "w": 24,
+                        "h": 23
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 5,
+                        "w": 24,
+                        "h": 23
+                    },
+                    "sourceSize": {
+                        "w": 34,
+                        "h": 33
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 2.09375
+                    }
+                },
+                {
+                    "filename": "sly_projectile/03",
+                    "frame": {
+                        "x": 216,
+                        "y": 884,
+                        "w": 24,
+                        "h": 23
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 5,
+                        "w": 24,
+                        "h": 23
+                    },
+                    "sourceSize": {
+                        "w": 34,
+                        "h": 33
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 2.09375
+                    }
+                },
+                {
+                    "filename": "sly_projectile/04",
+                    "frame": {
+                        "x": 1109,
+                        "y": 924,
+                        "w": 22,
+                        "h": 21
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 6,
+                        "w": 22,
+                        "h": 21
+                    },
+                    "sourceSize": {
+                        "w": 34,
+                        "h": 33
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 2.09375
+                    }
+                },
+                {
+                    "filename": "sly_projectile/05",
+                    "frame": {
+                        "x": 96,
+                        "y": 928,
+                        "w": 22,
+                        "h": 21
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 6,
+                        "w": 22,
+                        "h": 21
+                    },
+                    "sourceSize": {
+                        "w": 34,
+                        "h": 33
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 2.09375
+                    }
+                },
+                {
+                    "filename": "sly_projectile/06",
+                    "frame": {
+                        "x": 96,
+                        "y": 951,
+                        "w": 22,
+                        "h": 21
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 6,
+                        "w": 22,
+                        "h": 21
+                    },
+                    "sourceSize": {
+                        "w": 34,
+                        "h": 33
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 2.09375
+                    }
+                },
+                {
+                    "filename": "sly_projectile/07",
+                    "frame": {
+                        "x": 844,
+                        "y": 818,
+                        "w": 22,
+                        "h": 21
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 6,
+                        "w": 22,
+                        "h": 21
+                    },
+                    "sourceSize": {
+                        "w": 34,
+                        "h": 33
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 2.09375
+                    }
+                },
+                {
+                    "filename": "sly_projectile/08",
+                    "frame": {
+                        "x": 844,
+                        "y": 841,
+                        "w": 22,
+                        "h": 21
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 6,
+                        "w": 22,
+                        "h": 21
+                    },
+                    "sourceSize": {
+                        "w": 34,
+                        "h": 33
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 2.09375
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

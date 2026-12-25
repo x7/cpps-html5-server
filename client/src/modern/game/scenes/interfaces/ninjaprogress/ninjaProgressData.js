@@ -62,6 +62,7 @@ export const WINDOW_TEXTS = {
 
 const BELT_COUNT = 9;
 const BELTS_PER_ROW = 3;
+const SNOW_ITEM_COUNT = 24;
 
 function getBelt(index) {
     const column = index % BELTS_PER_ROW;
@@ -89,6 +90,8 @@ const WATER_ITEMS = [
     { x: 146, y: 295, frame: "helmet" }
 ];
 
+const SNOW_ITEMS = Array.from({ length: SNOW_ITEM_COUNT }, (_, index) => `item${index + 1}`);
+
 const SUIT_REWARDS = ["bigSandals", "bigCoat", "bigMask", "bigHelmet", "bigAmulet"];
 
 export const WINDOWS = [
@@ -96,6 +99,7 @@ export const WINDOWS = [
         name: "ninja",
         body: "Talk to Sensei to begin your Ninja journey.",
         total: 10,
+        barRanks: BELT_COUNT,
         position: { x: 354, y: 223 },
         progressArrow: { x: 175, y: 478 },
         backArrow: { x: 175, y: 478 },
@@ -134,12 +138,15 @@ export const WINDOWS = [
     {
         name: "snow",
         body: "Become a Snow Ninja. Discover the power of the flurry.",
-        total: 24,
+        total: SNOW_ITEM_COUNT,
         position: { x: 1158, y: 267 },
         progressArrow: { x: 183, y: 475 },
         backArrow: { x: 183, y: 475 },
         progressSize: 28,
-        progressBox: { left: 19, top: 103, right: 243 }
+        progressBox: { left: 19, top: 103, right: 243 },
+        atlas: "ninjaprogresssnow",
+        items: SNOW_ITEMS,
+        rewards: Array.from({ length: SNOW_ITEM_COUNT }, (_, index) => `bigItem${index + 1}`)
     }
 ];
 

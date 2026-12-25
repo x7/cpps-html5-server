@@ -1,0 +1,3720 @@
+{
+    "textures": [
+        {
+            "image": "tank0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1481,
+                "h": 1482
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "tank_attack/01",
+                    "frame": {
+                        "x": 264,
+                        "y": 472,
+                        "w": 141,
+                        "h": 113
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 53,
+                        "y": 50,
+                        "w": 141,
+                        "h": 113
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/02",
+                    "frame": {
+                        "x": 264,
+                        "y": 472,
+                        "w": 141,
+                        "h": 113
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 53,
+                        "y": 50,
+                        "w": 141,
+                        "h": 113
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/03",
+                    "frame": {
+                        "x": 264,
+                        "y": 472,
+                        "w": 141,
+                        "h": 113
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 53,
+                        "y": 50,
+                        "w": 141,
+                        "h": 113
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/04",
+                    "frame": {
+                        "x": 756,
+                        "y": 415,
+                        "w": 157,
+                        "h": 113
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 51,
+                        "y": 50,
+                        "w": 157,
+                        "h": 113
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/05",
+                    "frame": {
+                        "x": 756,
+                        "y": 415,
+                        "w": 157,
+                        "h": 113
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 51,
+                        "y": 50,
+                        "w": 157,
+                        "h": 113
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/06",
+                    "frame": {
+                        "x": 951,
+                        "y": 160,
+                        "w": 191,
+                        "h": 111
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 17,
+                        "y": 52,
+                        "w": 191,
+                        "h": 111
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/07",
+                    "frame": {
+                        "x": 951,
+                        "y": 160,
+                        "w": 191,
+                        "h": 111
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 17,
+                        "y": 52,
+                        "w": 191,
+                        "h": 111
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/08",
+                    "frame": {
+                        "x": 1170,
+                        "y": 117,
+                        "w": 193,
+                        "h": 111
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 53,
+                        "w": 193,
+                        "h": 111
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/09",
+                    "frame": {
+                        "x": 561,
+                        "y": 298,
+                        "w": 193,
+                        "h": 117
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 46,
+                        "w": 193,
+                        "h": 117
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/10",
+                    "frame": {
+                        "x": 561,
+                        "y": 298,
+                        "w": 193,
+                        "h": 117
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 46,
+                        "w": 193,
+                        "h": 117
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/11",
+                    "frame": {
+                        "x": 1170,
+                        "y": 0,
+                        "w": 189,
+                        "h": 115
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 48,
+                        "w": 189,
+                        "h": 115
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/12",
+                    "frame": {
+                        "x": 1170,
+                        "y": 0,
+                        "w": 189,
+                        "h": 115
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 48,
+                        "w": 189,
+                        "h": 115
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/13",
+                    "frame": {
+                        "x": 1144,
+                        "y": 230,
+                        "w": 187,
+                        "h": 111
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 52,
+                        "w": 187,
+                        "h": 111
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/14",
+                    "frame": {
+                        "x": 943,
+                        "y": 386,
+                        "w": 185,
+                        "h": 107
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 56,
+                        "w": 185,
+                        "h": 107
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/15",
+                    "frame": {
+                        "x": 951,
+                        "y": 273,
+                        "w": 185,
+                        "h": 111
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 52,
+                        "w": 185,
+                        "h": 111
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/16",
+                    "frame": {
+                        "x": 756,
+                        "y": 302,
+                        "w": 185,
+                        "h": 111
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 52,
+                        "w": 185,
+                        "h": 111
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/17",
+                    "frame": {
+                        "x": 1307,
+                        "y": 370,
+                        "w": 167,
+                        "h": 113
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 50,
+                        "w": 167,
+                        "h": 113
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/18",
+                    "frame": {
+                        "x": 0,
+                        "y": 831,
+                        "w": 141,
+                        "h": 105
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 51,
+                        "y": 58,
+                        "w": 141,
+                        "h": 105
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/19",
+                    "frame": {
+                        "x": 0,
+                        "y": 938,
+                        "w": 135,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 50,
+                        "y": 70,
+                        "w": 135,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/20",
+                    "frame": {
+                        "x": 1039,
+                        "y": 1011,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 50,
+                        "y": 70,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/21",
+                    "frame": {
+                        "x": 657,
+                        "y": 920,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 50,
+                        "y": 70,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/22",
+                    "frame": {
+                        "x": 768,
+                        "y": 957,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 50,
+                        "y": 70,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/23",
+                    "frame": {
+                        "x": 440,
+                        "y": 1331,
+                        "w": 109,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 50,
+                        "y": 74,
+                        "w": 109,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/24",
+                    "frame": {
+                        "x": 355,
+                        "y": 740,
+                        "w": 113,
+                        "h": 125
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 46,
+                        "y": 38,
+                        "w": 113,
+                        "h": 125
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/25",
+                    "frame": {
+                        "x": 1365,
+                        "y": 0,
+                        "w": 111,
+                        "h": 143
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 20,
+                        "w": 111,
+                        "h": 143
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/26",
+                    "frame": {
+                        "x": 264,
+                        "y": 587,
+                        "w": 111,
+                        "h": 141
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 22,
+                        "w": 111,
+                        "h": 141
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/27",
+                    "frame": {
+                        "x": 264,
+                        "y": 587,
+                        "w": 111,
+                        "h": 141
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 22,
+                        "w": 111,
+                        "h": 141
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/28",
+                    "frame": {
+                        "x": 143,
+                        "y": 852,
+                        "w": 113,
+                        "h": 123
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 46,
+                        "y": 40,
+                        "w": 113,
+                        "h": 123
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/29",
+                    "frame": {
+                        "x": 470,
+                        "y": 740,
+                        "w": 113,
+                        "h": 125
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 46,
+                        "y": 38,
+                        "w": 113,
+                        "h": 125
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/30",
+                    "frame": {
+                        "x": 0,
+                        "y": 491,
+                        "w": 111,
+                        "h": 143
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 20,
+                        "w": 111,
+                        "h": 143
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/31",
+                    "frame": {
+                        "x": 113,
+                        "y": 592,
+                        "w": 111,
+                        "h": 141
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 22,
+                        "w": 111,
+                        "h": 141
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/32",
+                    "frame": {
+                        "x": 113,
+                        "y": 592,
+                        "w": 111,
+                        "h": 141
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 22,
+                        "w": 111,
+                        "h": 141
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/33",
+                    "frame": {
+                        "x": 113,
+                        "y": 592,
+                        "w": 111,
+                        "h": 141
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 22,
+                        "w": 111,
+                        "h": 141
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/34",
+                    "frame": {
+                        "x": 407,
+                        "y": 472,
+                        "w": 111,
+                        "h": 143
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 20,
+                        "w": 111,
+                        "h": 143
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/35",
+                    "frame": {
+                        "x": 611,
+                        "y": 672,
+                        "w": 121,
+                        "h": 117
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 38,
+                        "y": 46,
+                        "w": 121,
+                        "h": 117
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/36",
+                    "frame": {
+                        "x": 0,
+                        "y": 1284,
+                        "w": 111,
+                        "h": 91
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 49,
+                        "y": 72,
+                        "w": 111,
+                        "h": 91
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_attack/37",
+                    "frame": {
+                        "x": 879,
+                        "y": 1050,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 50,
+                        "y": 70,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 213,
+                        "h": 165
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_daze/01",
+                    "frame": {
+                        "x": 1103,
+                        "y": 717,
+                        "w": 113,
+                        "h": 102
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 6,
+                        "w": 113,
+                        "h": 102
+                    },
+                    "sourceSize": {
+                        "w": 129,
+                        "h": 110
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_daze/02",
+                    "frame": {
+                        "x": 700,
+                        "y": 818,
+                        "w": 113,
+                        "h": 100
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 8,
+                        "w": 113,
+                        "h": 100
+                    },
+                    "sourceSize": {
+                        "w": 129,
+                        "h": 110
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_daze/03",
+                    "frame": {
+                        "x": 988,
+                        "y": 756,
+                        "w": 113,
+                        "h": 102
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 6,
+                        "w": 113,
+                        "h": 102
+                    },
+                    "sourceSize": {
+                        "w": 129,
+                        "h": 110
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_daze/04",
+                    "frame": {
+                        "x": 849,
+                        "y": 758,
+                        "w": 113,
+                        "h": 102
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 6,
+                        "w": 113,
+                        "h": 102
+                    },
+                    "sourceSize": {
+                        "w": 129,
+                        "h": 110
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_daze/05",
+                    "frame": {
+                        "x": 137,
+                        "y": 977,
+                        "w": 113,
+                        "h": 104
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 4,
+                        "w": 113,
+                        "h": 104
+                    },
+                    "sourceSize": {
+                        "w": 129,
+                        "h": 110
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_daze/06",
+                    "frame": {
+                        "x": 0,
+                        "y": 1033,
+                        "w": 113,
+                        "h": 104
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 4,
+                        "w": 113,
+                        "h": 104
+                    },
+                    "sourceSize": {
+                        "w": 129,
+                        "h": 110
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_daze/07",
+                    "frame": {
+                        "x": 734,
+                        "y": 712,
+                        "w": 113,
+                        "h": 104
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 4,
+                        "w": 113,
+                        "h": 104
+                    },
+                    "sourceSize": {
+                        "w": 129,
+                        "h": 110
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_daze/08",
+                    "frame": {
+                        "x": 585,
+                        "y": 791,
+                        "w": 113,
+                        "h": 104
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 4,
+                        "w": 113,
+                        "h": 104
+                    },
+                    "sourceSize": {
+                        "w": 129,
+                        "h": 110
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_daze/09",
+                    "frame": {
+                        "x": 1167,
+                        "y": 609,
+                        "w": 113,
+                        "h": 106
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 2,
+                        "w": 113,
+                        "h": 106
+                    },
+                    "sourceSize": {
+                        "w": 129,
+                        "h": 110
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_daze/10",
+                    "frame": {
+                        "x": 1282,
+                        "y": 609,
+                        "w": 113,
+                        "h": 106
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 2,
+                        "w": 113,
+                        "h": 106
+                    },
+                    "sourceSize": {
+                        "w": 129,
+                        "h": 110
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_daze/11",
+                    "frame": {
+                        "x": 873,
+                        "y": 650,
+                        "w": 113,
+                        "h": 106
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 2,
+                        "w": 113,
+                        "h": 106
+                    },
+                    "sourceSize": {
+                        "w": 129,
+                        "h": 110
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_daze/12",
+                    "frame": {
+                        "x": 988,
+                        "y": 650,
+                        "w": 113,
+                        "h": 104
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 4,
+                        "w": 113,
+                        "h": 104
+                    },
+                    "sourceSize": {
+                        "w": 129,
+                        "h": 110
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_hit/01",
+                    "frame": {
+                        "x": 964,
+                        "y": 860,
+                        "w": 110,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 33,
+                        "w": 110,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 129
+                    },
+                    "pivot": {
+                        "x": 0.5625,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "tank_hit/02",
+                    "frame": {
+                        "x": 1188,
+                        "y": 1001,
+                        "w": 112,
+                        "h": 91
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 23,
+                        "y": 35,
+                        "w": 112,
+                        "h": 91
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 129
+                    },
+                    "pivot": {
+                        "x": 0.5625,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "tank_hit/03",
+                    "frame": {
+                        "x": 193,
+                        "y": 344,
+                        "w": 142,
+                        "h": 119
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 7,
+                        "w": 142,
+                        "h": 119
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 129
+                    },
+                    "pivot": {
+                        "x": 0.5625,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "tank_hit/04",
+                    "frame": {
+                        "x": 749,
+                        "y": 591,
+                        "w": 122,
+                        "h": 119
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 17,
+                        "y": 7,
+                        "w": 122,
+                        "h": 119
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 129
+                    },
+                    "pivot": {
+                        "x": 0.5625,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "tank_hit/05",
+                    "frame": {
+                        "x": 134,
+                        "y": 465,
+                        "w": 128,
+                        "h": 125
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 1,
+                        "w": 128,
+                        "h": 125
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 129
+                    },
+                    "pivot": {
+                        "x": 0.5625,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "tank_hit/06",
+                    "frame": {
+                        "x": 0,
+                        "y": 362,
+                        "w": 132,
+                        "h": 127
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 0,
+                        "w": 132,
+                        "h": 127
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 129
+                    },
+                    "pivot": {
+                        "x": 0.5625,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "tank_hit/07",
+                    "frame": {
+                        "x": 611,
+                        "y": 545,
+                        "w": 136,
+                        "h": 125
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 136,
+                        "h": 125
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 129
+                    },
+                    "pivot": {
+                        "x": 0.5625,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "tank_hit/08",
+                    "frame": {
+                        "x": 377,
+                        "y": 617,
+                        "w": 126,
+                        "h": 121
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 5,
+                        "w": 126,
+                        "h": 121
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 129
+                    },
+                    "pivot": {
+                        "x": 0.5625,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "tank_hit/09",
+                    "frame": {
+                        "x": 312,
+                        "y": 1015,
+                        "w": 104,
+                        "h": 95
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 31,
+                        "w": 104,
+                        "h": 95
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 129
+                    },
+                    "pivot": {
+                        "x": 0.5625,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "tank_hit/10",
+                    "frame": {
+                        "x": 418,
+                        "y": 920,
+                        "w": 104,
+                        "h": 95
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 32,
+                        "y": 31,
+                        "w": 104,
+                        "h": 95
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 129
+                    },
+                    "pivot": {
+                        "x": 0.5625,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "tank_hit/11",
+                    "frame": {
+                        "x": 222,
+                        "y": 1145,
+                        "w": 102,
+                        "h": 97
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 34,
+                        "y": 29,
+                        "w": 102,
+                        "h": 97
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 129
+                    },
+                    "pivot": {
+                        "x": 0.5625,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "tank_hit/12",
+                    "frame": {
+                        "x": 1076,
+                        "y": 916,
+                        "w": 110,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 33,
+                        "w": 110,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 129
+                    },
+                    "pivot": {
+                        "x": 0.5625,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "tank_hit/13",
+                    "frame": {
+                        "x": 1103,
+                        "y": 821,
+                        "w": 112,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 23,
+                        "y": 33,
+                        "w": 112,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 129
+                    },
+                    "pivot": {
+                        "x": 0.5625,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "tank_hit/14",
+                    "frame": {
+                        "x": 1218,
+                        "y": 717,
+                        "w": 114,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 21,
+                        "y": 33,
+                        "w": 114,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 129
+                    },
+                    "pivot": {
+                        "x": 0.5625,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "tank_hit/15",
+                    "frame": {
+                        "x": 1334,
+                        "y": 779,
+                        "w": 114,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 21,
+                        "y": 33,
+                        "w": 114,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 129
+                    },
+                    "pivot": {
+                        "x": 0.5625,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "tank_hit/16",
+                    "frame": {
+                        "x": 1218,
+                        "y": 812,
+                        "w": 114,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 21,
+                        "y": 33,
+                        "w": 114,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 129
+                    },
+                    "pivot": {
+                        "x": 0.5625,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "tank_hit/17",
+                    "frame": {
+                        "x": 815,
+                        "y": 862,
+                        "w": 110,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 33,
+                        "w": 110,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 129
+                    },
+                    "pivot": {
+                        "x": 0.5625,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "tank_hit/18",
+                    "frame": {
+                        "x": 927,
+                        "y": 955,
+                        "w": 110,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 33,
+                        "w": 110,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 129
+                    },
+                    "pivot": {
+                        "x": 0.5625,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "tank_hit/19",
+                    "frame": {
+                        "x": 1332,
+                        "y": 968,
+                        "w": 110,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 33,
+                        "w": 110,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 150,
+                        "h": 129
+                    },
+                    "pivot": {
+                        "x": 0.5625,
+                        "y": 0.96875
+                    }
+                },
+                {
+                    "filename": "tank_idle/01",
+                    "frame": {
+                        "x": 1302,
+                        "y": 1063,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 5,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 99
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_idle/02",
+                    "frame": {
+                        "x": 1150,
+                        "y": 1094,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 5,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 99
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_idle/03",
+                    "frame": {
+                        "x": 990,
+                        "y": 1106,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 5,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 99
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_idle/04",
+                    "frame": {
+                        "x": 222,
+                        "y": 1376,
+                        "w": 107,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 5,
+                        "w": 107,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 99
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_idle/05",
+                    "frame": {
+                        "x": 331,
+                        "y": 1376,
+                        "w": 107,
+                        "h": 91
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 7,
+                        "w": 107,
+                        "h": 91
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 99
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_idle/06",
+                    "frame": {
+                        "x": 633,
+                        "y": 1015,
+                        "w": 107,
+                        "h": 91
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 7,
+                        "w": 107,
+                        "h": 91
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 99
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_idle/07",
+                    "frame": {
+                        "x": 742,
+                        "y": 1052,
+                        "w": 107,
+                        "h": 91
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 7,
+                        "w": 107,
+                        "h": 91
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 99
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_idle/08",
+                    "frame": {
+                        "x": 446,
+                        "y": 1238,
+                        "w": 105,
+                        "h": 91
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 12,
+                        "y": 7,
+                        "w": 105,
+                        "h": 91
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 99
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_idle/09",
+                    "frame": {
+                        "x": 544,
+                        "y": 1145,
+                        "w": 105,
+                        "h": 91
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 12,
+                        "y": 7,
+                        "w": 105,
+                        "h": 91
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 99
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_idle/10",
+                    "frame": {
+                        "x": 551,
+                        "y": 1331,
+                        "w": 105,
+                        "h": 91
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 12,
+                        "y": 7,
+                        "w": 105,
+                        "h": 91
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 99
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_idle/11",
+                    "frame": {
+                        "x": 326,
+                        "y": 1145,
+                        "w": 107,
+                        "h": 91
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 7,
+                        "w": 107,
+                        "h": 91
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 99
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_idle/12",
+                    "frame": {
+                        "x": 337,
+                        "y": 1238,
+                        "w": 107,
+                        "h": 91
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 7,
+                        "w": 107,
+                        "h": 91
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 99
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_idle/13",
+                    "frame": {
+                        "x": 435,
+                        "y": 1145,
+                        "w": 107,
+                        "h": 91
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 7,
+                        "w": 107,
+                        "h": 91
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 99
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_idle/14",
+                    "frame": {
+                        "x": 1261,
+                        "y": 1158,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 5,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 99
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_idle/15",
+                    "frame": {
+                        "x": 1372,
+                        "y": 1158,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 5,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 99
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_idle/16",
+                    "frame": {
+                        "x": 1101,
+                        "y": 1189,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 5,
+                        "w": 109,
+                        "h": 93
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 99
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_ko/01",
+                    "frame": {
+                        "x": 0,
+                        "y": 636,
+                        "w": 111,
+                        "h": 94
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 45,
+                        "y": 68,
+                        "w": 111,
+                        "h": 94
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/02",
+                    "frame": {
+                        "x": 542,
+                        "y": 897,
+                        "w": 113,
+                        "h": 94
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 44,
+                        "y": 68,
+                        "w": 113,
+                        "h": 94
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/03",
+                    "frame": {
+                        "x": 1275,
+                        "y": 485,
+                        "w": 135,
+                        "h": 122
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 36,
+                        "y": 40,
+                        "w": 135,
+                        "h": 122
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/04",
+                    "frame": {
+                        "x": 226,
+                        "y": 730,
+                        "w": 127,
+                        "h": 120
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 37,
+                        "y": 42,
+                        "w": 127,
+                        "h": 120
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/05",
+                    "frame": {
+                        "x": 611,
+                        "y": 417,
+                        "w": 139,
+                        "h": 126
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 29,
+                        "y": 36,
+                        "w": 139,
+                        "h": 126
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/06",
+                    "frame": {
+                        "x": 1130,
+                        "y": 467,
+                        "w": 143,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 25,
+                        "y": 34,
+                        "w": 143,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/07",
+                    "frame": {
+                        "x": 402,
+                        "y": 334,
+                        "w": 145,
+                        "h": 136
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 20,
+                        "y": 36,
+                        "w": 145,
+                        "h": 136
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/08",
+                    "frame": {
+                        "x": 1333,
+                        "y": 230,
+                        "w": 143,
+                        "h": 138
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 29,
+                        "y": 39,
+                        "w": 143,
+                        "h": 138
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/09",
+                    "frame": {
+                        "x": 402,
+                        "y": 188,
+                        "w": 157,
+                        "h": 144
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 35,
+                        "y": 29,
+                        "w": 157,
+                        "h": 144
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/10",
+                    "frame": {
+                        "x": 991,
+                        "y": 0,
+                        "w": 177,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 23,
+                        "w": 177,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/11",
+                    "frame": {
+                        "x": 599,
+                        "y": 0,
+                        "w": 183,
+                        "h": 164
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 23,
+                        "y": 20,
+                        "w": 183,
+                        "h": 164
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/12",
+                    "frame": {
+                        "x": 599,
+                        "y": 166,
+                        "w": 179,
+                        "h": 130
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 17,
+                        "y": 45,
+                        "w": 179,
+                        "h": 130
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/13",
+                    "frame": {
+                        "x": 784,
+                        "y": 140,
+                        "w": 165,
+                        "h": 160
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 21,
+                        "y": 22,
+                        "w": 165,
+                        "h": 160
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/14",
+                    "frame": {
+                        "x": 410,
+                        "y": 0,
+                        "w": 187,
+                        "h": 186
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 19,
+                        "w": 187,
+                        "h": 186
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/15",
+                    "frame": {
+                        "x": 0,
+                        "y": 178,
+                        "w": 191,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 23,
+                        "w": 191,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/16",
+                    "frame": {
+                        "x": 207,
+                        "y": 0,
+                        "w": 201,
+                        "h": 176
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 27,
+                        "w": 201,
+                        "h": 176
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/17",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 205,
+                        "h": 176
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 27,
+                        "w": 205,
+                        "h": 176
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/18",
+                    "frame": {
+                        "x": 193,
+                        "y": 178,
+                        "w": 207,
+                        "h": 164
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 38,
+                        "w": 207,
+                        "h": 164
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/19",
+                    "frame": {
+                        "x": 784,
+                        "y": 0,
+                        "w": 205,
+                        "h": 138
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 2,
+                        "y": 52,
+                        "w": 205,
+                        "h": 138
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/20",
+                    "frame": {
+                        "x": 1138,
+                        "y": 343,
+                        "w": 167,
+                        "h": 122
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 35,
+                        "y": 69,
+                        "w": 167,
+                        "h": 122
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/21",
+                    "frame": {
+                        "x": 0,
+                        "y": 735,
+                        "w": 162,
+                        "h": 94
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 35,
+                        "y": 80,
+                        "w": 162,
+                        "h": 94
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/22",
+                    "frame": {
+                        "x": 115,
+                        "y": 1083,
+                        "w": 147,
+                        "h": 58
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 50,
+                        "y": 115,
+                        "w": 147,
+                        "h": 58
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/23",
+                    "frame": {
+                        "x": 624,
+                        "y": 1424,
+                        "w": 153,
+                        "h": 58
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 44,
+                        "y": 116,
+                        "w": 153,
+                        "h": 58
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/24",
+                    "frame": {
+                        "x": 765,
+                        "y": 1329,
+                        "w": 137,
+                        "h": 54
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 116,
+                        "w": 137,
+                        "h": 54
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/25",
+                    "frame": {
+                        "x": 1365,
+                        "y": 145,
+                        "w": 107,
+                        "h": 44
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 38,
+                        "y": 115,
+                        "w": 107,
+                        "h": 44
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/26",
+                    "frame": {
+                        "x": 521,
+                        "y": 1087,
+                        "w": 109,
+                        "h": 44
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 36,
+                        "y": 115,
+                        "w": 109,
+                        "h": 44
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/27",
+                    "frame": {
+                        "x": 1046,
+                        "y": 495,
+                        "w": 65,
+                        "h": 46
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 80,
+                        "y": 113,
+                        "w": 65,
+                        "h": 46
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/28",
+                    "frame": {
+                        "x": 1103,
+                        "y": 650,
+                        "w": 61,
+                        "h": 50
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 85,
+                        "y": 108,
+                        "w": 61,
+                        "h": 50
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/29",
+                    "frame": {
+                        "x": 1413,
+                        "y": 1063,
+                        "w": 67,
+                        "h": 50
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 81,
+                        "y": 106,
+                        "w": 67,
+                        "h": 50
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/30",
+                    "frame": {
+                        "x": 337,
+                        "y": 344,
+                        "w": 63,
+                        "h": 50
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 84,
+                        "y": 106,
+                        "w": 63,
+                        "h": 50
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/31",
+                    "frame": {
+                        "x": 1334,
+                        "y": 717,
+                        "w": 67,
+                        "h": 48
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 81,
+                        "y": 105,
+                        "w": 67,
+                        "h": 48
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/32",
+                    "frame": {
+                        "x": 337,
+                        "y": 1331,
+                        "w": 75,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 77,
+                        "y": 104,
+                        "w": 75,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/33",
+                    "frame": {
+                        "x": 1365,
+                        "y": 191,
+                        "w": 77,
+                        "h": 36
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 104,
+                        "w": 77,
+                        "h": 36
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_ko/34",
+                    "frame": {
+                        "x": 749,
+                        "y": 545,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 241,
+                        "h": 214
+                    },
+                    "pivot": {
+                        "x": 0.4375,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "tank_move/01",
+                    "frame": {
+                        "x": 0,
+                        "y": 1377,
+                        "w": 109,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 7,
+                        "y": 6,
+                        "w": 109,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 98
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_move/02",
+                    "frame": {
+                        "x": 111,
+                        "y": 1377,
+                        "w": 109,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 6,
+                        "w": 109,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 98
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_move/03",
+                    "frame": {
+                        "x": 0,
+                        "y": 1145,
+                        "w": 109,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 6,
+                        "w": 109,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 98
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_move/04",
+                    "frame": {
+                        "x": 1217,
+                        "y": 907,
+                        "w": 113,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 10,
+                        "y": 6,
+                        "w": 113,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 98
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_move/05",
+                    "frame": {
+                        "x": 553,
+                        "y": 1238,
+                        "w": 105,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 8,
+                        "w": 105,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 98
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_move/06",
+                    "frame": {
+                        "x": 651,
+                        "y": 1145,
+                        "w": 105,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 8,
+                        "w": 105,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 98
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_move/07",
+                    "frame": {
+                        "x": 658,
+                        "y": 1330,
+                        "w": 105,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 8,
+                        "w": 105,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 98
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_move/08",
+                    "frame": {
+                        "x": 226,
+                        "y": 1284,
+                        "w": 109,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 14,
+                        "y": 8,
+                        "w": 109,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 98
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_move/09",
+                    "frame": {
+                        "x": 418,
+                        "y": 1017,
+                        "w": 101,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 15,
+                        "y": 8,
+                        "w": 101,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 98
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_move/10",
+                    "frame": {
+                        "x": 312,
+                        "y": 920,
+                        "w": 103,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 15,
+                        "y": 8,
+                        "w": 103,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 98
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_move/11",
+                    "frame": {
+                        "x": 660,
+                        "y": 1237,
+                        "w": 105,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 8,
+                        "w": 105,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 98
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_move/12",
+                    "frame": {
+                        "x": 113,
+                        "y": 1284,
+                        "w": 111,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 12,
+                        "y": 8,
+                        "w": 111,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 98
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_move/13",
+                    "frame": {
+                        "x": 758,
+                        "y": 1145,
+                        "w": 105,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 8,
+                        "w": 105,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 98
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_move/14",
+                    "frame": {
+                        "x": 524,
+                        "y": 993,
+                        "w": 107,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 6,
+                        "w": 107,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 98
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_move/15",
+                    "frame": {
+                        "x": 111,
+                        "y": 1145,
+                        "w": 109,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 6,
+                        "w": 109,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 98
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_move/16",
+                    "frame": {
+                        "x": 1334,
+                        "y": 874,
+                        "w": 115,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 8,
+                        "y": 6,
+                        "w": 115,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 125,
+                        "h": 98
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0
+                    }
+                },
+                {
+                    "filename": "tank_swipe_side/01",
+                    "frame": {
+                        "x": 505,
+                        "y": 711,
+                        "w": 60,
+                        "h": 27
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 6,
+                        "y": 49,
+                        "w": 60,
+                        "h": 27
+                    },
+                    "sourceSize": {
+                        "w": 318,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.5
+                    }
+                },
+                {
+                    "filename": "tank_swipe_side/02",
+                    "frame": {
+                        "x": 440,
+                        "y": 1424,
+                        "w": 182,
+                        "h": 49
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 16,
+                        "y": 29,
+                        "w": 182,
+                        "h": 49
+                    },
+                    "sourceSize": {
+                        "w": 318,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.5
+                    }
+                },
+                {
+                    "filename": "tank_swipe_side/03",
+                    "frame": {
+                        "x": 752,
+                        "y": 530,
+                        "w": 292,
+                        "h": 59
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 23,
+                        "w": 292,
+                        "h": 59
+                    },
+                    "sourceSize": {
+                        "w": 318,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.5
+                    }
+                },
+                {
+                    "filename": "tank_swipe_side/04",
+                    "frame": {
+                        "x": 873,
+                        "y": 601,
+                        "w": 292,
+                        "h": 47
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 29,
+                        "w": 292,
+                        "h": 47
+                    },
+                    "sourceSize": {
+                        "w": 318,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.5
+                    }
+                },
+                {
+                    "filename": "tank_swipe_side/05",
+                    "frame": {
+                        "x": 312,
+                        "y": 867,
+                        "w": 228,
+                        "h": 51
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 86,
+                        "y": 31,
+                        "w": 228,
+                        "h": 51
+                    },
+                    "sourceSize": {
+                        "w": 318,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.5
+                    }
+                },
+                {
+                    "filename": "tank_swipe_side/06",
+                    "frame": {
+                        "x": 632,
+                        "y": 1108,
+                        "w": 96,
+                        "h": 35
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 212,
+                        "y": 47,
+                        "w": 96,
+                        "h": 35
+                    },
+                    "sourceSize": {
+                        "w": 318,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.5
+                    }
+                },
+                {
+                    "filename": "tank_swipe_side/07",
+                    "frame": {
+                        "x": 749,
+                        "y": 545,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 318,
+                        "h": 133
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.5
+                    }
+                },
+                {
+                    "filename": "tank_swipe_up/01",
+                    "frame": {
+                        "x": 1302,
+                        "y": 1001,
+                        "w": 26,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 44,
+                        "y": 252,
+                        "w": 26,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 128,
+                        "h": 318
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 0.625
+                    }
+                },
+                {
+                    "filename": "tank_swipe_up/02",
+                    "frame": {
+                        "x": 1212,
+                        "y": 1189,
+                        "w": 46,
+                        "h": 182
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 27,
+                        "y": 120,
+                        "w": 46,
+                        "h": 182
+                    },
+                    "sourceSize": {
+                        "w": 128,
+                        "h": 318
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 0.625
+                    }
+                },
+                {
+                    "filename": "tank_swipe_up/03",
+                    "frame": {
+                        "x": 549,
+                        "y": 417,
+                        "w": 60,
+                        "h": 292
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 20,
+                        "y": 20,
+                        "w": 60,
+                        "h": 292
+                    },
+                    "sourceSize": {
+                        "w": 128,
+                        "h": 318
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 0.625
+                    }
+                },
+                {
+                    "filename": "tank_swipe_up/04",
+                    "frame": {
+                        "x": 1412,
+                        "y": 485,
+                        "w": 46,
+                        "h": 292
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 28,
+                        "y": 20,
+                        "w": 46,
+                        "h": 292
+                    },
+                    "sourceSize": {
+                        "w": 128,
+                        "h": 318
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 0.625
+                    }
+                },
+                {
+                    "filename": "tank_swipe_up/05",
+                    "frame": {
+                        "x": 258,
+                        "y": 852,
+                        "w": 52,
+                        "h": 228
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 30,
+                        "y": 4,
+                        "w": 52,
+                        "h": 228
+                    },
+                    "sourceSize": {
+                        "w": 128,
+                        "h": 318
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 0.625
+                    }
+                },
+                {
+                    "filename": "tank_swipe_up/06",
+                    "frame": {
+                        "x": 561,
+                        "y": 188,
+                        "w": 36,
+                        "h": 96
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 46,
+                        "y": 10,
+                        "w": 36,
+                        "h": 96
+                    },
+                    "sourceSize": {
+                        "w": 128,
+                        "h": 318
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 0.625
+                    }
+                },
+                {
+                    "filename": "tank_swipe_up/07",
+                    "frame": {
+                        "x": 749,
+                        "y": 545,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 128,
+                        "h": 318
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 0.625
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

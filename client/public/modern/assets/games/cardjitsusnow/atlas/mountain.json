@@ -1,0 +1,70 @@
+{
+    "textures": [
+        {
+            "image": "mountain0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1152,
+                "h": 823
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "ground/01",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1152,
+                        "h": 720
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1152,
+                        "h": 720
+                    },
+                    "sourceSize": {
+                        "w": 1152,
+                        "h": 720
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.0
+                    }
+                },
+                {
+                    "filename": "rock/01",
+                    "frame": {
+                        "x": 0,
+                        "y": 722,
+                        "w": 108,
+                        "h": 101
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 108,
+                        "h": 101
+                    },
+                    "sourceSize": {
+                        "w": 108,
+                        "h": 101
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

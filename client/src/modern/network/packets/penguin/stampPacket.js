@@ -2,7 +2,7 @@ import { ClientPenguin } from "../../../game/penguin/clientPenguin";
 import { getColorTint } from "../../../game/penguin/penguinClothing";
 import { getSceneManager } from "../../../main.js";
 import { getOpenScene } from "../../../game/scenes/sceneHelper";
-import { SCENE_INTERFACE_STAMP_BOOK, SCENE_INTERFACE_STAMP_EARNED } from "../../../game/scenes/sceneNames";
+import { SCENE_GAME_CARD_JITSU_SNOW, SCENE_INTERFACE_STAMP_BOOK, SCENE_INTERFACE_STAMP_EARNED } from "../../../game/scenes/sceneNames";
 import { isSameUsername } from "../../../../shared/game/penguin/displayNames.js";
 import { showRecentStamps } from "../../../../shared/game/scenes/stampbook/recentStamps.js";
 import { setOwnedStamps } from "../../../../shared/game/scenes/stampbook/stampbookHelper.js";
@@ -53,6 +53,10 @@ export function receiveStampEarnedPacket(response) {
     const packet = parsePacket(response.body);
     const stamp = findStamp(stampsData.categories, packet.stamp_id);
     if(!ClientPenguin.getClient().addStamp(packet.stamp_id) || stamp == null) {
+        return;
+    }
+
+    if(getSceneManager().isActive(SCENE_GAME_CARD_JITSU_SNOW)) {
         return;
     }
 
