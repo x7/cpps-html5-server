@@ -2,8 +2,8 @@ import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { SCENE_INTERFACE_NINJA_PROGRESS } from "../../sceneNames";
-import { CARD_PANEL, CARD_TEXTS, PROGRESS_PANEL, SCROLL_LISTS, SNOW_PANEL, SNOW_SUBTITLE, WINDOWS } from "./ninjaProgressData";
-import { addBoxText, createCardSlots, createPanelContent, createPanelScroll, createProgressWindow, createScrollList, setPanel, setWindowRank, showCardPage, turnCardPage } from "./ninjaProgressHelper";
+import { CARD_PANEL, CARD_TEXTS, PROGRESS_PANEL, SNOW_PANEL, SNOW_SUBTITLE, WINDOWS } from "./ninjaProgressData";
+import { addBoxText, createCardSlots, createFilms, createPanelContent, createPanelScroll, createProgressWindow, setPanel, setWindowRank, showCardPage, showFilms, turnCardPage } from "./ninjaProgressHelper";
 import { createPowerOutline, getCardPower, preloadCardPower, toCardList } from "../../../../../shared/game/scenes/games/cardjitsu/ninjaCards";
 import { sendGetNinjaPacket } from "../../../../network/packets/world/waddlePacket";
 import { showFeatureNotAdded } from "../../error/errorHelper";
@@ -82,7 +82,7 @@ export class InterfaceNinjaProgressScene extends BaseScene {
         ninjaprogressSagaFrame.setOrigin(0, 0);
         ninjaprogressSnowContent.add(ninjaprogressSagaFrame);
 
-        createScrollList(this, ninjaprogressSnowContent, SCROLL_LISTS.saga);
+        createFilms(this, ninjaprogressSnowContent);
         addBoxText(this, ninjaprogressSnowContent, SNOW_SUBTITLE.box, SNOW_SUBTITLE.text, { font: "cpBurbankSmall", size: 28, color: "#240a03" });
         createPanelScroll(this, SNOW_PANEL, "snowScroll");
 
@@ -189,6 +189,7 @@ export class InterfaceNinjaProgressScene extends BaseScene {
         setWindowRank(this, "fire", { hasStarted: packet.hasFireDeck, rank: packet.fireRank, progress: packet.fireProgress });
         setWindowRank(this, "water", { hasStarted: packet.hasWaterDeck, rank: packet.waterRank, progress: packet.waterProgress });
         setWindowRank(this, "snow", { hasStarted: packet.snowRank > 0 || packet.snowProgress > 0, rank: packet.snowRank, progress: packet.snowProgress });
+        showFilms(this, packet.snowRank, packet.ownedItems);
         showCardPage(this, 1);
     }
 }

@@ -58,6 +58,7 @@ export const SCENE_INTERFACE_PSA_MISSIONS = "InterfacePsaMissionsScene";
 export const SCENE_INTERFACE_SETTINGS = "InterfaceSettingsScene";
 export const SCENE_INTERFACE_IGNORE_LIST = "InterfaceIgnoreListScene";
 export const SCENE_INTERFACE_NINJA_PROGRESS = "InterfaceNinjaProgressScene";
+export const SCENE_INTERFACE_VIDEO_PLAYER = "InterfaceVideoPlayerScene";
 export const SCENE_INTERFACE_PLAYER_CARD = "InterfacePlayerCardScene";
 export const SCENE_INTERFACE_FRIENDS = "InterfaceFriendsScene";
 export const SCENE_INTERFACE_STAMP_BOOK = "InterfaceStampBookScene";

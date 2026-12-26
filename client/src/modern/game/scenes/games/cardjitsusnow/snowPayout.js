@@ -1,5 +1,6 @@
 import { findStamp } from "../../../../../shared/game/scenes/stampbook/stampCounts.js";
 import stampsData from "../../../gamedata/interfaces/stamps.json";
+import { SNOW_FILMS } from "../../interfaces/ninjaprogress/ninjaProgressData";
 import { addButton, playFrames, STAGE_HEIGHT, STAGE_WIDTH, tween, wait } from "./snowHelper.js";
 
 const FIRST_STAMP = 467;
@@ -167,13 +168,19 @@ export class SnowPayout {
         this.experience.visible = false;
         this.view.child("reward_field").visible = false;
         rewards.visible = true;
-        rewards.child("rewardThumbs.playButton").visible = false;
+        this.addWatchButton(rewards.child("rewardThumbs.playButton"));
         for(let i = 0; i < count; i++) {
             const name = count === 1 ? "rewardItem" : `rewardItem${i + 1}`;
             rewards.child(`rewardThumbs.${name}`).gotoAndStop(this.payout.rank + i);
         }
 
         playFrames(this.scene, rewards, 1, rewards.totalFrames, { fps: 15 });
+    }
+
+    addWatchButton(button) {
+        const film = SNOW_FILMS.findLastIndex(({ rank }) => rank >= this.payout.rank && rank < this.rank) + 1;
+        button.visible = film > 0;
+        addButton(this.scene, button, () => this.scene.watchFilm(film));
     }
 
     // stamps

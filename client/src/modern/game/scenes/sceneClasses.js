@@ -74,6 +74,7 @@ import { InterfaceModeratorScene } from "./interfaces/moderator/moderator.js";
 import { InterfaceSettingsScene } from "./interfaces/settings/settings.js";
 import { InterfaceIgnoreListScene } from "./interfaces/ignorelist/ignoreList.js";
 import { InterfaceNinjaProgressScene } from "./interfaces/ninjaprogress/ninjaProgress.js";
+import { InterfaceVideoPlayerScene } from "./interfaces/videoplayer/videoPlayer.js";
 import { InterfacePlayerCardScene } from "./interfaces/playercard/playerCard.js";
 import { InterfaceFriendsScene } from "./interfaces/friends/friends.js";
 import { InterfaceStampBookScene } from "./interfaces/stampbook/stampbook.js";
@@ -290,6 +291,7 @@ export const classScenes = {
     "interfacesettingsscene": InterfaceSettingsScene,
     "interfaceignorelistscene": InterfaceIgnoreListScene,
     "interfaceninjaprogressscene": InterfaceNinjaProgressScene,
+    "interfacevideoplayerscene": InterfaceVideoPlayerScene,
     "interfaceplayercardscene": InterfacePlayerCardScene,
     "interfacefriendsscene": InterfaceFriendsScene,
     "interfacestampbookscene": InterfaceStampBookScene,

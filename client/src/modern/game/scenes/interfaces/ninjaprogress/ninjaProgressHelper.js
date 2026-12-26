@@ -1,6 +1,8 @@
 import Phaser from "phaser";
 import { getCardKey, loadCardArt } from "../../../../../shared/game/scenes/games/cardjitsu/ninjaCards";
-import { CARD_ART, CARD_BADGE, CARD_CROP, CARD_SLOTS, CARDS_PER_PAGE, PANEL_STATES, PANEL_TITLES, PANELS, PLAYED_VIEW, SCROLL_LISTS, WHITE_EDGE, WINDOW_TEXTS, WINDOWS } from "./ninjaProgressData";
+import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
+import { playSnowFilm } from "../videoplayer/videoPlayerHelper";
+import { CARD_ART, CARD_BADGE, CARD_CROP, CARD_SLOTS, CARDS_PER_PAGE, FILM_GRID, PANEL_STATES, PANEL_TITLES, PANELS, PLAYED_VIEW, SCROLL_LISTS, SNOW_FILMS, SNOW_PANEL, WHITE_EDGE, WINDOW_TEXTS, WINDOWS } from "./ninjaProgressData";
 
 const ORIGINS = { left: 0, center: 0.5, right: 1 };
 
@@ -188,13 +190,73 @@ export function setWindowRank(scene, name, { hasStarted, rank, progress }) {
 
 function addListImage(scene, parent, { position, view }, atlas, frame) {
     const image = scene.add.image(position.x, position.y, atlas, "ninjaprogress/" + frame);
-    image.setOrigin(0, 0);
-    image.view = view;
-    image.startY = position.y;
-    image.clipLeft = 0;
-    parent.add(image);
+    addToList(parent, image, view);
 
     return image;
+}
+
+function addToList(parent, object, view) {
+    object.setOrigin(0, 0);
+    object.view = view;
+    object.startY = object.y;
+    object.clipLeft = 0;
+    parent.add(object);
+}
+
+export function createFilms(scene, parent) {
+    const scroll = createScrollList(scene, parent, SCROLL_LISTS.saga);
+    scene.films = SNOW_FILMS.map((film, index) => createFilm(scene, parent, film, index));
+    scroll.images.push(...scene.films.flat());
+    scrollTo(scroll, 0);
+}
+
+function createFilm(scene, parent, { title }, index) {
+    const { filmsPerRow, title: titlePlace, button: buttonPlace } = FILM_GRID;
+    const view = SCROLL_LISTS.saga.view;
+    const x = FILM_GRID.x + (index % filmsPerRow) * FILM_GRID.spacingX;
+    const y = FILM_GRID.y + Math.floor(index / filmsPerRow) * FILM_GRID.spacingY;
+    const image = addListImage(scene, parent, SCROLL_LISTS.saga, "ninjaprogresssnow", `film${index + 1}`);
+
+    const label = scene.add.text(x + titlePlace.x, y + titlePlace.y, title, { fontFamily: "cpBurbankSmall", fontSize: "24px", color: "#240a03" });
+    label.setPosition(Math.round(label.x - label.width / 2), Math.round(label.y - label.height / 2));
+    addToList(parent, label, view);
+
+    const button = scene.add.image(x + buttonPlace.x, y + buttonPlace.y, "ninjaprogresssnow", "ninjaprogress/filmPlay");
+    button.setAlpha(buttonPlace.alpha);
+    addToList(parent, button, view);
+    button.setInteractive({
+        hitArea: button,
+        hitAreaCallback: (area, pointX, pointY) => scene.currentPanel === SNOW_PANEL && isShownAt(image, button.x + pointX, button.y + pointY),
+        useHandCursor: true
+    });
+    addButtonStates(button, "ninjaprogress/filmPlay");
+    button.on("pointerup", () => {
+        playSnowFilm(scene.sceneManager, index + 1);
+    });
+
+    return [image, label, button];
+}
+
+function isShownAt(image, x, y) {
+    const { view, frame } = image;
+    if(y < view.y || y > view.y + view.height) {
+        return false;
+    }
+
+    const left = image.x + frame.x;
+    const top = image.y + frame.y;
+
+    return x >= left && x <= left + frame.cutWidth && y >= top && y <= top + frame.cutHeight;
+}
+
+export function showFilms(scene, rank, ownedItems) {
+    scene.films.forEach((parts, index) => {
+        const film = SNOW_FILMS[index];
+        const isUnlocked = rank >= film.rank || ownedItems.includes(film.item);
+        for(const part of parts) {
+            part.visible = isUnlocked;
+        }
+    });
 }
 
 export function createScrollList(scene, parent, data) {
@@ -305,6 +367,7 @@ function clipChildren(container, left) {
 
         if(child.type === "Image" || child.type === "Sprite") {
             clipImage(child, left);
+            hideClippedButton(child, left);
             continue;
         }
 
@@ -314,11 +377,19 @@ function clipChildren(container, left) {
     }
 }
 
+function hideClippedButton(image, left) {
+    if(image.input == null) {
+        return;
+    }
+
+    image.alpha = image.x + image.width > left ? 1 : 0;
+}
+
 function clipImage(image, left) {
     image.clipLeft = left;
 
     const width = image.cropWidth ?? image.width;
-    const cropX = Phaser.Math.Clamp((left - image.x) / image.scaleX, 0, width);
+    const cropX = Phaser.Math.Clamp((left - image.x) / image.scaleX + image.displayOriginX, 0, width);
     let cropY = 0;
     let cropH = image.height;
 
@@ -578,6 +649,7 @@ export function createPanelScroll(scene, panel, frame) {
     panelScrollButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
     panelScrollButton.on("pointerup", () => {
         setPanel(scene, panel);
+        scene.input.manager.resetCursor(null, true);
     });
 
     scene.panels[panel].scroll = panelScroll;

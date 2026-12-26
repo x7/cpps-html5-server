@@ -201,6 +201,30 @@ export const SNOW_SUBTITLE = {
     box: { left: 165, top: 228, right: 1076 }
 };
 
+const TUSK_CAPE = 3160;
+
+export const SNOW_FILMS = [
+    { title: "Long, Long Ago…", rank: 1 },
+    { title: "Training Begins", rank: 3 },
+    { title: "Snow Match", rank: 4 },
+    { title: "Counter Strike", rank: 6 },
+    { title: "Blasted Back", rank: 7 },
+    { title: "The Earth Quivered…", rank: 9 },
+    { title: "A Broken Tusk", rank: 10 },
+    { title: "Tusk's Vow", rank: 12 },
+    { title: "Tusk Defeated", item: TUSK_CAPE }
+];
+
+export const FILM_GRID = {
+    x: 169,
+    y: 278,
+    spacingX: 320,
+    spacingY: 184,
+    filmsPerRow: 3,
+    title: { x: 140, y: 16 },
+    button: { x: 104, y: 69, alpha: 0.82 }
+};
+
 export const SCROLL_LISTS = {
     saga: {
         frame: "sagaThumbs",

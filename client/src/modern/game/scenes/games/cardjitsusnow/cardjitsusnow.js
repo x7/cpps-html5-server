@@ -8,6 +8,7 @@ import { sendGetSnowInfoPacket, sendJoinSnowPacket, sendLeaveSnowPacket, sendSno
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import stampsData from "../../../gamedata/interfaces/stamps.json";
 import { SCENE_CATALOG_NINJA, SCENE_GAME_CARD_JITSU_SNOW, SCENE_INTERFACE_STAMP_EARNED, SCENE_ROOM_SNOW_DOJO } from "../../sceneNames";
+import { playSnowFilm } from "../../interfaces/videoplayer/videoPlayerHelper";
 import { hideRoom, showRoom } from "../gameHelper";
 import { SnowGame } from "./snowGame.js";
 import { SNOW_MOVIE } from "./snowHelper.js";
@@ -89,6 +90,10 @@ export class CardJitsuSnowScene extends MovieGameScene {
 
     showStamp(stampId) {
         queueStampEarned(this.sceneManager, SCENE_INTERFACE_STAMP_EARNED, findStamp(stampsData.categories, stampId));
+    }
+
+    watchFilm(film) {
+        playSnowFilm(this.sceneManager, film, () => this.closeGame());
     }
 
     openCardShop() {

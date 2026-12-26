@@ -5,7 +5,8 @@ export const ASSET_TYPES = Object.freeze({
     "AUDIO": "AUDIO",
     "MULTIATLAS": "MULTIATLAS",
     "ANIMATION": "ANIMATION",
-    "IMAGE": "IMAGE"
+    "IMAGE": "IMAGE",
+    "VIDEO": "VIDEO"
 });
 
 export const ALLOWED_ASSET_EXTENSIONS = Object.freeze({
@@ -15,5 +16,6 @@ export const ALLOWED_ASSET_EXTENSIONS = Object.freeze({
     "AUDIO": ["mp3", "ogg", "wav", "m4a", "webm", "opus", "aac", "flac"],
     "MULTIATLAS": ["json"],
     "ANIMATION": ["json"],
-    "IMAGE": ["png", "jpg", "jpeg", "gif", "bmp", "webp", "svg"]
+    "IMAGE": ["png", "jpg", "jpeg", "gif", "bmp", "webp", "svg"],
+    "VIDEO": ["mp4"]
 });

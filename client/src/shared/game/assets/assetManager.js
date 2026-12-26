@@ -10,7 +10,8 @@ const LOADERS = {
     [ASSET_TYPES.JSON]: (loader, name, [path]) => loader.json(name, path),
     [ASSET_TYPES.MULTIATLAS]: (loader, name, [path]) => loader.multiatlas(name, path, path.substring(0, path.lastIndexOf("/"))),
     [ASSET_TYPES.ANIMATION]: (loader, name, [path]) => loader.animation(name, path),
-    [ASSET_TYPES.IMAGE]: (loader, name, [path]) => loader.image(name, path)
+    [ASSET_TYPES.IMAGE]: (loader, name, [path]) => loader.image(name, path),
+    [ASSET_TYPES.VIDEO]: (loader, name, [path]) => loader.video(name, path)
 };
 
 function isRoomMusic(type, path) {
@@ -67,12 +68,12 @@ export class AssetManager {
     }
 
     isLoaded(type, name) {
-        const { audio, bitmapFont, json } = this.game.cache;
+        const { audio, bitmapFont, json, video } = this.game.cache;
         if(type === ASSET_TYPES.JSON) {
             return json.exists(name);
         }
 
-        return this.game.textures.exists(name) || audio.exists(name) || bitmapFont.exists(name);
+        return this.game.textures.exists(name) || audio.exists(name) || bitmapFont.exists(name) || video.exists(name);
     }
 
     // the room opens first, its music follows
