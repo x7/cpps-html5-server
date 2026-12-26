@@ -67,6 +67,7 @@ export const SCENE_CLOSEUP_FIRE_LEGEND = "FireLegendScene";
 export const SCENE_CLOSEUP_WATER_LEGEND = "WaterLegendScene";
 export const SCENE_CLOSEUP_FIRE_PATH_NOTE = "FirePathNoteScene";
 export const SCENE_CLOSEUP_WATER_PATH_NOTE = "WaterPathNoteScene";
+export const SCENE_CLOSEUP_NINJA_HIDEOUT = "NinjaHideoutPosterScene";
 export const SCENE_CLOSEUP_CAVE_MINE_DIG_POSTER = "CaveMineDigPosterScene";
 export const SCENE_CLOSEUP_TOUR_GUIDE = "TourGuideScene";
 export const SCENE_FORM_TOUR_GUIDE = "TourGuideFormScene";

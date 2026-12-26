@@ -1,0 +1,104 @@
+{
+    "textures": [
+        {
+            "image": "ninjahideout0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 836,
+                "h": 727
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "ninjahideout/art",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 836,
+                        "h": 599
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 836,
+                        "h": 599
+                    },
+                    "sourceSize": {
+                        "w": 836,
+                        "h": 599
+                    }
+                },
+                {
+                    "filename": "ninjahideout/close",
+                    "frame": {
+                        "x": 0,
+                        "y": 601,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                },
+                {
+                    "filename": "ninjahideout/closeDown",
+                    "frame": {
+                        "x": 64,
+                        "y": 601,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                },
+                {
+                    "filename": "ninjahideout/closeOver",
+                    "frame": {
+                        "x": 0,
+                        "y": 665,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

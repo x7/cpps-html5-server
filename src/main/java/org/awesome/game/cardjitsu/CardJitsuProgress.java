@@ -12,7 +12,6 @@ public class CardJitsuProgress {
     private static final int EXPERIENCE_PER_RANK = 5;
     private static final int FIRST_BELT = 4024;
     private static final int NINJA_RANK = 10;
-    private static final int NINJA_MASK = 104;
 
     public static void onGameOver(GameWorld world, CardPlayer[] players, int winner) {
         boolean beatSensei = players[0].isBot() && winner == players[1].seat();
@@ -44,7 +43,7 @@ public class CardJitsuProgress {
 
     private static void becomeNinja(GameWorld world, CardPlayer player) {
         if(CardOperations.getNinja(world.getSchema(), player.userId())[0] == MAX_RANK) {
-            award(world, player, NINJA_RANK, 0, NINJA_MASK);
+            award(world, player, NINJA_RANK, 0, CardData.NINJA_MASK);
         }
     }
 

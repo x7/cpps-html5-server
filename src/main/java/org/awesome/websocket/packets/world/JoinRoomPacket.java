@@ -7,6 +7,7 @@ import org.awesome.database.operations.IglooOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
+import org.awesome.game.cardjitsu.NinjaRooms;
 import org.awesome.game.cardjitsu.SenseiVisits;
 import org.awesome.game.epf.EpfAgents;
 import org.awesome.game.errors.ErrorKey;
@@ -92,6 +93,10 @@ public class JoinRoomPacket implements PacketHandler {
         }
 
         String roomName = room.getRoomName();
+        if(!NinjaRooms.canEnter(world, roomName, penguin)) {
+            return ErrorKey.ROOM_NOT_AVAILABLE;
+        }
+
         boolean ownRoom = !RoomManager.isPlayerRoom(roomName) || RoomManager.getRoomOwner(roomName).equals(penguin.getUsername());
         if(ownRoom) {
             return null;

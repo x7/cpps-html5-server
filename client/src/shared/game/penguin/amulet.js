@@ -1,4 +1,4 @@
-const AMULET = 3032;
+export const AMULET = 3032;
 
 const playerGems = {};
 

@@ -1,12 +1,17 @@
-import { checkMember } from '../../../../../../shared/game/membership/membership.js';
+import { checkMember, isMember } from '../../../../../../shared/game/membership/membership.js';
+import { AMULET } from '../../../../../../shared/game/penguin/amulet.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { blendStones } from '../../../../../../shared/game/scenes/ninjaStones.js';
+import { ClientPenguin } from '../../../../penguin/clientPenguin.js';
+import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { playSound } from '../roomSceneHelper.js';
 
 const PATH_FULLY_OPEN = 39;
 const PATH_STARTS_CLOSING = 106;
+const PATH_ALMOST_DOWN = 126;
+const STAIRS_APPEAR = 22;
 const NOTE_APPEARS = 25;
-const NOTE_DISAPPEARS = 114;
+const BUTTONS_DISAPPEAR = 114;
 
 const PATH_SOUNDS = [
     { sound: "dojohide_sound_268", frames: [2] },
@@ -21,7 +26,7 @@ export function isPathOpen(path) {
 }
 
 function isPathBetween(path, start, end) {
-    if(!path.anims.isPlaying) {
+    if(!isPathUp(path)) {
         return false;
     }
 
@@ -30,23 +35,61 @@ function isPathBetween(path, start, end) {
     return frame >= start && frame <= end;
 }
 
+function isPathUp(path) {
+    return path.anims.isPlaying || path.anims.isPaused;
+}
+
 function getFrameNumber(animationFrame) {
     return Number(animationFrame.textureFrame.slice(-4));
 }
 
-export function setupPathNote(path, note, animKey) {
-    const openFrameIndex = PATH_FULLY_OPEN - 2;
-    let held = false;
-    const updateNote = () => {
-        note.input.enabled = held || isPathBetween(path, NOTE_APPEARS, NOTE_DISAPPEARS);
+function hasAmulet() {
+    return ClientPenguin.getClient().ownsItem(AMULET);
+}
+
+export function risePath(path, animKey) {
+    if(isPathUp(path) && path.anims.currentFrame.index < PATH_ALMOST_DOWN) {
+        return;
+    }
+
+    path.setData("open", isMember() && hasAmulet());
+    path.play(animKey);
+}
+
+export function setupDoor(path, door, suit) {
+    const updateDoor = (animation, frame) => {
+        const doorFrame = `dojohide/${suit}Door${frame.textureFrame.slice(-4)}`;
+        door.visible = path.getData("open") && door.texture.has(doorFrame);
+        if(door.visible) {
+            door.setFrame(doorFrame);
+        }
     };
 
-    note.input.enabled = false;
-    path.on("animationupdate", updateNote);
-    path.on("animationcomplete", updateNote);
+    path.on("animationstart", updateDoor);
+    path.on("animationupdate", updateDoor);
+}
 
-    note.on("pointerover", () => {
-        if(!isPathBetween(path, PATH_FULLY_OPEN, NOTE_DISAPPEARS)) {
+export function setupPathStairs(path, stairs, animKey) {
+    setupPathButton(path, stairs, animKey, () => isPathBetween(path, STAIRS_APPEAR, BUTTONS_DISAPPEAR));
+}
+
+export function setupPathNote(path, note, animKey) {
+    setupPathButton(path, note, animKey, () => !path.getData("open") && isPathBetween(path, NOTE_APPEARS, BUTTONS_DISAPPEAR));
+}
+
+function setupPathButton(path, button, animKey, isShown) {
+    const openFrameIndex = PATH_FULLY_OPEN - 2;
+    let held = false;
+    const updateButton = () => {
+        button.input.enabled = held || isShown();
+    };
+
+    button.input.enabled = false;
+    path.on("animationupdate", updateButton);
+    path.on("animationcomplete", updateButton);
+
+    button.on("pointerover", () => {
+        if(!isPathBetween(path, PATH_FULLY_OPEN, BUTTONS_DISAPPEAR)) {
             return;
         }
 
@@ -54,7 +97,7 @@ export function setupPathNote(path, note, animKey) {
         path.anims.pause(path.anims.currentAnim.frames[openFrameIndex]);
     });
 
-    note.on("pointerout", () => {
+    button.on("pointerout", () => {
         if(!held) {
             return;
         }
@@ -70,6 +113,19 @@ export function showPathNote(scene, closeup, popup) {
     }
 
     scene.sceneManager.launch(closeup);
+}
+
+export function enterPath(scene, path, closeup, popup, room, x, y) {
+    if(!isPathOpen(path)) {
+        return;
+    }
+
+    if(!isMember() || !hasAmulet()) {
+        showPathNote(scene, closeup, popup);
+        return;
+    }
+
+    onJoinRoomTrigger(scene, room, x, y);
 }
 
 export function playPathSounds(scene, path) {

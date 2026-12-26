@@ -13,6 +13,7 @@ public class CardData {
     public static final int FIRE_DECK = 8006;
     public static final int WATER_DECK = 8010;
     public static final int AMULET = 3032;
+    public static final int NINJA_MASK = 104;
 
     private static final Map<Integer, Card> cards = new HashMap<>();
     private static final Map<Integer, List<int[]>> deckCards = new HashMap<>();

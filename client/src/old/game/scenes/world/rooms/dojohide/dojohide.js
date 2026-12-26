@@ -1,10 +1,11 @@
+import Phaser from 'phaser';
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { createCollisionMap, playMusic, playSound } from '../roomSceneHelper.js';
 import { SCENE_CATALOG_NINJA, SCENE_CLOSEUP_FIRE_PATH_NOTE, SCENE_CLOSEUP_WATER_PATH_NOTE, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_WATER_DOJO } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
-import { hidePath, isPathOpen, playPathSounds, setupPathNote, setupStones, showPathNote } from './dojohideHelper.js';
+import { enterPath, hidePath, playPathSounds, risePath, setupDoor, setupPathNote, setupPathStairs, setupStones, showPathNote } from './dojohideHelper.js';
 import { lightStones } from '../../../../../../shared/game/scenes/ninjaStones.js';
 import { addHint } from '../../../hintHelper.js';
 import { sendGetNinjaPacket } from '../../../../../network/packets/world/waddlePacket.js';
@@ -35,6 +36,13 @@ export class DojoHideoutScene extends RoomScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "dojohidepath",
 			paths: ["assets/world/rooms/dojohide/dojohidepath.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "dojohidedoor",
+			paths: ["assets/world/rooms/dojohide/dojohidedoor.json"]
 		});
 
 		this.assetManager.load({
@@ -299,6 +307,12 @@ export class DojoHideoutScene extends RoomScene {
 		const dojohidePathfire = this.add.sprite(0, 182, "dojohidepath", "dojohidePathfire0001");
 		dojohidePathfire.setOrigin(0, 0);
 		dojohidePathfire.setDepth(244106);
+
+		// dojohideFireDoor
+		const dojohideFireDoor = this.add.image(0, 0, "dojohidedoor", "dojohide/fireDoor0039");
+		dojohideFireDoor.setOrigin(0, 0);
+		dojohideFireDoor.setDepth(244106);
+		dojohideFireDoor.visible = false;
 
 		// dojohide349
 		const dojohide349 = this.add.image(-21.5, 657.2, "dojohide", "DefineSprite_349");
@@ -849,6 +863,22 @@ export class DojoHideoutScene extends RoomScene {
 		dojohidePathwaterstate.setOrigin(0, 0);
 		dojohidePathwaterstate.setDepth(279303);
 
+		// dojohideWaterDoor
+		const dojohideWaterDoor = this.add.image(0, 0, "dojohidedoor", "dojohide/waterDoor0039");
+		dojohideWaterDoor.setOrigin(0, 0);
+		dojohideWaterDoor.setDepth(279303);
+		dojohideWaterDoor.visible = false;
+
+		// dojohideStairsfireBtn
+		const dojohideStairsfireBtn = this.add.zone(120, 441, 230, 314.1);
+		dojohideStairsfireBtn.setOrigin(0, 0);
+		dojohideStairsfireBtn.setDepth(244106);
+
+		// dojohideStairswaterBtn
+		const dojohideStairswaterBtn = this.add.zone(612, 365.4, 302.2, 214);
+		dojohideStairswaterBtn.setOrigin(0, 0);
+		dojohideStairswaterBtn.setDepth(279303);
+
 		// dojohideNotefireBtn
 		const dojohideNotefireBtn = this.add.zone(293.1, 595, 42.2, 199.6);
 		dojohideNotefireBtn.setDepth(244107);
@@ -870,16 +900,6 @@ export class DojoHideoutScene extends RoomScene {
 			onJoinRoomTrigger(this, SCENE_ROOM_DOJO_COURTYARD, 260, 720);
 		}]);
 
-		const joinWaterDojo = () => {
-			if(!isPathOpen(dojohidePathwaterstate)) {
-				return;
-			}
-
-			onJoinRoomTrigger(this, SCENE_ROOM_WATER_DOJO, 760, 700);
-		};
-
-		this.triggers.push([dojohidePathwaterstate, joinWaterDojo]);
-
 		// dojohideNinjaTrigger
 		const dojohideNinjaTrigger = this.add.image(600, 359, "dojohide", "trigger/ninja");
 		dojohideNinjaTrigger.setOrigin(0, 0);
@@ -889,22 +909,20 @@ export class DojoHideoutScene extends RoomScene {
 		}]);
 
 		// dojohideFireExit
-		const dojohideFireExit = this.add.image(118, 590, "dojohide", "trigger/fire");
+		const dojohideFireExit = this.add.image(258, 540, "dojohidedoor", "trigger/fireDoor");
 		dojohideFireExit.setOrigin(0, 0);
 		dojohideFireExit.alpha = 0.001;
 		this.triggers.push([dojohideFireExit, () => {
-			if(!isPathOpen(dojohidePathfire)) {
-				return;
-			}
-
-			onJoinRoomTrigger(this, SCENE_ROOM_FIRE_DOJO, 1280, 620);
+			enterPath(this, dojohidePathfire, SCENE_CLOSEUP_FIRE_PATH_NOTE, "game_fire", SCENE_ROOM_FIRE_DOJO, 1280, 620);
 		}]);
 
 		// dojohideWaterExit
-		const dojohideWaterExit = this.add.image(608, 510, "dojohide", "trigger/water");
+		const dojohideWaterExit = this.add.image(697, 510, "dojohidedoor", "trigger/waterDoor");
 		dojohideWaterExit.setOrigin(0, 0);
 		dojohideWaterExit.alpha = 0.001;
-		this.triggers.push([dojohideWaterExit, joinWaterDojo]);
+		this.triggers.push([dojohideWaterExit, () => {
+			enterPath(this, dojohidePathwaterstate, SCENE_CLOSEUP_WATER_PATH_NOTE, "game_water", SCENE_ROOM_WATER_DOJO, 760, 700);
+		}]);
 
 		// Creating animations starts here
 		createAnimation({
@@ -1547,6 +1565,12 @@ export class DojoHideoutScene extends RoomScene {
 		dojohideGameBtn4.setInteractive({ useHandCursor: true });
 		dojohideNinjaBtn.setInteractive({ useHandCursor: true });
 		dojohideCardsBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		dojohideStairsfireBtn.setInteractive({
+			hitArea: new Phaser.Geom.Polygon([230, 0, 230, 156.7, 98, 314.1, 0, 314.1, 0, 54]),
+			hitAreaCallback: Phaser.Geom.Polygon.Contains,
+			useHandCursor: true
+		});
+		dojohideStairswaterBtn.setInteractive({ useHandCursor: true });
 		dojohideNotefireBtn.setInteractive({ useHandCursor: true });
 		dojohideNotewaterBtn.setInteractive({ useHandCursor: true });
 		// Setting all interactives sprites ends here
@@ -1786,23 +1810,27 @@ export class DojoHideoutScene extends RoomScene {
 		playPathSounds(this, dojohidePathwaterstate);
 
 		dojohideStonefireBtn.on("pointerup", () => {
-			if(dojohidePathfire.anims.isPlaying && dojohidePathfire.anims.currentFrame.index < 126) {
-				return;
-			}
-
-			dojohidePathfire.play("dojohidePathfireRisePlay");
+			risePath(dojohidePathfire, "dojohidePathfireRisePlay");
 		});
 
 		dojohideStonewaterBtn.on("pointerup", () => {
-			if(dojohidePathwaterstate.anims.isPlaying && dojohidePathwaterstate.anims.currentFrame.index < 126) {
-				return;
-			}
-
-			dojohidePathwaterstate.play("dojohidePathwaterRisePlay");
+			risePath(dojohidePathwaterstate, "dojohidePathwaterRisePlay");
 		});
 
+		setupDoor(dojohidePathfire, dojohideFireDoor, "fire");
+		setupDoor(dojohidePathwaterstate, dojohideWaterDoor, "water");
+		setupPathStairs(dojohidePathfire, dojohideStairsfireBtn, "dojohidePathfireRisePlay");
+		setupPathStairs(dojohidePathwaterstate, dojohideStairswaterBtn, "dojohidePathwaterRisePlay");
 		setupPathNote(dojohidePathfire, dojohideNotefireBtn, "dojohidePathfireRisePlay");
 		setupPathNote(dojohidePathwaterstate, dojohideNotewaterBtn, "dojohidePathwaterRisePlay");
+
+		dojohideStairsfireBtn.on("pointerup", () => {
+			this.roomMouseMovement.movePlayer(290, 630);
+		});
+
+		dojohideStairswaterBtn.on("pointerup", () => {
+			this.roomMouseMovement.movePlayer(766, 564);
+		});
 
 		dojohideNotefireBtn.on("pointerup", () => {
 			showPathNote(this, SCENE_CLOSEUP_FIRE_PATH_NOTE, "game_fire");

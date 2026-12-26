@@ -1,0 +1,4535 @@
+{
+    "textures": [
+        {
+            "image": "dojohidedoor0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 832,
+                "h": 973
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "dojohide/fireDoor0018",
+                    "frame": {
+                        "x": 510,
+                        "y": 879,
+                        "w": 32,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 276,
+                        "y": 605,
+                        "w": 32,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0019",
+                    "frame": {
+                        "x": 360,
+                        "y": 392,
+                        "w": 33,
+                        "h": 69
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 276,
+                        "y": 561,
+                        "w": 33,
+                        "h": 69
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0020",
+                    "frame": {
+                        "x": 596,
+                        "y": 320,
+                        "w": 33,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 276,
+                        "y": 532,
+                        "w": 33,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0021",
+                    "frame": {
+                        "x": 596,
+                        "y": 393,
+                        "w": 33,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 276,
+                        "y": 517,
+                        "w": 33,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0022",
+                    "frame": {
+                        "x": 750,
+                        "y": 609,
+                        "w": 40,
+                        "h": 171
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 272,
+                        "y": 499,
+                        "w": 40,
+                        "h": 171
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0023",
+                    "frame": {
+                        "x": 792,
+                        "y": 609,
+                        "w": 40,
+                        "h": 171
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 272,
+                        "y": 502,
+                        "w": 40,
+                        "h": 171
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0024",
+                    "frame": {
+                        "x": 544,
+                        "y": 782,
+                        "w": 40,
+                        "h": 171
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 272,
+                        "y": 505,
+                        "w": 40,
+                        "h": 171
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0025",
+                    "frame": {
+                        "x": 654,
+                        "y": 663,
+                        "w": 33,
+                        "h": 70
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 276,
+                        "y": 519,
+                        "w": 33,
+                        "h": 70
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0026",
+                    "frame": {
+                        "x": 689,
+                        "y": 663,
+                        "w": 33,
+                        "h": 70
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 276,
+                        "y": 519,
+                        "w": 33,
+                        "h": 70
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0027",
+                    "frame": {
+                        "x": 689,
+                        "y": 663,
+                        "w": 33,
+                        "h": 70
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 276,
+                        "y": 519,
+                        "w": 33,
+                        "h": 70
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0028",
+                    "frame": {
+                        "x": 654,
+                        "y": 473,
+                        "w": 46,
+                        "h": 188
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 266,
+                        "y": 492,
+                        "w": 46,
+                        "h": 188
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0029",
+                    "frame": {
+                        "x": 544,
+                        "y": 523,
+                        "w": 46,
+                        "h": 190
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 266,
+                        "y": 492,
+                        "w": 46,
+                        "h": 190
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0030",
+                    "frame": {
+                        "x": 254,
+                        "y": 320,
+                        "w": 56,
+                        "h": 201
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 201
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0031",
+                    "frame": {
+                        "x": 312,
+                        "y": 320,
+                        "w": 46,
+                        "h": 192
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 266,
+                        "y": 492,
+                        "w": 46,
+                        "h": 192
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0032",
+                    "frame": {
+                        "x": 370,
+                        "y": 677,
+                        "w": 56,
+                        "h": 201
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 201
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0033",
+                    "frame": {
+                        "x": 762,
+                        "y": 0,
+                        "w": 57,
+                        "h": 201
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 255,
+                        "y": 492,
+                        "w": 57,
+                        "h": 201
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0034",
+                    "frame": {
+                        "x": 762,
+                        "y": 203,
+                        "w": 57,
+                        "h": 201
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 255,
+                        "y": 492,
+                        "w": 57,
+                        "h": 201
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0035",
+                    "frame": {
+                        "x": 422,
+                        "y": 473,
+                        "w": 56,
+                        "h": 201
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 201
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0036",
+                    "frame": {
+                        "x": 596,
+                        "y": 473,
+                        "w": 56,
+                        "h": 192
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 192
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0037",
+                    "frame": {
+                        "x": 254,
+                        "y": 720,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0038",
+                    "frame": {
+                        "x": 312,
+                        "y": 720,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0039",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0040",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0041",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0042",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0043",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0044",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0045",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0046",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0047",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0048",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0049",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0050",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0051",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0052",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0053",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0054",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0055",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0056",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0057",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0058",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0059",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0060",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0061",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0062",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0063",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0064",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0065",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0066",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0067",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0068",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0069",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0070",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0071",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0072",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0073",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0074",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0075",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0076",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0077",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0078",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0079",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0080",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0081",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0082",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0083",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0084",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0085",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0086",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0087",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0088",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0089",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0090",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0091",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0092",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0093",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0094",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0095",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0096",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0097",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0098",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0099",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0100",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0101",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0102",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0103",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0104",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0105",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0106",
+                    "frame": {
+                        "x": 364,
+                        "y": 473,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0107",
+                    "frame": {
+                        "x": 312,
+                        "y": 720,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0108",
+                    "frame": {
+                        "x": 254,
+                        "y": 720,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0109",
+                    "frame": {
+                        "x": 428,
+                        "y": 676,
+                        "w": 56,
+                        "h": 201
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 201
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0110",
+                    "frame": {
+                        "x": 480,
+                        "y": 473,
+                        "w": 56,
+                        "h": 201
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 201
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0111",
+                    "frame": {
+                        "x": 762,
+                        "y": 406,
+                        "w": 57,
+                        "h": 201
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 255,
+                        "y": 492,
+                        "w": 57,
+                        "h": 201
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0112",
+                    "frame": {
+                        "x": 538,
+                        "y": 320,
+                        "w": 56,
+                        "h": 201
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 201
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0113",
+                    "frame": {
+                        "x": 486,
+                        "y": 676,
+                        "w": 56,
+                        "h": 201
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 256,
+                        "y": 492,
+                        "w": 56,
+                        "h": 201
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0114",
+                    "frame": {
+                        "x": 702,
+                        "y": 473,
+                        "w": 46,
+                        "h": 188
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 266,
+                        "y": 492,
+                        "w": 46,
+                        "h": 188
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0115",
+                    "frame": {
+                        "x": 592,
+                        "y": 667,
+                        "w": 33,
+                        "h": 70
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 276,
+                        "y": 519,
+                        "w": 33,
+                        "h": 70
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0116",
+                    "frame": {
+                        "x": 312,
+                        "y": 514,
+                        "w": 33,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 276,
+                        "y": 513,
+                        "w": 33,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0117",
+                    "frame": {
+                        "x": 370,
+                        "y": 880,
+                        "w": 33,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 276,
+                        "y": 510,
+                        "w": 33,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0118",
+                    "frame": {
+                        "x": 360,
+                        "y": 320,
+                        "w": 33,
+                        "h": 70
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 276,
+                        "y": 509,
+                        "w": 33,
+                        "h": 70
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0119",
+                    "frame": {
+                        "x": 405,
+                        "y": 880,
+                        "w": 33,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 276,
+                        "y": 514,
+                        "w": 33,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0120",
+                    "frame": {
+                        "x": 254,
+                        "y": 523,
+                        "w": 33,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 276,
+                        "y": 531,
+                        "w": 33,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0121",
+                    "frame": {
+                        "x": 440,
+                        "y": 879,
+                        "w": 33,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 276,
+                        "y": 560,
+                        "w": 33,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0122",
+                    "frame": {
+                        "x": 475,
+                        "y": 879,
+                        "w": 33,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 276,
+                        "y": 599,
+                        "w": 33,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/fireDoor0123",
+                    "frame": {
+                        "x": 592,
+                        "y": 523,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 278,
+                        "y": 676,
+                        "w": 1,
+                        "h": 1
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0017",
+                    "frame": {
+                        "x": 586,
+                        "y": 946,
+                        "w": 45,
+                        "h": 27
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 554,
+                        "w": 45,
+                        "h": 27
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0018",
+                    "frame": {
+                        "x": 674,
+                        "y": 735,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 506,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0019",
+                    "frame": {
+                        "x": 674,
+                        "y": 777,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 471,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0020",
+                    "frame": {
+                        "x": 544,
+                        "y": 739,
+                        "w": 45,
+                        "h": 41
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 448,
+                        "w": 45,
+                        "h": 41
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0021",
+                    "frame": {
+                        "x": 254,
+                        "y": 924,
+                        "w": 45,
+                        "h": 41
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 436,
+                        "w": 45,
+                        "h": 41
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0022",
+                    "frame": {
+                        "x": 591,
+                        "y": 778,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 433,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0023",
+                    "frame": {
+                        "x": 301,
+                        "y": 924,
+                        "w": 45,
+                        "h": 41
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 435,
+                        "w": 45,
+                        "h": 41
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0024",
+                    "frame": {
+                        "x": 721,
+                        "y": 782,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 438,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0025",
+                    "frame": {
+                        "x": 768,
+                        "y": 782,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 438,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0026",
+                    "frame": {
+                        "x": 638,
+                        "y": 819,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 438,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0027",
+                    "frame": {
+                        "x": 586,
+                        "y": 820,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 438,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0028",
+                    "frame": {
+                        "x": 127,
+                        "y": 813,
+                        "w": 125,
+                        "h": 143
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 143
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0029",
+                    "frame": {
+                        "x": 127,
+                        "y": 473,
+                        "w": 125,
+                        "h": 147
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 147
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0030",
+                    "frame": {
+                        "x": 635,
+                        "y": 160,
+                        "w": 125,
+                        "h": 155
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 155
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0031",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0032",
+                    "frame": {
+                        "x": 127,
+                        "y": 0,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0033",
+                    "frame": {
+                        "x": 254,
+                        "y": 0,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0034",
+                    "frame": {
+                        "x": 381,
+                        "y": 0,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0035",
+                    "frame": {
+                        "x": 508,
+                        "y": 0,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0036",
+                    "frame": {
+                        "x": 635,
+                        "y": 0,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0037",
+                    "frame": {
+                        "x": 0,
+                        "y": 160,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0038",
+                    "frame": {
+                        "x": 0,
+                        "y": 320,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0039",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0040",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0041",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0042",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0043",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0044",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0045",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0046",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0047",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0048",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0049",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0050",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0051",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0052",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0053",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0054",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0055",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0056",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0057",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0058",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0059",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0060",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0061",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0062",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0063",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0064",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0065",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0066",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0067",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0068",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0069",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0070",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0071",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0072",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0073",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0074",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0075",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0076",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0077",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0078",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0079",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0080",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0081",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0082",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0083",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0084",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0085",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0086",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0087",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0088",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0089",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0090",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0091",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0092",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0093",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0094",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0095",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0096",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0097",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0098",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0099",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0100",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0101",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0102",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0103",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0104",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0105",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0106",
+                    "frame": {
+                        "x": 0,
+                        "y": 480,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0107",
+                    "frame": {
+                        "x": 0,
+                        "y": 640,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0108",
+                    "frame": {
+                        "x": 0,
+                        "y": 800,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0109",
+                    "frame": {
+                        "x": 127,
+                        "y": 160,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0110",
+                    "frame": {
+                        "x": 254,
+                        "y": 160,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0111",
+                    "frame": {
+                        "x": 381,
+                        "y": 160,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0112",
+                    "frame": {
+                        "x": 508,
+                        "y": 160,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 158
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0113",
+                    "frame": {
+                        "x": 635,
+                        "y": 317,
+                        "w": 125,
+                        "h": 154
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 154
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0114",
+                    "frame": {
+                        "x": 127,
+                        "y": 320,
+                        "w": 125,
+                        "h": 144
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 703,
+                        "y": 423,
+                        "w": 125,
+                        "h": 144
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0115",
+                    "frame": {
+                        "x": 586,
+                        "y": 862,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 438,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0116",
+                    "frame": {
+                        "x": 586,
+                        "y": 904,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 435,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0117",
+                    "frame": {
+                        "x": 586,
+                        "y": 904,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 433,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0118",
+                    "frame": {
+                        "x": 586,
+                        "y": 862,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 432,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0119",
+                    "frame": {
+                        "x": 627,
+                        "y": 735,
+                        "w": 45,
+                        "h": 41
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 436,
+                        "w": 45,
+                        "h": 41
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0120",
+                    "frame": {
+                        "x": 586,
+                        "y": 904,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 450,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0121",
+                    "frame": {
+                        "x": 674,
+                        "y": 777,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 472,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0122",
+                    "frame": {
+                        "x": 674,
+                        "y": 777,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 503,
+                        "w": 45,
+                        "h": 40
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "dojohide/waterDoor0123",
+                    "frame": {
+                        "x": 633,
+                        "y": 861,
+                        "w": 45,
+                        "h": 38
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 746,
+                        "y": 543,
+                        "w": 45,
+                        "h": 38
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "trigger/fireDoor",
+                    "frame": {
+                        "x": 127,
+                        "y": 622,
+                        "w": 96,
+                        "h": 189
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 96,
+                        "h": 189
+                    },
+                    "sourceSize": {
+                        "w": 96,
+                        "h": 189
+                    }
+                },
+                {
+                    "filename": "trigger/waterDoor",
+                    "frame": {
+                        "x": 225,
+                        "y": 622,
+                        "w": 137,
+                        "h": 96
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 137,
+                        "h": 96
+                    },
+                    "sourceSize": {
+                        "w": 137,
+                        "h": 96
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

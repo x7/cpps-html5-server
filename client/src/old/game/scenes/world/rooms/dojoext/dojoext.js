@@ -2,8 +2,9 @@ import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js'
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
-import { SCENE_INTERFACE_MAP, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_DOJO_HIDEOUT } from '../../../sceneNames.js';
+import { SCENE_CLOSEUP_NINJA_HIDEOUT, SCENE_INTERFACE_MAP, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_DOJO_HIDEOUT } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
+import { closeSlab, hasNinjaMask, openSlab, setupSlabNote } from './dojoextHelper.js';
 
 export class DojoCourtyardScene extends RoomScene {
 	constructor() {
@@ -22,6 +23,13 @@ export class DojoCourtyardScene extends RoomScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "dojoext",
 			paths: ["assets/world/rooms/dojoext/dojoext.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "dojoextnote",
+			paths: ["assets/world/rooms/dojoext/dojoextnote.json"]
 		});
 
 		this.assetManager.load({
@@ -477,6 +485,15 @@ export class DojoCourtyardScene extends RoomScene {
 		const dojoextSlab = this.add.sprite(225, 559, "dojoext", "dojoextSlab0001");
 		dojoextSlab.setOrigin(0, 0);
 
+		// dojoextSlabNote
+		const dojoextSlabNote = this.add.image(0, 0, "dojoextnote", "dojoext/note0012");
+		dojoextSlabNote.setOrigin(0, 0);
+		dojoextSlabNote.visible = false;
+
+		// dojoextNoteBtn
+		const dojoextNoteBtn = this.add.zone(255, 587.1, 63.1, 45.9);
+		dojoextNoteBtn.setOrigin(0, 0);
+
 		// dojoextSlabFront
 		const dojoextSlabFront = this.add.sprite(225, 559, "dojoext", "dojoextSlabFront0001");
 		dojoextSlabFront.setOrigin(0, 0);
@@ -491,6 +508,10 @@ export class DojoCourtyardScene extends RoomScene {
 		dojoextDojoninjaExit.setOrigin(0, 0);
 		dojoextDojoninjaExit.alpha = 0.001;
 		this.triggers.push([dojoextDojoninjaExit, () => {
+			if(!hasNinjaMask()) {
+				return;
+			}
+
 			onJoinRoomTrigger(this, SCENE_ROOM_DOJO_HIDEOUT, 380, 420);
 		}]);
 
@@ -578,6 +599,7 @@ export class DojoCourtyardScene extends RoomScene {
 		// Setting all interactives sprites starts here
 		dojoextDojoBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		dojoextSlabBtn.setInteractive({ useHandCursor: false });
+		dojoextNoteBtn.setInteractive({ useHandCursor: true });
 		dojoextCardsBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
@@ -613,19 +635,11 @@ export class DojoCourtyardScene extends RoomScene {
 		});
 
 		dojoextSlabBtn.on("pointerover", () => {
-			const closing = dojoextSlab.anims.isPlaying && dojoextSlab.anims.getName() === "dojoextSlabClosePlay";
-			if(closing && dojoextSlab.anims.currentFrame.index <= 90) {
-				dojoextSlab.play("dojoextSlabDoorPlay");
-				return;
-			}
-
-			dojoextSlab.play("dojoextSlabOpenPlay");
-			dojoextSlab.chain("dojoextSlabDoorPlay");
+			openSlab(dojoextSlab);
 		});
 
 		dojoextSlabBtn.on("pointerout", () => {
-			dojoextSlab.chain();
-			dojoextSlab.play("dojoextSlabClosePlay");
+			closeSlab(dojoextSlab);
 		});
 
 		dojoextSlabBtn.on("pointerup", () => {
@@ -634,6 +648,12 @@ export class DojoCourtyardScene extends RoomScene {
 			}
 
 			this.roomMouseMovement.movePlayer(280, 680);
+		});
+
+		setupSlabNote(dojoextSlab, dojoextSlabNote, dojoextNoteBtn);
+
+		dojoextNoteBtn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CLOSEUP_NINJA_HIDEOUT);
 		});
 		// All interactive events end here
 
