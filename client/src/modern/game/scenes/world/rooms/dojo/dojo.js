@@ -10,7 +10,8 @@ import { onGamePromptTrigger } from "../../triggers/gameTrigger";
 import { DOJO_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { sendGetNinjaPacket } from "../../../../../network/packets/world/waddlePacket";
 import { walkToPoint } from "../../walkHelper";
-import { joinMemberDojo, onCardWaddle, setupMats } from "./dojoHelper.js";
+import { createStoneGlows, joinMemberDojo, onCardWaddle, setupMats } from "./dojoHelper.js";
+import { lightStones } from "../../../../../../shared/game/scenes/ninjaStones.js";
 import { BOTTOM_LEFT_MAT, BOTTOM_RIGHT_MAT, TOP_LEFT_MAT, TOP_RIGHT_MAT } from "../../../../../../shared/game/scenes/waddle/waddleIds.js";
 
 const ROOM_SOUNDS = [
@@ -50,6 +51,20 @@ export class DojoScene extends RoomScene {
 
 		this.assetManager.load({
 			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "dojostones",
+			paths: ["assets/world/rooms/dojo/dojostones.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "dojoglow",
+			paths: ["assets/world/rooms/dojo/dojoglow.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
 			type: ASSET_TYPES.IMAGE,
 			name: "dojo_walking_trigger",
 			paths: ["assets/world/rooms/dojo/dojo_walking_trigger.png"]
@@ -76,6 +91,21 @@ export class DojoScene extends RoomScene {
 		// dojoCached01
 		const dojoCached01 = this.add.sprite(-136, -42, "dojo", "dojo_cached01_idle_0001");
 		dojoCached01.setOrigin(0, 0);
+
+		// dojoWaterStone
+		const dojoWaterStone = this.add.image(10, 10, "dojostones", "dojo/waterStone");
+		dojoWaterStone.setOrigin(0, 0);
+		dojoWaterStone.visible = false;
+
+		// dojoFireStone
+		const dojoFireStone = this.add.image(10, 10, "dojostones", "dojo/fireStone");
+		dojoFireStone.setOrigin(0, 0);
+		dojoFireStone.visible = false;
+
+		// dojoSnowStone
+		const dojoSnowStone = this.add.sprite(10, 10, "dojostones", "dojo/snowStone0001");
+		dojoSnowStone.setOrigin(0, 0);
+		dojoSnowStone.visible = false;
 
 		// dojoNinjaShadows2
 		const dojoNinjaShadows2 = this.add.sprite(753.9, -199.8, "dojo", "DefineSprite_234/DefineSprite_234_0001");
@@ -708,7 +738,19 @@ export class DojoScene extends RoomScene {
 			"repeat": -1
 		});
 
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "dojo_snowStone",
+			"phaserAnimationKey": "dojo_snowStone_play",
+			"textureKey": "dojostones",
+			"framePrefix": "dojo/snowStone",
+			"frames": Array.from({ length: 60 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
 		dojoCached01.play("dojo_cached01_idle_play");
+		dojoSnowStone.play("dojo_snowStone_play");
 		dojo462.play("dojo_462_animation_play");
 		// Creating animations ends here
 
@@ -1057,6 +1099,11 @@ export class DojoScene extends RoomScene {
 			[BOTTOM_LEFT_MAT]: dojoWaddle202GameTrigger,
 			[BOTTOM_RIGHT_MAT]: dojoWaddle203GameTrigger
 		});
+		this.stones = {
+			fire: [dojoFireStone, ...createStoneGlows(this, "fire")],
+			water: [dojoWaterStone, ...createStoneGlows(this, "water")],
+			snow: [dojoSnowStone]
+		};
 		this.hasDeck = false;
 		sendGetNinjaPacket(true);
 
@@ -1071,5 +1118,6 @@ export class DojoScene extends RoomScene {
 
 	onNinjaData(packet) {
 		this.hasDeck = packet.hasDeck;
+		lightStones(this.stones, packet.gems);
 	}
 }

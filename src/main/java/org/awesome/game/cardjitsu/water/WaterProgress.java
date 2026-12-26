@@ -1,5 +1,6 @@
 package org.awesome.game.cardjitsu.water;
 
+import org.awesome.game.cardjitsu.CardData;
 import org.awesome.game.cardjitsu.CardStamps;
 import org.awesome.game.cardjitsu.SuitProgress;
 import org.awesome.game.world.GameWorld;
@@ -12,7 +13,6 @@ public class WaterProgress {
     private static final int WATERFALL_COAT = 4121;
     private static final int TORRENT_MASK = 2025;
     private static final int HELMET_OF_OCEANS = 1087;
-    private static final int AMULET = 3032;
     private static final int WATERY_FALL = 274;
     private static final int TWO_CLOSE = 286;
     private static final int SKIPPING_STONES = 288;
@@ -27,7 +27,7 @@ public class WaterProgress {
     public static final SuitProgress PROGRESS = new SuitProgress(
         "water",
         List.of(0, 128, 512, 1536, 3584),
-        List.of(WAVE_SANDALS, WATERFALL_COAT, TORRENT_MASK, HELMET_OF_OCEANS, AMULET),
+        List.of(WAVE_SANDALS, WATERFALL_COAT, TORRENT_MASK, HELMET_OF_OCEANS, CardData.AMULET),
         Map.of(2, 278, 4, 282, 5, 284),
         Map.of(1, 270, 100, 276)
     );

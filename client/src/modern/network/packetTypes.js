@@ -60,6 +60,7 @@ export const PACKET_CARD_READY = "card_ready";
 export const PACKET_CARD_MOVE = "card_move";
 export const PACKET_LEAVE_CARD = "leave_card";
 export const PACKET_GET_NINJA = "get_ninja";
+export const PACKET_GET_GEMS = "get_gems";
 export const PACKET_BUY_CARDS = "buy_cards";
 export const PACKET_JOIN_MATCH = "join_match";
 export const PACKET_LEAVE_MATCH = "leave_match";

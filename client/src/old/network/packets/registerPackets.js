@@ -18,6 +18,7 @@ import { receiveThrowSnowballPacket } from "./penguin/throwSnowballPacket.js";
 import { receiveDisconnectPacket } from "./world/disconnectPacket.js";
 import { receiveUpdateClothingPacket } from "./penguin/updateClothingPacket.js";
 import { receiveInventoryPacket } from "./penguin/inventoryPacket.js";
+import { receiveGemsPacket } from "./penguin/gemsPacket.js";
 import { receiveBuyItemPacket } from "./penguin/buyItemPacket.js";
 import { receivePlayerPacket } from "./penguin/playerPacket.js";
 import { receiveRecentStampsPacket, receiveStampbookCoverPacket, receiveStampEarnedPacket, receiveStampsPacket } from "./penguin/stampPacket.js";
@@ -92,6 +93,7 @@ const USER_PACKETS = {
     "card_water": receiveCardWaterPacket,
     "card_match": receiveCardMatchPacket,
     "get_ninja": receiveGetNinjaPacket,
+    "gems": receiveGemsPacket,
     "get_puck": receivePuckPacket,
     "drills_rolled": receiveDrillsRolledPacket,
     "buy_epf_item": receiveBuyEpfItemPacket,

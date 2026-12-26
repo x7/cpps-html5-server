@@ -2,6 +2,7 @@ import { sendUpdateClothingPacket } from '../../../../network/packets/penguin/up
 import { getColorTint } from '../../../penguin/penguin.js';
 import { loadItemIcon } from '../../../penguin/penguinClothing.js';
 import { WORLD_SLOTS, loadClothingTexture, loadImageTexture } from '../../../../../shared/game/penguin/clothingHelper.js';
+import { getItemFrame } from '../../../../../shared/game/penguin/amulet.js';
 import { getCardPlayer, isLocalCard } from './cardPlayer.js';
 
 const DOLL_X = 441.5;
@@ -50,7 +51,7 @@ function addPhoto(scene, parent, itemId) {
 function addPaperItem(scene, parent, slot, itemId) {
     const key = `paper_${itemId}`;
     loadClothingTexture(scene, key, `assets/clothing/paper/${itemId}.json`, "assets/clothing/paper", whenCurrent(scene, parent, () => {
-        const paper = scene.add.image(DOLL_X, DOLL_Y, key, `paper/${itemId}`);
+        const paper = scene.add.image(DOLL_X, DOLL_Y, key, getItemFrame("paper", itemId, getCardPlayer(scene).username));
         paper.depth = WORLD_SLOTS.indexOf(slot);
         addRemoveOnClick(scene, paper, slot);
         parent.add(paper);

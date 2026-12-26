@@ -4,8 +4,10 @@ import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { createCollisionMap, playMusic, playSound } from '../roomSceneHelper.js';
 import { SCENE_CATALOG_NINJA, SCENE_CLOSEUP_FIRE_PATH_NOTE, SCENE_CLOSEUP_WATER_PATH_NOTE, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_WATER_DOJO } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
-import { hidePath, isPathOpen, playPathSounds, setupPathNote, showPathNote } from './dojohideHelper.js';
+import { hidePath, isPathOpen, playPathSounds, setupPathNote, setupStones, showPathNote } from './dojohideHelper.js';
+import { lightStones } from '../../../../../../shared/game/scenes/ninjaStones.js';
 import { addHint } from '../../../hintHelper.js';
+import { sendGetNinjaPacket } from '../../../../../network/packets/world/waddlePacket.js';
 
 export class DojoHideoutScene extends RoomScene {
 	constructor() {
@@ -33,6 +35,20 @@ export class DojoHideoutScene extends RoomScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "dojohidepath",
 			paths: ["assets/world/rooms/dojohide/dojohidepath.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "dojohidestones",
+			paths: ["assets/world/rooms/dojohide/dojohidestones.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "dojohideglow",
+			paths: ["assets/world/rooms/dojohide/dojohideglow.json"]
 		});
 
 		this.assetManager.load({
@@ -117,6 +133,26 @@ export class DojoHideoutScene extends RoomScene {
 		// dojohideBackground
 		const dojohideBackground = this.add.image(-22, -21, "dojohide", "dojohideBackgroundIdle0001");
 		dojohideBackground.setOrigin(0, 0);
+
+		// dojohideWaterStone
+		const dojohideWaterStone = this.add.sprite(0, 0, "dojohidestones", "dojohide/waterStone0001");
+		dojohideWaterStone.setOrigin(0, 0);
+		dojohideWaterStone.visible = false;
+
+		// dojohideFireStone
+		const dojohideFireStone = this.add.sprite(0, 0, "dojohidestones", "dojohide/fireStone0001");
+		dojohideFireStone.setOrigin(0, 0);
+		dojohideFireStone.visible = false;
+
+		// dojohideWaterLight
+		const dojohideWaterLight = this.add.image(0, 0, "dojohideglow", "dojohide/waterLight");
+		dojohideWaterLight.setOrigin(0, 0);
+		dojohideWaterLight.visible = false;
+
+		// dojohideFireLight
+		const dojohideFireLight = this.add.image(0, 0, "dojohideglow", "dojohide/fireLight");
+		dojohideFireLight.setOrigin(0, 0);
+		dojohideFireLight.visible = false;
 
 		// dojohideDojoextBtn
 		const dojohideDojoextBtn = this.add.image(314, 252.5, "dojohide", "Shape_147");
@@ -621,137 +657,164 @@ export class DojoHideoutScene extends RoomScene {
 		dojohideCheckwaterstoneani.setOrigin(0, 0);
 
 		// dojohideGlowwater01
-		const dojohideGlowwater01 = this.add.sprite(699.7, 552, "dojohide", "DefineSprite_523/DefineSprite_523_0001");
+		const dojohideGlowwater01 = this.add.image(0, 0, "dojohideglow", "dojohide/waterGlow01");
+		dojohideGlowwater01.visible = false;
 		dojohideGlowwater01.setOrigin(0, 0);
 		dojohideGlowwater01.setDepth(301377);
 
 		// dojohideGlowwater02
-		const dojohideGlowwater02 = this.add.sprite(681.1, 562, "dojohide", "DefineSprite_525/DefineSprite_525_0001");
+		const dojohideGlowwater02 = this.add.image(0, 0, "dojohideglow", "dojohide/waterGlow02");
+		dojohideGlowwater02.visible = false;
 		dojohideGlowwater02.setOrigin(0, 0);
 		dojohideGlowwater02.setDepth(306378);
 
 		// dojohideGlowwater03
-		const dojohideGlowwater03 = this.add.sprite(671.9, 572, "dojohide", "DefineSprite_527/DefineSprite_527_0001");
+		const dojohideGlowwater03 = this.add.image(0, 0, "dojohideglow", "dojohide/waterGlow03");
+		dojohideGlowwater03.visible = false;
 		dojohideGlowwater03.setOrigin(0, 0);
 		dojohideGlowwater03.setDepth(311380);
 
 		// dojohideGlowwater04
-		const dojohideGlowwater04 = this.add.sprite(668.3, 582, "dojohide", "DefineSprite_529/DefineSprite_529_0001");
+		const dojohideGlowwater04 = this.add.image(0, 0, "dojohideglow", "dojohide/waterGlow04");
+		dojohideGlowwater04.visible = false;
 		dojohideGlowwater04.setOrigin(0, 0);
 		dojohideGlowwater04.setDepth(316383);
 
 		// dojohideGlowwater05
-		const dojohideGlowwater05 = this.add.sprite(668.3, 592, "dojohide", "DefineSprite_531/DefineSprite_531_0001");
+		const dojohideGlowwater05 = this.add.image(0, 0, "dojohideglow", "dojohide/waterGlow05");
+		dojohideGlowwater05.visible = false;
 		dojohideGlowwater05.setOrigin(0, 0);
 		dojohideGlowwater05.setDepth(321385);
 
 		// dojohideGlowwater06
-		const dojohideGlowwater06 = this.add.sprite(670.6, 602, "dojohide", "DefineSprite_533/DefineSprite_533_0001");
+		const dojohideGlowwater06 = this.add.image(0, 0, "dojohideglow", "dojohide/waterGlow06");
+		dojohideGlowwater06.visible = false;
 		dojohideGlowwater06.setOrigin(0, 0);
 		dojohideGlowwater06.setDepth(326388);
 
 		// dojohideGlowwater07
-		const dojohideGlowwater07 = this.add.sprite(679.4, 612.1, "dojohide", "DefineSprite_535/DefineSprite_535_0001");
+		const dojohideGlowwater07 = this.add.image(0, 0, "dojohideglow", "dojohide/waterGlow07");
+		dojohideGlowwater07.visible = false;
 		dojohideGlowwater07.setOrigin(0, 0);
 		dojohideGlowwater07.setDepth(331391);
 
 		// dojohideGlowwater08
-		const dojohideGlowwater08 = this.add.sprite(696.1, 622, "dojohide", "DefineSprite_537/DefineSprite_537_0001");
+		const dojohideGlowwater08 = this.add.image(0, 0, "dojohideglow", "dojohide/waterGlow08");
+		dojohideGlowwater08.visible = false;
 		dojohideGlowwater08.setOrigin(0, 0);
 		dojohideGlowwater08.setDepth(336397);
 
 		// dojohideGlowwater09
-		const dojohideGlowwater09 = this.add.sprite(746.3, 632.1, "dojohide", "DefineSprite_539/DefineSprite_539_0001");
+		const dojohideGlowwater09 = this.add.image(0, 0, "dojohideglow", "dojohide/waterGlow09");
+		dojohideGlowwater09.visible = false;
 		dojohideGlowwater09.setOrigin(0, 0);
 		dojohideGlowwater09.setDepth(341410);
 
 		// dojohideGlowwater10
-		const dojohideGlowwater10 = this.add.sprite(814, 642, "dojohide", "DefineSprite_541/DefineSprite_541_0001");
+		const dojohideGlowwater10 = this.add.image(0, 0, "dojohideglow", "dojohide/waterGlow10");
+		dojohideGlowwater10.visible = false;
 		dojohideGlowwater10.setOrigin(0, 0);
 		dojohideGlowwater10.setDepth(346427);
 
 		// dojohideGlowfire01
-		const dojohideGlowfire01 = this.add.sprite(639.1, 602, "dojohide", "DefineSprite_543/DefineSprite_543_0001");
+		const dojohideGlowfire01 = this.add.image(0, 0, "dojohideglow", "dojohide/fireGlow01");
+		dojohideGlowfire01.visible = false;
 		dojohideGlowfire01.setOrigin(0, 0);
 		dojohideGlowfire01.setDepth(326329);
 
 		// dojohideGlowfire02
-		const dojohideGlowfire02 = this.add.sprite(611.5, 612, "dojohide", "DefineSprite_545/DefineSprite_545_0001");
+		const dojohideGlowfire02 = this.add.image(0, 0, "dojohideglow", "dojohide/fireGlow02");
+		dojohideGlowfire02.visible = false;
 		dojohideGlowfire02.setOrigin(0, 0);
 		dojohideGlowfire02.setDepth(331326);
 
 		// dojohideGlowfire03
-		const dojohideGlowfire03 = this.add.sprite(588.9, 622.1, "dojohide", "DefineSprite_547/DefineSprite_547_0001");
+		const dojohideGlowfire03 = this.add.image(0, 0, "dojohideglow", "dojohide/fireGlow03");
+		dojohideGlowfire03.visible = false;
 		dojohideGlowfire03.setOrigin(0, 0);
 		dojohideGlowfire03.setDepth(336324);
 
 		// dojohideGlowfire04
-		const dojohideGlowfire04 = this.add.sprite(569.9, 632, "dojohide", "DefineSprite_549/DefineSprite_549_0001");
+		const dojohideGlowfire04 = this.add.image(0, 0, "dojohideglow", "dojohide/fireGlow04");
+		dojohideGlowfire04.visible = false;
 		dojohideGlowfire04.setOrigin(0, 0);
 		dojohideGlowfire04.setDepth(341318);
 
 		// dojohideGlowfire05
-		const dojohideGlowfire05 = this.add.sprite(553.7, 642.1, "dojohide", "DefineSprite_551/DefineSprite_551_0001");
+		const dojohideGlowfire05 = this.add.image(0, 0, "dojohideglow", "dojohide/fireGlow05");
+		dojohideGlowfire05.visible = false;
 		dojohideGlowfire05.setOrigin(0, 0);
 		dojohideGlowfire05.setDepth(346313);
 
 		// dojohideGlowfire06
-		const dojohideGlowfire06 = this.add.sprite(540.3, 652, "dojohide", "DefineSprite_553/DefineSprite_553_0001");
+		const dojohideGlowfire06 = this.add.image(0, 0, "dojohideglow", "dojohide/fireGlow06");
+		dojohideGlowfire06.visible = false;
 		dojohideGlowfire06.setOrigin(0, 0);
 		dojohideGlowfire06.setDepth(351311);
 
 		// dojohideGlowfire07
-		const dojohideGlowfire07 = this.add.sprite(528.9, 662.1, "dojohide", "DefineSprite_555/DefineSprite_555_0001");
+		const dojohideGlowfire07 = this.add.image(0, 0, "dojohideglow", "dojohide/fireGlow07");
+		dojohideGlowfire07.visible = false;
 		dojohideGlowfire07.setOrigin(0, 0);
 		dojohideGlowfire07.setDepth(356310);
 
 		// dojohideGlowfire08
-		const dojohideGlowfire08 = this.add.sprite(520.3, 672, "dojohide", "DefineSprite_557/DefineSprite_557_0001");
+		const dojohideGlowfire08 = this.add.image(0, 0, "dojohideglow", "dojohide/fireGlow08");
+		dojohideGlowfire08.visible = false;
 		dojohideGlowfire08.setOrigin(0, 0);
 		dojohideGlowfire08.setDepth(361310);
 
 		// dojohideGlowfire09
-		const dojohideGlowfire09 = this.add.sprite(514, 682, "dojohide", "DefineSprite_559/DefineSprite_559_0001");
+		const dojohideGlowfire09 = this.add.image(0, 0, "dojohideglow", "dojohide/fireGlow09");
+		dojohideGlowfire09.visible = false;
 		dojohideGlowfire09.setOrigin(0, 0);
 		dojohideGlowfire09.setDepth(366309);
 
 		// dojohideGlowfire10
-		const dojohideGlowfire10 = this.add.sprite(509.6, 692.1, "dojohide", "DefineSprite_561/DefineSprite_561_0001");
+		const dojohideGlowfire10 = this.add.image(0, 0, "dojohideglow", "dojohide/fireGlow10");
+		dojohideGlowfire10.visible = false;
 		dojohideGlowfire10.setOrigin(0, 0);
 		dojohideGlowfire10.setDepth(371308);
 
 		// dojohideGlowfire11
-		const dojohideGlowfire11 = this.add.sprite(508.2, 702, "dojohide", "DefineSprite_563/DefineSprite_563_0001");
+		const dojohideGlowfire11 = this.add.image(0, 0, "dojohideglow", "dojohide/fireGlow11");
+		dojohideGlowfire11.visible = false;
 		dojohideGlowfire11.setOrigin(0, 0);
 		dojohideGlowfire11.setDepth(376307);
 
 		// dojohideGlowfire12
-		const dojohideGlowfire12 = this.add.sprite(508.1, 712, "dojohide", "DefineSprite_565/DefineSprite_565_0001");
+		const dojohideGlowfire12 = this.add.image(0, 0, "dojohideglow", "dojohide/fireGlow12");
+		dojohideGlowfire12.visible = false;
 		dojohideGlowfire12.setOrigin(0, 0);
 		dojohideGlowfire12.setDepth(381307);
 
 		// dojohideGlowfire13
-		const dojohideGlowfire13 = this.add.sprite(510, 722, "dojohide", "DefineSprite_567/DefineSprite_567_0001");
+		const dojohideGlowfire13 = this.add.image(0, 0, "dojohideglow", "dojohide/fireGlow13");
+		dojohideGlowfire13.visible = false;
 		dojohideGlowfire13.setOrigin(0, 0);
 		dojohideGlowfire13.setDepth(386305);
 
 		// dojohideGlowfire14
-		const dojohideGlowfire14 = this.add.sprite(514.9, 732, "dojohide", "DefineSprite_569/DefineSprite_569_0001");
+		const dojohideGlowfire14 = this.add.image(0, 0, "dojohideglow", "dojohide/fireGlow14");
+		dojohideGlowfire14.visible = false;
 		dojohideGlowfire14.setOrigin(0, 0);
 		dojohideGlowfire14.setDepth(391304);
 
 		// dojohideGlowfire15
-		const dojohideGlowfire15 = this.add.sprite(523.7, 742, "dojohide", "DefineSprite_571/DefineSprite_571_0001");
+		const dojohideGlowfire15 = this.add.image(0, 0, "dojohideglow", "dojohide/fireGlow15");
+		dojohideGlowfire15.visible = false;
 		dojohideGlowfire15.setOrigin(0, 0);
 		dojohideGlowfire15.setDepth(396303);
 
 		// dojohideGlowfire16
-		const dojohideGlowfire16 = this.add.sprite(539.7, 752, "dojohide", "DefineSprite_573/DefineSprite_573_0001");
+		const dojohideGlowfire16 = this.add.image(0, 0, "dojohideglow", "dojohide/fireGlow16");
+		dojohideGlowfire16.visible = false;
 		dojohideGlowfire16.setOrigin(0, 0);
 		dojohideGlowfire16.setDepth(401302);
 
 		// dojohideGlowfire17
-		const dojohideGlowfire17 = this.add.sprite(573.8, 762, "dojohide", "DefineSprite_575/DefineSprite_575_0001");
+		const dojohideGlowfire17 = this.add.image(0, 0, "dojohideglow", "dojohide/fireGlow17");
+		dojohideGlowfire17.visible = false;
 		dojohideGlowfire17.setOrigin(0, 0);
 		dojohideGlowfire17.setDepth(406301);
 
@@ -1803,8 +1866,52 @@ export class DojoHideoutScene extends RoomScene {
 			]);
 		}
 
+		this.stones = {
+			water: [
+				dojohideWaterStone,
+				dojohideWaterLight,
+				dojohideGlowwater01,
+				dojohideGlowwater02,
+				dojohideGlowwater03,
+				dojohideGlowwater04,
+				dojohideGlowwater05,
+				dojohideGlowwater06,
+				dojohideGlowwater07,
+				dojohideGlowwater08,
+				dojohideGlowwater09,
+				dojohideGlowwater10
+			],
+			fire: [
+				dojohideFireStone,
+				dojohideFireLight,
+				dojohideGlowfire01,
+				dojohideGlowfire02,
+				dojohideGlowfire03,
+				dojohideGlowfire04,
+				dojohideGlowfire05,
+				dojohideGlowfire06,
+				dojohideGlowfire07,
+				dojohideGlowfire08,
+				dojohideGlowfire09,
+				dojohideGlowfire10,
+				dojohideGlowfire11,
+				dojohideGlowfire12,
+				dojohideGlowfire13,
+				dojohideGlowfire14,
+				dojohideGlowfire15,
+				dojohideGlowfire16,
+				dojohideGlowfire17
+			]
+		};
+		setupStones(this);
+		sendGetNinjaPacket(true);
+
 		playMusic(this, "dojohide_music");
 
 		super.createContent(780, 790);
+	}
+
+	onNinjaData(packet) {
+		lightStones(this.stones, packet.gems);
 	}
 }

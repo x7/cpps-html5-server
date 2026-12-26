@@ -11,6 +11,7 @@ import { receiveStopAnimationPacket } from "./penguin/stopAnimationPacket.js";
 import { receiveThrowSnowballPacket } from "./penguin/throwSnowballPacket.js";
 import { receiveDisconnectPacket } from "./world/disconnectPacket.js";
 import { receiveUpdateClothingPacket } from "./penguin/updateClothingPacket.js";
+import { receiveGemsPacket } from "./penguin/gemsPacket.js";
 import { receiveUpdateWaddlePacket, WADDLE_QUEUES } from "./world/waddlePacket.js";
 import { receiveUpdateTablePacket, TABLE_QUEUES } from "./world/tablePacket.js";
 import { receivePuckPacket } from "./world/puckPacket.js";
@@ -85,6 +86,7 @@ const USER_PACKETS = {
     ...RAINBOW_PUFFLE_QUEST_QUEUES,
     ...SAFETY_QUIZ_QUEUES,
     ...WADDLE_QUEUES,
+    "gems": receiveGemsPacket,
     "get_puck": receivePuckPacket,
     "drills_rolled": receiveDrillsRolledPacket,
     "buy_epf_item": receiveBuyEpfItemPacket,

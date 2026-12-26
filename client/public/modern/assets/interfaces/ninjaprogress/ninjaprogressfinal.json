@@ -1,0 +1,335 @@
+{
+    "textures": [
+        {
+            "image": "ninjaprogressfinal0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 798,
+                "h": 831
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "ninjaprogress/amulet",
+                    "frame": {
+                        "x": 495,
+                        "y": 134,
+                        "w": 132,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 172
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/amulet_fire",
+                    "frame": {
+                        "x": 629,
+                        "y": 134,
+                        "w": 132,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 172
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/amulet_fire_snow",
+                    "frame": {
+                        "x": 481,
+                        "y": 485,
+                        "w": 132,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 172
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/amulet_fire_water",
+                    "frame": {
+                        "x": 217,
+                        "y": 648,
+                        "w": 132,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 172
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/amulet_fire_water_snow",
+                    "frame": {
+                        "x": 615,
+                        "y": 485,
+                        "w": 132,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 172
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/amulet_snow",
+                    "frame": {
+                        "x": 666,
+                        "y": 308,
+                        "w": 132,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 172
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/amulet_water",
+                    "frame": {
+                        "x": 351,
+                        "y": 659,
+                        "w": 132,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 172
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/amulet_water_snow",
+                    "frame": {
+                        "x": 485,
+                        "y": 659,
+                        "w": 132,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 172
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/fireChallenge",
+                    "frame": {
+                        "x": 495,
+                        "y": 0,
+                        "w": 178,
+                        "h": 132
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 40,
+                        "y": 296,
+                        "w": 178,
+                        "h": 132
+                    },
+                    "sourceSize": {
+                        "w": 265,
+                        "h": 512
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/fireMastered",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 246,
+                        "h": 261
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 162,
+                        "w": 246,
+                        "h": 261
+                    },
+                    "sourceSize": {
+                        "w": 265,
+                        "h": 512
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/ninjaChallenge",
+                    "frame": {
+                        "x": 0,
+                        "y": 527,
+                        "w": 215,
+                        "h": 210
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 19,
+                        "y": 243,
+                        "w": 215,
+                        "h": 210
+                    },
+                    "sourceSize": {
+                        "w": 263,
+                        "h": 511
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/ninjaMastered",
+                    "frame": {
+                        "x": 0,
+                        "y": 263,
+                        "w": 240,
+                        "h": 262
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 14,
+                        "y": 183,
+                        "w": 240,
+                        "h": 262
+                    },
+                    "sourceSize": {
+                        "w": 263,
+                        "h": 511
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/snowMastered",
+                    "frame": {
+                        "x": 248,
+                        "y": 0,
+                        "w": 245,
+                        "h": 345
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 9,
+                        "y": 118,
+                        "w": 245,
+                        "h": 345
+                    },
+                    "sourceSize": {
+                        "w": 265,
+                        "h": 512
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/waterChallenge",
+                    "frame": {
+                        "x": 481,
+                        "y": 347,
+                        "w": 183,
+                        "h": 136
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 37,
+                        "y": 303,
+                        "w": 183,
+                        "h": 136
+                    },
+                    "sourceSize": {
+                        "w": 264,
+                        "h": 514
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/waterMastered",
+                    "frame": {
+                        "x": 242,
+                        "y": 347,
+                        "w": 237,
+                        "h": 299
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 4,
+                        "y": 166,
+                        "w": 237,
+                        "h": 299
+                    },
+                    "sourceSize": {
+                        "w": 264,
+                        "h": 514
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

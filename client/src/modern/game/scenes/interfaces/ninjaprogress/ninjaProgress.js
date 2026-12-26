@@ -6,6 +6,7 @@ import { CARD_PANEL, CARD_TEXTS, PROGRESS_PANEL, SNOW_PANEL, SNOW_SUBTITLE, WIND
 import { addBoxText, createCardSlots, createFilms, createPanelContent, createPanelScroll, createProgressWindow, setPanel, setWindowRank, showCardPage, showFilms, turnCardPage } from "./ninjaProgressHelper";
 import { createPowerOutline, getCardPower, preloadCardPower, toCardList } from "../../../../../shared/game/scenes/games/cardjitsu/ninjaCards";
 import { sendGetNinjaPacket } from "../../../../network/packets/world/waddlePacket";
+import { getGemFrame } from "../../../../../shared/game/penguin/amulet.js";
 import { showFeatureNotAdded } from "../../error/errorHelper";
 
 export class InterfaceNinjaProgressScene extends BaseScene {
@@ -61,6 +62,13 @@ export class InterfaceNinjaProgressScene extends BaseScene {
             type: ASSET_TYPES.MULTIATLAS,
             name: "ninjaprogresssnow",
             paths: ["assets/interfaces/ninjaprogress/ninjaprogresssnow.json"]
+        });
+
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.MULTIATLAS,
+            name: "ninjaprogressfinal",
+            paths: ["assets/interfaces/ninjaprogress/ninjaprogressfinal.json"]
         });
 
         preloadCardPower(this);
@@ -128,9 +136,10 @@ export class InterfaceNinjaProgressScene extends BaseScene {
             createProgressWindow(this, ninjaprogressProgressContent, data);
         }
 
-        const ninjaprogressAmulet = this.add.image(1192, 112, "ninjaprogress", "ninjaprogress/amulet");
+        const ninjaprogressAmulet = this.add.image(1192, 112, "ninjaprogressfinal", "ninjaprogress/amulet");
         ninjaprogressAmulet.setOrigin(0, 0);
         ninjaprogressProgressContent.add(ninjaprogressAmulet);
+        this.amulet = ninjaprogressAmulet;
 
         createPanelScroll(this, PROGRESS_PANEL, "progressScroll");
 
@@ -185,6 +194,7 @@ export class InterfaceNinjaProgressScene extends BaseScene {
     onNinjaData(packet) {
         this.cards = toCardList(packet.cards);
         this.cardCount.text = String(this.cards.length);
+        this.amulet.setFrame(getGemFrame("ninjaprogress/amulet", packet.gems));
         setWindowRank(this, "ninja", { hasStarted: packet.rank > 0 || packet.progress > 0, rank: packet.rank, progress: packet.progress });
         setWindowRank(this, "fire", { hasStarted: packet.hasFireDeck, rank: packet.fireRank, progress: packet.fireProgress });
         setWindowRank(this, "water", { hasStarted: packet.hasWaterDeck, rank: packet.waterRank, progress: packet.waterProgress });

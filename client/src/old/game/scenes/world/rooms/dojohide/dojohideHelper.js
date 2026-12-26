@@ -1,4 +1,6 @@
 import { checkMember } from '../../../../../../shared/game/membership/membership.js';
+import { createAnimation } from '../../../../../../shared/animations/animations.js';
+import { blendStones } from '../../../../../../shared/game/scenes/ninjaStones.js';
 import { playSound } from '../roomSceneHelper.js';
 
 const PATH_FULLY_OPEN = 39;
@@ -87,5 +89,23 @@ export function hidePath(objects) {
     for(const object of objects) {
         object.visible = false;
         object.disableInteractive();
+    }
+}
+
+export function setupStones(scene) {
+    for(const [suit, [stone, light, ...glows]] of Object.entries(scene.stones)) {
+        createAnimation({
+            "scene": scene,
+            "logicalAnimationKey": `dojohide_${suit}Stone`,
+            "phaserAnimationKey": `dojohide_${suit}Stone_play`,
+            "textureKey": "dojohidestones",
+            "framePrefix": `dojohide/${suit}Stone`,
+            "frames": Array.from({ length: 60 }, (_, i) => String(i + 1).padStart(4, "0")),
+            "frameRate": 24,
+            "repeat": -1
+        });
+
+        stone.play(`dojohide_${suit}Stone_play`);
+        blendStones(scene, [light], glows);
     }
 }

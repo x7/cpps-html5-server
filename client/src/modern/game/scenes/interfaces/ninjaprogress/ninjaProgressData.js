@@ -92,14 +92,16 @@ const WATER_ITEMS = [
 
 const SNOW_ITEMS = Array.from({ length: SNOW_ITEM_COUNT }, (_, index) => `item${index + 1}`);
 
-const SUIT_REWARDS = ["bigSandals", "bigCoat", "bigMask", "bigHelmet", "bigAmulet"];
+const SUIT_REWARDS = ["bigSandals", "bigCoat", "bigMask", "bigHelmet"];
+
+const CHALLENGE_STYLE = { font: "cpBurbankSmall", size: 24, color: "#240a03" };
+const MASTERED_STYLE = { font: "CandombeCyr", size: 56, color: "#240a03" };
 
 export const WINDOWS = [
     {
         name: "ninja",
         body: "Talk to Sensei to begin your Ninja journey.",
         total: 10,
-        barRanks: BELT_COUNT,
         position: { x: 354, y: 223 },
         progressArrow: { x: 175, y: 478 },
         backArrow: { x: 175, y: 478 },
@@ -107,7 +109,11 @@ export const WINDOWS = [
         progressBox: { left: 19, top: 127, right: 243 },
         atlas: "ninjaprogressbelts",
         items: NINJA_BELTS,
-        rewards: [...Array.from({ length: BELT_COUNT }, (_, index) => `bigBelt${index + 1}`), "bigMask"]
+        rewards: Array.from({ length: BELT_COUNT }, (_, index) => `bigBelt${index + 1}`),
+        finalPages: [
+            { rank: 9, frame: "ninjaChallenge", text: "Well done! Challenge Sensei to earn your Ninja Mask!", style: CHALLENGE_STYLE, box: { left: 19, top: 105, right: 242 } },
+            { rank: 10, frame: "ninjaMastered", text: "Ninja!", style: MASTERED_STYLE, box: { left: 19, top: 108, right: 242 } }
+        ]
     },
     {
         name: "fire",
@@ -120,7 +126,11 @@ export const WINDOWS = [
         progressBox: { left: 19, top: 123, right: 243 },
         atlas: "ninjaprogressfire",
         items: FIRE_ITEMS,
-        rewards: SUIT_REWARDS
+        rewards: SUIT_REWARDS,
+        finalPages: [
+            { rank: 4, frame: "fireChallenge", text: "Excellent! Challenge Sensei to become a Fire Ninja!", style: CHALLENGE_STYLE, box: { left: 20, top: 100, right: 245 } },
+            { rank: 5, frame: "fireMastered", text: "Fire Ninja!", style: MASTERED_STYLE, box: { left: 22, top: 94, right: 245 } }
+        ]
     },
     {
         name: "water",
@@ -133,7 +143,11 @@ export const WINDOWS = [
         progressBox: { left: 19, top: 124, right: 243 },
         atlas: "ninjaprogresswater",
         items: WATER_ITEMS,
-        rewards: SUIT_REWARDS
+        rewards: SUIT_REWARDS,
+        finalPages: [
+            { rank: 4, frame: "waterChallenge", text: "Impressive skills! Challenge Sensei to become a Water Ninja!", style: CHALLENGE_STYLE, box: { left: 15, top: 85, right: 244 } },
+            { rank: 5, frame: "waterMastered", text: "Water Ninja!", style: MASTERED_STYLE, box: { left: 19, top: 93, right: 242 } }
+        ]
     },
     {
         name: "snow",
@@ -146,7 +160,10 @@ export const WINDOWS = [
         progressBox: { left: 19, top: 103, right: 243 },
         atlas: "ninjaprogresssnow",
         items: SNOW_ITEMS,
-        rewards: Array.from({ length: SNOW_ITEM_COUNT }, (_, index) => `bigItem${index + 1}`)
+        rewards: Array.from({ length: SNOW_ITEM_COUNT }, (_, index) => `bigItem${index + 1}`),
+        finalPages: [
+            { rank: 24, frame: "snowMastered", text: "Snow Ninja!", style: MASTERED_STYLE, box: { left: 21, top: 89, right: 244 } }
+        ]
     }
 ];
 

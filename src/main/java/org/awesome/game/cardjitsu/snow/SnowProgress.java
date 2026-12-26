@@ -33,6 +33,10 @@ public class SnowProgress {
     private static final int FIRE_NUNCHAKU = 5226;
     private static final int WATER_HAMMER = 5227;
 
+    public static boolean isFinished(String schema, int userId) {
+        return CardOperations.getSuitNinja(schema, userId, SUIT)[0] >= MAX_RANK;
+    }
+
     private static int getRankItem(int rank) {
         return switch(rank) {
             case 2 -> GLACIAL_SANDALS;

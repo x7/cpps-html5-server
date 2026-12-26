@@ -57,6 +57,7 @@ export const PACKET_CARD_READY = "old_card_ready";
 export const PACKET_CARD_MOVE = "old_card_move";
 export const PACKET_LEAVE_CARD = "old_leave_card";
 export const PACKET_GET_NINJA = "old_get_ninja";
+export const PACKET_GET_GEMS = "old_get_gems";
 export const PACKET_JOIN_MATCH = "old_join_match";
 export const PACKET_LEAVE_MATCH = "old_leave_match";
 export const PACKET_GET_EPF_PHONE = "old_get_epf_phone";

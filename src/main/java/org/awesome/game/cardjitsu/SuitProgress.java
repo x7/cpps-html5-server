@@ -8,7 +8,6 @@ import java.util.Map;
 
 public class SuitProgress {
     public static final int FULL_SUIT_RANK = 4;
-    private static final List<String> SUITS = List.of("fire", "water");
 
     private final String suit;
     private final List<Integer> rankExperience;
@@ -26,6 +25,10 @@ public class SuitProgress {
 
     public int getRank(String schema, int userId) {
         return CardOperations.getSuitNinja(schema, userId, suit)[0];
+    }
+
+    public boolean isFinished(String schema, int userId) {
+        return getRank(schema, userId) > FULL_SUIT_RANK;
     }
 
     public int getPercent(String schema, int userId) {
@@ -74,10 +77,6 @@ public class SuitProgress {
         int itemId = rankItems.get(rank);
         CardOperations.setSuitNinja(world.getSchema(), player.userId(), suit, rank + 1, experience);
         CardJitsuManager.giveItem(world.getSchema(), player.userId(), itemId);
-        CardJitsuManager.send(world, player, "card_" + suit, Map.of("type", "award", "rank", rank + 1, "item", itemId, "gems", getGems(world.getSchema(), player.userId())));
-    }
-
-    private static List<String> getGems(String schema, int userId) {
-        return SUITS.stream().filter(suit -> CardOperations.getSuitNinja(schema, userId, suit)[0] > FULL_SUIT_RANK).toList();
+        CardJitsuManager.send(world, player, "card_" + suit, Map.of("type", "award", "rank", rank + 1, "item", itemId, "gems", NinjaGems.getGems(world.getSchema(), player.userId())));
     }
 }

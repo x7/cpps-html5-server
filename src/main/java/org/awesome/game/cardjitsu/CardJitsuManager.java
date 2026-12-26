@@ -87,6 +87,7 @@ public class CardJitsuManager {
 
     public static void giveBoosterDeck(String schema, int userId, int deckId) {
         getOrGiveCards(schema, userId);
+        giveItem(schema, userId, CardData.AMULET);
         if(!InventoryOperations.hasItem(schema, userId, deckId, ItemType.AWARD.getId())) {
             giveDeck(schema, userId, deckId);
         }

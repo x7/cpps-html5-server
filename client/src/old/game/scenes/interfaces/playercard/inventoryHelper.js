@@ -1,6 +1,8 @@
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
 import { addLoadingSpinner } from '../../../../../shared/game/scenes/loadingSpinner.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
+import { getItemFrame } from '../../../../../shared/game/penguin/amulet.js';
+import { getCardPlayer } from './cardPlayer.js';
 import { loadItemIcon } from '../../../penguin/penguinClothing.js';
 import { sendUpdateClothingPacket } from '../../../../network/packets/penguin/updateClothingPacket.js';
 import { showMembersOnly } from '../../../../../shared/game/membership/membership.js';
@@ -118,7 +120,7 @@ function addInventoryIcon(scene, slot, item) {
             return;
         }
 
-        const icon = scene.add.image(x, y, key, `icons/${item.id}`);
+        const icon = scene.add.image(x, y, key, getItemFrame("icons", item.id, getCardPlayer(scene).username));
         scene.inventoryGrid.add(icon);
         if(isLockedItem(item)) {
             fadeLockedIcon(icon);

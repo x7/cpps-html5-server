@@ -3,6 +3,7 @@ import { showScene } from '../../sceneHelper.js';
 import { getRelationship } from '../buddy/buddyHelper.js';
 import { getRoom } from '../../../../network/packets/packetUtil.js';
 import { sendGetPlayerPacket } from '../../../../network/packets/penguin/playerPacket.js';
+import { sendGetGemsPacket } from '../../../../network/packets/penguin/gemsPacket.js';
 import { sendGetInventoryPacket } from '../../../../network/packets/penguin/inventoryPacket.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { isMascot } from '../../../../../shared/game/penguin/mascots.js';
@@ -92,6 +93,7 @@ export function showCardMode(scene) {
     setPartsShown(scene.localParts, local);
     setPartsShown(scene.otherParts, !local);
     drawPaperDoll(scene);
+    sendGetGemsPacket(getCardPlayer(scene).username);
     drawCardActions(scene);
     showMemberIcon(scene.badge, getCardPlayer(scene).member);
     showBadgeChevron(scene.badgeChevron, getCardPlayer(scene).membershipBadge);

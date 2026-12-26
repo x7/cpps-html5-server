@@ -4,7 +4,7 @@ import { ClientPenguin } from "../../../game/penguin/clientPenguin.js";
 import { onJoinWaddle, onStartWaddle } from "../../../game/scenes/world/waddles/waddleHelper.js";
 import { updateWaddle } from "../../../../shared/game/scenes/waddle/waddleRoomHelper.js";
 import { getSceneManager } from "../../../main.js";
-import { SCENE_GAME_CARD_JITSU, SCENE_GAME_CARD_JITSU_FIRE, SCENE_GAME_CARD_JITSU_WATER, SCENE_GAME_FIRE_SENSEI, SCENE_GAME_SENSEI, SCENE_GAME_SLED_RACING, SCENE_GAME_WATER_SENSEI, SCENE_INTERFACE_NINJA_PROGRESS } from "../../../game/scenes/sceneNames.js";
+import { SCENE_GAME_CARD_JITSU, SCENE_GAME_CARD_JITSU_FIRE, SCENE_GAME_CARD_JITSU_WATER, SCENE_GAME_FIRE_SENSEI, SCENE_GAME_SENSEI, SCENE_GAME_SLED_RACING, SCENE_GAME_WATER_SENSEI, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO_HIDEOUT } from "../../../game/scenes/sceneNames.js";
 
 export function receiveGetWaddlesPacket(response) {
     const packet = parsePacket(response.body);
@@ -81,6 +81,7 @@ export function receiveGetNinjaPacket(response) {
     getActiveScene(SCENE_GAME_SENSEI)?.onNinjaData(packet);
     getActiveScene(SCENE_GAME_FIRE_SENSEI)?.onNinjaData(packet);
     getActiveScene(SCENE_GAME_WATER_SENSEI)?.onNinjaData(packet);
+    getActiveScene(SCENE_ROOM_DOJO_HIDEOUT)?.onNinjaData(packet);
 }
 
 function getWaddleRoom() {

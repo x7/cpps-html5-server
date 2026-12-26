@@ -92,6 +92,7 @@ public enum PacketTypes {
     SNOW_MOVE("snow_move"),
     LEAVE_SNOW("leave_snow"),
     GET_NINJA("get_ninja"),
+    GET_GEMS("get_gems"),
     BUY_CARDS("buy_cards"),
     JOIN_MATCH("join_match"),
     LEAVE_MATCH("leave_match"),

@@ -99,8 +99,11 @@ function createPlayedView(scene, parent, data) {
     background.setOrigin(0, 0);
     view.add(background);
 
-    const title = addBoxText(scene, view, offsetBox(layout.titleBox, position), "Next Reward", { font: "CandombeCyr", size: 24, color: "#240a03" });
-    const count = addBoxText(scene, view, offsetBox(layout.countBox, position), "0/" + data.total, { font: "cpBurbankSmall", size: data.progressSize, color: "#240a03" });
+    const progressPage = scene.add.container(0, 0);
+    view.add(progressPage);
+
+    addBoxText(scene, progressPage, offsetBox(layout.titleBox, position), "Next Reward", { font: "CandombeCyr", size: 24, color: "#240a03" });
+    const count = addBoxText(scene, progressPage, offsetBox(layout.countBox, position), "0/" + data.total, { font: "cpBurbankSmall", size: data.progressSize, color: "#240a03" });
 
     const reward = scene.add.image(position.x + layout.reward.x, position.y + layout.reward.y, data.atlas, `ninjaprogress/${data.rewards[0]}`);
     reward.setOrigin(0.5, 0.5);
@@ -114,12 +117,27 @@ function createPlayedView(scene, parent, data) {
     const percent = scene.add.text(fill.x + layout.percent.x, fill.y + layout.percent.y, "0%", { fontFamily: "cpBurbankSmallBold", fontSize: "15px", color: "#000000" });
     percent.setOrigin(0, 0.5);
 
-    view.add([reward, track, fill, percent]);
+    progressPage.add([reward, track, fill, percent]);
+    const finalPages = data.finalPages.map((page) => createFinalPage(scene, view, position, page));
     addArrowText(scene, view, position, data.progressArrow, "My progress", 20);
     view.visible = false;
     parent.add(view);
 
-    return { view: view, title: title, count: count, reward: reward, bar: [track, fill, percent], fill: fill, percent: percent };
+    return { view: view, progressPage: progressPage, finalPages: finalPages, count: count, reward: reward, fill: fill, percent: percent };
+}
+
+function createFinalPage(scene, parent, position, { rank, frame, text, style, box }) {
+    const page = scene.add.container(0, 0);
+    page.rank = rank;
+    page.visible = false;
+    parent.add(page);
+
+    const art = scene.add.image(position.x, position.y, "ninjaprogressfinal", "ninjaprogress/" + frame);
+    art.setOrigin(0, 0);
+    page.add(art);
+    addBoxText(scene, page, offsetBox(box, position), text, style);
+
+    return page;
 }
 
 // the arrow is part of the window art, the text goes right before it
@@ -134,13 +152,17 @@ function offsetBox(box, position) {
 }
 
 function setPlayedView(played, data, rank, progress) {
-    const lastReward = data.rewards.length - 1;
-    played.title.visible = rank < data.rewards.length;
-    played.count.text = getRankText(data, rank);
-    played.reward.setFrame(`ninjaprogress/${data.rewards[Math.min(rank, lastReward)]}`);
-    for(const object of played.bar) {
-        object.visible = rank < (data.barRanks ?? data.total);
+    for(const page of played.finalPages) {
+        page.visible = page.rank === rank;
     }
+
+    played.progressPage.visible = rank < data.rewards.length;
+    if(!played.progressPage.visible) {
+        return;
+    }
+
+    played.count.text = getRankText(data, rank);
+    played.reward.setFrame(`ninjaprogress/${data.rewards[rank]}`);
 
     const full = played.fill.frame.width;
     played.fill.cropWidth = PLAYED_VIEW.fillMin + (full - PLAYED_VIEW.fillMin) * progress / 100;

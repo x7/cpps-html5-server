@@ -9,6 +9,7 @@ import { createMyCard } from "./playerCardInventory.js";
 import { createOtherCardButtons } from "./playerCardButtons.js";
 import { movePlayerCard, placePlayerCard } from "./playerCardHelper.js";
 import { refreshPaperDoll } from "./playerCardDoll.js";
+import { sendGetGemsPacket } from "../../../../network/packets/penguin/gemsPacket.js";
 import { sendModeratorPlayerPacket } from "../../../../network/packets/friends/friendPacket";
 import { getDisplayName } from "../../../../../shared/game/penguin/displayNames.js";
 
@@ -77,6 +78,7 @@ export class InterfacePlayerCardScene extends BaseScene {
 
         this.paperDoll = { photo: playercardPhoto, body: playercardBody, outline: playercardOutline, items: playercardItems };
         refreshPaperDoll(this);
+        sendGetGemsPacket(this.username);
 
         // playercardName
         const playercardName = this.add.text(443.5, 190, getDisplayName(this.username), { fontFamily: "cpBurbankSmall", fontSize: "32px", color: "#000000" });

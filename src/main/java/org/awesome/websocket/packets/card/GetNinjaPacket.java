@@ -8,6 +8,7 @@ import org.awesome.dto.ItemType;
 import org.awesome.game.cardjitsu.CardData;
 import org.awesome.game.cardjitsu.CardJitsuManager;
 import org.awesome.game.cardjitsu.CardJitsuProgress;
+import org.awesome.game.cardjitsu.NinjaGems;
 import org.awesome.game.cardjitsu.fire.FireProgress;
 import org.awesome.game.cardjitsu.snow.SnowProgress;
 import org.awesome.game.cardjitsu.water.WaterProgress;
@@ -40,6 +41,7 @@ public class GetNinjaPacket implements PacketHandler {
             "waterRank", WaterProgress.PROGRESS.getRank(schema, userId),
             "waterProgress", WaterProgress.PROGRESS.getPercent(schema, userId)
         ));
+        reply.put("gems", NinjaGems.getGems(schema, userId));
         reply.put("snowRank", snowNinja[0]);
         reply.put("snowProgress", snowNinja[1]);
         reply.put("ownedItems", InventoryOperations.getInventory(schema, userId).stream().map(item -> item.get("id")).toList());

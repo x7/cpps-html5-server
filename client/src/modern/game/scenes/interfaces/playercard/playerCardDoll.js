@@ -6,6 +6,7 @@ import { getPuffleColour } from "../../../puffles/puffleHelper";
 import { loadPuffleHat } from "../../../puffles/puffleHat";
 import { roomManager } from "../../../rooms/roomManager";
 import { PAPER_DOLL } from "./playerCardData";
+import { getItemFrame } from "../../../../../shared/game/penguin/amulet.js";
 import { isMascot } from "../../../../../shared/game/penguin/mascots.js";
 import { getCardPenguin } from "./playerCardHelper.js";
 
@@ -71,7 +72,7 @@ function addPhoto(scene, parent, itemId) {
 function addPaperItem(scene, parent, slot, itemId) {
     const key = `paper_${itemId}`;
     loadClothingTexture(scene, key, `assets/clothing/paper/${itemId}.json`, "assets/clothing/paper", () => {
-        const paper = scene.add.image(PAPER_DOLL.origin.x, PAPER_DOLL.origin.y, key, `paper/${itemId}`);
+        const paper = scene.add.image(PAPER_DOLL.origin.x, PAPER_DOLL.origin.y, key, getItemFrame("paper", itemId, scene.username));
         paper.setOrigin(0.5, 0.5);
         paper.depth = WORLD_SLOTS.indexOf(slot);
         addRemoveOnClick(scene, paper, slot);
