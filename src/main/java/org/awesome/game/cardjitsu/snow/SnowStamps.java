@@ -12,8 +12,10 @@ public class SnowStamps {
     public static final int UP_AND_AT_EM = 475;
     public static final int TEAM_REVIVAL = 476;
     public static final int HEAL_15 = 477;
+    public static final int FINAL_BATTLE = 486;
     public static final int SNOW_PRO = 487;
     private static final int THREE_NINJA_COMBO = 467;
+    private static final int FOUR_NINJA_COMBO = 468;
     private static final int HUGE_HEAL = 478;
     private static final int SNOW_SHIELD = 479;
     private static final int TIDAL_WAVE = 480;
@@ -46,9 +48,13 @@ public class SnowStamps {
         board.ninjas().forEach(ninja -> give(ninja, stampId));
     }
 
-    public void onCombo(int cards, int combos) {
-        if(cards >= GROUP_SIZE) {
+    public void onCombo(int ninjas, int elements, int combos) {
+        if(ninjas >= GROUP_SIZE) {
             giveAll(THREE_NINJA_COMBO);
+        }
+
+        if(elements > GROUP_SIZE) {
+            giveAll(FOUR_NINJA_COMBO);
         }
 
         if(combos >= GROUP_SIZE) {

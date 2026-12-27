@@ -1,0 +1,70 @@
+{
+    "textures": [
+        {
+            "image": "cave0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1152,
+                "h": 969
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "front/01",
+                    "frame": {
+                        "x": 0,
+                        "y": 722,
+                        "w": 1152,
+                        "h": 247
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 153,
+                        "w": 1152,
+                        "h": 247
+                    },
+                    "sourceSize": {
+                        "w": 1152,
+                        "h": 401
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1
+                    }
+                },
+                {
+                    "filename": "ground/01",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1152,
+                        "h": 720
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1152,
+                        "h": 720
+                    },
+                    "sourceSize": {
+                        "w": 1152,
+                        "h": 720
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.0
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

@@ -3,7 +3,7 @@ import { getRoom, isCurrentRoom, parsePacket, sendGatewayPacket } from "../packe
 import { onJoinWaddle, onStartWaddle } from "../../../game/scenes/world/waddles/waddleHelper.js";
 import { updateWaddle } from "../../../../shared/game/scenes/waddle/waddleRoomHelper.js";
 import { getSceneManager } from "../../../main.js";
-import { SCENE_GAME_CARD_JITSU, SCENE_GAME_CARD_JITSU_FIRE, SCENE_GAME_CARD_JITSU_SNOW, SCENE_GAME_CARD_JITSU_WATER, SCENE_GAME_FIRE_SENSEI, SCENE_GAME_SENSEI, SCENE_GAME_SLED_RACING, SCENE_GAME_WATER_SENSEI, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_WATER_DOJO } from "../../../game/scenes/sceneNames.js";
+import { SCENE_GAME_CARD_JITSU, SCENE_GAME_CARD_JITSU_FIRE, SCENE_GAME_CARD_JITSU_SNOW, SCENE_GAME_CARD_JITSU_WATER, SCENE_GAME_FIRE_SENSEI, SCENE_GAME_SENSEI, SCENE_GAME_SLED_RACING, SCENE_GAME_WATER_SENSEI, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_SNOW_DOJO, SCENE_ROOM_WATER_DOJO } from "../../../game/scenes/sceneNames.js";
 
 export function receiveGetWaddlesPacket(response) {
     const packet = parsePacket(response.body);
@@ -86,6 +86,7 @@ export function receiveGetNinjaPacket(response) {
     getActiveScene(SCENE_ROOM_DOJO)?.onNinjaData(packet);
     getActiveScene(SCENE_ROOM_FIRE_DOJO)?.onNinjaData(packet);
     getActiveScene(SCENE_ROOM_WATER_DOJO)?.onNinjaData(packet);
+    getActiveScene(SCENE_ROOM_SNOW_DOJO)?.onNinjaData(packet);
 }
 
 function getWaddleRoom() {
@@ -209,8 +210,8 @@ export function sendGetSnowInfoPacket() {
     sendGatewayPacket(PACKET_GET_SNOW_INFO);
 }
 
-export function sendJoinSnowPacket(element) {
-    sendGatewayPacket(PACKET_JOIN_SNOW, { "element": element });
+export function sendJoinSnowPacket(element, tusk) {
+    sendGatewayPacket(PACKET_JOIN_SNOW, { "element": element, "tusk": tusk });
 }
 
 export function sendSnowReadyPacket() {

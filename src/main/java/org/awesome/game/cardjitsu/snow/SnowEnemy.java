@@ -2,39 +2,17 @@ package org.awesome.game.cardjitsu.snow;
 
 import java.util.Map;
 
-public class SnowEnemy extends SnowFighter {
-    public enum Kind {
-        SLY(30, 3, 3, 3),
-        SCRAP(45, 2, 8, 2),
-        TANK(60, 1, 10, 1);
-
-        private final int health;
-        private final int range;
-        private final int attack;
-        private final int moves;
-
-        Kind(int health, int range, int attack, int moves) {
-            this.health = health;
-            this.range = range;
-            this.attack = attack;
-            this.moves = moves;
-        }
-    }
-
+public abstract class SnowEnemy extends SnowFighter {
     private static final int FLAME_ROUNDS = 2;
     private static final int NO_FLAME = -1;
 
-    private final Kind kind;
+    private final String look;
     private boolean stunned;
     private int flameRounds = NO_FLAME;
 
-    public SnowEnemy(String id, Kind kind) {
-        super(id, kind.health, kind.range, kind.attack, kind.moves);
-        this.kind = kind;
-    }
-
-    public Kind kind() {
-        return kind;
+    protected SnowEnemy(String id, String look, int maxHealth, int range, int attack, int moves) {
+        super(id, maxHealth, range, attack, moves);
+        this.look = look;
     }
 
     public boolean isStunned() {
@@ -60,6 +38,6 @@ public class SnowEnemy extends SnowFighter {
     }
 
     public Map<String, Object> toMap() {
-        return Map.of("id", id(), "kind", kind.name().toLowerCase(), "x", tile().x(), "y", tile().y());
+        return Map.of("id", id(), "kind", look, "health", maxHealth(), "x", tile().x(), "y", tile().y());
     }
 }

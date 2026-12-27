@@ -43,7 +43,7 @@ function confirmPrompt(scene) {
         return;
     }
 
-    launchMinigame(scene.sceneManager, scene.targetScene);
+    launchMinigame(scene.sceneManager, scene.targetScene, scene.targetData);
 }
 
 export function addBuyButtons(scene) {

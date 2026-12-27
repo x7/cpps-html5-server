@@ -11,6 +11,10 @@ public record SnowTile(int x, int y) {
         return !equals(other) && Math.abs(x - other.x) <= 1 && Math.abs(y - other.y) <= 1;
     }
 
+    public boolean isNear(SnowTile other) {
+        return equals(other) || isAround(other);
+    }
+
     public SnowTile move(int columns, int rows) {
         return new SnowTile(x + columns, y + rows);
     }

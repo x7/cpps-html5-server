@@ -1,0 +1,3120 @@
+{
+    "textures": [
+        {
+            "image": "sensei0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1289,
+                "h": 1483
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "sensei_attack_loop/01",
+                    "frame": {
+                        "x": 0,
+                        "y": 213,
+                        "w": 217,
+                        "h": 213
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 5,
+                        "w": 217,
+                        "h": 213
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/02",
+                    "frame": {
+                        "x": 908,
+                        "y": 0,
+                        "w": 213,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 35,
+                        "y": 0,
+                        "w": 213,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/03",
+                    "frame": {
+                        "x": 217,
+                        "y": 1085,
+                        "w": 209,
+                        "h": 203
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 37,
+                        "y": 7,
+                        "w": 209,
+                        "h": 203
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/04",
+                    "frame": {
+                        "x": 434,
+                        "y": 604,
+                        "w": 209,
+                        "h": 191
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 36,
+                        "y": 22,
+                        "w": 209,
+                        "h": 191
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/05",
+                    "frame": {
+                        "x": 434,
+                        "y": 797,
+                        "w": 209,
+                        "h": 189
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 34,
+                        "y": 22,
+                        "w": 209,
+                        "h": 189
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/06",
+                    "frame": {
+                        "x": 257,
+                        "y": 0,
+                        "w": 215,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 33,
+                        "y": 22,
+                        "w": 215,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/07",
+                    "frame": {
+                        "x": 219,
+                        "y": 655,
+                        "w": 213,
+                        "h": 213
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 12,
+                        "w": 213,
+                        "h": 213
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/08",
+                    "frame": {
+                        "x": 0,
+                        "y": 858,
+                        "w": 215,
+                        "h": 213
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 35,
+                        "y": 7,
+                        "w": 215,
+                        "h": 213
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/09",
+                    "frame": {
+                        "x": 0,
+                        "y": 428,
+                        "w": 217,
+                        "h": 213
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 5,
+                        "w": 217,
+                        "h": 213
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/10",
+                    "frame": {
+                        "x": 219,
+                        "y": 213,
+                        "w": 213,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 35,
+                        "y": 0,
+                        "w": 213,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/11",
+                    "frame": {
+                        "x": 434,
+                        "y": 195,
+                        "w": 209,
+                        "h": 203
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 37,
+                        "y": 7,
+                        "w": 209,
+                        "h": 203
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/12",
+                    "frame": {
+                        "x": 0,
+                        "y": 1288,
+                        "w": 209,
+                        "h": 191
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 36,
+                        "y": 22,
+                        "w": 209,
+                        "h": 191
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/13",
+                    "frame": {
+                        "x": 432,
+                        "y": 988,
+                        "w": 209,
+                        "h": 189
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 34,
+                        "y": 22,
+                        "w": 209,
+                        "h": 189
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/14",
+                    "frame": {
+                        "x": 691,
+                        "y": 0,
+                        "w": 215,
+                        "h": 192
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 33,
+                        "y": 22,
+                        "w": 215,
+                        "h": 192
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/15",
+                    "frame": {
+                        "x": 217,
+                        "y": 870,
+                        "w": 213,
+                        "h": 213
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 12,
+                        "w": 213,
+                        "h": 213
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/16",
+                    "frame": {
+                        "x": 0,
+                        "y": 1073,
+                        "w": 215,
+                        "h": 213
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 35,
+                        "y": 7,
+                        "w": 215,
+                        "h": 213
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/17",
+                    "frame": {
+                        "x": 0,
+                        "y": 643,
+                        "w": 217,
+                        "h": 213
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 39,
+                        "y": 5,
+                        "w": 217,
+                        "h": 213
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/18",
+                    "frame": {
+                        "x": 219,
+                        "y": 434,
+                        "w": 213,
+                        "h": 219
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 35,
+                        "y": 0,
+                        "w": 213,
+                        "h": 219
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/19",
+                    "frame": {
+                        "x": 434,
+                        "y": 400,
+                        "w": 209,
+                        "h": 202
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 37,
+                        "y": 8,
+                        "w": 209,
+                        "h": 202
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/20",
+                    "frame": {
+                        "x": 211,
+                        "y": 1290,
+                        "w": 209,
+                        "h": 191
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 36,
+                        "y": 22,
+                        "w": 209,
+                        "h": 191
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/21",
+                    "frame": {
+                        "x": 428,
+                        "y": 1179,
+                        "w": 209,
+                        "h": 188
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 34,
+                        "y": 22,
+                        "w": 209,
+                        "h": 188
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack_loop/22",
+                    "frame": {
+                        "x": 474,
+                        "y": 0,
+                        "w": 215,
+                        "h": 193
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 33,
+                        "y": 22,
+                        "w": 215,
+                        "h": 193
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 0.78125
+                    }
+                },
+                {
+                    "filename": "sensei_attack/01",
+                    "frame": {
+                        "x": 645,
+                        "y": 537,
+                        "w": 177,
+                        "h": 117
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 45,
+                        "y": 89,
+                        "w": 177,
+                        "h": 117
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "sensei_attack/02",
+                    "frame": {
+                        "x": 645,
+                        "y": 195,
+                        "w": 191,
+                        "h": 167
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 42,
+                        "y": 44,
+                        "w": 191,
+                        "h": 167
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "sensei_attack/03",
+                    "frame": {
+                        "x": 645,
+                        "y": 775,
+                        "w": 165,
+                        "h": 175
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 65,
+                        "y": 30,
+                        "w": 165,
+                        "h": 175
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "sensei_attack/04",
+                    "frame": {
+                        "x": 645,
+                        "y": 775,
+                        "w": 165,
+                        "h": 175
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 65,
+                        "y": 30,
+                        "w": 165,
+                        "h": 175
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "sensei_attack/05",
+                    "frame": {
+                        "x": 645,
+                        "y": 364,
+                        "w": 185,
+                        "h": 171
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 25,
+                        "w": 185,
+                        "h": 171
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "sensei_attack/06",
+                    "frame": {
+                        "x": 645,
+                        "y": 364,
+                        "w": 185,
+                        "h": 171
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 41,
+                        "y": 25,
+                        "w": 185,
+                        "h": 171
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "sensei_attack/07",
+                    "frame": {
+                        "x": 838,
+                        "y": 221,
+                        "w": 149,
+                        "h": 175
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 45,
+                        "y": 33,
+                        "w": 149,
+                        "h": 175
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "sensei_attack/08",
+                    "frame": {
+                        "x": 1123,
+                        "y": 119,
+                        "w": 157,
+                        "h": 121
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 62,
+                        "y": 102,
+                        "w": 157,
+                        "h": 121
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "sensei_attack/09",
+                    "frame": {
+                        "x": 645,
+                        "y": 656,
+                        "w": 177,
+                        "h": 117
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 51,
+                        "y": 115,
+                        "w": 177,
+                        "h": 117
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "sensei_attack/10",
+                    "frame": {
+                        "x": 1123,
+                        "y": 0,
+                        "w": 165,
+                        "h": 117
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 58,
+                        "y": 115,
+                        "w": 165,
+                        "h": 117
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "sensei_attack/11",
+                    "frame": {
+                        "x": 961,
+                        "y": 622,
+                        "w": 107,
+                        "h": 213
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 93,
+                        "y": 0,
+                        "w": 107,
+                        "h": 213
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "sensei_attack/12",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 255,
+                        "h": 211
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 20,
+                        "y": 7,
+                        "w": 255,
+                        "h": 211
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 241
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 0.84375
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/01",
+                    "frame": {
+                        "x": 1139,
+                        "y": 990,
+                        "w": 83,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 4,
+                        "w": 83,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/02",
+                    "frame": {
+                        "x": 1054,
+                        "y": 950,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 2,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/03",
+                    "frame": {
+                        "x": 1054,
+                        "y": 950,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 2,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/04",
+                    "frame": {
+                        "x": 1040,
+                        "y": 1306,
+                        "w": 71,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 0,
+                        "w": 71,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/05",
+                    "frame": {
+                        "x": 1040,
+                        "y": 1306,
+                        "w": 71,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 0,
+                        "w": 71,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/06",
+                    "frame": {
+                        "x": 959,
+                        "y": 1391,
+                        "w": 69,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 0,
+                        "w": 69,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/07",
+                    "frame": {
+                        "x": 959,
+                        "y": 1391,
+                        "w": 69,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 0,
+                        "w": 69,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/08",
+                    "frame": {
+                        "x": 959,
+                        "y": 1391,
+                        "w": 69,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 0,
+                        "w": 69,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/09",
+                    "frame": {
+                        "x": 959,
+                        "y": 1391,
+                        "w": 69,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 0,
+                        "w": 69,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/10",
+                    "frame": {
+                        "x": 959,
+                        "y": 1391,
+                        "w": 69,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 0,
+                        "w": 69,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/11",
+                    "frame": {
+                        "x": 959,
+                        "y": 1391,
+                        "w": 69,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 13,
+                        "y": 0,
+                        "w": 69,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/12",
+                    "frame": {
+                        "x": 1113,
+                        "y": 1306,
+                        "w": 71,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 4,
+                        "w": 71,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/13",
+                    "frame": {
+                        "x": 886,
+                        "y": 1391,
+                        "w": 71,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 6,
+                        "w": 71,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/14",
+                    "frame": {
+                        "x": 886,
+                        "y": 1391,
+                        "w": 71,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 6,
+                        "w": 71,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/15",
+                    "frame": {
+                        "x": 886,
+                        "y": 1391,
+                        "w": 71,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 6,
+                        "w": 71,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/16",
+                    "frame": {
+                        "x": 886,
+                        "y": 1391,
+                        "w": 71,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 6,
+                        "w": 71,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/17",
+                    "frame": {
+                        "x": 886,
+                        "y": 1391,
+                        "w": 71,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 6,
+                        "w": 71,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/18",
+                    "frame": {
+                        "x": 886,
+                        "y": 1391,
+                        "w": 71,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 6,
+                        "w": 71,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/19",
+                    "frame": {
+                        "x": 886,
+                        "y": 1391,
+                        "w": 71,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 6,
+                        "w": 71,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_celebrate/20",
+                    "frame": {
+                        "x": 886,
+                        "y": 1391,
+                        "w": 71,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 11,
+                        "y": 6,
+                        "w": 71,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 92
+                    },
+                    "pivot": {
+                        "x": 0.53125,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_fire_loop/01",
+                    "frame": {
+                        "x": 832,
+                        "y": 510,
+                        "w": 135,
+                        "h": 110
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 24,
+                        "y": 19,
+                        "w": 135,
+                        "h": 110
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_fire_loop/02",
+                    "frame": {
+                        "x": 989,
+                        "y": 221,
+                        "w": 131,
+                        "h": 112
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 28,
+                        "y": 17,
+                        "w": 131,
+                        "h": 112
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_fire_loop/03",
+                    "frame": {
+                        "x": 645,
+                        "y": 952,
+                        "w": 135,
+                        "h": 112
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 24,
+                        "y": 17,
+                        "w": 135,
+                        "h": 112
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_fire_loop/04",
+                    "frame": {
+                        "x": 832,
+                        "y": 398,
+                        "w": 137,
+                        "h": 110
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 22,
+                        "y": 19,
+                        "w": 137,
+                        "h": 110
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_fire_loop/05",
+                    "frame": {
+                        "x": 824,
+                        "y": 622,
+                        "w": 135,
+                        "h": 110
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 24,
+                        "y": 19,
+                        "w": 135,
+                        "h": 110
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_fire_loop/06",
+                    "frame": {
+                        "x": 776,
+                        "y": 1182,
+                        "w": 133,
+                        "h": 112
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 26,
+                        "y": 17,
+                        "w": 133,
+                        "h": 112
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_fire/01",
+                    "frame": {
+                        "x": 1070,
+                        "y": 572,
+                        "w": 105,
+                        "h": 94
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 66,
+                        "y": 41,
+                        "w": 105,
+                        "h": 94
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.90625
+                    }
+                },
+                {
+                    "filename": "sensei_fire/02",
+                    "frame": {
+                        "x": 1070,
+                        "y": 572,
+                        "w": 105,
+                        "h": 94
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 66,
+                        "y": 41,
+                        "w": 105,
+                        "h": 94
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.90625
+                    }
+                },
+                {
+                    "filename": "sensei_fire/03",
+                    "frame": {
+                        "x": 1177,
+                        "y": 572,
+                        "w": 95,
+                        "h": 78
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 73,
+                        "y": 54,
+                        "w": 95,
+                        "h": 78
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.90625
+                    }
+                },
+                {
+                    "filename": "sensei_fire/04",
+                    "frame": {
+                        "x": 639,
+                        "y": 1294,
+                        "w": 99,
+                        "h": 70
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 70,
+                        "y": 63,
+                        "w": 99,
+                        "h": 70
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.90625
+                    }
+                },
+                {
+                    "filename": "sensei_fire/05",
+                    "frame": {
+                        "x": 639,
+                        "y": 1294,
+                        "w": 99,
+                        "h": 70
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 70,
+                        "y": 63,
+                        "w": 99,
+                        "h": 70
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.90625
+                    }
+                },
+                {
+                    "filename": "sensei_fire/06",
+                    "frame": {
+                        "x": 1122,
+                        "y": 356,
+                        "w": 123,
+                        "h": 106
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 37,
+                        "y": 26,
+                        "w": 123,
+                        "h": 106
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.90625
+                    }
+                },
+                {
+                    "filename": "sensei_idle/01",
+                    "frame": {
+                        "x": 1177,
+                        "y": 812,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 88
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_idle/02",
+                    "frame": {
+                        "x": 1177,
+                        "y": 812,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 88
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_idle/03",
+                    "frame": {
+                        "x": 1177,
+                        "y": 812,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 88
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_idle/04",
+                    "frame": {
+                        "x": 1046,
+                        "y": 1218,
+                        "w": 83,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 83,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 88
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_idle/05",
+                    "frame": {
+                        "x": 1046,
+                        "y": 1218,
+                        "w": 83,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 83,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 88
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_idle/06",
+                    "frame": {
+                        "x": 1131,
+                        "y": 1218,
+                        "w": 83,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 83,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 88
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_idle/07",
+                    "frame": {
+                        "x": 1131,
+                        "y": 1218,
+                        "w": 83,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 83,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 88
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_idle/08",
+                    "frame": {
+                        "x": 801,
+                        "y": 1368,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 88
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_idle/09",
+                    "frame": {
+                        "x": 801,
+                        "y": 1368,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 88
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_idle/10",
+                    "frame": {
+                        "x": 949,
+                        "y": 846,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 88
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_idle/11",
+                    "frame": {
+                        "x": 949,
+                        "y": 846,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 88
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_idle/12",
+                    "frame": {
+                        "x": 949,
+                        "y": 846,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 88
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_idle/13",
+                    "frame": {
+                        "x": 1034,
+                        "y": 860,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 88
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_idle/14",
+                    "frame": {
+                        "x": 1034,
+                        "y": 860,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 83,
+                        "h": 88
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 88
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_idle/15",
+                    "frame": {
+                        "x": 1137,
+                        "y": 1129,
+                        "w": 83,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 83,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 88
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_idle/16",
+                    "frame": {
+                        "x": 1137,
+                        "y": 1129,
+                        "w": 83,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 83,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 88
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_idle/17",
+                    "frame": {
+                        "x": 1139,
+                        "y": 902,
+                        "w": 83,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 83,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 88
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_idle/18",
+                    "frame": {
+                        "x": 1139,
+                        "y": 902,
+                        "w": 83,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 1,
+                        "w": 83,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 83,
+                        "h": 88
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1.0625
+                    }
+                },
+                {
+                    "filename": "sensei_lose/01",
+                    "frame": {
+                        "x": 1054,
+                        "y": 1040,
+                        "w": 83,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 5,
+                        "y": 2,
+                        "w": 83,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 89,
+                        "h": 93
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.09375
+                    }
+                },
+                {
+                    "filename": "sensei_lose/02",
+                    "frame": {
+                        "x": 1052,
+                        "y": 1129,
+                        "w": 83,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 3,
+                        "w": 83,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 89,
+                        "h": 93
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.09375
+                    }
+                },
+                {
+                    "filename": "sensei_lose/03",
+                    "frame": {
+                        "x": 886,
+                        "y": 1300,
+                        "w": 77,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 77,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 89,
+                        "h": 93
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.09375
+                    }
+                },
+                {
+                    "filename": "sensei_lose/04",
+                    "frame": {
+                        "x": 886,
+                        "y": 1300,
+                        "w": 77,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1,
+                        "y": 2,
+                        "w": 77,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 89,
+                        "h": 93
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.09375
+                    }
+                },
+                {
+                    "filename": "sensei_lose/05",
+                    "frame": {
+                        "x": 1216,
+                        "y": 1217,
+                        "w": 73,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 2,
+                        "w": 73,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 89,
+                        "h": 93
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.09375
+                    }
+                },
+                {
+                    "filename": "sensei_lose/06",
+                    "frame": {
+                        "x": 1216,
+                        "y": 1217,
+                        "w": 73,
+                        "h": 89
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 2,
+                        "w": 73,
+                        "h": 89
+                    },
+                    "sourceSize": {
+                        "w": 89,
+                        "h": 93
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.09375
+                    }
+                },
+                {
+                    "filename": "sensei_lose/07",
+                    "frame": {
+                        "x": 965,
+                        "y": 1300,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 5,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 89,
+                        "h": 93
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.09375
+                    }
+                },
+                {
+                    "filename": "sensei_lose/08",
+                    "frame": {
+                        "x": 965,
+                        "y": 1300,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 5,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 89,
+                        "h": 93
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.09375
+                    }
+                },
+                {
+                    "filename": "sensei_lose/09",
+                    "frame": {
+                        "x": 965,
+                        "y": 1300,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 5,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 89,
+                        "h": 93
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.09375
+                    }
+                },
+                {
+                    "filename": "sensei_lose/10",
+                    "frame": {
+                        "x": 965,
+                        "y": 1300,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 5,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 89,
+                        "h": 93
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.09375
+                    }
+                },
+                {
+                    "filename": "sensei_lose/11",
+                    "frame": {
+                        "x": 965,
+                        "y": 1300,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 5,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 89,
+                        "h": 93
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.09375
+                    }
+                },
+                {
+                    "filename": "sensei_lose/12",
+                    "frame": {
+                        "x": 965,
+                        "y": 1300,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 5,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 89,
+                        "h": 93
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.09375
+                    }
+                },
+                {
+                    "filename": "sensei_lose/13",
+                    "frame": {
+                        "x": 965,
+                        "y": 1300,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 5,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 89,
+                        "h": 93
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.09375
+                    }
+                },
+                {
+                    "filename": "sensei_lose/14",
+                    "frame": {
+                        "x": 965,
+                        "y": 1300,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 5,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 89,
+                        "h": 93
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.09375
+                    }
+                },
+                {
+                    "filename": "sensei_lose/15",
+                    "frame": {
+                        "x": 965,
+                        "y": 1300,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 3,
+                        "y": 5,
+                        "w": 73,
+                        "h": 87
+                    },
+                    "sourceSize": {
+                        "w": 89,
+                        "h": 93
+                    },
+                    "pivot": {
+                        "x": 0.46875,
+                        "y": 1.09375
+                    }
+                },
+                {
+                    "filename": "sensei_snow_loop/01",
+                    "frame": {
+                        "x": 782,
+                        "y": 958,
+                        "w": 135,
+                        "h": 110
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 24,
+                        "y": 19,
+                        "w": 135,
+                        "h": 110
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_snow_loop/02",
+                    "frame": {
+                        "x": 989,
+                        "y": 335,
+                        "w": 131,
+                        "h": 112
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 28,
+                        "y": 17,
+                        "w": 131,
+                        "h": 112
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_snow_loop/03",
+                    "frame": {
+                        "x": 639,
+                        "y": 1180,
+                        "w": 135,
+                        "h": 112
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 24,
+                        "y": 17,
+                        "w": 135,
+                        "h": 112
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_snow_loop/04",
+                    "frame": {
+                        "x": 561,
+                        "y": 1369,
+                        "w": 137,
+                        "h": 110
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 22,
+                        "y": 19,
+                        "w": 137,
+                        "h": 110
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_snow_loop/05",
+                    "frame": {
+                        "x": 780,
+                        "y": 1070,
+                        "w": 135,
+                        "h": 110
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 24,
+                        "y": 19,
+                        "w": 135,
+                        "h": 110
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_snow_loop/06",
+                    "frame": {
+                        "x": 911,
+                        "y": 1186,
+                        "w": 133,
+                        "h": 112
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 26,
+                        "y": 17,
+                        "w": 133,
+                        "h": 112
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_snow/01",
+                    "frame": {
+                        "x": 1070,
+                        "y": 764,
+                        "w": 105,
+                        "h": 94
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 66,
+                        "y": 41,
+                        "w": 105,
+                        "h": 94
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_snow/02",
+                    "frame": {
+                        "x": 1070,
+                        "y": 764,
+                        "w": 105,
+                        "h": 94
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 66,
+                        "y": 41,
+                        "w": 105,
+                        "h": 94
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_snow/03",
+                    "frame": {
+                        "x": 1177,
+                        "y": 652,
+                        "w": 95,
+                        "h": 78
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 73,
+                        "y": 54,
+                        "w": 95,
+                        "h": 78
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_snow/04",
+                    "frame": {
+                        "x": 700,
+                        "y": 1368,
+                        "w": 99,
+                        "h": 70
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 70,
+                        "y": 63,
+                        "w": 99,
+                        "h": 70
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_snow/05",
+                    "frame": {
+                        "x": 700,
+                        "y": 1368,
+                        "w": 99,
+                        "h": 70
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 70,
+                        "y": 63,
+                        "w": 99,
+                        "h": 70
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_snow/06",
+                    "frame": {
+                        "x": 1096,
+                        "y": 464,
+                        "w": 123,
+                        "h": 106
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 37,
+                        "y": 26,
+                        "w": 123,
+                        "h": 106
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_water_loop/01",
+                    "frame": {
+                        "x": 824,
+                        "y": 734,
+                        "w": 135,
+                        "h": 110
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 24,
+                        "y": 19,
+                        "w": 135,
+                        "h": 110
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_water_loop/02",
+                    "frame": {
+                        "x": 1122,
+                        "y": 242,
+                        "w": 131,
+                        "h": 112
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 28,
+                        "y": 17,
+                        "w": 131,
+                        "h": 112
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_water_loop/03",
+                    "frame": {
+                        "x": 643,
+                        "y": 1066,
+                        "w": 135,
+                        "h": 112
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 24,
+                        "y": 17,
+                        "w": 135,
+                        "h": 112
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_water_loop/04",
+                    "frame": {
+                        "x": 422,
+                        "y": 1369,
+                        "w": 137,
+                        "h": 110
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 22,
+                        "y": 19,
+                        "w": 137,
+                        "h": 110
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_water_loop/05",
+                    "frame": {
+                        "x": 812,
+                        "y": 846,
+                        "w": 135,
+                        "h": 110
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 24,
+                        "y": 19,
+                        "w": 135,
+                        "h": 110
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_water_loop/06",
+                    "frame": {
+                        "x": 917,
+                        "y": 1072,
+                        "w": 133,
+                        "h": 112
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 26,
+                        "y": 17,
+                        "w": 133,
+                        "h": 112
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.59375,
+                        "y": 0.875
+                    }
+                },
+                {
+                    "filename": "sensei_water/01",
+                    "frame": {
+                        "x": 1070,
+                        "y": 668,
+                        "w": 105,
+                        "h": 94
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 66,
+                        "y": 41,
+                        "w": 105,
+                        "h": 94
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 0.90625
+                    }
+                },
+                {
+                    "filename": "sensei_water/02",
+                    "frame": {
+                        "x": 1070,
+                        "y": 668,
+                        "w": 105,
+                        "h": 94
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 66,
+                        "y": 41,
+                        "w": 105,
+                        "h": 94
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 0.90625
+                    }
+                },
+                {
+                    "filename": "sensei_water/03",
+                    "frame": {
+                        "x": 1177,
+                        "y": 732,
+                        "w": 94,
+                        "h": 78
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 74,
+                        "y": 54,
+                        "w": 94,
+                        "h": 78
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 0.90625
+                    }
+                },
+                {
+                    "filename": "sensei_water/04",
+                    "frame": {
+                        "x": 740,
+                        "y": 1296,
+                        "w": 99,
+                        "h": 70
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 70,
+                        "y": 63,
+                        "w": 99,
+                        "h": 70
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 0.90625
+                    }
+                },
+                {
+                    "filename": "sensei_water/05",
+                    "frame": {
+                        "x": 740,
+                        "y": 1296,
+                        "w": 99,
+                        "h": 70
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 70,
+                        "y": 63,
+                        "w": 99,
+                        "h": 70
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 0.90625
+                    }
+                },
+                {
+                    "filename": "sensei_water/06",
+                    "frame": {
+                        "x": 971,
+                        "y": 449,
+                        "w": 123,
+                        "h": 106
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 37,
+                        "y": 26,
+                        "w": 123,
+                        "h": 106
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 0.90625
+                    }
+                },
+                {
+                    "filename": "sensei_water/07",
+                    "frame": {
+                        "x": 919,
+                        "y": 958,
+                        "w": 133,
+                        "h": 112
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 26,
+                        "y": 17,
+                        "w": 133,
+                        "h": 112
+                    },
+                    "sourceSize": {
+                        "w": 201,
+                        "h": 160
+                    },
+                    "pivot": {
+                        "x": 0.625,
+                        "y": 0.90625
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

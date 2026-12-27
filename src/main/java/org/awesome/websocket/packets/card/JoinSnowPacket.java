@@ -13,6 +13,6 @@ import org.awesome.websocket.packets.PacketTypes;
 public class JoinSnowPacket implements PacketHandler {
     @Override
     public void handle(Packet packet) {
-        SnowManager.join(packet.server(), packet.username(), SnowElement.find(packet.getText("element")));
+        SnowManager.join(packet.server(), packet.username(), SnowElement.find(packet.getText("element")), packet.isTrue("tusk"));
     }
 }

@@ -7,7 +7,7 @@ const ROWS = 5;
 export async function playAttack(scene, attacker, target) {
     const attacks = { water: attackWithWater, snow: attackWithSnow, fire: attackWithFire, sly: attackWithSly, scrap: attackWithScrap, tank: attackWithTank };
     await wait(scene, 250);
-    await attacks[attacker.kind](scene, attacker, target.tile);
+    await attacks[attacker.kind](scene, attacker, target.getTileNear(attacker.tile));
 }
 
 function startAttack(scene, attacker, facesTarget) {
@@ -176,33 +176,46 @@ export function explode(scene, { x, y }) {
 // power cards
 
 export async function playPowerCard(scene, ninja, tile) {
-    const cards = { fire: dropBottle, water: dropFish, snow: dropIgloo };
+    const beams = { fire: castFire, water: castWater, snow: castSnow };
     const powerTime = { fire: 1000, water: 650, snow: 450 };
     ninja.act("power");
     playSound(scene, `power_card_${ninja.kind}`);
     await wait(scene, powerTime[ninja.kind]);
-    await cards[ninja.kind](scene, ninja, tile);
+    await beams[ninja.kind](scene, ninja, tile);
 }
 
-async function dropBottle(scene, ninja, tile) {
+export function dropCard(scene, element, { x, y }) {
+    if(element === "fire") {
+        return playEffect(scene, "fire", "fire_impact", { x: x, y: y + 1 }, { duration: 1060 });
+    }
+
+    if(element === "water") {
+        return playEffect(scene, "water", "water_impact", { x: x, y: y + 1.4 }, { duration: 1700 });
+    }
+
+    const place = { x: x, y: y + 1 };
+
+    return playEffect(scene, "snow", "snow_impact", place).then(() => playEffect(scene, "snow", "snow_impact_end", place));
+}
+
+async function castFire(scene, ninja, tile) {
     playEffect(scene, "fire", "fire_beam", ninja.tile, { time: 1550 });
     await wait(scene, 200);
-    playEffect(scene, "fire", "fire_impact", { x: tile.x, y: tile.y + 1 }, { duration: 1060 });
+    dropCard(scene, "fire", tile);
     await wait(scene, 1350);
 }
 
-async function dropFish(scene, ninja, tile) {
+async function castWater(scene, ninja, tile) {
     playEffect(scene, "water", "water_beam", ninja.tile, { time: 1150 });
     await wait(scene, 200);
-    playEffect(scene, "water", "water_impact", { x: tile.x, y: tile.y + 1.4 }, { duration: 1700 });
+    dropCard(scene, "water", tile);
     await wait(scene, 1800);
 }
 
-async function dropIgloo(scene, ninja, tile) {
+async function castSnow(scene, ninja, tile) {
     const { x, y } = ninja.tile;
-    const place = { x: tile.x, y: tile.y + 1 };
     playEffect(scene, "snow", "snow_beam", { x: x, y: y + 0.55 }, { time: 1150 });
     scene.time.delayedCall(1200, () => playSound(scene, "impact_igloo"));
-    playEffect(scene, "snow", "snow_impact", place).then(() => playEffect(scene, "snow", "snow_impact_end", place));
+    dropCard(scene, "snow", tile);
     await wait(scene, 2000);
 }

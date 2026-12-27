@@ -2,8 +2,10 @@ package org.awesome.game.cardjitsu.snow;
 
 import org.awesome.game.cardjitsu.Card;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BooleanSupplier;
 import java.util.stream.Collectors;
 
 public class SnowNinjaTurn {
@@ -16,13 +18,15 @@ public class SnowNinjaTurn {
     private final SnowSteps steps;
     private final SnowHealth health;
     private final SnowStamps stamps;
+    private final BooleanSupplier isFightOver;
     private int combos;
 
-    public SnowNinjaTurn(SnowBoard board, SnowSteps steps, SnowHealth health, SnowStamps stamps) {
+    public SnowNinjaTurn(SnowBoard board, SnowSteps steps, SnowHealth health, SnowStamps stamps, BooleanSupplier isFightOver) {
         this.board = board;
         this.steps = steps;
         this.health = health;
         this.stamps = stamps;
+        this.isFightOver = isFightOver;
     }
 
     public void move() {
@@ -45,6 +49,10 @@ public class SnowNinjaTurn {
 
     public void act() {
         for(SnowNinja ninja : board.ninjas()) {
+            if(isFightOver.getAsBoolean()) {
+                return;
+            }
+
             if(ninja.target() != null && ninja.card() == null && !ninja.usesReviveCard()) {
                 useTarget(ninja, ninja.target());
                 steps.add("wait", Map.of("limit", LONGEST_ACTION));
@@ -91,16 +99,30 @@ public class SnowNinjaTurn {
         return ninja.attack() * 3 / 2;
     }
 
-    public void playCards() {
-        List<SnowNinja> cardNinjas = board.ninjas().stream().filter(SnowNinja::hasPlacedCard).toList();
-        boolean isCombo = cardNinjas.size() > 1;
-        if(isCombo) {
-            combos++;
-            stamps.onCombo(cardNinjas.size(), combos);
-            steps.add("combo", Map.of("elements", cardNinjas.stream().map(SnowNinja::id).toList()));
+    public List<SnowNinja> getCardNinjas() {
+        return board.ninjas().stream().filter(SnowNinja::hasPlacedCard).toList();
+    }
+
+    public boolean showCombo(List<String> helpers) {
+        List<String> elements = new ArrayList<>(getCardNinjas().stream().map(SnowNinja::id).toList());
+        elements.addAll(helpers);
+        if(elements.size() < 2) {
+            return false;
         }
 
-        for(SnowNinja ninja : cardNinjas) {
+        combos++;
+        stamps.onCombo(getCardNinjas().size(), elements.size(), combos);
+        steps.add("combo", Map.of("elements", elements));
+
+        return true;
+    }
+
+    public void playCards(boolean isCombo) {
+        for(SnowNinja ninja : getCardNinjas()) {
+            if(isFightOver.getAsBoolean()) {
+                return;
+            }
+
             playCard(ninja, isCombo);
             steps.waitForAnimations();
         }
@@ -116,22 +138,25 @@ public class SnowNinjaTurn {
             steps.addFor(ninja.player(), "no_cards", Map.of());
         }
 
-        targets.forEach(target -> useCardOn(ninja.element(), card, target));
-        if(isCombo) {
-            addComboEffect(ninja.element(), targets);
-        }
-
+        useCard(ninja.element(), card.value(), targets, isCombo);
         stamps.onCard(ninja, playedCards, targets, isCombo);
     }
 
-    private void useCardOn(SnowElement element, Card card, SnowFighter target) {
+    public void useCard(SnowElement element, int value, List<SnowFighter> targets, boolean isCombo) {
+        targets.forEach(target -> useCardOn(element, value, target));
+        if(isCombo) {
+            addComboEffect(element, targets);
+        }
+    }
+
+    private void useCardOn(SnowElement element, int value, SnowFighter target) {
         if(target instanceof SnowNinja ninja && element == SnowElement.SNOW && ninja.isPlaying()) {
-            health.heal(ninja, card.value());
+            health.heal(ninja, value);
         }
 
         if(target instanceof SnowEnemy enemy) {
             enemy.setStunned(enemy.isStunned() || element == SnowElement.FIRE);
-            health.hurt(enemy, element == SnowElement.WATER ? card.value() * 2 : card.value());
+            health.hurt(enemy, element == SnowElement.WATER ? value * 2 : value);
             steps.add("explosion", enemy.tile());
         }
     }
@@ -162,7 +187,7 @@ public class SnowNinjaTurn {
 
     public void useReviveCards() {
         for(SnowNinja ninja : board.ninjas()) {
-            if(!ninja.usesReviveCard() || !ninja.isPlaying()) {
+            if(isFightOver.getAsBoolean() || !ninja.usesReviveCard() || !ninja.isPlaying()) {
                 continue;
             }
 

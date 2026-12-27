@@ -1,23 +1,19 @@
 import { playSound } from "../../../../../shared/game/scenes/games/movie/movieGameHelper.js";
 import { addBoardSprite, moveBoardSprite, playEffect, playSprite, tween, wait } from "./snowHelper.js";
 
-const HEALTH_FRAMES = 60;
 const NUMBER_FRAMES = 5;
 const DAMAGE_NUMBERS = [3, 4, 5, 6, 8, 9, 10, 11, 12, 15, 18, 20, 22, 24];
 const HEAL_NUMBERS = [1, 6, 9, 10, 11, 12];
+const SPAWN_BURST = 600;
 
-class SnowFighter {
-    constructor(scene, { id, x, y }, kind, maxHealth) {
+export class SnowActor {
+    constructor(scene, { id, x, y }, kind) {
         this.scene = scene;
         this.id = id;
         this.kind = kind;
-        this.maxHealth = maxHealth;
         this.tile = { x: x, y: y };
-        this.isDown = false;
         this.actions = 0;
         this.sprite = addBoardSprite(scene, kind, `${kind}_idle`, x, y);
-        this.parts = new Map([["bar", { sprite: addBoardSprite(scene, "hud", "health", x, y), offset: 0.005 }]]);
-        this.place(x, y);
     }
 
     getRestPose() {
@@ -36,6 +32,34 @@ class SnowFighter {
         if(action === this.actions && !this.removed) {
             this.rest();
         }
+    }
+
+    async hold(pose, options) {
+        this.actions++;
+        await playSprite(this.sprite, `${this.kind}_${pose}`, options);
+    }
+}
+
+class SnowFighter extends SnowActor {
+    constructor(scene, fighter, kind, maxHealth) {
+        super(scene, fighter, kind);
+        this.maxHealth = maxHealth;
+        this.isDown = false;
+        const { x, y } = this.tile;
+        this.parts = new Map([["bar", { sprite: addBoardSprite(scene, this.getHealthBar().group, "health", x, y), offset: 0.005 }]]);
+        this.place(x, y);
+    }
+
+    getHealthBar() {
+        return { group: "hud", frames: 60 };
+    }
+
+    getTileNear() {
+        return this.tile;
+    }
+
+    getNumberOffset() {
+        return -0.0005;
     }
 
     place(x, y) {
@@ -72,7 +96,8 @@ class SnowFighter {
 
     animateHealth(health) {
         const { sprite } = this.parts.get("bar");
-        const target = Math.max(1, HEALTH_FRAMES - Math.floor(health / this.maxHealth * HEALTH_FRAMES));
+        const { frames } = this.getHealthBar();
+        const target = Math.max(1, frames - Math.floor(health / this.maxHealth * frames));
         const current = Number(sprite.frame.name.split("/")[1]);
         this.scene.tweens.addCounter({
             from: current,
@@ -93,7 +118,7 @@ class SnowFighter {
         }
 
         const { x, y } = this.tile;
-        playEffect(this.scene, "hud", name, { x: x, y: y - 0.0005 }, { first: index * NUMBER_FRAMES, count: NUMBER_FRAMES, duration: 500 });
+        playEffect(this.scene, "hud", name, { x: x, y: y + this.getNumberOffset() }, { first: index * NUMBER_FRAMES, count: NUMBER_FRAMES, duration: 500 });
     }
 
     hurt({ health, amount }) {
@@ -180,11 +205,9 @@ export class SnowNinja extends SnowFighter {
     }
 
     async celebrate() {
-        const pose = `${this.kind}_celebrate`;
-        this.actions++;
-        await playSprite(this.sprite, pose);
+        await this.hold("celebrate");
         if(this.id === "fire") {
-            playSprite(this.sprite, `${pose}_loop`, { loop: true });
+            this.hold("celebrate_loop", { loop: true });
         }
     }
 
@@ -214,8 +237,7 @@ export class SnowNinja extends SnowFighter {
 
 export class SnowEnemy extends SnowFighter {
     constructor(scene, enemy) {
-        const maxHealth = { sly: 30, scrap: 45, tank: 60 };
-        super(scene, enemy, enemy.kind, maxHealth[enemy.kind]);
+        super(scene, enemy, enemy.kind, enemy.health);
         this.isStunned = false;
     }
 
@@ -231,16 +253,17 @@ export class SnowEnemy extends SnowFighter {
     async spawn() {
         const { tile } = this;
         this.sprite.setVisible(false);
-        await playEffect(this.scene, "effects", "spawn", tile);
+        const spawning = playEffect(this.scene, "effects", "spawn", { x: tile.x, y: tile.y + 0.0005 });
+        await wait(this.scene, SPAWN_BURST);
         this.sprite.setVisible(true);
         this.rest();
+        await spawning;
     }
 
     async moveTo(x, y) {
         const flipped = x > this.tile.x;
         playSound(this.scene, `step_${this.kind}`);
-        this.actions++;
-        playSprite(this.sprite, `${this.kind}_move`, { loop: true });
+        this.hold("move", { loop: true });
         this.sprite.setFlipX(flipped);
         await this.slideTo(x, y, this.kind === "tank" ? 1100 : 1200);
         this.rest();
@@ -257,10 +280,13 @@ export class SnowEnemy extends SnowFighter {
         }
 
         this.isDown = true;
-        this.takePart("flame")?.destroy();
+        this.loseFlame();
+        await this.fall();
+    }
+
+    async fall() {
         playSound(this.scene, "snowman_explode");
-        this.actions++;
-        await playSprite(this.sprite, `${this.kind}_ko`);
+        await this.hold("ko");
         this.remove();
     }
 

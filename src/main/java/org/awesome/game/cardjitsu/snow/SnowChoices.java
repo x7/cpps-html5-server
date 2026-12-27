@@ -138,7 +138,7 @@ public class SnowChoices {
 
     private String getTargetType(SnowNinja ninja, SnowFighter fighter) {
         SnowTile from = ninja.plannedTile();
-        int distance = from.distanceTo(fighter.tile());
+        int distance = fighter.distanceFrom(from);
         if(fighter instanceof SnowNinja other) {
             boolean isNear = other.isDown() ? from.isAround(other.tile()) : distance <= ninja.range();
 

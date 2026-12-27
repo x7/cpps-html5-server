@@ -42,10 +42,10 @@ export function getMinigameByRoom(room) {
     return Object.values(MINIGAMES).find((minigame) => minigame.room === room);
 }
 
-export function launchMinigame(sceneManager, sceneKey) {
+export function launchMinigame(sceneManager, sceneKey, data = {}) {
     const minigame = MINIGAMES[sceneKey];
     if(minigame == null) {
-        sceneManager.launch(sceneKey);
+        sceneManager.launch(sceneKey, data);
         return;
     }
 

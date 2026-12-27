@@ -1,11 +1,12 @@
 import { playSound } from "../../../../../shared/game/scenes/games/movie/movieGameHelper.js";
-import { playFrames, STAGE_HEIGHT, STAGE_WIDTH, tween } from "./snowHelper.js";
+import { playFrames, pullBack, STAGE_HEIGHT, STAGE_WIDTH, tween } from "./snowHelper.js";
 
-const BONUS_ROUND = 3;
+const TUSK_ROUND = 4;
 const BAR_X = [325, 446, 597];
 const BAR_WIDTHS = [75, 75, 250];
 const ICON_X = [325, 446, 567, 788];
 const SLICE_HEIGHT = 200;
+const SLICE_X = -450;
 
 // round titles
 
@@ -30,14 +31,22 @@ async function showTitle(scene, content, round, goal) {
     const title = content.createEmpty("title", 1);
     const art = title.attach(`roundTitle${round}`, "art", 0);
     art.setPosition(-art.width / 2, -art.height / 2);
-    title.setPosition(525, 225);
+    const isTusk = round === TUSK_ROUND;
+    title.setPosition(isTusk ? 700 : 525, isTusk ? 400 : 225);
     title.setScale(0.01);
     await tween(scene, title, 125, { scaleX: 1.15, scaleY: 1.15 });
     await tween(scene, title, 168, { scaleX: 1, scaleY: 1 });
-    if(!content.removed) {
-        showBars(scene, content, round);
-        showGoal(content, goal);
+    if(content.removed) {
+        return;
     }
+
+    if(isTusk) {
+        content.attach("tusk_epic", "tusk", 2).setPosition(275, 325);
+        return;
+    }
+
+    showBars(scene, content, round);
+    showGoal(content, goal);
 }
 
 function showBars(scene, content, round) {
@@ -90,15 +99,19 @@ export async function showCombo(scene, holder, elements) {
     const slices = [];
     const names = ["snow", "water", "fire"].filter((element) => elements.includes(element));
     for(const name of names) {
-        const slice = view.attach(`${name[0].toUpperCase()}${name.slice(1)}Slice`, name, slices.length);
-        slice.setPosition(-450, SLICE_HEIGHT * (slices.length - names.length / 2));
+        const slice = view.attach(`${name[0].toUpperCase()}${name.slice(1)}Slice`, name, slices.length + 1);
+        slice.setPosition(SLICE_X, SLICE_HEIGHT * (slices.length - names.length / 2));
         slices.push(slice);
         await playFrames(scene, slice, "startAnimation", "sheen");
     }
 
+    if(elements.includes("sensei")) {
+        slices.push(await showSenseiSlice(scene, view, slices));
+    }
+
     await Promise.all(slices.map((slice) => playWhole(scene, slice.child("slash"))));
 
-    const title = view.attach("SlashCombo", "title", slices.length);
+    const title = view.attach("SlashCombo", "title", slices.length + 1);
     title.setPosition(40, 0);
     await playFrames(scene, title, "startAnimation", "transitionOut");
     await playWhole(scene, title.child("slash"));
@@ -106,6 +119,18 @@ export async function showCombo(scene, holder, elements) {
     playFrames(scene, title, "transitionOut", "endAnimation").then(() => title.remove());
     await Promise.all(slices.map((slice) => playFrames(scene, slice, "sheen", "endAnimation")));
     view.remove();
+}
+
+async function showSenseiSlice(scene, view, slices) {
+    const slice = view.attach("SenseiSlice", "sensei", 0);
+    slice.setPosition(-25, 0);
+    for(const other of slices) {
+        tween(scene, other, 200, { x: -100 }, pullBack);
+    }
+
+    await playFrames(scene, slice, 1, "sheen");
+
+    return slice;
 }
 
 function playWhole(scene, clip) {

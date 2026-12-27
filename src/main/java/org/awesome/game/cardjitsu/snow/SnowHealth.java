@@ -70,15 +70,14 @@ public class SnowHealth {
     }
 
     private void lowerHealth(SnowFighter fighter, int damage, boolean stunned) {
-        int oldHealth = fighter.health();
-        fighter.setHealth(oldHealth - damage);
-        steps.add("hurt", Map.of("id", fighter.id(), "health", fighter.health(), "amount", oldHealth - fighter.health(), "stunned", stunned));
+        fighter.setHealth(fighter.health() - damage);
+        steps.add("hurt", Map.of("id", fighter.id(), "health", fighter.health(), "amount", damage, "stunned", stunned));
     }
 
     public void heal(SnowNinja ninja, int amount) {
         int oldHealth = ninja.health();
         ninja.setHealth(oldHealth + amount);
-        steps.add("heal", Map.of("id", ninja.id(), "health", ninja.health(), "amount", ninja.health() - oldHealth));
+        steps.add("heal", Map.of("id", ninja.id(), "health", ninja.health(), "amount", ninja.health() == oldHealth ? 0 : amount));
     }
 
     public void leave(SnowNinja ninja) {

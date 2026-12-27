@@ -4,24 +4,13 @@ import org.awesome.game.world.GameWorld;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.ThreadLocalRandom;
 
-public class SnowGame {
-    private static final List<String> MAPS = List.of("mountain", "forest", "crag");
-    private static final List<Integer> START_ROWS = List.of(0, 2, 4);
-    private static final List<Integer> ROUND_COINS = List.of(60, 120, 120, 120);
-    private static final List<Integer> ROUND_EXPERIENCE = List.of(100, 200, 300, 180);
-    private static final int LAST_ROUND = 2;
-    private static final int BONUS_ROUND = 3;
-    private static final int BONUS_ENEMIES = 4;
-    private static final int BONUS_COINS = 60;
-    private static final int BONUS_EXPERIENCE = 75;
-    private static final int MAX_SAME_ENEMIES = 3;
+public abstract class SnowGame {
     private static final int TURN_SECONDS = 10;
-    private static final int BONUS_TIME = 300000;
     private static final int LOADING_TIME = 35000;
     private static final int PLAY_TIME = 120000;
     private static final int LATE_TIME = 6000;
@@ -31,50 +20,56 @@ public class SnowGame {
 
     private enum Step { PLAYING, CHOOSING, OVER }
 
-    private enum Bonus { NO_KO, FULL_HEALTH, UNDER_TIME }
-
-    private final GameWorld world;
-    private final List<SnowPlayer> players;
-    private final SnowBoard board;
-    private final SnowSteps steps;
-    private final SnowHealth health;
-    private final SnowStamps stamps;
+    protected final GameWorld world;
+    protected final List<SnowPlayer> players;
+    protected final SnowBoard board;
+    protected final SnowSteps steps;
+    protected final SnowHealth health;
+    protected final SnowStamps stamps;
     private final SnowChoices choices;
-    private final SnowNinjaTurn ninjaTurn;
-    private final SnowEnemyTurn enemyTurn;
-    private final Bonus bonus = Bonus.values()[ThreadLocalRandom.current().nextInt(Bonus.values().length)];
+    protected final SnowNinjaTurn ninjaTurn;
     private Step step = Step.PLAYING;
     private Runnable nextStep = this::start;
     private ScheduledFuture<?> timer;
     private boolean isStarted;
-    private long bonusDeadline;
     private int secondsLeft;
-    private int round;
-    private int spawnedEnemies;
-    private int coins;
-    private int experience;
+    protected int coins;
+    protected int experience;
 
-    public SnowGame(GameWorld world, List<SnowPlayer> players) {
+    protected SnowGame(GameWorld world, List<SnowPlayer> players, List<SnowTile> startTiles, List<SnowTile> blockedTiles) {
         this.world = world;
         this.players = players;
 
-        List<Integer> rows = new ArrayList<>(START_ROWS);
-        Collections.shuffle(rows);
+        List<SnowTile> tiles = new ArrayList<>(startTiles);
+        Collections.shuffle(tiles);
         List<SnowNinja> ninjas = players.stream().map(SnowNinja::new).toList();
-        ninjas.forEach(ninja -> ninja.setTile(new SnowTile(0, rows.remove(0))));
+        ninjas.forEach(ninja -> ninja.setTile(tiles.remove(0)));
 
-        board = new SnowBoard(ninjas);
+        board = new SnowBoard(ninjas, blockedTiles);
         steps = new SnowSteps(players);
         health = new SnowHealth(board, steps);
         stamps = new SnowStamps(world, board, steps);
         choices = new SnowChoices(board);
-        ninjaTurn = new SnowNinjaTurn(board, steps, health, stamps);
-        enemyTurn = new SnowEnemyTurn(board, steps, health);
+        ninjaTurn = new SnowNinjaTurn(board, steps, health, stamps, this::isFightOver);
+    }
+
+    public GameWorld world() {
+        return world;
     }
 
     public List<SnowPlayer> players() {
         return players;
     }
+
+    protected abstract String getMap();
+
+    protected abstract void startRound();
+
+    protected abstract void playEnemies();
+
+    protected abstract void finishRound();
+
+    protected abstract Map<String, Object> getResult(boolean won);
 
     private SnowNinja getNinja(String username) {
         return board.ninjas().stream().filter(ninja -> ninja.player().username().equals(username)).findFirst().orElse(null);
@@ -83,7 +78,7 @@ public class SnowGame {
     public void load() {
         sendToAll(Map.of(
             "type", "match",
-            "map", MAPS.get(ThreadLocalRandom.current().nextInt(MAPS.size())),
+            "map", getMap(),
             "ninjas", board.ninjas().stream().map(SnowNinja::toMap).toList()
         ));
         waitForPlayers(LOADING_TIME, this::start);
@@ -143,42 +138,12 @@ public class SnowGame {
         return players.stream().filter(player -> player.username().equals(username)).findFirst().orElseThrow();
     }
 
-    private void start() {
+    protected void start() {
         isStarted = true;
-        bonusDeadline = System.currentTimeMillis() + BONUS_TIME;
         startRound();
     }
 
-    private void startRound() {
-        removeLeftNinjas();
-        int enemyCount = round == BONUS_ROUND ? BONUS_ENEMIES : ThreadLocalRandom.current().nextInt(1, BONUS_ENEMIES);
-        for(int count = 0; count < enemyCount; count++) {
-            board.placeEnemy(new SnowEnemy("enemy" + spawnedEnemies++, pickEnemy()));
-        }
-
-        steps.add("round", Map.of(
-            "round", round,
-            "bonus", bonus.name().toLowerCase(),
-            "timeLeft", Math.max(0, bonusDeadline - System.currentTimeMillis()),
-            "enemies", board.enemies().stream().map(SnowEnemy::toMap).toList()
-        ));
-        play(this::startTurn);
-    }
-
-    private SnowEnemy.Kind pickEnemy() {
-        List<SnowEnemy.Kind> kinds = new ArrayList<>(List.of(SnowEnemy.Kind.values()));
-        kinds.removeIf(kind -> board.enemies().stream().filter(enemy -> enemy.kind() == kind).count() >= MAX_SAME_ENEMIES);
-
-        return kinds.get(ThreadLocalRandom.current().nextInt(kinds.size()));
-    }
-
-    private void removeLeftNinjas() {
-        List<SnowNinja> leftNinjas = board.ninjas().stream().filter(ninja -> !ninja.isPlaying()).toList();
-        leftNinjas.forEach(ninja -> steps.add("remove", ninja));
-        board.ninjas().removeAll(leftNinjas);
-    }
-
-    private void play(Runnable next) {
+    protected void play(Runnable next) {
         waitForPlayers(PLAY_TIME, next);
         sendSteps("play");
     }
@@ -187,7 +152,7 @@ public class SnowGame {
         players.forEach(player -> SnowManager.send(world, player, Map.of("type", type, "steps", steps.take(player))));
     }
 
-    private void startTurn() {
+    protected void startTurn() {
         knockOutLeftNinjas();
         if(isOver()) {
             finishTurn();
@@ -253,11 +218,11 @@ public class SnowGame {
         steps.add("pause", Map.of("time", TURN_PAUSE));
         ninjaTurn.move();
         ninjaTurn.act();
-        ninjaTurn.playCards();
+        playCards();
         ninjaTurn.useReviveCards();
         steps.waitForAnimations();
 
-        List.copyOf(board.enemies()).forEach(enemyTurn::play);
+        playEnemies();
         board.enemies().stream().filter(SnowEnemy::isStunned).forEach(this::wakeUp);
         ninjaTurn.reviveNinjas();
         ninjaTurn.burnEnemies();
@@ -266,9 +231,17 @@ public class SnowGame {
         play(this::finishTurn);
     }
 
+    protected void playCards() {
+        ninjaTurn.playCards(ninjaTurn.showCombo(List.of()));
+    }
+
     private void wakeUp(SnowEnemy enemy) {
         enemy.setStunned(false);
         steps.add("idle", enemy);
+    }
+
+    protected boolean isFightOver() {
+        return false;
     }
 
     private boolean isOver() {
@@ -287,43 +260,20 @@ public class SnowGame {
             return;
         }
 
-        coins += ROUND_COINS.get(round);
-        experience += ROUND_EXPERIENCE.get(round);
-        if(round == BONUS_ROUND || (round == LAST_ROUND && !hasEarnedBonus())) {
-            end();
-            return;
-        }
-
-        round++;
-        if(round == BONUS_ROUND && bonus == Bonus.FULL_HEALTH) {
-            stamps.giveAll(SnowStamps.FULL_HEALTH);
-        }
-
-        startRound();
+        finishRound();
     }
 
-    private boolean hasEarnedBonus() {
-        List<SnowNinja> playingNinjas = board.ninjas().stream().filter(SnowNinja::isPlaying).toList();
-
-        return switch(bonus) {
-            case NO_KO -> playingNinjas.stream().noneMatch(ninja -> ninja.player().wasKnockedOut());
-            case FULL_HEALTH -> playingNinjas.stream().allMatch(ninja -> ninja.health() == ninja.maxHealth());
-            case UNDER_TIME -> System.currentTimeMillis() < bonusDeadline;
-        };
-    }
-
-    private void end() {
+    protected void end() {
         boolean won = board.enemies().isEmpty();
-        if(round == BONUS_ROUND) {
-            int beatenEnemies = BONUS_ENEMIES - board.enemies().size();
-            coins += beatenEnemies * BONUS_COINS;
-            experience += beatenEnemies * BONUS_EXPERIENCE;
-        }
-
         steps.add("game_end", Map.of());
         steps.add("pause", Map.of("time", END_PAUSE));
         if(!board.getStandingNinjas().isEmpty()) {
             celebrate();
+            steps.add("pause", Map.of("time", WIN_PAUSE));
+        }
+
+        if(board.getStandingNinjas().isEmpty() && !won) {
+            lose();
         }
 
         if(won) {
@@ -341,7 +291,7 @@ public class SnowGame {
         sendSteps("play");
     }
 
-    private void celebrate() {
+    protected void celebrate() {
         for(SnowNinja ninja : board.ninjas()) {
             if(!ninja.isPlaying()) {
                 continue;
@@ -353,33 +303,22 @@ public class SnowGame {
 
             steps.add("celebrate", ninja);
         }
-
-        steps.add("pause", Map.of("time", WIN_PAUSE));
     }
 
-    private void giveWinStamps() {
+    protected void lose() {}
+
+    protected void giveWinStamps() {
         List<SnowNinja> fallenNinjas = board.ninjas().stream().filter(ninja -> ninja.player().wasKnockedOut()).toList();
         fallenNinjas.forEach(ninja -> stamps.give(ninja, SnowStamps.UP_AND_AT_EM));
         if(players.stream().allMatch(SnowPlayer::wasKnockedOut)) {
             stamps.giveAll(SnowStamps.TEAM_REVIVAL);
         }
-
-        if(round == BONUS_ROUND) {
-            stamps.giveAll(SnowStamps.BONUS_WIN);
-        }
     }
 
     private void pay(SnowNinja ninja, boolean won) {
-        Map<String, Object> payout = SnowProgress.pay(world, ninja, stamps, won, coins, experience);
-        steps.addFor(ninja.player(), "payout", Map.of("payout", payout, "round", getPayoutRound(won)));
-    }
-
-    private int getPayoutRound(boolean won) {
-        if(round == BONUS_ROUND) {
-            return BONUS_ROUND + 2 + BONUS_ENEMIES - board.enemies().size();
-        }
-
-        return won ? BONUS_ROUND + 1 : round + 1;
+        Map<String, Object> result = new HashMap<>(getResult(won));
+        result.put("payout", SnowProgress.pay(world, ninja, stamps, won, coins, experience));
+        steps.addFor(ninja.player(), "payout", result);
     }
 
     private void knockOutLeftNinjas() {

@@ -22,8 +22,10 @@ public class SnowManager {
     public static final String SNOW_DOJO_ROOM = "SnowDojoScene";
 
     private static final Map<String, SnowGame> games = new HashMap<>();
-    private static final Map<Server, SnowQueue> queues = new HashMap<>();
+    private static final Map<Battle, SnowQueue> queues = new HashMap<>();
     private static final ScheduledExecutorService timer = Executors.newSingleThreadScheduledExecutor();
+
+    private record Battle(Server server, boolean isTusk) {}
 
     public static void send(GameWorld world, SnowPlayer player, Map<String, Object> message) {
         CardJitsuManager.send(world, player, "card_snow", message);
@@ -54,19 +56,25 @@ public class SnowManager {
         return deck.stream().filter(card -> card.power() > 0 && card.element().equals(element.cardElement())).toList();
     }
 
-    public static synchronized void join(Server server, String username, SnowElement element) {
+    public static synchronized void join(Server server, String username, SnowElement element, boolean isTusk) {
         Player player = findPlayer(server, username);
         if(player == null || element == null || isPlaying(server.getWorld(), username)) {
             return;
         }
 
-        SnowQueue queue = queues.computeIfAbsent(server, newServer -> new SnowQueue());
-        queue.add(createPlayer(server.getWorld(), player, element));
+        SnowPlayer snowPlayer = createPlayer(server.getWorld(), player, element);
+        if(isTusk && !SnowProgress.canFightTusk(snowPlayer.rank())) {
+            return;
+        }
+
+        leaveQueues(server.getWorld(), username);
+        SnowQueue queue = queues.computeIfAbsent(new Battle(server, isTusk), battle -> new SnowQueue());
+        queue.add(snowPlayer);
 
         queue.removeIf(waiting -> findPlayer(server, waiting.username()) == null);
         List<SnowPlayer> match = queue.takeMatch();
         if(!match.isEmpty()) {
-            startGame(server.getWorld(), match);
+            startGame(isTusk ? new SnowTuskGame(server.getWorld(), match) : new SnowmanGame(server.getWorld(), match));
         }
 
         showWaitingPlayers(server, queue);
@@ -100,10 +108,9 @@ public class SnowManager {
         return new SnowPlayer(player.getUsername(), player.getDisplayName(), penguin.getId(), player.getColor(), rank, element, penguin.isMember(), powerCards);
     }
 
-    private static void startGame(GameWorld world, List<SnowPlayer> players) {
-        SnowGame game = new SnowGame(world, players);
-        for(SnowPlayer player : players) {
-            games.put(world.getUser(player.username()), game);
+    private static void startGame(SnowGame game) {
+        for(SnowPlayer player : game.players()) {
+            games.put(game.world().getUser(player.username()), game);
         }
 
         game.load();
@@ -127,13 +134,16 @@ public class SnowManager {
         }
     }
 
-    public static synchronized void leave(GameWorld world, String username) {
-        queues.forEach((server, queue) -> {
-            if(server.getWorld() == world && queue.remove(username)) {
-                showWaitingPlayers(server, queue);
+    private static void leaveQueues(GameWorld world, String username) {
+        queues.forEach((battle, queue) -> {
+            if(battle.server().getWorld() == world && queue.remove(username)) {
+                showWaitingPlayers(battle.server(), queue);
             }
         });
+    }
 
+    public static synchronized void leave(GameWorld world, String username) {
+        leaveQueues(world, username);
         SnowGame game = games.remove(world.getUser(username));
         if(game != null) {
             game.leave(username);

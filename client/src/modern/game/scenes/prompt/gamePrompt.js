@@ -17,6 +17,7 @@ export class GamePromptScene extends BaseScene {
         super.init(data);
         this.promptMessage = data.message;
         this.targetScene = data.targetScene;
+        this.targetData = data.targetData;
         this.onConfirm = data.onConfirm;
         this.promptType = data.type ?? "question";
     }

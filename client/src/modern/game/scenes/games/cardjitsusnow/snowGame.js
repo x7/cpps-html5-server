@@ -1,15 +1,18 @@
 import { loadGroups, playMusic, playSound, stopMusic } from "../../../../../shared/game/scenes/games/movie/movieGameHelper.js";
 import { SnowBoard } from "./snowBoard.js";
 import { SnowNinja } from "./snowFighters.js";
-import { MOVIE_X, wait } from "./snowHelper.js";
+import { MOVIE_X, TUSK_MAP, wait } from "./snowHelper.js";
 import { SnowHud } from "./snowHud.js";
 import { SnowPayout } from "./snowPayout.js";
 import { addCloseButton, SnowLoading, SnowSelect } from "./snowSelect.js";
 import { SnowSteps } from "./snowSteps.js";
 import { SnowTimer } from "./snowTimer.js";
 import { SnowTips } from "./snowTips.js";
+import { SnowSensei, SnowTusk } from "./snowTusk.js";
 
-const FIGHTER_ART = ["fire", "water", "snow", "sly", "scrap", "tank", "effects", "hud", "cards", "mountain"];
+const BATTLE_ART = ["loading", "battle", "fire", "water", "snow", "effects", "hud", "cards", "payout"];
+const SNOWMAN_ART = ["sly", "scrap", "tank", "mountain"];
+const TUSK_ART = ["tusk", "tuskhud", "sensei", "tuskwindows"];
 
 export class SnowGame {
     constructor(scene, root) {
@@ -86,15 +89,21 @@ export class SnowGame {
         this.select.remove();
         this.select = null;
 
-        const loading = new SnowLoading(this.scene, this.windows);
+        const isTusk = map === TUSK_MAP;
+        const loading = new SnowLoading(this.scene, this.windows, isTusk);
         const loaded = new Promise((resolve) => {
-            loadGroups(this.scene, ["loading", "battle", ...FIGHTER_ART, map], resolve);
+            loadGroups(this.scene, [...BATTLE_ART, ...(isTusk ? TUSK_ART : SNOWMAN_ART), map], resolve);
         });
         await loading.play(loaded);
-        playMusic(this.scene, "game_music");
+        playMusic(this.scene, isTusk ? "tusk_music" : "game_music");
         this.board = new SnowBoard(this.scene, map);
         for(const ninja of ninjas) {
             this.fighters.set(ninja.id, new SnowNinja(this.scene, ninja));
+        }
+
+        if(isTusk) {
+            this.fighters.set("tusk", new SnowTusk(this.scene));
+            this.fighters.set("sensei", new SnowSensei(this.scene));
         }
 
         this.scene.sendReady();

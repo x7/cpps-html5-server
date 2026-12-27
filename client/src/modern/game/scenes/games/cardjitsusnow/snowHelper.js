@@ -9,6 +9,7 @@ export const SNOW_MOVIE = {
 export const STAGE_WIDTH = 1728;
 export const STAGE_HEIGHT = 1080;
 export const MOVIE_X = -9;
+export const TUSK_MAP = "cave";
 
 const MOVIE_SCALE = 8 / 9;
 const TILE_SIZE = 400 / 3;

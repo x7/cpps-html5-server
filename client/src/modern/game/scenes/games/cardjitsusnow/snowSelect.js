@@ -27,6 +27,14 @@ const LOADING_TIPS = [
     ["Members can play a bonus Revive Power\nCard to heal to full health after a knock out", "icon_member"]
 ];
 
+const TUSK_TIPS = [
+    ["Avoid Tusk's attack! He blasts icicles\ndown 2 rows at a time, across the board."],
+    ["Fire Ninja - Stun Tusk between row\nattacks to delay icicle storms and blast\nbacks."],
+    ["Sensei will back you up with a Power\nCard attack every 3 turns."],
+    ["Sensei's Snow Power Card comes 3 turns\nafter his Water attack. Stay near the middle\nto be healed."],
+    ["Stack up behind other ninjas for Tusk's\nblast attack. The ninja in front won't fly\nback as far and can attack Tusk faster."]
+];
+
 export class SnowSelect {
     constructor(scene, holder) {
         this.scene = scene;
@@ -167,20 +175,28 @@ function isOverArt(clip) {
 }
 
 export class SnowLoading {
-    constructor(scene, holder) {
+    constructor(scene, holder, isTusk) {
         this.scene = scene;
         this.view = holder.attach("loadingScreen", "loading", holder.nextLayer);
+        this.view.gotoAndStop(isTusk ? 2 : 1);
         this.progress = this.view.child("loading.progressMeter");
         this.waiting = this.view.child("loading.waiting");
         this.waiting.gotoAndStop(1);
-        this.showTip();
+        this.showTip(isTusk ? TUSK_TIPS : LOADING_TIPS);
+        if(!isTusk) {
+            this.showIcon();
+        }
     }
 
-    showTip() {
-        const [text, shownIcon] = LOADING_TIPS[Math.floor(Math.random() * LOADING_TIPS.length)];
+    showTip(tips) {
+        const [text, shownIcon] = tips[Math.floor(Math.random() * tips.length)];
+        this.shownIcon = shownIcon;
         this.view.child("tips").setText(text);
+    }
+
+    showIcon() {
         for(const icon of ["icon_tank", "icon_sly", "icon_scrap", "icon_member"]) {
-            this.view.child(icon).visible = icon === shownIcon;
+            this.view.child(icon).visible = icon === this.shownIcon;
         }
     }
 

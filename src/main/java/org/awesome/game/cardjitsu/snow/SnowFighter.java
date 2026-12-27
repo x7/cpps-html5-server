@@ -1,5 +1,7 @@
 package org.awesome.game.cardjitsu.snow;
 
+import java.util.List;
+
 public abstract class SnowFighter {
     private final String id;
     private final int maxHealth;
@@ -56,5 +58,13 @@ public abstract class SnowFighter {
 
     public void setTile(SnowTile tile) {
         this.tile = tile;
+    }
+
+    public List<SnowTile> tiles() {
+        return List.of(tile);
+    }
+
+    public int distanceFrom(SnowTile from) {
+        return tiles().stream().mapToInt(from::distanceTo).min().orElseThrow();
     }
 }

@@ -21,6 +21,7 @@ export class CardJitsuSnowScene extends MovieGameScene {
 
     init(data) {
         super.init(data);
+        this.isTusk = data.tusk === true;
         this.tipMode = true;
     }
 
@@ -33,7 +34,7 @@ export class CardJitsuSnowScene extends MovieGameScene {
         movieHolder.setDepth(1000);
         const movie = startMovie(this, movieHolder, { frames: {}, playSound: (name) => playSound(this, name) });
         this.engine = new SnowGame(this, movie.root);
-        loadGroups(this, ["loading"]);
+        loadGroups(this, this.isTusk ? ["loading", "tuskwindows"] : ["loading"]);
         sendVisitSenseiPacket();
         sendGetSnowInfoPacket();
     }
@@ -51,7 +52,7 @@ export class CardJitsuSnowScene extends MovieGameScene {
     }
 
     joinMatch(element) {
-        sendJoinSnowPacket(element);
+        sendJoinSnowPacket(element, this.isTusk);
     }
 
     sendReady() {

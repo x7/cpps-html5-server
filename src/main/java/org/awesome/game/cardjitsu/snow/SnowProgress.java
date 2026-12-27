@@ -32,9 +32,18 @@ public class SnowProgress {
     private static final int SNOW_SHURIKEN = 5225;
     private static final int FIRE_NUNCHAKU = 5226;
     private static final int WATER_HAMMER = 5227;
+    private static final int TUSKS_CLOAK = 3160;
+
+    public static boolean canFightTusk(int rank) {
+        return rank >= PRO_RANK;
+    }
 
     public static boolean isFinished(String schema, int userId) {
         return CardOperations.getSuitNinja(schema, userId, SUIT)[0] >= MAX_RANK;
+    }
+
+    public static void giveCloak(GameWorld world, SnowPlayer player) {
+        CardJitsuManager.giveItem(world.getSchema(), player.userId(), TUSKS_CLOAK);
     }
 
     private static int getRankItem(int rank) {

@@ -3,6 +3,7 @@ import { explode, hitField, playAttack, playPowerCard, swipe, throwScraps } from
 import { SnowEnemy } from "./snowFighters.js";
 import { playEffect, wait } from "./snowHelper.js";
 import { showCombo, showRound } from "./snowRounds.js";
+import { dropIcicles } from "./snowTusk.js";
 
 export class SnowSteps {
     constructor(game) {
@@ -39,15 +40,24 @@ export class SnowSteps {
     async startRound(step) {
         const title = showRound(this.scene, this.game.windows, step);
         await wait(this.scene, 1600);
+        this.addEnemies(step.enemies);
+        await title;
+        this.game.showHud();
+    }
+
+    addEnemies(enemies) {
+        const tusk = this.game.fighters.get("tusk");
+        if(tusk != null) {
+            tusk.maxHealth = enemies[0].health;
+            return;
+        }
+
         playSound(this.scene, "snowmen_appear");
-        for(const enemy of step.enemies) {
+        for(const enemy of enemies) {
             const fighter = new SnowEnemy(this.scene, enemy);
             this.game.fighters.set(enemy.id, fighter);
             this.track(fighter.spawn());
         }
-
-        await title;
-        this.game.showHud();
     }
 
     endTurn() {
@@ -158,6 +168,38 @@ export class SnowSteps {
         explode(this.scene, step);
     }
 
+    // tusk battle
+
+    async pushNinjas({ moves }) {
+        const tusk = this.game.fighters.get("tusk");
+        await tusk.push(moves.map(({ id, x, y }) => ({ fighter: this.game.fighters.get(id), x: x, y: y })));
+        this.track(tusk.attacking);
+        this.track(tusk.pushing);
+    }
+
+    async summonIcicles(step) {
+        const tusk = this.getFighter(step);
+        await tusk.summon();
+        this.track(tusk.attacking);
+    }
+
+    dropIcicles({ tiles }) {
+        dropIcicles(this.scene, tiles);
+    }
+
+    chargeSensei({ element }) {
+        this.track(this.game.fighters.get("sensei").charge(element));
+    }
+
+    async attackWithSensei(step) {
+        await this.game.fighters.get("sensei").attack(step);
+    }
+
+    async celebrateTusk(step) {
+        this.game.fighters.get("sensei").lose();
+        await this.getFighter(step).celebrate();
+    }
+
     // cards
 
     updateStamina(step) {
@@ -237,6 +279,12 @@ const STEPS = {
     scrap_impact: "hitWithScraps",
     scrap_field: "hitField",
     tank_swipe: "swipe",
+    tusk_push: "pushNinjas",
+    tusk_summon: "summonIcicles",
+    icicles: "dropIcicles",
+    sensei_charge: "chargeSensei",
+    sensei_attack: "attackWithSensei",
+    tusk_win: "celebrateTusk",
     stamp: "showStamp",
     game_end: "endGame",
     celebrate: "celebrate",

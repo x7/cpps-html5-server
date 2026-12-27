@@ -6,13 +6,16 @@ import { addButton, playFrames, STAGE_HEIGHT, STAGE_WIDTH, tween, wait } from ".
 const FIRST_STAMP = 467;
 const LAST_STAMP = 487;
 const LAST_RANK = 25;
+const TUSK_FILM = 9;
 const BAR_STEPS = ["round1", "round2", "round3", "unlock", "bonus1", "bonus2", "bonus3", "bonus4"];
 
 export class SnowPayout {
-    constructor(scene, holder, { payout, round }) {
+    constructor(scene, holder, { payout, round, damage }) {
         this.scene = scene;
         this.payout = payout;
         this.round = round;
+        this.damage = damage;
+        this.isTusk = damage != null;
         this.rank = payout.rank;
         this.view = holder.attach("background", "payout", holder.nextLayer);
         this.view.setPosition(STAGE_WIDTH * 0.08, STAGE_HEIGHT * 0.05);
@@ -27,8 +30,8 @@ export class SnowPayout {
 
     setUp() {
         const { view, payout } = this;
-        view.child("enemyFlavour").gotoAndStop(1);
-        view.child("title_field").setText(getTitle(this.round));
+        view.child("enemyFlavour").gotoAndStop(this.isTusk ? 2 : 1);
+        view.child("title_field").setText(this.isTusk ? getTuskTitle(this.damage) : getTitle(this.round));
         view.child("iconCoin").gotoAndStop(payout.double ? 2 : 1);
         view.child("coin_counter").gotoAndStop(1);
         view.child("stampCountField").setText(`${payout.stamps.length} / ${LAST_STAMP - FIRST_STAMP + 1}`);
@@ -75,6 +78,11 @@ export class SnowPayout {
     // rounds
 
     setUpProgress() {
+        if(this.isTusk) {
+            this.setUpTusk();
+            return;
+        }
+
         this.progress.gotoAndStop(1);
         this.progress.child("bar").gotoAndStop(1);
         this.progress.child("lock").gotoAndStop(1);
@@ -89,16 +97,51 @@ export class SnowPayout {
     }
 
     async play() {
-        this.enableIcon(1);
-        for(let step = 1; step < Math.min(this.round, BAR_STEPS.length); step++) {
-            await playFrames(this.scene, this.progress.child("bar"), BAR_STEPS[step - 1], BAR_STEPS[step]);
-            this.reachStep(step + 1);
-        }
+        await (this.isTusk ? this.fillTuskBar() : this.fillRounds());
 
         const counter = this.view.child("coin_counter");
         counter.gotoAndStop(2);
         counter.child("field").setText(String(this.payout.coins).padStart(5, "0"));
         await this.fillExperience();
+    }
+
+    async fillRounds() {
+        this.enableIcon(1);
+        for(let step = 1; step < Math.min(this.round, BAR_STEPS.length); step++) {
+            await playFrames(this.scene, this.progress.child("bar"), BAR_STEPS[step - 1], BAR_STEPS[step]);
+            this.reachStep(step + 1);
+        }
+    }
+
+    // tusk battle
+
+    setUpTusk() {
+        this.progress.gotoAndStop(2);
+        this.battle = this.progress.child("tusk_battle");
+        this.battle.gotoAndStop(2);
+        this.showCloak(false);
+        this.showTuskHealth(1);
+    }
+
+    showCloak(isVisible) {
+        this.battle.child("starburst").visible = isVisible;
+        this.battle.child("playButton").visible = isVisible;
+    }
+
+    showTuskHealth(frame) {
+        const bar = this.progress.child("tuskbar");
+        bar.gotoAndStop(frame);
+        bar.child("percent").setText(`${101 - frame}%`);
+    }
+
+    async fillTuskBar() {
+        await this.runFrames(1, this.damage + 1, (frame) => this.showTuskHealth(frame));
+        if(this.damage < 100) {
+            return;
+        }
+
+        this.showCloak(true);
+        addButton(this.scene, this.battle.child("playButton"), () => this.scene.watchFilm(TUSK_FILM));
     }
 
     reachStep(step) {
@@ -152,9 +195,13 @@ export class SnowPayout {
     }
 
     async runExperience(from, to) {
+        await this.runFrames(from, to, (frame) => this.showExperience(frame));
+    }
+
+    async runFrames(from, to, show) {
         const counter = { frame: from };
-        await tween(this.scene, counter, Math.max(0, to - from) * 1000 / 24, { frame: to, onUpdate: () => this.showExperience(Math.round(counter.frame)) });
-        this.showExperience(to);
+        await tween(this.scene, counter, Math.max(0, to - from) * 1000 / 24, { frame: to, onUpdate: () => show(Math.round(counter.frame)) });
+        show(to);
     }
 
     showEarnedRewards() {
@@ -259,6 +306,14 @@ export class SnowPayout {
     releaseMouse() {
         this.isDragging = false;
     }
+}
+
+function getTuskTitle(damage) {
+    if(damage === 100) {
+        return "Ultimate Victory!";
+    }
+
+    return damage >= 90 ? "Very Impressive!" : "Defeated!";
 }
 
 function getTitle(round) {

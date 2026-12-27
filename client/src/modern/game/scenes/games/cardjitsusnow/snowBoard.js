@@ -1,5 +1,5 @@
 import { playSound } from "../../../../../shared/game/scenes/games/movie/movieGameHelper.js";
-import { addBoardSprite, findTile, playSprite } from "./snowHelper.js";
+import { addBoardSprite, findTile, playSprite, TUSK_MAP } from "./snowHelper.js";
 
 const LAST_COLUMN = 8;
 const LAST_ROW = 4;
@@ -7,6 +7,7 @@ const LAST_ROW = 4;
 export class SnowBoard {
     constructor(scene, map) {
         this.scene = scene;
+        this.map = map;
         this.tiles = [];
         this.targets = new Map();
         this.marks = new Map();
@@ -16,6 +17,11 @@ export class SnowBoard {
 
     addScenery(map) {
         addBoardSprite(this.scene, map, "ground", 4, -2.1);
+        if(map === TUSK_MAP) {
+            addBoardSprite(this.scene, map, "front", 4, 5.125);
+            return;
+        }
+
         if(map === "forest") {
             addBoardSprite(this.scene, map, "front", 4, 5.1);
         }
@@ -56,7 +62,8 @@ export class SnowBoard {
         }
 
         const name = `target_${kind}${selected ? "_selected" : ""}`;
-        const sprite = old?.sprite ?? addBoardSprite(this.scene, "hud", name, x, y + 0.05);
+        const group = this.map === TUSK_MAP && kind === "attack" ? "tuskhud" : "hud";
+        const sprite = old?.sprite ?? addBoardSprite(this.scene, group, name, x, y + 0.05);
         const target = { x: x, y: y, kind: kind, selected: selected, sprite: sprite };
         this.targets.set(key, target);
         this.playTargetSound(target);

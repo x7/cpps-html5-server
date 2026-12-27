@@ -3,12 +3,15 @@ import { addHint } from "../../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../../RoomScene";
 import { createCollisionMap } from "../../roomSceneHelper.js";
-import { SCENE_CATALOG_NINJA, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_SNOW_DOJO } from "../../../../sceneNames";
+import { SCENE_CATALOG_NINJA, SCENE_GAME_CARD_JITSU_SNOW, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_SNOW_DOJO } from "../../../../sceneNames";
 import { onJoinRoomTrigger } from "../../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../../triggers/walkingTrigger";
 import { DOJO_SNOW_ROOM_MUSIC } from "../../../../../audio/audioConstants";
-import { onGameTrigger } from "../../../triggers/gameTrigger";
+import { onGamePromptTrigger } from "../../../triggers/gameTrigger";
 import { walkToPoint } from "../../../walkHelper";
+import { sendGetNinjaPacket } from "../../../../../../network/packets/world/waddlePacket";
+
+const TUSK_RANK = 13;
 
 const ROOM_SOUNDS = [
 	"snowdojo_sfx_BridgeBounce.mp3",
@@ -35,6 +38,13 @@ export class SnowDojoScene extends RoomScene {
 		});
 
 		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "tuskflakes",
+			paths: ["assets/world/rooms/dojo/snowdojo/tuskflakes.json"]
+		});
+
+		this.assetManager.load({
 			"scene": this,
 			"type": ASSET_TYPES.IMAGE,
 			"name": "snow_dojo_walking_trigger",
@@ -58,7 +68,7 @@ export class SnowDojoScene extends RoomScene {
 		});
 	}
 
-	createContent() {
+	async createContent() {
 		// snowdojoWeatherEffects
 		const snowdojoWeatherEffects = this.add.image(-1532.1, -145.1, "snowdojo", "DefineSprite_118");
 		snowdojoWeatherEffects.setOrigin(0, 0);
@@ -102,6 +112,11 @@ export class SnowDojoScene extends RoomScene {
 		// snowdojoTuskDoor303
 		const snowdojoTuskDoor303 = this.add.image(-58.3, 26.5, "snowdojo", "DefineSprite_303");
 		snowdojoTuskDoor303.setOrigin(0, 0);
+
+		// snowdojoTuskFlakes
+		const snowdojoTuskFlakes = this.add.sprite(-58.3, -21.5, "tuskflakes", "tuskflakes_0001");
+		snowdojoTuskFlakes.setOrigin(0, 0);
+		snowdojoTuskFlakes.visible = false;
 
 		// snowdojoMound309
 		const snowdojoMound309 = this.add.image(-44.9, 302.5, "snowdojo", "DefineSprite_309");
@@ -275,6 +290,17 @@ export class SnowDojoScene extends RoomScene {
 			"repeat": 0
 		});
 
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "tuskflakes",
+			"phaserAnimationKey": "tuskflakes_play",
+			"textureKey": "tuskflakes",
+			"framePrefix": "tuskflakes_",
+			"frames": Array.from({ length: 56 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
 		snowdojoBridge.play("snowdojo_bridge_idle_play");
 		snowdojoTuskDoor261.visible = true;
 		snowdojoTuskDoor304.visible = false;
@@ -322,11 +348,13 @@ export class SnowDojoScene extends RoomScene {
 			onJoinRoomTrigger(SCENE_ROOM_DOJO, 1100, 530);
 		}]);
 		this.triggers.push([snowdojoCardJitsuSnowGameTrigger, () => {
-			onGameTrigger(this, "snowdojo_card_jitsu_snow_game_trigger");
+			onGamePromptTrigger(this, "snowdojo_card_jitsu_snow_game_trigger", "Would you like to play\nCard-Jitsu Snow?", SCENE_GAME_CARD_JITSU_SNOW);
 		}]);
 
 		this.triggers.push([snowdojoTuskBattleGameTrigger, () => {
-			onGameTrigger(this, "snowdojo_tusk_battle_game_trigger");
+			if(this.isTuskDoorOpen) {
+				onGamePromptTrigger(this, "snowdojo_tusk_battle_game_trigger", "Would you like to play\nTusk Battle?", SCENE_GAME_CARD_JITSU_SNOW, { tusk: true });
+			}
 		}]);
 		// Setting triggers ends here
 
@@ -345,10 +373,14 @@ export class SnowDojoScene extends RoomScene {
 
 		snowdojoTuskBtn.on("pointerover", () => {
 			snowdojoTuskBtnDownOver.visible = true;
+			snowdojoTuskFlakes.visible = true;
+			snowdojoTuskFlakes.play("tuskflakes_play");
+			this.audioManager.play("snowdojo_sound_274");
 		});
 
 		snowdojoTuskBtn.on("pointerout", () => {
 			snowdojoTuskBtnDownOver.visible = false;
+			snowdojoTuskFlakes.visible = false;
 		});
 
 		snowdojoDojoBtn.on("pointerover", () => {
@@ -417,6 +449,10 @@ export class SnowDojoScene extends RoomScene {
 			this.sceneManager.launch(SCENE_INTERFACE_NINJA_PROGRESS);
 		});
 
+		snowdojoTuskBtn.on("pointerup", () => {
+			walkToPoint(this, 280, 440);
+		});
+
 		snowdojoDojoBtn.on("pointerup", () => {
 			walkToPoint(this, 160, 740);
 		});
@@ -428,7 +464,38 @@ export class SnowDojoScene extends RoomScene {
 
 		this.audioManager.play(DOJO_SNOW_ROOM_MUSIC);
 
+		this.isTuskDoorOpen = false;
+		this.tuskDoor = snowdojoTuskDoor261;
+		this.tuskButton = [snowdojoTuskBtn, snowdojoTuskBtnDownOver];
+
 		super.createContent(this);
+		await this.loadNinjaRank();
+	}
+
+	async loadNinjaRank() {
+		const loaded = new Promise((resolve) => {
+			this.onRankLoaded = resolve;
+			this.time.delayedCall(1000, resolve);
+		});
+		sendGetNinjaPacket(true);
+		await loaded;
+	}
+
+	onNinjaData({ snowRank }) {
+		if(snowRank >= TUSK_RANK && !this.isTuskDoorOpen) {
+			this.openTuskDoor();
+		}
+
+		this.onRankLoaded();
+	}
+
+	openTuskDoor() {
+		this.isTuskDoorOpen = true;
+		this.tuskDoor.visible = false;
+		for(const button of this.tuskButton) {
+			button.x += 739;
+			button.y += 370;
+		}
 	}
 
 	update() {
