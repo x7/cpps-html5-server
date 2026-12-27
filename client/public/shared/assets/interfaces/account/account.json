@@ -1,0 +1,272 @@
+{
+  "textures": [
+    {
+      "image": "account0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 958,
+        "h": 973
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "account/button",
+          "frame": {
+            "x": 0,
+            "y": 803,
+            "w": 318,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 318,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 318,
+            "h": 106
+          }
+        },
+        {
+          "filename": "account/buttonDown",
+          "frame": {
+            "x": 640,
+            "y": 587,
+            "w": 318,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 318,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 318,
+            "h": 106
+          }
+        },
+        {
+          "filename": "account/buttonOver",
+          "frame": {
+            "x": 320,
+            "y": 803,
+            "w": 318,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 318,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 318,
+            "h": 106
+          }
+        },
+        {
+          "filename": "account/close",
+          "frame": {
+            "x": 0,
+            "y": 911,
+            "w": 62,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 62
+          }
+        },
+        {
+          "filename": "account/closeDown",
+          "frame": {
+            "x": 128,
+            "y": 911,
+            "w": 62,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 62
+          }
+        },
+        {
+          "filename": "account/closeOver",
+          "frame": {
+            "x": 64,
+            "y": 911,
+            "w": 62,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 62
+          }
+        },
+        {
+          "filename": "account/smallButton",
+          "frame": {
+            "x": 560,
+            "y": 695,
+            "w": 198,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 198,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 198,
+            "h": 106
+          }
+        },
+        {
+          "filename": "account/smallButtonDown",
+          "frame": {
+            "x": 640,
+            "y": 803,
+            "w": 198,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 198,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 198,
+            "h": 106
+          }
+        },
+        {
+          "filename": "account/smallButtonOver",
+          "frame": {
+            "x": 760,
+            "y": 695,
+            "w": 198,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 198,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 198,
+            "h": 106
+          }
+        },
+        {
+          "filename": "account/wideButton",
+          "frame": {
+            "x": 0,
+            "y": 587,
+            "w": 558,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 558,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 558,
+            "h": 106
+          }
+        },
+        {
+          "filename": "account/wideButtonOver",
+          "frame": {
+            "x": 0,
+            "y": 695,
+            "w": 558,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 558,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 558,
+            "h": 106
+          }
+        },
+        {
+          "filename": "account/window",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 708,
+            "h": 585
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 708,
+            "h": 585
+          },
+          "sourceSize": {
+            "w": 708,
+            "h": 585
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

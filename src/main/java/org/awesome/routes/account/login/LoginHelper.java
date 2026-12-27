@@ -56,7 +56,7 @@ public class LoginHelper {
 
     public static ResponseEntity<?> resendActivation(GameWorld world, HttpServletRequest request, Map<String, Object> body) {
         PenguinData penguin = findPenguin(world, body);
-        ApiResponse loginError = checkCredentials(world, request, penguin, createPasswordCheck(body));
+        ApiResponse loginError = checkPassword(world, request, penguin, body);
         if(loginError != null) {
             return loginError.send();
         }
@@ -80,6 +80,10 @@ public class LoginHelper {
         }
 
         return new ApiResponse(Map.of("email", email)).send();
+    }
+
+    public static ApiResponse checkPassword(GameWorld world, HttpServletRequest request, PenguinData penguin, Map<String, Object> body) {
+        return checkCredentials(world, request, penguin, createPasswordCheck(body));
     }
 
     private static Predicate<PenguinData> createPasswordCheck(Map<String, Object> body) {

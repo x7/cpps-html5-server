@@ -185,6 +185,8 @@ import { EndGameScene } from "./interfaces/endgame/endGame.js";
 
 import { MembershipScene } from "../../../shared/game/membership/membershipScene.js";
 import { ReportScene } from "../../../shared/game/scenes/interfaces/report/report.js";
+import { ManageAccountScene } from "../../../shared/game/scenes/interfaces/account/manageAccount.js";
+import { NewsFormScene } from "../../../shared/game/scenes/interfaces/newspaper/newsForm.js";
 
 export const classScenes = {
     "endgamescene": EndGameScene,
@@ -386,4 +388,6 @@ export const classScenes = {
     "stadiumscene": StadiumScene,
     "membershipscene": MembershipScene,
     "reportscene": ReportScene,
+    "manageaccountscene": ManageAccountScene,
+    "newsformscene": NewsFormScene,
 };

@@ -165,3 +165,5 @@ export const SCENE_END_GAME = "EndGameScene";
 export const SCENE_CLOSEUP_PENGUIN_ART = "PenguinArtScene";
 export { SCENE_MEMBERSHIP } from "../../../shared/game/membership/membership.js";
 export { SCENE_REPORT } from "../../../shared/game/scenes/interfaces/report/reportHelper.js";
+export { SCENE_MANAGE_ACCOUNT } from "../../../shared/game/scenes/interfaces/account/manageAccountHelper.js";
+export { SCENE_NEWS_FORM } from "../../../shared/game/scenes/interfaces/newspaper/newsFormHelper.js";

@@ -9,6 +9,7 @@ import Chat from "./pages/Chat.jsx";
 import Home from "./pages/Home.jsx";
 import Log from "./pages/Log.jsx";
 import Login from "./pages/Login.jsx";
+import Newspaper from "./pages/Newspaper.jsx";
 import Players from "./pages/Players.jsx";
 import Reports from "./pages/Reports.jsx";
 import Staff from "./pages/Staff.jsx";
@@ -18,6 +19,7 @@ const PAGES = [
     { key: "island", label: "Live", component: Home },
     { key: "reports", label: "Reports", component: Reports },
     { key: "usernames", label: "Names", component: Usernames },
+    { key: "newspaper", label: "News", component: Newspaper },
     { key: "chat", label: "Chat", component: Chat },
     { key: "players", label: "Players", component: Players },
     { key: "log", label: "Log", component: Log },

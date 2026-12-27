@@ -1,10 +1,10 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
-import { showFeatureNotAdded } from '../../error/errorHelper.js';
+import { displayError } from '../../error/errorHelper.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { getAgeText, getCheckboxFrame, toggleMuteMusic } from './settingsHelper.js';
-import { SCENE_INTERFACE_SETTINGS } from '../../sceneNames.js';
+import { SCENE_INTERFACE_SETTINGS, SCENE_MANAGE_ACCOUNT } from '../../sceneNames.js';
 import { openBuddyList } from '../buddy/buddyHelper.js';
 
 export class InterfaceSettingsScene extends BaseScene {
@@ -93,7 +93,8 @@ export class InterfaceSettingsScene extends BaseScene {
 		});
 
 		settingsManageButton.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.stop(SCENE_INTERFACE_SETTINGS);
+			this.sceneManager.launch(SCENE_MANAGE_ACCOUNT, { gameName: "old", username: client.getUsername(), session: client.getSession(), displayError });
 		});
 
 		settingsIgnoreButton.on("pointerup", () => {

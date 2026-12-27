@@ -1,13 +1,16 @@
-import { showForm } from "./newspaperForm.js";
 import { addButton, addPiece } from "./newspaperPieces.js";
 
-export function showOverlay(scene, name) {
-    const overlay = createOverlay(scene);
+export function showOverlay(scene, name, kind) {
     if(name === "submitYourContentForm") {
-        showForm(scene, overlay);
+        scene.overlayOpen = true;
+        scene.shell.openForm(kind, () => {
+            scene.overlayOpen = false;
+        });
+
         return;
     }
 
+    const overlay = createOverlay(scene);
     const { image, closeArea, closeButton } = scene.newsData.overlays[name];
     addPiece(scene, overlay, image.frame, image.x, image.y);
     if(closeArea) {
@@ -47,11 +50,6 @@ function addCloseArea(scene, overlay, area) {
 }
 
 export function closeOverlay(scene) {
-    if(scene.formInput) {
-        scene.formInput.destroy();
-        scene.formInput = null;
-    }
-
     scene.overlay.destroy();
     scene.overlay = null;
     scene.overlayOpen = false;

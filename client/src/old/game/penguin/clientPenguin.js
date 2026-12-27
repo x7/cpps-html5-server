@@ -85,6 +85,10 @@ export class ClientPenguin extends Penguin {
         return this.session?.getAccessToken() ?? null;
     }
 
+    getSession() {
+        return this.session;
+    }
+
     setSession(session) {
         this.session = session;
     }

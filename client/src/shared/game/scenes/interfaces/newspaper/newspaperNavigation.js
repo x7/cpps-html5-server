@@ -70,7 +70,7 @@ export function clickContentButton(scene, button) {
     }
 
     if(button.action === "showOverlay") {
-        showOverlay(scene, button.target);
+        showOverlay(scene, button.target, button.kind);
         return;
     }
 

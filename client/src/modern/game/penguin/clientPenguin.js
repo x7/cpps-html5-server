@@ -171,6 +171,10 @@ export class ClientPenguin extends Penguin {
         this.currentRoom = newRoom;
     }
 
+    getSession() {
+        return this.session;
+    }
+
     setSession(session) {
         this.session = session;
     }

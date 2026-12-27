@@ -1,9 +1,18 @@
 import { NewsArchiveBaseScene } from '../../../../../shared/game/scenes/interfaces/newsarchive/newsArchive.js';
 import { MovieScene } from '../../../../../shared/game/scenes/games/movie/movieScene.js';
-import { showFeatureNotAdded } from '../../error/errorHelper.js';
+import { openNewsForm } from '../newspaper/newspaperHelper.js';
 import { SCENE_CATALOG_FURNITURE, SCENE_INTERFACE_ARCHIVE_PAPER, SCENE_INTERFACE_NEWS_ARCHIVE } from '../../sceneNames.js';
 
 const ASSET_PATH = "assets/interfaces/newsarchive";
+
+const SUBMISSION_KINDS = {
+    "Question for Aunt Arctic": "question",
+    "Tip of the Week": "tip",
+    "Review": "review",
+    "Poem": "poem",
+    "Joke": "joke",
+    "Riddle": "riddle"
+};
 
 export class NewsArchiveScene extends NewsArchiveBaseScene {
     constructor() {
@@ -35,14 +44,16 @@ export class ArchivePaperScene extends MovieScene {
     }
 
     createShell() {
-        return {
+        const shell = {
             close: () => this.closeGame(),
-            showWindow: () => showFeatureNotAdded(),
-            getURL: () => showFeatureNotAdded(),
+            showWindow: () => openNewsForm(SUBMISSION_KINDS[shell.penguinNewspaperSubmit] ?? "other"),
+            getURL: (address) => openNewsForm(address.includes("Slide Puzzle") ? "puzzle" : "comic"),
             showCatalogue: () => this.sceneManager.launch(SCENE_CATALOG_FURNITURE),
             showHint: () => {},
             closeHint: () => {}
         };
+
+        return shell;
     }
 
     createExtras(shell) {

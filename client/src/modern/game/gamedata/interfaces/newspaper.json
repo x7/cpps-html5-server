@@ -246,14 +246,16 @@
                     "x": 269,
                     "y": 1250,
                     "action": "showOverlay",
-                    "target": "submitYourContentForm"
+                    "target": "submitYourContentForm",
+                    "kind": "joke_or_riddle"
                 },
                 {
                     "frame": "submitYourContent_sendAQuestionButton",
                     "x": 583,
                     "y": 1250,
                     "action": "showOverlay",
-                    "target": "submitYourContentForm"
+                    "target": "submitYourContentForm",
+                    "kind": "question"
                 },
                 {
                     "frame": "navigationBack_secretsButton",

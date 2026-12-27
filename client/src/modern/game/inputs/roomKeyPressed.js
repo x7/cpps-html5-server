@@ -1,7 +1,7 @@
 import { SCENE_INTERFACE } from "../scenes/sceneNames";
 import { isEmojiKey, toggleSnowballCrosshair } from "../scenes/interfaces/interfaceHelper";
 import { PENGUIN_DANCE_DEFAULT, PENGUIN_DANCE_WAVE } from "../../animations/animationKeys";
-import { isTypingInText } from "./textFocus";
+import { isTypingInText } from "../../../shared/game/inputs/textFocus";
 
 export class RoomKeyPressed {
     constructor(scene, penguin) {

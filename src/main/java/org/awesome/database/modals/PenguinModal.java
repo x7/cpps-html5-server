@@ -102,6 +102,7 @@ public class PenguinModal {
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS email_verified SMALLINT NOT NULL DEFAULT 1;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS activation_code TEXT UNIQUE;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS activation_sent_at TIMESTAMPTZ;
+            ALTER TABLE penguins ADD COLUMN IF NOT EXISTS pending_email TEXT;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS username_verified SMALLINT NOT NULL DEFAULT 1;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS username_denied SMALLINT NOT NULL DEFAULT 0;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS epf_medals INTEGER NOT NULL DEFAULT 0;

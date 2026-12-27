@@ -29,6 +29,10 @@ public class SavedLoginOperations {
         return Query.update(schema, sql, userId, PasswordHelper.hashToken(token), SavedLoginModal.SAVED_LOGIN_DAYS) > 0;
     }
 
+    public static void deleteOtherSavedLogins(String schema, int userId, String token) {
+        Query.update(schema, "DELETE FROM saved_logins WHERE user_id = ? AND token <> ?", userId, PasswordHelper.hashToken(token));
+    }
+
     public static void deleteSavedLogin(String schema, String token) {
         Query.update(schema, "DELETE FROM saved_logins WHERE token = ?", PasswordHelper.hashToken(token));
     }

@@ -10,7 +10,7 @@
 .worlds { display: flex; padding: 3px; background: var(--blue-deep); border-radius: 12px; }
 .worlds button { position: relative; height: 36px; padding: 0 13px; font-weight: 700; border-radius: 9px; }
 .worlds button[aria-pressed=true] { color: #07508f; background: #fff; }
-.worlds i { position: absolute; top: 5px; right: 4px; width: 9px; height: 9px; background: var(--gold); border-radius: 50%; }
+.worlds i { position: absolute; top: -12px; right: -5px; min-width: 20px; padding: 0 5px; text-align: center; font-style: normal; font-size: 13px; line-height: 20px; color: #2b2200; background: var(--gold); border-radius: 8px; }
 .account-button { display: flex; align-items: center; gap: 7px; height: var(--control); padding: 0 4px; font-weight: 700; }
 .top-bar :focus-visible { outline-color: var(--gold); }
 .find { flex: 0 1 210px; min-width: 96px; }

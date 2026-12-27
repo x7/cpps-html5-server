@@ -131,6 +131,22 @@
         "text": "Too many penguins were created here today. Please try again tomorrow.",
         "code": ""
     },
+    "newspaper_empty": {
+        "text": "Please type something first.",
+        "code": ""
+    },
+    "newspaper_no_picture": {
+        "text": "Please choose a picture first.",
+        "code": ""
+    },
+    "newspaper_picture": {
+        "text": "That picture can't be sent. Please try another one.",
+        "code": ""
+    },
+    "newspaper_limit": {
+        "text": "You have sent a lot today. Please try again in an hour.",
+        "code": ""
+    },
     "server_full": {
         "text": "Sorry this server is full. Please select another server.",
         "code": "c103"
@@ -246,5 +262,9 @@
     "max_stampbook_cover_items": {
         "text": "Only %number% items can be stuck on the cover at once.",
         "code": "10009"
+    },
+    "login_failed": {
+        "text": "Login Failed, please try at a later time",
+        "code": ""
     }
 }

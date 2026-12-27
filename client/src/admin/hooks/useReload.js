@@ -14,7 +14,6 @@ export function useReload(load, address, seconds, enabled = true, runsHidden = f
 
         let stopped = false;
         let failing = false;
-        let isLate = false;
         const run = async () => {
             try {
                 const save = await load();
@@ -36,15 +35,13 @@ export function useReload(load, address, seconds, enabled = true, runsHidden = f
         started.current = true;
 
         const refresh = setInterval(() => {
-            isLate = document.hidden && !runsHidden;
-            if(!isLate) {
+            if(!document.hidden || runsHidden) {
                 run();
             }
         }, seconds * 1000);
 
         const catchUp = () => {
-            if(isLate && !document.hidden) {
-                isLate = false;
+            if(!document.hidden) {
                 run();
             }
         };

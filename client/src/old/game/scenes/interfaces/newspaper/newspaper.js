@@ -1,8 +1,7 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addCatalogButtonStates, createCatalogClip, goToCatalogPage, refreshCatalogInput, setCatalogClipFrame, setCatalogHitArea, stepCatalogClip } from '../../catalogs/catalogHelper.js';
-import { setupDotToDot } from './newspaperHelper.js';
-import { showFeatureNotAdded } from '../../error/errorHelper.js';
+import { openNewsForm, setupDotToDot } from './newspaperHelper.js';
 import { SCENE_INTERFACE_NEWSPAPER } from '../../sceneNames.js';
 
 export class InterfaceNewspaperScene extends BaseScene {
@@ -1419,7 +1418,7 @@ export class InterfaceNewspaperScene extends BaseScene {
 		addCatalogButtonStates(newspaperPageTopSecretsFormButton, newspaperPageTopSecretsForm, "newspaper/pageTopSecretsForm");
 
 		newspaperPageTopSecretsFormButton.on("pointerup", () => {
-			showFeatureNotAdded();
+			openNewsForm("question");
 		});
 
 		addCatalogButtonStates(newspaperPageTopSecretsToPageMainButton, newspaperPageTopSecretsToPageMain, "newspaper/pageTopSecretsToPageMain");
@@ -1568,7 +1567,7 @@ export class InterfaceNewspaperScene extends BaseScene {
 		});
 
 		newspaperPageWeNeedYouForm1Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			openNewsForm("question");
 		});
 
 		addCatalogButtonStates(newspaperPageWeNeedYouForm2Button, newspaperPageWeNeedYouForm2, "newspaper/pageWeNeedYouForm2");
@@ -1582,7 +1581,7 @@ export class InterfaceNewspaperScene extends BaseScene {
 		});
 
 		newspaperPageWeNeedYouForm2Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			openNewsForm("comic");
 		});
 
 		addCatalogButtonStates(newspaperPageWeNeedYouForm3Button, newspaperPageWeNeedYouForm3, "newspaper/pageWeNeedYouForm3");
@@ -1596,7 +1595,7 @@ export class InterfaceNewspaperScene extends BaseScene {
 		});
 
 		newspaperPageWeNeedYouForm3Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			openNewsForm("poem");
 		});
 
 		addCatalogButtonStates(newspaperPageWeNeedYouForm4Button, newspaperPageWeNeedYouForm4, "newspaper/pageWeNeedYouForm4");
@@ -1610,7 +1609,7 @@ export class InterfaceNewspaperScene extends BaseScene {
 		});
 
 		newspaperPageWeNeedYouForm4Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			openNewsForm("joke");
 		});
 
 		addCatalogButtonStates(newspaperPageWeNeedYouForm5Button, newspaperPageWeNeedYouForm5, "newspaper/pageWeNeedYouForm5");
@@ -1624,7 +1623,7 @@ export class InterfaceNewspaperScene extends BaseScene {
 		});
 
 		newspaperPageWeNeedYouForm5Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			openNewsForm("riddle");
 		});
 
 		addCatalogButtonStates(newspaperPageWeNeedYouToPageMain1Button, newspaperPageWeNeedYouToPageMain1, "newspaper/pageWeNeedYouToPageMain1");

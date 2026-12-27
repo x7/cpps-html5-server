@@ -1,6 +1,7 @@
 import { getSceneManager } from '../../../main.js';
 import { ClientPenguin } from '../../penguin/clientPenguin.js';
-import { SCENE_INTERFACE } from '../sceneNames.js';
+import { SCENE_INTERFACE, SCENE_MANAGE_ACCOUNT, SCENE_NEWS_FORM } from '../sceneNames.js';
+import { isTypingInText } from '../../../../shared/game/inputs/textFocus.js';
 import safeMessages from '../../gamedata/chat/safeMessages.json';
 import jokes from '../../gamedata/chat/jokes.json';
 import { sendChatPacket } from '../../../network/packets/world/chatPacket.js';
@@ -144,7 +145,7 @@ export function addChatInputEvents(scene) {
     const chatInput = scene.chatText;
 
     const onKeyDown = (event) => {
-        if(event.key == "Enter") {
+        if(event.key == "Enter" && !isFormOpen(chatInput)) {
             onChatEnter(chatInput);
         }
     };
@@ -162,6 +163,14 @@ export function addChatInputEvents(scene) {
         window.removeEventListener("keydown", onKeyDown);
         document.removeEventListener("pointerdown", onPointerDown);
     });
+}
+
+function isFormOpen(chatInput) {
+    if(isTypingInText() && document.activeElement != chatInput.node) {
+        return true;
+    }
+
+    return [SCENE_MANAGE_ACCOUNT, SCENE_NEWS_FORM].some((key) => getSceneManager().isActive(key));
 }
 
 function onChatEnter(chatInput) {

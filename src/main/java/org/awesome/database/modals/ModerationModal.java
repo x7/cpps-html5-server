@@ -94,12 +94,24 @@ public class ModerationModal {
             );
             CREATE INDEX IF NOT EXISTS reports_open ON reports (id) WHERE handled_at IS NULL;
             CREATE INDEX IF NOT EXISTS reports_reporter ON reports (LOWER(reporter), created_at);
+
+            CREATE TABLE IF NOT EXISTS newspaper_submissions (
+                id SERIAL PRIMARY KEY,
+                penguin_id INTEGER NOT NULL REFERENCES penguins(id) ON DELETE CASCADE,
+                kind TEXT NOT NULL,
+                message TEXT NOT NULL DEFAULT '',
+                picture BYTEA,
+                handled_by TEXT,
+                handled_at TIMESTAMPTZ,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+            );
+            CREATE INDEX IF NOT EXISTS newspaper_submissions_penguin ON newspaper_submissions (penguin_id, created_at);
         """;
 
         TableSetup.run(connection, sql);
 
         createFirstAdmin(connection);
-        Logger.log(LogType.DATABASE, "Tables 'moderators', 'bans', 'mutes', 'login_history', 'chat_log', 'moderation_log', 'chat_warnings' and 'reports' are ready.");
+        Logger.log(LogType.DATABASE, "Tables 'moderators', 'bans', 'mutes', 'login_history', 'chat_log', 'moderation_log', 'chat_warnings', 'reports' and 'newspaper_submissions' are ready.");
     }
 
     private static void createFirstAdmin(Connection connection) throws SQLException {

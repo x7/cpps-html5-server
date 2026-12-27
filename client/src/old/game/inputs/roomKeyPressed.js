@@ -1,5 +1,6 @@
 import { getSceneManager } from "../../main.js";
 import { isEmoteChord } from "../../../shared/game/inputs/emoteChord.js";
+import { isTypingInText } from "../../../shared/game/inputs/textFocus.js";
 import { hideCrosshair, sendEmote, showCrosshair } from "../scenes/interfaces/interfaceHelper.js";
 import { CONTENT_SCENES } from "../scenes/loading/loadingpopup/loadingPopupHelper.js";
 
@@ -124,8 +125,6 @@ export class RoomKeyPressed {
             return false;
         }
 
-        const focused = document.activeElement;
-
-        return focused == null || (focused.tagName != "INPUT" && focused.tagName != "TEXTAREA");
+        return !isTypingInText();
     }
 }

@@ -1,3 +1,4 @@
+import { isTypingInText } from "../../../inputs/textFocus.js";
 import { createScripts } from "./actionScript.js";
 import { loadGroups, playSound, releaseGroups, startMovie, stopAllSounds } from "./movieGameHelper.js";
 import { runQueue } from "./moviePlayer.js";
@@ -29,7 +30,7 @@ export function sendInput(movie, device, name) {
 }
 
 export function typeKey(movie, event) {
-    if(event.ctrlKey || event.metaKey || event.altKey) {
+    if(event.ctrlKey || event.metaKey || event.altKey || isTypingInText()) {
         return;
     }
 

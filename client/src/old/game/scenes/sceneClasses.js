@@ -145,6 +145,8 @@ import { UnderwaterScene } from "./world/rooms/underwater/underwater.js";
 import { IglooScene } from "./world/rooms/igloo/igloo.js";
 import { MembershipScene } from "../../../shared/game/membership/membershipScene.js";
 import { ReportScene } from "../../../shared/game/scenes/interfaces/report/report.js";
+import { ManageAccountScene } from "../../../shared/game/scenes/interfaces/account/manageAccount.js";
+import { NewsFormScene } from "../../../shared/game/scenes/interfaces/newspaper/newsForm.js";
 
 export const classScenes = {
     "preloadscene": PreloadScene,
@@ -310,5 +312,7 @@ export const classScenes = {
     "psamission10scene": PsaMission10Scene,
     "psamission11scene": PsaMission11Scene,
     "membershipscene": MembershipScene,
-    "reportscene": ReportScene
+    "reportscene": ReportScene,
+    "manageaccountscene": ManageAccountScene,
+    "newsformscene": NewsFormScene
 };

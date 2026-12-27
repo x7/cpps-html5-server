@@ -14,6 +14,7 @@ import java.time.Duration;
 
 public class PlayerTokens {
     private static final String AUDIENCE = "game";
+    private static final String BEARER = "Bearer ";
     private static final Duration ACCESS_LIFETIME = Duration.ofMinutes(15);
     private static final Duration REFRESH_LIFETIME = Duration.ofDays(SessionModal.SESSION_DAYS);
 
@@ -39,6 +40,14 @@ public class PlayerTokens {
         }
 
         return new PlayerPrincipal(world, Integer.parseInt(claims.getSubject()), username);
+    }
+
+    public static PlayerPrincipal readAuthorization(String authorization) {
+        if(authorization == null || !authorization.startsWith(BEARER)) {
+            return null;
+        }
+
+        return readAccessToken(authorization.substring(BEARER.length()));
     }
 
     public static TokenPair refresh(GameWorld world, String refreshToken) {

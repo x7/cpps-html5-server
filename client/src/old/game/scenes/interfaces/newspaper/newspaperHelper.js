@@ -1,3 +1,8 @@
+import { getSceneManager } from '../../../../main.js';
+import { ClientPenguin } from '../../../penguin/clientPenguin.js';
+import { displayError } from '../../error/errorHelper.js';
+import { SCENE_NEWS_FORM } from '../../sceneNames.js';
+
 const DOTS = [
     { x: 1224, y: 706 },
     { x: 1147, y: 701 },
@@ -21,6 +26,10 @@ const DOTS = [
 
 const PICTURE_FRAMES = 16;
 const PICTURE_FRAME_RATE = 12;
+
+export function openNewsForm(kind) {
+    getSceneManager().launch(SCENE_NEWS_FORM, { kind, session: ClientPenguin.getClient().getSession(), displayError });
+}
 
 export function setupDotToDot(scene, dotButton, line, picture) {
     const joinedDots = [DOTS[0]];

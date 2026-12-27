@@ -38,7 +38,7 @@ function mergeRows(feed, rows) {
     const newest = feed.entries.length > 0 ? feed.entries[0].id : 0;
     const oldest = rows.length > 0 ? rows[rows.length - 1].id : 0;
     const added = rows.filter((row) => row.id > newest).map((row) => row.id);
-    const older = feed.entries.filter((entry) => entry.id < oldest);
+    const older = rows.length >= SMALLEST_PAGE ? feed.entries.filter((entry) => entry.id < oldest) : [];
 
     return { ...feed, entries: [...rows, ...older], fresh: added.length > 0 ? new Set(added) : feed.fresh };
 }

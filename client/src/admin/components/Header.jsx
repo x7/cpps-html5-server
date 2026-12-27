@@ -18,26 +18,36 @@ const THEMES = [
     { key: "dark", label: "Night" }
 ];
 
-const NOTHING = { reports: 0, usernames: 0 };
+const NOTHING = { reports: 0, usernames: 0, newspaper: 0 };
 
 async function countWaiting(world) {
-    const [reports, usernames] = await Promise.all([
+    const [reports, usernames, submissions] = await Promise.all([
         request("GET", "/reports/count", null, world),
-        request("GET", "/usernames/count", null, world)
+        request("GET", "/usernames/count", null, world),
+        request("GET", "/submissions/count", null, world)
     ]);
 
-    return { reports: reports.total, usernames: usernames.total };
+    return { reports: reports.total, usernames: usernames.total, newspaper: submissions.total };
 }
 
 function useWaiting() {
     const [waiting, setWaiting] = useState({ modern: NOTHING, old: NOTHING });
+    const seen = useRef(null);
 
     const load = async () => {
         const [modern, old] = await Promise.all([countWaiting("modern"), countWaiting("old")]);
 
-        return () => setWaiting({ modern: modern, old: old });
+        return () => {
+            const counts = JSON.stringify([modern, old]);
+            const hasChanged = seen.current != null && seen.current !== counts;
+            seen.current = counts;
+            setWaiting({ modern: modern, old: old });
+            if(hasChanged) {
+                window.dispatchEvent(new Event("moderation-changed"));
+            }
+        };
     };
-    useReload(load, "waiting", 15, true, true);
+    useReload(load, "waiting", 3, true, true);
 
     return waiting;
 }
@@ -45,7 +55,8 @@ function useWaiting() {
 function getLeft(waiting, world) {
     return {
         reports: Math.max(0, waiting.reports - countSending(world, "/reports/")),
-        usernames: Math.max(0, waiting.usernames - countSending(world, "/usernames/"))
+        usernames: Math.max(0, waiting.usernames - countSending(world, "/usernames/")),
+        newspaper: Math.max(0, waiting.newspaper - countSending(world, "/submissions/"))
     };
 }
 
@@ -54,7 +65,7 @@ export default function Header({ pages, current, moderator, world, onWorld, onSi
     const waiting = useWaiting();
     useSending();
     const left = getLeft(waiting[world], world);
-    const total = left.reports + left.usernames;
+    const total = left.reports + left.usernames + left.newspaper;
     const title = pages.find((page) => page.key === current).label + " · Moderation";
 
     useEffect(() => {
@@ -90,12 +101,13 @@ function WorldSwitch({ world, waiting, onWorld }) {
     return (
         <div className="worlds" role="group" aria-label="Game">
             {WORLDS.map((entry) => {
-                const { reports, usernames } = waiting[entry.key];
-                const needsLook = entry.key !== world && reports + usernames > 0;
+                const { reports, usernames, newspaper } = waiting[entry.key];
+                const total = reports + usernames + newspaper;
+                const needsLook = entry.key !== world && total > 0;
 
                 return (
-                    <button key={entry.key} aria-pressed={entry.key === world} title={needsLook ? `${reports} open reports, ${usernames} names waiting` : null} onClick={() => onWorld(entry.key)}>
-                        {entry.label}{needsLook && <i />}
+                    <button key={entry.key} aria-pressed={entry.key === world} title={needsLook ? `${reports} open reports, ${usernames} names waiting, ${newspaper} for the newspaper` : null} onClick={() => onWorld(entry.key)}>
+                        {entry.label}{needsLook && <i>{total}</i>}
                     </button>
                 );
             })}

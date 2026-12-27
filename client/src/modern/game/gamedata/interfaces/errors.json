@@ -448,5 +448,25 @@
         "text": "Too many penguins were created here today. Please try again tomorrow.",
         "color": "",
         "redirect": "close"
+    },
+    "newspaper_empty": {
+        "text": "Please type something first.",
+        "color": "",
+        "redirect": "close"
+    },
+    "newspaper_no_picture": {
+        "text": "Please choose a picture first.",
+        "color": "",
+        "redirect": "close"
+    },
+    "newspaper_picture": {
+        "text": "That picture can't be sent. Please try another one.",
+        "color": "",
+        "redirect": "close"
+    },
+    "newspaper_limit": {
+        "text": "You have sent a lot today. Please try again in an hour.",
+        "color": "",
+        "redirect": "close"
     }
 }

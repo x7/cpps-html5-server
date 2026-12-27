@@ -4,7 +4,7 @@ import { sendChatPacket } from "../../../network/packets/world/chatPacket";
 import { ClientPenguin } from "../../penguin/clientPenguin";
 import emojiShortcuts from "../../gamedata/chat/emojiShortcuts.json";
 import { showPlayerCard } from "./playercard/playerCardHelper";
-import { isTypingInText } from "../../inputs/textFocus";
+import { isTypingInText } from "../../../../shared/game/inputs/textFocus";
 import { isEmoteChord } from "../../../../shared/game/inputs/emoteChord.js";
 import { bounceIcons } from "../../../../shared/game/scenes/mail/mailHelper.js";
 import { getDisplayName } from "../../../../shared/game/penguin/displayNames.js";

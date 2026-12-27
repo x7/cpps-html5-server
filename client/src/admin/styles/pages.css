@@ -22,6 +22,9 @@ h2 .count { margin-left: 5px; font-family: "Burbank", sans-serif; font-size: 21p
 .conversation h1 { font-size: 28px; }
 .conversation header p { margin-top: 3px; color: var(--soft); }
 .conversation header .player-link { color: var(--ink); }
+.submission { padding: 18px 22px 24px; overflow-y: auto; border-top: 1px solid var(--line); }
+.submission p { font-size: 20px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.submission img { display: block; max-width: 100%; border-radius: 10px; }
 .lines { position: relative; border-top: 1px solid var(--line); min-height: 0; padding: 8px 10px 12px; overflow-y: auto; }
 .line { display: grid; grid-template-columns: 74px 134px minmax(0, 1fr) auto; align-items: baseline; gap: 0 10px; padding: 6px 10px; border-radius: 9px; }
 .line time { color: var(--soft); }

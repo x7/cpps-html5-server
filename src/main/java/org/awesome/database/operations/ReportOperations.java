@@ -19,7 +19,7 @@ import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 public class ReportOperations {
-    private static final String WORN_ITEMS = "p." + String.join(", p.", PenguinData.ITEM_SLOTS);
+    static final String WORN_ITEMS = "p." + String.join(", p.", PenguinData.ITEM_SLOTS);
     private static final Duration REPORT_DELAY = Duration.ofMinutes(10);
     private static final int MAX_REPORTS = 10;
     private static final Duration CHAT_TIME = Duration.ofMinutes(15);

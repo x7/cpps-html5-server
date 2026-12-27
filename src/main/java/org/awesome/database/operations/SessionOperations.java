@@ -11,6 +11,10 @@ public class SessionOperations {
         return Query.update(schema, sql, userId, username, PasswordHelper.hashToken(refreshToken)) > 0;
     }
 
+    public static void deleteOtherSessions(String schema, int userId, String refreshToken) {
+        Query.update(schema, "DELETE FROM sessions WHERE user_id = ? AND refresh_token <> ?", userId, PasswordHelper.hashToken(refreshToken));
+    }
+
     public static String consumeSession(String schema, String refreshToken) {
         String sql = """
             DELETE FROM sessions

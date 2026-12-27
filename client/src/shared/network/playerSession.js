@@ -20,6 +20,10 @@ export class PlayerSession {
         return this.accessToken;
     }
 
+    getRefreshToken() {
+        return this.refreshToken;
+    }
+
     scheduleRefresh(delay) {
         clearTimeout(this.refreshTimer);
         this.refreshTimer = setTimeout(() => this.refresh(), Math.max(delay, 0));

@@ -2,9 +2,9 @@ import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
-import { SCENE_INTERFACE_IGNORE_LIST, SCENE_INTERFACE_SETTINGS } from "../../sceneNames";
+import { SCENE_INTERFACE_IGNORE_LIST, SCENE_INTERFACE_SETTINGS, SCENE_MANAGE_ACCOUNT } from "../../sceneNames";
 import { getPenguinAgeText, toggleMuteMusic, toggleMuteSound, updateSettingsCheckboxes } from "./settingsHelper";
-import { showFeatureNotAdded } from "../../error/errorHelper";
+import { displayError } from "../../error/errorHelper";
 
 export class InterfaceSettingsScene extends BaseScene {
     constructor() {
@@ -103,8 +103,8 @@ export class InterfaceSettingsScene extends BaseScene {
         });
 
         settingsManageButton.on("pointerup", () => {
-            // TODO: open manage account
-            showFeatureNotAdded();
+            this.sceneManager.stop(SCENE_INTERFACE_SETTINGS);
+            this.sceneManager.launch(SCENE_MANAGE_ACCOUNT, { gameName: "modern", username: client.getUsername(), session: client.getSession(), displayError });
         });
 
         settingsIgnoreButton.on("pointerup", () => {

@@ -12,18 +12,12 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 public class ServerListHelper {
-    private static final String BEARER = "Bearer ";
-
     public static ResponseEntity<?> sendServers(GameWorld world, String authorization) {
         return new ApiResponse(Map.of("servers", world.getServerManager().getServerList(getBuddies(world, authorization)))).send();
     }
 
     private static Set<String> getBuddies(GameWorld world, String authorization) {
-        if(authorization == null || !authorization.startsWith(BEARER)) {
-            return Set.of();
-        }
-
-        PlayerPrincipal player = PlayerTokens.readAccessToken(authorization.substring(BEARER.length()));
+        PlayerPrincipal player = PlayerTokens.readAuthorization(authorization);
         if(player == null || player.world() != world) {
             return Set.of();
         }

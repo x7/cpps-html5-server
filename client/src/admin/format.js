@@ -120,6 +120,7 @@ export const LOG_ACTIONS = [
     { key: "change username", label: "Names changed" },
     { key: "reset warnings", label: "Warnings reset" },
     { key: "handle report", label: "Reports handled" },
+    { key: "read submission", label: "Newspaper mail read" },
     { key: "verify email", label: "Emails verified" },
     { key: "set stripes", label: "Membership" },
     { key: "set coins", label: "Coins" },
@@ -138,6 +139,7 @@ const ACTIONS = {
     "unmute": { done: "Unmuted", icon: "check", tone: "good", text: "unmuted" },
     "reset warnings": { done: "Warnings reset", icon: "warning", text: "reset the warnings of" },
     "handle report": { done: "Report handled", icon: "flag", text: "handled a report on" },
+    "read submission": { done: "Newspaper mail read", icon: "envelope-simple", text: "read the newspaper mail of" },
     "accept username": { done: "Name accepted", icon: "check", tone: "good", text: "accepted the name" },
     "deny username": { done: "Name denied", icon: "x", tone: "bad", text: "denied the name" },
     "change username": { done: "Name changed", icon: "identification-card", text: "changed their name to" },
@@ -154,6 +156,22 @@ const ACTIONS = {
     "reset password": { icon: "key", text: "reset the password of", isStaff: true },
     "change password": { icon: "key", text: "changed their password" }
 };
+
+const SUBMISSION_KINDS = {
+    "question": "Question for Aunt Arctic",
+    "joke": "Joke",
+    "riddle": "Riddle",
+    "joke_or_riddle": "Joke or riddle",
+    "poem": "Poem",
+    "tip": "Tip of the week",
+    "review": "Review",
+    "comic": "Comic",
+    "puzzle": "Slide puzzle"
+};
+
+export function getSubmissionKind(kind) {
+    return SUBMISSION_KINDS[kind] ?? "Message";
+}
 
 export function describeAction(action) {
     return ACTIONS[action] ?? { done: action, icon: "pencil-simple", text: action };

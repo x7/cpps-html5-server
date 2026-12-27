@@ -72,6 +72,10 @@ export function saveRoomPenguin(color, items) {
     storePenguins(game, players);
 }
 
+export function getSavedToken(game, username) {
+    return findPenguin(getSavedPenguins(game), username)?.token ?? "";
+}
+
 export function forgetSavedPenguin(game, username) {
     const players = getSavedPenguins(game);
     revokeToken(game, findPenguin(players, username)?.token);

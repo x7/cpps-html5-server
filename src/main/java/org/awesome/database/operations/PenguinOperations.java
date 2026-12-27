@@ -66,17 +66,35 @@ public class PenguinOperations {
         return Query.getInt(schema, "SELECT COUNT(*) FROM penguins WHERE LOWER(email_address) = LOWER(?)", 1, email) > 0;
     }
 
-    public static boolean setActivationCode(String schema, String username, String code) {
+    public static boolean setPassword(String schema, int userId, String password) {
+        return Query.update(schema, "UPDATE penguins SET password = ? WHERE id = ?", PasswordHelper.hashPassword(password), userId) > 0;
+    }
+
+    public static boolean setEmail(String schema, int userId, String email) {
+        return Query.update(schema, "UPDATE penguins SET email_address = ?, pending_email = NULL WHERE id = ?", email, userId) > 0;
+    }
+
+    public static boolean setActivationCode(String schema, String username, String code, String pendingEmail) {
         String sql = """
-            UPDATE penguins SET activation_code = ?, activation_sent_at = NOW()
+            UPDATE penguins SET activation_code = ?, activation_sent_at = NOW(), pending_email = ?
             WHERE LOWER(username) = LOWER(?) AND (activation_sent_at IS NULL OR activation_sent_at < NOW() - make_interval(secs => ?))
         """;
 
-        return Query.update(schema, sql, code, username, RESEND_SECONDS) > 0;
+        return Query.update(schema, sql, code, pendingEmail, username, RESEND_SECONDS) > 0;
     }
 
     public static String activatePenguin(String schema, String code) {
-        return Query.getFirst(schema, "UPDATE penguins SET email_verified = 1 WHERE activation_code = ? RETURNING username", row -> row.getString(1), code);
+        String sql = """
+            UPDATE penguins SET email_verified = 1, email_address = COALESCE(pending_email, email_address), pending_email = NULL
+            WHERE activation_code = ? AND NOT EXISTS (SELECT 1 FROM penguins other WHERE LOWER(other.email_address) = LOWER(penguins.pending_email))
+            RETURNING username
+        """;
+
+        return Query.getFirst(schema, sql, row -> row.getString(1), code);
+    }
+
+    public static boolean isEmailChange(String schema, String code) {
+        return Query.getInt(schema, "SELECT COUNT(*) FROM penguins WHERE activation_code = ? AND pending_email IS NOT NULL", 0, code) > 0;
     }
 
     public static boolean isUsernameDenied(String schema, int userId) {
