@@ -8,8 +8,6 @@ import org.awesome.game.world.GameWorld;
 import org.awesome.util.PasswordHelper;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.util.Base64;
 import java.util.Map;
 
 public class ActivationHelper {
@@ -54,19 +52,12 @@ public class ActivationHelper {
         return createPage(world, username, "Your penguin is activated!", username + " is ready to play. Have fun and waddle on!");
     }
 
-    private static String createPage(GameWorld world, String username, String title, String message) throws IOException {
-        String page = EmailTemplate.fillIn(world, "page.html", Map.of(
+    public static String createPage(GameWorld world, String username, String title, String message) throws IOException {
+        return EmailTemplate.createPage(world, "page.html", Map.of(
             "penguin_name", username,
             "title", title,
             "message", message,
             "play_link", EmailSettings.getSiteUrl() + "/" + world.getSchema()
         ));
-
-        for(String image : EmailTemplate.getImages(page)) {
-            byte[] bytes = Files.readAllBytes(EmailTemplate.getImage(world, image));
-            page = page.replace("cid:" + image, "data:image;base64," + Base64.getEncoder().encodeToString(bytes));
-        }
-
-        return page;
     }
 }

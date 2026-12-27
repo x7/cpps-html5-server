@@ -4,6 +4,7 @@ import org.awesome.database.Database;
 import org.awesome.database.Query;
 import org.awesome.database.cache.LogCaches;
 import org.awesome.dto.OnlinePlayer;
+import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.moderation.ModerationManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.util.JsonUtil;
@@ -44,8 +45,8 @@ public class ServerRelay {
         publish(new RelayMessage(player.port(), MODERATE, world.getUser(player.username()), "", message));
     }
 
-    public static void disconnect(GameWorld world, OnlinePlayer player) {
-        publish(new RelayMessage(player.port(), DISCONNECT, world.getUser(player.username()), "", Map.of()));
+    public static void disconnect(GameWorld world, OnlinePlayer player, ErrorKey reason) {
+        publish(new RelayMessage(player.port(), DISCONNECT, world.getUser(player.username()), "", reason));
     }
 
     public static void reloadLogs(GameWorld world, String username) {
@@ -108,7 +109,7 @@ public class ServerRelay {
         switch(relayMessage.action()) {
             case SEND -> Messenger.sendToConnectedPlayer(world, username, relayMessage.queue(), relayMessage.message());
             case MODERATE -> ModerationManager.sendAndDisconnect(world, username, relayMessage.message());
-            case DISCONNECT -> Connect.disconnect(relayMessage.user());
+            case DISCONNECT -> Connect.disconnect(relayMessage.user(), ErrorKey.valueOf(relayMessage.message().toString()));
             case RELOAD_LOGS -> LogCaches.clear(world.getSchema());
             default -> Logger.log(LogType.WARN, "Unknown message from another server: " + relayMessage.action());
         }

@@ -2,6 +2,7 @@ package org.awesome.websocket.events;
 
 import org.awesome.database.operations.OnlineOperations;
 import org.awesome.dto.OnlinePlayer;
+import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.ServerExit;
 import org.awesome.util.LogType;
@@ -28,26 +29,26 @@ public class Connect {
         }
 
         String user = event.getUser().getName();
-        disconnect(user);
+        disconnect(user, ErrorKey.MULTI_CONNECTIONS);
         deleteSession(user);
 
         Logger.log(LogType.WEBSOCKET, user + " has now connected to the server");
-        disconnectFromOtherServer(user);
+        disconnectFromOtherServer(user, ErrorKey.MULTI_CONNECTIONS);
         OnlineOperations.addPlayer(GameWorld.fromUser(user).getSchema(), GameWorld.getUsername(user));
         sessionIds.put(user, StompHeaderAccessor.wrap(event.getMessage()).getSessionId());
         IdleTimer.addPlayer(user);
     }
 
     public static void disconnectEverywhere(String user) {
-        disconnect(user);
-        disconnectFromOtherServer(user);
+        disconnect(user, ErrorKey.WEBSOCKET_DISCONNECTED);
+        disconnectFromOtherServer(user, ErrorKey.WEBSOCKET_DISCONNECTED);
     }
 
-    private static void disconnectFromOtherServer(String user) {
+    private static void disconnectFromOtherServer(String user, ErrorKey reason) {
         GameWorld world = GameWorld.fromUser(user);
         OnlinePlayer player = OnlineOperations.getPlayer(world.getSchema(), GameWorld.getUsername(user));
         if(player != null && !player.isConnectedHere()) {
-            ServerRelay.disconnect(world, player);
+            ServerRelay.disconnect(world, player, reason);
         }
     }
 
@@ -69,10 +70,10 @@ public class Connect {
         return null;
     }
 
-    public static void disconnect(String user) {
+    public static void disconnect(String user, ErrorKey reason) {
         String sessionId = getSessionId(user);
         if(sessionId != null) {
-            DisconnectWebsocket.kickSession(sessionId);
+            DisconnectWebsocket.kickSession(sessionId, reason);
         }
     }
 

@@ -3,7 +3,7 @@ import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../shared/animations/animations.js';
 import { addButtonStates, addHoverAnimation } from '../../../../shared/game/scenes/buttonHelper.js';
 import { showFirstView, showNewPlayer, forgetPenguin, dropSavedToken } from '../../../../shared/game/login/savedPenguinViews.js';
-import { login, goToStart, startPasswordChange, updatePassword, SAVED_CLIENT } from './loginHelper.js';
+import { login, goToStart, openForgotPassword, startPasswordChange, updatePassword, SAVED_CLIENT } from './loginHelper.js';
 import { SCENE_LOGIN, SCENE_LOGIN_SHARED_DEVICE, SCENE_REGISTER } from '../sceneNames.js';
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
 
@@ -310,6 +310,10 @@ export class LoginScene extends BaseScene {
 			loginForgotPasswordHover.alpha = 0.001;
 		});
 
+		loginForgotPasswordHover.on("pointerup", () => {
+			openForgotPassword(this);
+		});
+
 		loginCreatePenguinHover.on("pointerover", () => {
 			loginCreatePenguinHover.alpha = 1;
 		});
@@ -392,7 +396,7 @@ export class LoginScene extends BaseScene {
 		});
 
 		loginPlayerForgotHit.on("pointerup", () => {
-			// TODO: open the forgot password page
+			openForgotPassword(this);
 		});
 
 		loginPlayerRemoveHit.on("pointerup", () => {

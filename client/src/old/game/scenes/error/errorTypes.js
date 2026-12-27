@@ -3,6 +3,7 @@ export const DEFAULT_ERROR = "default_error";
 export const SERVER_CONNECTION_FAILED = "server_connection_failed";
 export const CONNECTION_LOST = "connection_lost";
 export const SERVER_SHUTDOWN = "server_shutdown";
+export const MULTI_CONNECTIONS = "multi_connections";
 export const TIME_OUT = "time_out";
 // Connection errors end here
 
@@ -22,6 +23,7 @@ export const AUTO_BAN = "auto_ban";
 export const BAN_DURATION = "ban_duration";
 export const BAN_FOREVER = "ban_forever";
 export const KICK = "kick";
+export const GAME_CHEAT = "game_cheat";
 export const ROOM_NOT_AVAILABLE = "room_not_available";
 // Server errors end here
 

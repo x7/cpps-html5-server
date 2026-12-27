@@ -21,6 +21,7 @@ import org.springframework.util.AntPathMatcher;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketHandler;
+import org.springframework.web.socket.WebSocketMessage;
 import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.config.annotation.EnableWebSocketMessageBroker;
 import org.springframework.web.socket.config.annotation.StompEndpointRegistry;
@@ -78,8 +79,16 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
                     }
 
                     @Override
+                    public void handleMessage(WebSocketSession session, WebSocketMessage<?> message) throws Exception {
+                        if(WS_SESSIONS.containsKey(session.getId())) {
+                            super.handleMessage(session, message);
+                        }
+                    }
+
+                    @Override
                     public void afterConnectionClosed(WebSocketSession session, CloseStatus closeStatus) throws Exception {
                         WS_SESSIONS.remove(session.getId());
+                        PacketLimit.forget(session.getId());
                         super.afterConnectionClosed(session, closeStatus);
                     }
                 };
@@ -95,6 +104,11 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
                 StompHeaderAccessor accessor = MessageHeaderAccessor.getAccessor(message, StompHeaderAccessor.class);
                 if(accessor == null) {
                     return message;
+                }
+
+                if(!PacketLimit.tryUse(accessor)) {
+                    PacketLimit.kickSpammer(accessor);
+                    return null;
                 }
 
                 if(StompCommand.CONNECT.equals(accessor.getCommand())) {

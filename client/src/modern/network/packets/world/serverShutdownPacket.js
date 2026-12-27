@@ -10,7 +10,7 @@ export function receiveTimeOutPacket() {
     showDisconnected(TIME_OUT);
 }
 
-function showDisconnected(errorKey) {
+export function showDisconnected(errorKey) {
     getManager().deactivate();
 
     displayError({

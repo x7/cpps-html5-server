@@ -6,12 +6,12 @@ export function addConnectionLostListener(client, onLost) {
         onConnect(frame);
     };
 
-    client.onWebSocketClose = () => {
+    client.onWebSocketClose = (event) => {
         if(!opened || !client.active) {
             return;
         }
 
         opened = false;
-        onLost();
+        onLost(event.reason);
     };
 }

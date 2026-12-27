@@ -22,6 +22,7 @@ public enum ErrorKey {
     ACCOUNT_ALREADY_ACTIVATED("account_already_activated"),
     ACTIVATION_EMAIL_WAIT("activation_email_wait"),
     ACTIVATION_EMAIL_MATCH("activation_email_match"),
+    EMAIL_UNAVAILABLE("email_unavailable"),
     LOGIN_FAILED("login_failed"),
     LOGIN_FLOODING("login_flooding"),
     LOGIN_FLOODING_DAILY("login_flooding_daily"),

@@ -7,6 +7,7 @@ import org.springframework.web.util.HtmlUtils;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Base64;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
@@ -26,6 +27,16 @@ public class EmailTemplate {
         }
 
         return text;
+    }
+
+    public static String createPage(GameWorld world, String fileName, Map<String, String> values) throws IOException {
+        String page = fillIn(world, fileName, values);
+        for(String image : getImages(page)) {
+            byte[] bytes = Files.readAllBytes(getImage(world, image));
+            page = page.replace("cid:" + image, "data:image;base64," + Base64.getEncoder().encodeToString(bytes));
+        }
+
+        return page;
     }
 
     public static String getTitle(String html) {

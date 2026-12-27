@@ -23,6 +23,10 @@ public class LoginAttemptOperations {
         Query.update(schema, sql, penguinId, ip, LoginAttemptModal.LOCK_MINUTES);
     }
 
+    public static void clearAll(String schema, int penguinId) {
+        Query.update(schema, "DELETE FROM login_attempts WHERE penguin_id = ?", penguinId);
+    }
+
     public static void clear(String schema, int penguinId, String ip) {
         Query.update(schema, "DELETE FROM login_attempts WHERE penguin_id = ? AND ip = ?", penguinId, ip);
     }

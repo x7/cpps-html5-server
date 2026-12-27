@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=640">
+    <title>Club Penguin</title>
+</head>
+<body style="margin: 0; background: #37609d; font-family: Arial, Helvetica, sans-serif;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="background: #37609d;">
+        <tr>
+            <td align="center" style="background: #2d4c78; color: #ffffff; font-size: 12px; padding: 22px;">Club Penguin</td>
+        </tr>
+        <tr>
+            <td align="center" style="padding: 28px 0 40px;">
+                <table width="600" cellpadding="0" cellspacing="0" style="background: #ffffff;">
+                    <!-- header -->
+                    <tr>
+                        <td colspan="2"><img src="cid:snow.png" width="600" height="36" alt="" style="display: block;"></td>
+                    </tr>
+                    <tr style="background: #2ea6f0;">
+                        <td width="214" style="padding: 0 0 24px 26px;"><img src="cid:logo.png" height="52" alt="Club Penguin" style="display: block;"></td>
+                        <td style="color: #ffffff; font-size: 19px; font-weight: bold; padding: 0 0 24px;">Forgot your password?</td>
+                    </tr>
+
+                    <!-- message -->
+                    <tr>
+                        <td width="240" align="center" valign="top" style="padding: 24px 0;">
+                            <img src="cid:penguin.png" width="193" alt="" style="display: block;">
+                            <p style="color: #0755ac; font-size: 16px; font-weight: bold; margin: 8px 0 0;">{{penguin_name}}</p>
+                        </td>
+                        <td valign="top" style="padding: 24px 28px 24px 0;">
+                            <h1 style="color: #0755ac; font-size: 20px; margin: 0 0 20px;">Create a new password</h1>
+                            <p style="font-size: 15px; line-height: 17px; margin: 0 0 14px;">Use 8 to 32 characters, with a capital letter, a number and a symbol.</p>
+                            <p style="color: #c62828; font-size: 14px; font-weight: bold; margin: 0 0 14px;">{{error}}</p>
+                            <form method="post" action="{{form_path}}">
+                                <input type="hidden" name="code" value="{{code}}">
+                                <label style="color: #0755ac; font-size: 14px; font-weight: bold;">New Password<input type="password" name="password" maxlength="32" autocomplete="new-password" required style="border: 1px solid #9db4cc; border-radius: 4px; box-sizing: border-box; font-size: 16px; margin: 4px 0 14px; padding: 9px; width: 100%;"></label>
+                                <label style="color: #0755ac; font-size: 14px; font-weight: bold;">Confirm Password<input type="password" name="password_confirm" maxlength="32" autocomplete="new-password" required style="border: 1px solid #9db4cc; border-radius: 4px; box-sizing: border-box; font-size: 16px; margin: 4px 0 14px; padding: 9px; width: 100%;"></label>
+                                <button type="submit" style="background: #1f88e6; border: 1px solid #14589a; border-radius: 4px; color: #ffffff; cursor: pointer; font-family: inherit; font-size: 18px; font-weight: bold; padding: 13px 20px;">Save Password</button>
+                            </form>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

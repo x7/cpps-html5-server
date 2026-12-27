@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=640">
+    <title>Club Penguin</title>
+</head>
+<body style="margin: 0; background: #eef1f8; font-family: Arial, Helvetica, sans-serif; color: #666666;">
+    <table width="629" align="center" cellpadding="0" cellspacing="0">
+        <tr>
+            <td height="70" align="center" style="background: #1f5fa8; color: #ffffff; font-size: 24px; font-weight: bold; border-radius: 14px 14px 0 0;">Forgot Your Password?</td>
+        </tr>
+        <tr>
+            <td style="padding: 0 13px 30px 16px;">
+                <table width="600" cellpadding="0" cellspacing="0" style="background: #ffffff; border: 4px solid #a6a8ab; border-top: 0; border-radius: 0 0 14px 14px;">
+                    <tr>
+                        <td valign="top" style="padding: 18px 20px 24px 22px;">
+                            <h1 style="color: #1f5fa8; font-size: 20px; margin: 0 0 14px;">Create a new password for {{penguin_name}}</h1>
+                            <p style="font-size: 14px; line-height: 19px; margin: 0 0 14px;">Use 8 to 32 characters, with a capital letter, a number and a symbol.</p>
+                            <p style="color: #c62828; font-size: 14px; font-weight: bold; margin: 0 0 14px;">{{error}}</p>
+                            <form method="post" action="{{form_path}}">
+                                <input type="hidden" name="code" value="{{code}}">
+                                <label style="color: #1f5fa8; font-size: 14px; font-weight: bold;">New Password<input type="password" name="password" maxlength="32" autocomplete="new-password" required style="border: 1px solid #a6a8ab; border-radius: 4px; box-sizing: border-box; font-size: 16px; margin: 4px 0 14px; padding: 9px; width: 100%;"></label>
+                                <label style="color: #1f5fa8; font-size: 14px; font-weight: bold;">Confirm Password<input type="password" name="password_confirm" maxlength="32" autocomplete="new-password" required style="border: 1px solid #a6a8ab; border-radius: 4px; box-sizing: border-box; font-size: 16px; margin: 4px 0 14px; padding: 9px; width: 100%;"></label>
+                                <button type="submit" style="background: #1f5fa8; border: 0; border-radius: 8px; color: #ffffff; cursor: pointer; font-family: inherit; font-size: 18px; font-weight: bold; padding: 12px 22px;">Save Password</button>
+                            </form>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

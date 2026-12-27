@@ -109,6 +109,11 @@
         "color": "",
         "redirect": "close"
     },
+    "email_unavailable": {
+        "text": "We can't send emails right now. Please try again later.",
+        "color": "",
+        "redirect": "close"
+    },
     "login_flooding": {
         "text": "Maximum login attempts exceeded. Please try again in an hour",
         "color": "",

@@ -1,7 +1,10 @@
 import eventEmitter from "../../util/eventEmitter";
 import { addConnectionLostListener } from "../../../shared/network/connectionLost.js";
 import { displayError } from "../../game/scenes/error/errorHelper";
-import { WEBSOCKET_DISONNECTED } from "../../game/scenes/error/errorTypes";
+import { WEBSOCKET_DISONNECTED, GAME_CHEAT, MULTI_CONNECTIONS } from "../../game/scenes/error/errorTypes";
+import { showDisconnected } from "../packets/world/serverShutdownPacket";
+
+const KICK_REASONS = [MULTI_CONNECTIONS, GAME_CHEAT];
 
 function onConnect() {
     console.log("Client is connected");
@@ -16,7 +19,12 @@ function onStompError() {
     eventEmitter.emit("websocket_failed");
 }
 
-function onConnectionLost() {
+function onConnectionLost(reason) {
+    if(KICK_REASONS.includes(reason)) {
+        showDisconnected(reason);
+        return;
+    }
+
     displayError({
         key: WEBSOCKET_DISONNECTED,
         button: "Learn More",

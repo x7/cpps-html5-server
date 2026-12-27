@@ -1,12 +1,14 @@
 import { BaseScene } from "../../../../shared/game/scenes/baseScene.js";
 import { ASSET_TYPES } from "../../../../shared/game/assets/assetTypes.js";
 import { addButtonStates } from "../../../../shared/game/scenes/buttonHelper.js";
-import { goToLogin, resendEmail } from "./activateHelper.js";
+import { addActivateInput, goToLogin, resendEmail } from "./activateHelper.js";
 import { SCENE_ACTIVATE } from "../sceneNames.js";
 
 export class ActivateScene extends BaseScene {
-	constructor() {
-		super(SCENE_ACTIVATE);
+	constructor(key = SCENE_ACTIVATE) {
+		super(key);
+		this.title = "Activate Your Account";
+		this.heading = "LOST YOUR CODE?";
 	}
 
 	init(data) {
@@ -65,11 +67,11 @@ export class ActivateScene extends BaseScene {
 		activateTitleCover.setOrigin(0, 0);
 
 		// activateTitle
-		const activateTitle = this.add.text(80, 47, "Activate Your Account", { fontFamily: "cpBurbankSmallBold", fontSize: "44px", color: "#01539c" });
+		const activateTitle = this.add.text(80, 47, this.title, { fontFamily: "cpBurbankSmallBold", fontSize: "44px", color: "#01539c" });
 		activateTitle.setOrigin(0, 0.5);
 
 		// activateHeading
-		const activateHeading = this.add.text(760, 225, "LOST YOUR CODE?", { fontFamily: "cpCCFaceFrontBoldItalic", fontSize: "46px", color: "#ffffff", stroke: "#0056b9", strokeThickness: 10, padding: { x: 12, y: 8 } });
+		const activateHeading = this.add.text(760, 225, this.heading, { fontFamily: "cpCCFaceFrontBoldItalic", fontSize: "46px", color: "#ffffff", stroke: "#0056b9", strokeThickness: 10, padding: { x: 12, y: 8 } });
 		activateHeading.setOrigin(0.5, 0.5);
 
 		// activatePenguins
@@ -123,16 +125,11 @@ export class ActivateScene extends BaseScene {
 		activateClose.setOrigin(0, 0);
 
 		// Dom elements start here
-		const activateEmailInput = this.add.dom(780, 595, "input", "width: 514px; height: 60px; line-height: 60px; padding: 0; border: none; outline: none; background: transparent; font-family: Arial, sans-serif; font-size: 28px; color: #666666; caret-color: #000000;");
-		activateEmailInput.setOrigin(0, 0);
-		activateEmailInput.node.type = "text";
-		activateEmailInput.node.autocomplete = "off";
-		activateEmailInput.node.spellcheck = false;
-		activateEmailInput.node.maxLength = 254;
-		activateEmailInput.node.value = this.email;
+		const activateEmailInput = addActivateInput(this, 595, 254, this.email);
 		// Dom elements end here
 
 		// Setting global instances starts here
+		this.nameText = activateName;
 		this.emailInput = activateEmailInput;
 		// Setting global instances ends here
 
@@ -146,7 +143,7 @@ export class ActivateScene extends BaseScene {
 		addButtonStates(activateContinue, "create/protectContinue");
 
 		activateContinue.on("pointerup", () => {
-			resendEmail(this);
+			this.submit();
 		});
 
 		activateBack.on("pointerup", () => {
@@ -157,5 +154,9 @@ export class ActivateScene extends BaseScene {
 			goToLogin(this);
 		});
 		// All interactive events end here
+	}
+
+	submit() {
+		resendEmail(this);
 	}
 }

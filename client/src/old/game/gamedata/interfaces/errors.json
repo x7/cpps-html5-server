@@ -15,6 +15,10 @@
         "text": "The server is restarting. Please try again in a few minutes.",
         "code": ""
     },
+    "multi_connections": {
+        "text": "You can only have one Club Penguin window open at a time. Please close any other windows and tabs in your internet browser to connect.",
+        "code": "s3"
+    },
     "time_out": {
         "text": "Auto Disconnect, your penguin has been idle for more than 10 minutes",
         "code": ""
@@ -55,12 +59,20 @@
         "text": "An email has been sent to %0 with the next steps to activate your penguin.",
         "code": ""
     },
+    "password_email_sent": {
+        "text": "An email has been sent to %0 with the next steps to create a new password.",
+        "code": ""
+    },
     "activation_email_match": {
         "text": "That email address doesn't match the one for this penguin.",
         "code": ""
     },
     "activation_email_wait": {
         "text": "An email was just sent. Please wait a minute before sending another.",
+        "code": ""
+    },
+    "email_unavailable": {
+        "text": "We can't send emails right now. Please try again later.",
         "code": ""
     },
     "login_flooding": {
@@ -70,6 +82,10 @@
     "kick": {
         "text": "A moderator has removed you from this server. Please be careful what you say and do online and remember to follow the Club Penguin rules.",
         "code": ""
+    },
+    "game_cheat": {
+        "text": "The system has automatically removed you from the server. Please be careful what you say and do online and remember to follow the Club Penguin rules.",
+        "code": "s800"
     },
     "ban_duration": {
         "text": "Banned:\nYou are banned for the next %0 %1",

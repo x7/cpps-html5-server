@@ -4,7 +4,7 @@ import { createAnimation } from '../../../../shared/animations/animations.js';
 import { addButtonStates, addHoverAnimation } from '../../../../shared/game/scenes/buttonHelper.js';
 import { restrictInput } from '../inputHelper.js';
 import { loadScene } from '../loading/loadingHelper.js';
-import { setCheckbox, toggleRememberMe, toggleRememberPassword, showPrompt, savePassword, submitLogin, SAVED_CLIENT } from './loginHelper.js';
+import { setCheckbox, toggleRememberMe, toggleRememberPassword, showPrompt, savePassword, submitLogin, openForgotPassword, SAVED_CLIENT } from './loginHelper.js';
 import { showFirstView, showNewPlayer, forgetPenguin, dropSavedToken } from '../../../../shared/game/login/savedPenguinViews.js';
 import { SCENE_CREATE, SCENE_LOGIN, SCENE_START_SCREEN } from '../sceneNames.js';
 
@@ -431,7 +431,7 @@ export class LoginScene extends BaseScene {
 		});
 
 		loginForgotHit.on("pointerup", () => {
-			// TODO: open the forgot password page
+			openForgotPassword(this);
 		});
 
 		loginBackHit.on("pointerup", () => {
@@ -471,7 +471,7 @@ export class LoginScene extends BaseScene {
 		});
 
 		loginPlayerForgotHit.on("pointerup", () => {
-			// TODO: open the forgot password page
+			openForgotPassword(this);
 		});
 
 		loginPlayerRemoveHit.on("pointerup", () => {

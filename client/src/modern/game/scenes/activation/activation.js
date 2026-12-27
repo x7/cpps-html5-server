@@ -1,7 +1,7 @@
 import { BaseScene } from "../../../../shared/game/scenes/baseScene.js";
 import { ASSET_TYPES } from "../../../../shared/game/assets/assetTypes.js";
 import { SCENE_ACTIVATION } from "../sceneNames.js";
-import { addActivationButton, closeActivation, sendEmail, showActivationView } from "./activationHelper.js";
+import { addActivationButton, addActivationInput, closeActivation, sendEmail, sendForgotPassword, showActivationView } from "./activationHelper.js";
 
 export class ActivationScene extends BaseScene {
 	constructor() {
@@ -99,6 +99,23 @@ export class ActivationScene extends BaseScene {
 		changeErrorBubble.add([changeErrorBubbleImage, changeErrorText]);
 		changeView.add(changeErrorBubble);
 
+		// forgotView
+		const forgotView = this.add.container(0, 0);
+
+		// forgotTitle
+		const forgotTitle = this.add.text(710, 290, "Forgot Your Password?", { fontFamily: "cpBurbankSmallBold", fontSize: "36px", color: "#00408a" });
+
+		// forgotNameBox
+		const forgotNameBox = this.add.image(678, 346, "activation", "activation/input");
+		forgotNameBox.setOrigin(0, 0);
+
+		// forgotEmailBox
+		const forgotEmailBox = this.add.image(678, 446, "activation", "activation/input");
+		forgotEmailBox.setOrigin(0, 0);
+		forgotView.add([forgotTitle, forgotNameBox, forgotEmailBox]);
+
+		addActivationButton(this, forgotView, 967, 612, "sendButton", "Submit", () => sendForgotPassword(this));
+
 		// confirmView
 		const confirmView = this.add.container(0, 0);
 
@@ -106,7 +123,7 @@ export class ActivationScene extends BaseScene {
 		const confirmTitle = this.add.text(710, 290, "Ask your parent to check their email.", { fontFamily: "cpBurbankSmallBold", fontSize: "36px", color: "#00408a", wordWrap: { width: 516 } });
 
 		// confirmSentTo
-		const confirmSentTo = this.add.text(710, 410, "An activation link was sent to", { fontFamily: "cpBurbankSmall", fontSize: "26px", color: "#00408a" });
+		const confirmSentTo = this.add.text(710, 410, "", { fontFamily: "cpBurbankSmall", fontSize: "26px", color: "#00408a" });
 
 		// confirmEmail
 		const confirmEmail = this.add.text(710, 449, "", { fontFamily: "cpBurbankSmallBold", fontSize: "22px", color: "#00408a", wordWrap: { width: 516, useAdvancedWrap: true } });
@@ -115,22 +132,20 @@ export class ActivationScene extends BaseScene {
 		addActivationButton(this, confirmView, 967, 612, "sendButton", "OK", () => closeActivation(this));
 
 		// Dom elements start here
-		const emailInput = this.add.dom(702, 452, "input", "width: 508px; height: 54px; line-height: 54px; padding: 0; border: none; outline: none; background: transparent; font-family: cpBurbankSmallBold, Arial, sans-serif; font-size: 26px; text-align: center; color: #000000;");
-		emailInput.setOrigin(0, 0);
-		emailInput.node.type = "text";
-		emailInput.node.autocomplete = "off";
-		emailInput.node.spellcheck = false;
-		emailInput.node.maxLength = 254;
-		emailInput.node.placeholder = "Parent email address";
-		emailInput.node.value = this.email;
+		const emailInput = addActivationInput(this, 452, "Parent email address", 254, this.email);
+		const forgotName = addActivationInput(this, 362, "Penguin name", 16, this.username ?? "");
+		const forgotEmail = addActivationInput(this, 462, "Parent email address", 254);
 		// Dom elements end here
 
 		// Setting global instances starts here
 		this.popup = activationPopup;
-		this.views = { oops: oopsView, change: changeView, confirm: confirmView };
+		this.views = { oops: oopsView, change: changeView, forgot: forgotView, confirm: confirmView };
 		this.emailInput = emailInput;
+		this.forgotName = forgotName;
+		this.forgotEmail = forgotEmail;
 		this.errorBubble = changeErrorBubble;
 		this.errorText = changeErrorText;
+		this.confirmSentTo = confirmSentTo;
 		this.confirmEmail = confirmEmail;
 		// Setting global instances ends here
 
@@ -153,6 +168,14 @@ export class ActivationScene extends BaseScene {
 				sendEmail(this);
 			}
 		});
+
+		for(const input of [forgotName, forgotEmail]) {
+			input.node.addEventListener("keydown", (event) => {
+				if(event.key === "Enter") {
+					sendForgotPassword(this);
+				}
+			});
+		}
 		// All interactive events end here
 
 		showActivationView(this, this.firstView);

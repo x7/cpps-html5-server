@@ -135,6 +135,10 @@ function showLoginError(scene, { errorKey, data }, username, password) {
     displayError({ key: errorKey, replacements: data ?? {} });
 }
 
+export function openForgotPassword(scene) {
+    openActivation({ view: "forgot", username: scene.username, inputs: [scene.penguinInput, scene.passwordInput] });
+}
+
 function finishRename(oldUsername) {
     forgetSavedPenguin(SAVED_CLIENT.game, oldUsername);
     goToStart();

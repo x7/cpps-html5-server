@@ -12,6 +12,7 @@ import java.util.Map;
 public class PenguinOperations {
     public static final String DISPLAY_NAME = "CASE WHEN username_verified = 1 THEN COALESCE(display_name, username) ELSE 'P' || id END";
     private static final int RESEND_SECONDS = 60;
+    private static final int RESET_MINUTES = 60;
 
     public static PenguinData getPenguinByUsername(String schema, String username) {
         String sql = """
@@ -67,11 +68,11 @@ public class PenguinOperations {
     }
 
     public static boolean setPassword(String schema, int userId, String password) {
-        return Query.update(schema, "UPDATE penguins SET password = ? WHERE id = ?", PasswordHelper.hashPassword(password), userId) > 0;
+        return Query.update(schema, "UPDATE penguins SET password = ?, reset_code = NULL WHERE id = ?", PasswordHelper.hashPassword(password), userId) > 0;
     }
 
     public static boolean setEmail(String schema, int userId, String email) {
-        return Query.update(schema, "UPDATE penguins SET email_address = ?, pending_email = NULL WHERE id = ?", email, userId) > 0;
+        return Query.update(schema, "UPDATE penguins SET email_address = ?, pending_email = NULL, reset_code = NULL WHERE id = ?", email, userId) > 0;
     }
 
     public static boolean setActivationCode(String schema, String username, String code, String pendingEmail) {
@@ -85,7 +86,7 @@ public class PenguinOperations {
 
     public static String activatePenguin(String schema, String code) {
         String sql = """
-            UPDATE penguins SET email_verified = 1, email_address = COALESCE(pending_email, email_address), pending_email = NULL
+            UPDATE penguins SET email_verified = 1, email_address = COALESCE(pending_email, email_address), pending_email = NULL, reset_code = NULL
             WHERE activation_code = ? AND NOT EXISTS (SELECT 1 FROM penguins other WHERE LOWER(other.email_address) = LOWER(penguins.pending_email))
             RETURNING username
         """;
@@ -95,6 +96,31 @@ public class PenguinOperations {
 
     public static boolean isEmailChange(String schema, String code) {
         return Query.getInt(schema, "SELECT COUNT(*) FROM penguins WHERE activation_code = ? AND pending_email IS NOT NULL", 0, code) > 0;
+    }
+
+    public static boolean setResetCode(String schema, int userId, String code) {
+        String sql = """
+            UPDATE penguins SET reset_code = ?, reset_sent_at = NOW()
+            WHERE id = ? AND (reset_sent_at IS NULL OR reset_sent_at < NOW() - make_interval(secs => ?))
+        """;
+
+        return Query.update(schema, sql, code, userId, RESEND_SECONDS) > 0;
+    }
+
+    public static String getResetUsername(String schema, String code) {
+        String sql = "SELECT username FROM penguins WHERE reset_code = ? AND reset_sent_at > NOW() - make_interval(mins => ?)";
+
+        return Query.getFirst(schema, sql, row -> row.getString(1), code, RESET_MINUTES);
+    }
+
+    public static int resetPassword(String schema, String code, String password) {
+        String sql = """
+            UPDATE penguins SET password = ?, reset_code = NULL, activation_code = NULL, pending_email = NULL, email_verified = 1
+            WHERE reset_code = ? AND reset_sent_at > NOW() - make_interval(mins => ?)
+            RETURNING id
+        """;
+
+        return Query.getInt(schema, sql, 0, PasswordHelper.hashPassword(password), code, RESET_MINUTES);
     }
 
     public static boolean isUsernameDenied(String schema, int userId) {
