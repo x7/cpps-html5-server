@@ -87,3 +87,4 @@ export const PACKET_GAME_OVER = "old_game_over";
 export const PACKET_GET_GAME_SAVE = "old_get_game_save";
 export const PACKET_SAVE_GAME = "old_save_game";
 export const PACKET_MODERATOR_PLAYER = "old_moderator_player";
+export const PACKET_DIG_COINS = "old_dig_coins";

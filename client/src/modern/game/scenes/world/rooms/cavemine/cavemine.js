@@ -2,13 +2,18 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { createCollisionMap } from "../roomSceneHelper.js";
-import { SCENE_CLOSEUP_CAVE_MINE_DIG_POSTER, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_HIDDEN_LAKE, SCENE_ROOM_MINE } from "../../../sceneNames";
+import { SCENE_CLOSEUP_CAVE_MINE_DIG_POSTER, SCENE_CLOSEUP_GOLD_JACKHAMMER_PROMPT, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_HIDDEN_LAKE, SCENE_ROOM_MINE } from "../../../sceneNames";
 import { buyItem } from "../../../prompt/buyItemHelper";
 import { isNewTriggerEntry } from "../../triggers/triggerHelper";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { CAVE_MINE_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { walkToPoint } from "../../walkHelper";
+import { PENGUIN_DANCE_DEFAULT } from "../../../../../animations/animationKeys";
+import { loadDigCoins, setupCoinDigging, updateCoinDigging } from "../../../../../../shared/game/scenes/world/rooms/coinDigging";
+import { checkMember } from "../../../../../../shared/game/membership/membership";
+import { sendDigCoinsPacket } from "../../../../../network/packets/world/digCoinsPacket";
+import specialMoves from "../../../../gamedata/penguin/specialMoves.json";
 
 const ROOM_SOUNDS = [
 	"cavemine_sfx_LightOff.mp3",
@@ -71,6 +76,8 @@ export class CaveMineScene extends RoomScene {
 			"name": CAVE_MINE_ROOM_MUSIC,
 			"paths": ["assets/world/rooms/cavemine/cave_mine_room_music.mp3"]
 		});
+
+		loadDigCoins(this);
 	}
 
 	createContent() {
@@ -451,12 +458,14 @@ export class CaveMineScene extends RoomScene {
 		cavemineGoldPuffle.visible = false;
 
 		// cavemineSuperCoinRewardAnimClip
-		const cavemineSuperCoinRewardAnimClip = this.add.sprite(-18.9844, -89.638, "cavemine", "DefineSprite_614/DefineSprite_614_0001");
-		cavemineSuperCoinRewardAnimClip.setOrigin(0, 0);
+		const cavemineSuperCoinRewardAnimClip = this.add.sprite(0, 0, "cavemine-coins", "coin100/0001");
+		cavemineSuperCoinRewardAnimClip.setOrigin(0.4549, 0.7498);
+		cavemineSuperCoinRewardAnimClip.visible = false;
 
 		// cavemineCoinRewardAnimClip
-		const cavemineCoinRewardAnimClip = this.add.sprite(-46.717, -159.3504, "cavemine", "DefineSprite_631/DefineSprite_631_0001");
-		cavemineCoinRewardAnimClip.setOrigin(0, 0);
+		const cavemineCoinRewardAnimClip = this.add.sprite(0, 0, "cavemine-coins", "coin1/0001");
+		cavemineCoinRewardAnimClip.setOrigin(0.5695, 1.011);
+		cavemineCoinRewardAnimClip.visible = false;
 
 		// Creating animations starts here
 		createAnimation({
@@ -789,17 +798,6 @@ export class CaveMineScene extends RoomScene {
 			"repeat": -1
 		});
 
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "cavemine_super_coin_reward_anim_clip_animation",
-			"phaserAnimationKey": "cavemine_super_coin_reward_anim_clip_animation_play",
-			"textureKey": "cavemine",
-			"framePrefix": "DefineSprite_614/DefineSprite_614_",
-			"frames": Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": 0
-		});
-
 		cavemineBackground842.play("cavemine_background_84_2_idle_play");
 		cavemineBackground843.play("cavemine_background_84_3_idle_play");
 		cavemineBackground844.play("cavemine_background_84_4_idle_play");
@@ -830,7 +828,6 @@ export class CaveMineScene extends RoomScene {
 		cavemineBackground8429.play("cavemine_background_84_29_idle_play");
 		cavemineBackground8430.play("cavemine_background_84_30_idle_play");
 		cavemineBackground8431.play("cavemine_background_84_31_idle_play");
-		cavemineSuperCoinRewardAnimClip.play("cavemine_super_coin_reward_anim_clip_animation_play");
 		// Creating animations ends here
 
 		// caveMineWalkingTriggerPng
@@ -871,6 +868,12 @@ export class CaveMineScene extends RoomScene {
 		this.triggers.push([cavemineHardHatTrigger, () => {
 			if(isNewTriggerEntry(this, "cavemine_hardhat")) {
 				buyItem(MINERS_HELMET);
+			}
+		}]);
+
+		this.triggers.push([cavemineGoldPuffle, () => {
+			if(isNewTriggerEntry(this, "cavemine_goldpuffle") && checkMember(this, "gold_quest")) {
+				this.sceneManager.launch(SCENE_CLOSEUP_GOLD_JACKHAMMER_PROMPT);
 			}
 		}]);
 		// Setting triggers ends here
@@ -974,12 +977,22 @@ export class CaveMineScene extends RoomScene {
 		});
 		// All interactive events end here
 
+		setupCoinDigging(this, {
+			area: cavemineDigArea,
+			coin: cavemineCoinRewardAnimClip,
+			jackpot: cavemineSuperCoinRewardAnimClip,
+			moves: specialMoves.dance,
+			isDancing: (client) => client.animation === PENGUIN_DANCE_DEFAULT,
+			sendDig: sendDigCoinsPacket
+		});
+
 		this.audioManager.play(CAVE_MINE_ROOM_MUSIC);
 
 		super.createContent(this);
 	}
 
-	update() {
+	update(time, delta) {
 		super.update();
+		updateCoinDigging(this, delta);
 	}
 }

@@ -1,0 +1,209 @@
+{
+  "textures": [
+    {
+      "image": "goldjackhammerprompt0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1111,
+        "h": 1671
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "goldjackhammerprompt/closeButton",
+          "frame": {
+            "x": 690,
+            "y": 1588,
+            "w": 52,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 52,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 52,
+            "h": 52
+          }
+        },
+        {
+          "filename": "goldjackhammerprompt/goThereButton",
+          "frame": {
+            "x": 856,
+            "y": 0,
+            "w": 255,
+            "h": 83
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 255,
+            "h": 83
+          },
+          "sourceSize": {
+            "w": 256,
+            "h": 83
+          }
+        },
+        {
+          "filename": "goldjackhammerprompt/goThereButtonDown",
+          "frame": {
+            "x": 856,
+            "y": 170,
+            "w": 255,
+            "h": 83
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 255,
+            "h": 83
+          },
+          "sourceSize": {
+            "w": 256,
+            "h": 83
+          }
+        },
+        {
+          "filename": "goldjackhammerprompt/goThereButtonOver",
+          "frame": {
+            "x": 856,
+            "y": 85,
+            "w": 255,
+            "h": 83
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 255,
+            "h": 83
+          },
+          "sourceSize": {
+            "w": 256,
+            "h": 83
+          }
+        },
+        {
+          "filename": "goldjackhammerprompt/okButton",
+          "frame": {
+            "x": 0,
+            "y": 1588,
+            "w": 228,
+            "h": 83
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 228,
+            "h": 83
+          },
+          "sourceSize": {
+            "w": 228,
+            "h": 83
+          }
+        },
+        {
+          "filename": "goldjackhammerprompt/okButtonDown",
+          "frame": {
+            "x": 460,
+            "y": 1588,
+            "w": 228,
+            "h": 83
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 228,
+            "h": 83
+          },
+          "sourceSize": {
+            "w": 228,
+            "h": 83
+          }
+        },
+        {
+          "filename": "goldjackhammerprompt/okButtonOver",
+          "frame": {
+            "x": 230,
+            "y": 1588,
+            "w": 228,
+            "h": 83
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 228,
+            "h": 83
+          },
+          "sourceSize": {
+            "w": 228,
+            "h": 83
+          }
+        },
+        {
+          "filename": "goldjackhammerprompt/puffleWindow",
+          "frame": {
+            "x": 0,
+            "y": 794,
+            "w": 854,
+            "h": 792
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 854,
+            "h": 792
+          },
+          "sourceSize": {
+            "w": 854,
+            "h": 792
+          }
+        },
+        {
+          "filename": "goldjackhammerprompt/window",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 854,
+            "h": 792
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 854,
+            "h": 792
+          },
+          "sourceSize": {
+            "w": 854,
+            "h": 792
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

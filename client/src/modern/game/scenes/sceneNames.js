@@ -98,6 +98,7 @@ export const SCENE_CLOSEUP_RAINBOW_ADOPTION = "RainbowAdoptionScene";
 export const SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST = "RainbowPuffleQuestScene";
 export const SCENE_CLOSEUP_TOUR_GUIDE = "TourGuideScene";
 export const SCENE_CLOSEUP_CAVE_MINE_DIG_POSTER = "CaveMineDigPosterScene";
+export const SCENE_CLOSEUP_GOLD_JACKHAMMER_PROMPT = "GoldJackhammerPromptScene";
 export const SCENE_CLOSEUP_EPF_HANDBOOK = "EpfHandbookScene";
 export const SCENE_CATALOG_COVE = "CoveCatalogScene";
 export const SCENE_CATALOG_SKI_HILL = "SkiHillCatalogScene";

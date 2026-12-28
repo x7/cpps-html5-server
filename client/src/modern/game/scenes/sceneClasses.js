@@ -120,6 +120,7 @@ import { TourGuideScene } from "./closeups/tourguide/tourguide.js";
 import { PenguinArtScene } from "./closeups/penguinart/penguinArt.js";
 import { MancalaHelpScene } from "./closeups/mancalahelp/mancalahelp.js";
 import { CaveMineDigPosterScene } from "./closeups/caveminedigposter/caveminedigposter.js";
+import { GoldJackhammerPromptScene } from "./closeups/goldjackhammerprompt/goldjackhammerprompt.js";
 import { EpfHandbookScene } from "./closeups/epfhandbook/epfhandbook.js";
 import { CoveCatalogScene } from "./catalogs/cove/covecatalog.js";
 import { PirateCatalogScene } from "./catalogs/pirate/piratecatalog.js";
@@ -340,6 +341,7 @@ export const classScenes = {
     "penguinartscene": PenguinArtScene,
     "mancalahelpscene": MancalaHelpScene,
     "caveminedigposterscene": CaveMineDigPosterScene,
+    "goldjackhammerpromptscene": GoldJackhammerPromptScene,
     "epfhandbookscene": EpfHandbookScene,
     "covecatalogscene": CoveCatalogScene,
     "piratecatalogscene": PirateCatalogScene,

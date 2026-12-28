@@ -19,7 +19,7 @@ public abstract class DanceStamp extends StampHandler {
             return;
         }
 
-        List<Player> dancers = event.room().getPlayers().stream().filter(this::isDancing).toList();
+        List<Player> dancers = event.room().getPlayers().stream().filter(Player::isDancing).toList();
         if(dancers.size() < minDancers) {
             return;
         }

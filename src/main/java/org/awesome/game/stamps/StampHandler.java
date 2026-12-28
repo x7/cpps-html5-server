@@ -38,16 +38,6 @@ public abstract class StampHandler {
         award(event, event.username());
     }
 
-    protected boolean isDancing(Player player) {
-        if(player.getAnimation() == null) {
-            return false;
-        }
-
-        String animationKey = String.valueOf(player.getAnimation().get("animationKey"));
-
-        return animationKey.equals("dance") || animationKey.startsWith("penguin_dance");
-    }
-
     protected boolean isWearingOnly(Player player, List<Set<Integer>> outfit) {
         List<Integer> wornItems = PenguinData.ITEM_SLOTS.stream()
             .map(slot -> player.getItems().getOrDefault(slot, 0))

@@ -94,6 +94,7 @@ public enum PacketTypes {
     GET_NINJA("get_ninja"),
     GET_GEMS("get_gems"),
     BUY_CARDS("buy_cards"),
+    DIG_COINS("dig_coins"),
     JOIN_MATCH("join_match"),
     LEAVE_MATCH("leave_match"),
     VISIT_SENSEI("visit_sensei"),

@@ -23,7 +23,7 @@ public abstract class OutfitDanceStamp extends StampHandler {
             return;
         }
 
-        if(isDancing(player) && isWearingOnly(player, List.of(items))) {
+        if(player.isDancing() && isWearingOnly(player, List.of(items))) {
             award(event);
         }
     }

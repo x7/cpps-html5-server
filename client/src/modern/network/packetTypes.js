@@ -95,3 +95,4 @@ export const PACKET_GET_EPF_PHONE = "get_epf_phone";
 export const PACKET_BUY_EPF_ITEM = "buy_epf_item";
 export const PACKET_PSA_REWARD = "psa_reward";
 export const PACKET_MODERATOR_PLAYER = "moderator_player";
+export const PACKET_DIG_COINS = "dig_coins";

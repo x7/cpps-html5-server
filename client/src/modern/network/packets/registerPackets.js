@@ -15,6 +15,7 @@ import { receiveGemsPacket } from "./penguin/gemsPacket.js";
 import { receiveUpdateWaddlePacket, WADDLE_QUEUES } from "./world/waddlePacket.js";
 import { receiveUpdateTablePacket, TABLE_QUEUES } from "./world/tablePacket.js";
 import { receivePuckPacket } from "./world/puckPacket.js";
+import { receiveDigCoinsPacket } from "./world/digCoinsPacket.js";
 import { receiveJoinRoomPacket } from "./world/joinRoomPacket.js";
 import { receiveJoinServerPacket } from "./world/joinServerPacket.js";
 import { receiveBannedMessagePacket } from "./world/bannedMessagePacket.js";
@@ -88,6 +89,7 @@ const USER_PACKETS = {
     ...WADDLE_QUEUES,
     "gems": receiveGemsPacket,
     "get_puck": receivePuckPacket,
+    "dig_coins": receiveDigCoinsPacket,
     "drills_rolled": receiveDrillsRolledPacket,
     "buy_epf_item": receiveBuyEpfItemPacket,
     ...TABLE_QUEUES,
