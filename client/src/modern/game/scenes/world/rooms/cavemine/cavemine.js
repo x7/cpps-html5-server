@@ -3,7 +3,7 @@ import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_CLOSEUP_CAVE_MINE_DIG_POSTER, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_HIDDEN_LAKE, SCENE_ROOM_MINE } from "../../../sceneNames";
-import { showFeatureNotAdded } from "../../../error/errorHelper";
+import { buyItem } from "../../../prompt/buyItemHelper";
 import { isNewTriggerEntry } from "../../triggers/triggerHelper";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -22,6 +22,8 @@ const ROOM_SOUNDS = [
 	"cavemine_sound_405.mp3",
 	"cavemine_sound_495.mp3"
 ];
+
+const MINERS_HELMET = 429;
 
 export class CaveMineScene extends RoomScene {
 	constructor() {
@@ -868,7 +870,7 @@ export class CaveMineScene extends RoomScene {
 
 		this.triggers.push([cavemineHardHatTrigger, () => {
 			if(isNewTriggerEntry(this, "cavemine_hardhat")) {
-				showFeatureNotAdded();
+				buyItem(MINERS_HELMET);
 			}
 		}]);
 		// Setting triggers ends here

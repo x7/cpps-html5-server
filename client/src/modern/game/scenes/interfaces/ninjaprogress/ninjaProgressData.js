@@ -192,6 +192,23 @@ export const CARD_SLOTS = {
     spacingY: 197
 };
 
+export const REDEEM_OVERLAY = {
+    panel: { x: 411, y: 302 },
+    close: { x: 1145, y: 275 },
+    title: {
+        text: "Redeeming Codes",
+        style: { font: "CandombeCyr", size: 68, color: "#000000" },
+        box: { left: 655, top: 375, right: 1127 }
+    },
+    body: {
+        text: "To unlock a card code, you will be logged out of the game. Do you want to continue?",
+        style: { font: "cpBurbankSmall", size: 28, color: "#000000" },
+        box: { left: 656, top: 439, right: 1127 }
+    },
+    notNow: { x: 455, y: 596, frame: "notNowBtn", text: "Not now" },
+    logOut: { x: 768, y: 596, frame: "logOutBtn", text: "Log out to redeem" }
+};
+
 export const CARD_TEXTS = {
     members: {
         text: "Members Only",

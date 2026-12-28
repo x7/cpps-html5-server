@@ -2,12 +2,18 @@ import { createAnimation } from "../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
-import { SCENE_CATALOG_NINJA } from "../../sceneNames";
-import { buyCatalogItem, buyIglooItem, buyPowerCards, hideCatalogSecrets, showCatalogSecret, turnCatalogPage } from "../catalogHelper";
+import { SCENE_CATALOG_NINJA, SCENE_INTERFACE_NINJA_PROGRESS } from "../../sceneNames";
+import { CARD_PANEL } from "../../interfaces/ninjaprogress/ninjaProgressData";
+import { buyCatalogItem, buyIglooItem, buyPowerCards, goToCatalogPage, hideCatalogSecrets, showCatalogSecret, turnCatalogPage } from "../catalogHelper";
 
 export class NinjaCatalogScene extends BaseScene {
 	constructor() {
 		super(SCENE_CATALOG_NINJA);
+	}
+
+	init(data = {}) {
+		super.init(data);
+		this.startPage = data.page ?? 0;
 	}
 
 	preloadContent() {
@@ -439,7 +445,8 @@ export class NinjaCatalogScene extends BaseScene {
 		});
 
 		ninjacatalogCardsButton1.on("pointerup", () => {
-			// TODO: show ninja progress cards
+			this.sceneManager.stop(SCENE_CATALOG_NINJA);
+			this.sceneManager.launch(SCENE_INTERFACE_NINJA_PROGRESS, { panel: CARD_PANEL });
 		});
 
 		ninjacatalogBuyCardsButton1.on("pointerup", () => {
@@ -463,6 +470,7 @@ export class NinjaCatalogScene extends BaseScene {
 		});
 		// All interactive events end here
 
+		goToCatalogPage(this, pages, this.startPage);
 		this.sceneManager.sendToTop(SCENE_CATALOG_NINJA);
 	}
 }

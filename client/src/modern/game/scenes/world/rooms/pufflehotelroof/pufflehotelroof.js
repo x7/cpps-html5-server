@@ -27,6 +27,16 @@ const ROOM_SOUNDS = [
 	"pufflehotelroof_sound_505.mp3"
 ];
 
+const PLATE_FRAME_COUNT = 5;
+
+function orderFood(scene, plate) {
+	const [name, current] = plate.frame.name.split("/");
+	const next = Number(current) % PLATE_FRAME_COUNT + 1;
+
+	scene.audioManager.play("pufflehotelroof_clickPlateSFX");
+	plate.setFrame(`${name}/${String(next).padStart(4, "0")}`);
+}
+
 export class PuffleHotelRoof extends RoomScene {
 	constructor() {
 		super(SCENE_ROOM_PUFFLE_HOTEL_ROOF);
@@ -56,6 +66,13 @@ export class PuffleHotelRoof extends RoomScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "pufflehotelroof-stations",
 			paths: ["assets/world/rooms/pufflehotelroof/pufflehotelroof-stations.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "pufflehotelroof-plates",
+			paths: ["assets/world/rooms/pufflehotelroof/pufflehotelroof-plates.json"]
 		});
 
 		this.assetManager.load({
@@ -289,12 +306,12 @@ export class PuffleHotelRoof extends RoomScene {
 		pufflehotelroofTable01517.setDepth(384268);
 
 		// pufflehotelroofTable01539
-		const pufflehotelroofTable01539 = this.add.sprite(434.5661, 739.1979, "pufflehotelroof", "DefineSprite_539/DefineSprite_539_0001");
+		const pufflehotelroofTable01539 = this.add.sprite(434.5661, 739.1979, "pufflehotelroof-plates", "plate01/0001");
 		pufflehotelroofTable01539.setOrigin(0, 0);
 		pufflehotelroofTable01539.setDepth(384268);
 
 		// pufflehotelroofTable01542
-		const pufflehotelroofTable01542 = this.add.sprite(549.4891, 747.6979, "pufflehotelroof", "DefineSprite_542/DefineSprite_542_0001");
+		const pufflehotelroofTable01542 = this.add.sprite(549.4891, 747.6979, "pufflehotelroof-plates", "plate02/0001");
 		pufflehotelroofTable01542.setOrigin(0, 0);
 		pufflehotelroofTable01542.setDepth(384268);
 
@@ -326,12 +343,12 @@ export class PuffleHotelRoof extends RoomScene {
 		pufflehotelroofTable02549.setDepth(384500);
 
 		// pufflehotelroofTable02542
-		const pufflehotelroofTable02542 = this.add.sprite(1011.0891, 733.9979, "pufflehotelroof", "DefineSprite_542/DefineSprite_542_0001");
+		const pufflehotelroofTable02542 = this.add.sprite(1011.0891, 733.9979, "pufflehotelroof-plates", "plate02/0001");
 		pufflehotelroofTable02542.setOrigin(0, 0);
 		pufflehotelroofTable02542.setDepth(384500);
 
 		// pufflehotelroofTable02539
-		const pufflehotelroofTable02539 = this.add.sprite(896.4661, 758.6979, "pufflehotelroof", "DefineSprite_539/DefineSprite_539_0001");
+		const pufflehotelroofTable02539 = this.add.sprite(896.4661, 758.6979, "pufflehotelroof-plates", "plate01/0001");
 		pufflehotelroofTable02539.setOrigin(0, 0);
 		pufflehotelroofTable02539.setDepth(384500);
 
@@ -929,14 +946,20 @@ export class PuffleHotelRoof extends RoomScene {
 			pufflehotelroofDjSpeakerFrontState.setFrame("DefineSprite_354/DefineSprite_354_0001");
 		});
 
+		pufflehotelroofPlate01Btn.on("pointerdown", () => {
+			orderFood(this, pufflehotelroofTable01539);
+		});
+
+		pufflehotelroofPlate02Btn.on("pointerdown", () => {
+			orderFood(this, pufflehotelroofTable01542);
+		});
+
 		pufflehotelroofPlate01Btn2.on("pointerdown", () => {
-			// TODO: orderFood(this._stage.table01_mc.plate01_mc)
-			// TODO: orderFood(this._stage.table02_mc.plate01_mc)
+			orderFood(this, pufflehotelroofTable02539);
 		});
 
 		pufflehotelroofPlate02Btn2.on("pointerdown", () => {
-			// TODO: orderFood(this._stage.table01_mc.plate02_mc)
-			// TODO: orderFood(this._stage.table02_mc.plate02_mc)
+			orderFood(this, pufflehotelroofTable02542);
 		});
 
 		pufflehotelroofElevatorBtn.on("pointerover", () => {

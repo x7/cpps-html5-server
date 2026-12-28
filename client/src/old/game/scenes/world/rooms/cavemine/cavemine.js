@@ -4,6 +4,9 @@ import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { createCollisionMap, playMusic, playSound } from '../roomSceneHelper.js';
 import { SCENE_ROOM_CAVE_MINE, SCENE_ROOM_HIDDEN_LAKE, SCENE_ROOM_MINE, SCENE_CLOSEUP_CAVE_MINE_DIG_POSTER } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
+import { buyItem } from '../../../prompt/buyItemHelper.js';
+
+const MINERS_HELMET = 429;
 
 export class CaveMineScene extends RoomScene {
 	constructor() {
@@ -339,6 +342,15 @@ export class CaveMineScene extends RoomScene {
 		caveminePoolExit.alpha = 0.001;
 		this.triggers.push([caveminePoolExit, () => {
 			onJoinRoomTrigger(this, SCENE_ROOM_HIDDEN_LAKE, 200, 550);
+		}]);
+
+		// cavemineFreeitemTrigger
+		const cavemineFreeitemTrigger = this.add.image(250.777, 262.8244, "cavemine", "DefineSprite_249");
+		cavemineFreeitemTrigger.setOrigin(0, 0);
+		cavemineFreeitemTrigger.scaleX = 0.2376;
+		cavemineFreeitemTrigger.alpha = 0.001;
+		this.triggers.push([cavemineFreeitemTrigger, () => {
+			buyItem(MINERS_HELMET);
 		}]);
 
 		// Creating animations starts here

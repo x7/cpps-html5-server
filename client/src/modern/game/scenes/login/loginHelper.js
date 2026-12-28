@@ -4,7 +4,8 @@ import { rememberDisplayNames } from "../../../../shared/game/penguin/displayNam
 import { displayError } from "../error/errorHelper";
 import { ACCOUNT_NOT_ACTIVATE, USERNAME_DENIED, LOGIN_NO_USERNAME_PROVIDED, LOGIN_NO_PASSWORD_PROVIDED, LOGIN_INFORMATION_DOESNT_MATCH } from "../error/errorTypes";
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
-import { SCENE_LOGIN, SCENE_SERVER_SELECTION, SCENE_START_SCREEN } from "../sceneNames.js";
+import { SCENE_LOGIN, SCENE_START_SCREEN } from "../sceneNames.js";
+import { takeSceneAfterLogin } from "../unlockitems/unlockItemsHelper.js";
 import { getApiUrl } from "../../../../shared/network/serverUrl";
 import { getColorTint } from "../../penguin/penguinClothing.js";
 import { loadClothingTexture } from "../../../../shared/game/penguin/clothingHelper.js";
@@ -104,9 +105,8 @@ export async function login({ username, password, scene }) {
 
         removeLoading({
             "currentScene": SCENE_LOGIN,
-            "goToScene": SCENE_SERVER_SELECTION,
-            "goToSceneText": "Loading Server Selection",
-            "callback": null
+            "callback": null,
+            ...takeSceneAfterLogin()
         });
     } catch(error) {
         console.log(error);

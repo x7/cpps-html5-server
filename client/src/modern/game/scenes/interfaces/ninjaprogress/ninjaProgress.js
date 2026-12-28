@@ -1,17 +1,23 @@
 import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
-import { SCENE_INTERFACE_NINJA_PROGRESS } from "../../sceneNames";
+import { SCENE_CATALOG_NINJA, SCENE_INTERFACE_NINJA_PROGRESS } from "../../sceneNames";
 import { CARD_PANEL, CARD_TEXTS, PROGRESS_PANEL, SNOW_PANEL, SNOW_SUBTITLE, WINDOWS } from "./ninjaProgressData";
-import { addBoxText, createCardSlots, createFilms, createPanelContent, createPanelScroll, createProgressWindow, setPanel, setWindowRank, showCardPage, showFilms, turnCardPage } from "./ninjaProgressHelper";
+import { addBoxText, createCardSlots, createFilms, createPanelContent, createPanelScroll, createProgressWindow, createRedeemOverlay, setPanel, setWindowRank, showCardPage, showFilms, turnCardPage } from "./ninjaProgressHelper";
 import { createPowerOutline, getCardPower, preloadCardPower, toCardList } from "../../../../../shared/game/scenes/games/cardjitsu/ninjaCards";
 import { sendGetNinjaPacket } from "../../../../network/packets/world/waddlePacket";
 import { getGemFrame } from "../../../../../shared/game/penguin/amulet.js";
-import { showFeatureNotAdded } from "../../error/errorHelper";
+
+const POWER_CARDS_PAGE = 1;
 
 export class InterfaceNinjaProgressScene extends BaseScene {
     constructor() {
         super(SCENE_INTERFACE_NINJA_PROGRESS);
+    }
+
+    init(data = {}) {
+        super.init(data);
+        this.startPanel = data.panel ?? PROGRESS_PANEL;
     }
 
     preloadContent() {
@@ -69,6 +75,13 @@ export class InterfaceNinjaProgressScene extends BaseScene {
             type: ASSET_TYPES.MULTIATLAS,
             name: "ninjaprogressfinal",
             paths: ["assets/interfaces/ninjaprogress/ninjaprogressfinal.json"]
+        });
+
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.MULTIATLAS,
+            name: "ninjaprogressredeem",
+            paths: ["assets/interfaces/ninjaprogress/ninjaprogressredeem.json"]
         });
 
         preloadCardPower(this);
@@ -147,6 +160,9 @@ export class InterfaceNinjaProgressScene extends BaseScene {
         const ninjaprogressCloseButton = this.add.image(1442, 14, "ninjaprogress", "ninjaprogress/close");
         ninjaprogressCloseButton.setOrigin(0, 0);
 
+        // ninjaprogressRedeemOverlay
+        const ninjaprogressRedeemOverlay = createRedeemOverlay(this);
+
         // Setting all interactives sprites starts here
         ninjaprogressPagePrev.setInteractive({ pixelPerfect: true, useHandCursor: true });
         ninjaprogressPageNext.setInteractive({ pixelPerfect: true, useHandCursor: true });
@@ -170,13 +186,12 @@ export class InterfaceNinjaProgressScene extends BaseScene {
         });
 
         ninjaprogressCodeButton.on("pointerup", () => {
-            // TODO: redeem code prompt
-            showFeatureNotAdded();
+            ninjaprogressRedeemOverlay.visible = true;
         });
 
         ninjaprogressBuyButton.on("pointerup", () => {
-            // TODO: power cards shop
-            showFeatureNotAdded();
+            this.sceneManager.stop(SCENE_INTERFACE_NINJA_PROGRESS);
+            this.sceneManager.launch(SCENE_CATALOG_NINJA, { page: POWER_CARDS_PAGE });
         });
 
         ninjaprogressCloseButton.on("pointerup", () => {
@@ -185,7 +200,7 @@ export class InterfaceNinjaProgressScene extends BaseScene {
         // All interactive events end here
 
         showCardPage(this, 1);
-        setPanel(this, PROGRESS_PANEL, true);
+        setPanel(this, this.startPanel, true);
 
         this.sceneManager.sendToTop(SCENE_INTERFACE_NINJA_PROGRESS);
         sendGetNinjaPacket(true);

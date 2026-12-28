@@ -2,7 +2,8 @@ import Phaser from "phaser";
 import { getCardKey, loadCardArt } from "../../../../../shared/game/scenes/games/cardjitsu/ninjaCards";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { playSnowFilm } from "../videoplayer/videoPlayerHelper";
-import { CARD_ART, CARD_BADGE, CARD_CROP, CARD_SLOTS, CARDS_PER_PAGE, FILM_GRID, PANEL_STATES, PANEL_TITLES, PANELS, PLAYED_VIEW, SCROLL_LISTS, SNOW_FILMS, SNOW_PANEL, WHITE_EDGE, WINDOW_TEXTS, WINDOWS } from "./ninjaProgressData";
+import { logOutToUnlockItems } from "../../unlockitems/unlockItemsHelper";
+import { CARD_ART, CARD_BADGE, CARD_CROP, CARD_SLOTS, CARDS_PER_PAGE, FILM_GRID, PANEL_STATES, PANEL_TITLES, PANELS, PLAYED_VIEW, REDEEM_OVERLAY, SCROLL_LISTS, SNOW_FILMS, SNOW_PANEL, WHITE_EDGE, WINDOW_TEXTS, WINDOWS } from "./ninjaProgressData";
 
 const ORIGINS = { left: 0, center: 0.5, right: 1 };
 
@@ -27,6 +28,49 @@ export function addPanelTitle(scene, parent, box, text, size) {
     shadow.x += 3;
     shadow.y += 2;
     addBoxText(scene, parent, box, text, { font: "CandombeCyr", size: size, color: "#ffffff" });
+}
+
+export function createRedeemOverlay(scene) {
+    const { panel, close, title, body, notNow, logOut } = REDEEM_OVERLAY;
+    const overlay = scene.add.container(0, 0);
+    const hide = () => {
+        overlay.visible = false;
+    };
+
+    const shade = scene.add.rectangle(0, 0, 1520, 960, 0x000000, 0.4);
+    shade.setOrigin(0, 0);
+    shade.setInteractive();
+
+    const panelImage = scene.add.image(panel.x, panel.y, "ninjaprogressredeem", "ninjaprogress/redeemPanel");
+    panelImage.setOrigin(0, 0);
+
+    const closeButton = scene.add.image(close.x, close.y, "ninjaprogress", "ninjaprogress/close");
+    closeButton.setOrigin(0, 0);
+    closeButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+    closeButton.on("pointerup", hide);
+    overlay.add([shade, panelImage, closeButton]);
+
+    const titleText = addBoxText(scene, overlay, title.box, title.text, title.style, "left");
+    titleText.setShadow(1.4, 1.4, "#e9d39a", 1);
+    addBoxText(scene, overlay, body.box, body.text, body.style, "left");
+
+    addRedeemButton(scene, overlay, notNow, hide);
+    addRedeemButton(scene, overlay, logOut, logOutToUnlockItems);
+    overlay.visible = false;
+
+    return overlay;
+}
+
+function addRedeemButton(scene, overlay, { x, y, frame, text }, onClick) {
+    const button = scene.add.image(x, y, "ninjaprogressredeem", `ninjaprogress/${frame}`);
+    button.setOrigin(0, 0);
+    button.setInteractive({ useHandCursor: true });
+    addButtonStates(button, `ninjaprogress/${frame}`);
+    button.on("pointerup", onClick);
+
+    const label = scene.add.text(x + button.width / 2, y + button.height / 2, text, { fontFamily: "cpBurbankSmallBold", fontSize: "28px", color: "#4a3015" });
+    label.setOrigin(0.5, 0.5);
+    overlay.add([button, label]);
 }
 
 export function addScrollTitle(scene, parent, box, text) {

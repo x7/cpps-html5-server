@@ -1,13 +1,14 @@
 import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { getSceneManager } from '../../../main.js';
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
-import { SCENE_ERROR, SCENE_SERVER_SELECTION, SCENE_UNLOCK_ITEMS_BOOK_QUESTION, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_EARNED, SCENE_UNLOCK_ITEMS_ENTER_CODE } from '../sceneNames.js';
+import { SCENE_ERROR, SCENE_SERVER_SELECTION, SCENE_UNLOCK_ITEMS, SCENE_UNLOCK_ITEMS_BOOK_QUESTION, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_EARNED, SCENE_UNLOCK_ITEMS_ENTER_CODE } from '../sceneNames.js';
 import { displayError } from '../error/errorHelper.js';
 import { sendBookQuestionPacket } from '../../../network/packets/penguin/redemptionPacket.js';
 import { addButtonStates } from "../../../../shared/game/scenes/buttonHelper.js";
 
 const ATLAS = "unlockitems";
 const SPINNER_ANIMATION = "unlock-items-spinner";
+const REDEEM_AFTER_LOGIN = "redeemAfterLogin";
 const WAITING_SCENES = [SCENE_UNLOCK_ITEMS_ENTER_CODE, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_BOOK_QUESTION];
 
 export function frameName(name) {
@@ -95,6 +96,22 @@ export function createChestBackground(scene, { chestFrame = "chest0026", onBookT
 
 export function goToUnlockScene(scene, sceneKey, data = {}) {
 	scene.sceneManager.start(sceneKey, data);
+}
+
+export function logOutToUnlockItems() {
+	sessionStorage.setItem(REDEEM_AFTER_LOGIN, "true");
+	window.location.reload();
+}
+
+export function takeSceneAfterLogin() {
+	const wantsRedeem = sessionStorage.getItem(REDEEM_AFTER_LOGIN) != null;
+	sessionStorage.removeItem(REDEEM_AFTER_LOGIN);
+
+	if(wantsRedeem) {
+		return { goToScene: SCENE_UNLOCK_ITEMS, goToSceneText: "Loading Unlock Items" };
+	}
+
+	return { goToScene: SCENE_SERVER_SELECTION, goToSceneText: "Loading Server Selection" };
 }
 
 export function closeUnlockItems(scene) {
