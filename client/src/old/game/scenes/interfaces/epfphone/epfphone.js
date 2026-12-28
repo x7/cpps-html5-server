@@ -4,7 +4,7 @@ import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.
 import { createAnimation } from '../../../../../shared/animations/animations.js';
 import { SCENE_INTERFACE_EPF_PHONE } from '../../sceneNames.js';
 import { createAgentStatus } from './epfphoneAgent.js';
-import { addCloseStates, callFlare, closePhone, dragPhone, iconTitle, pressHome, pressIcon, setupPhone, showMenu, showTooltip, startPhoneDrag, stopPhoneDrag } from './epfphoneHelper.js';
+import { addCloseStates, callFlare, closePhone, dragPhone, goToCommandRoom, iconTitle, pressHome, pressIcon, setupPhone, showMenu, showTooltip, startPhoneDrag, stopPhoneDrag } from './epfphoneHelper.js';
 import { syncScrollMask } from './epfphoneScroll.js';
 import { cancelTeleport, createRoomList } from './epfphoneTeleport.js';
 
@@ -18,6 +18,7 @@ export class InterfaceEpfPhoneScene extends BaseScene {
 		this.views = {};
 		this.menuIcons = {};
 		this.agent = {};
+		this.fieldOps = {};
 		this.closing = false;
 		this.homeEnabled = true;
 		this.teleporting = false;
@@ -38,6 +39,13 @@ export class InterfaceEpfPhoneScene extends BaseScene {
 
 		this.assetManager.load({
 			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "epfphonefieldops",
+			paths: ["assets/interfaces/epfphone/fieldops.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
 			type: ASSET_TYPES.FONT,
 			name: "cpRasterGothTwentyEightCnd",
 			paths: ["assets/fonts/cpRasterGothTwentyEightCnd.ttf"]
@@ -45,6 +53,10 @@ export class InterfaceEpfPhoneScene extends BaseScene {
 	}
 
 	createContent() {
+		// epfphoneBlocker
+		const epfphoneBlocker = this.add.zone(0, 0, 1520, 960);
+		epfphoneBlocker.setOrigin(0, 0);
+
 		// epfphonePhone
 		const epfphonePhone = this.add.container(580, 140);
 
@@ -148,6 +160,19 @@ export class InterfaceEpfPhoneScene extends BaseScene {
 		const epfphoneFieldOps = this.add.image(0, 0, "epfphone", "phone/fieldops/base");
 		epfphoneFieldOps.setOrigin(0, 0);
 
+		// epfphoneFieldOpsOrders
+		const epfphoneFieldOpsOrders = this.add.text(23, 126, "", {
+			fontFamily: "cpRasterGothTwentyEightCnd",
+			fontSize: "24px",
+			color: "#00e1ff",
+			wordWrap: { width: 320 }
+		});
+		epfphoneFieldOpsOrders.setOrigin(0, 0);
+
+		// epfphoneFieldOpsGoThere
+		const epfphoneFieldOpsGoThere = this.add.image(91, 436, "epfphonefieldops", "phone/fieldops/goThere");
+		epfphoneFieldOpsGoThere.setOrigin(0, 0);
+
 		// epfphoneFieldOpsClose
 		const epfphoneFieldOpsClose = this.add.image(6, 17, "epfphone", "phone/fieldops/close");
 		epfphoneFieldOpsClose.setOrigin(0, 0);
@@ -216,7 +241,7 @@ export class InterfaceEpfPhoneScene extends BaseScene {
 			epfphoneTeleport, epfphoneRoomList, epfphoneTeleportTrackBG, epfphoneTeleportTrack, epfphoneTeleportBar, epfphoneTeleportUp, epfphoneTeleportDown,
 			epfphoneSwirlBack, epfphoneSwirl, epfphoneSwirlFront, epfphoneCancel, epfphoneCountdown, epfphoneDestination, epfphoneTeleportClose,
 			epfphonePuffle, epfphoneFlare, epfphoneFlareTitle, epfphonePuffleClose,
-			epfphoneFieldOps, epfphoneFieldOpsClose,
+			epfphoneFieldOps, epfphoneFieldOpsOrders, epfphoneFieldOpsGoThere, epfphoneFieldOpsClose,
 			epfphoneCommunication, epfphoneMessageList, epfphoneMessageScroll, epfphoneCommunicationClose,
 			epfphoneDistortion,
 			epfphoneMenu, epfphoneIconAgentStatus, epfphoneIconFieldOps, epfphoneIconTeleport, epfphoneIconRecruit, epfphoneIconPuffle, epfphoneIconCommunication,
@@ -422,6 +447,7 @@ export class InterfaceEpfPhoneScene extends BaseScene {
 
 		// Setting instances starts here
 		this.epfphone_phone = epfphonePhone;
+		this.epfphone_close = epfphoneClose;
 		this.epfphone_roomList = epfphoneRoomList;
 		this.epfphone_teleportTrack = epfphoneTeleportTrack;
 		this.epfphone_teleportBar = epfphoneTeleportBar;
@@ -438,7 +464,7 @@ export class InterfaceEpfPhoneScene extends BaseScene {
 		this.views["teleportList"] = [epfphoneRoomList, epfphoneTeleportTrackBG, epfphoneTeleportTrack, epfphoneTeleportBar, epfphoneTeleportUp, epfphoneTeleportDown];
 		this.views["countdown"] = [epfphoneSwirlBack, epfphoneSwirl, epfphoneSwirlFront, epfphoneCountdown, epfphoneDestination, epfphoneCancel];
 		this.views["puffle"] = [epfphonePuffle, epfphoneFlare, epfphoneFlareTitle, epfphonePuffleClose];
-		this.views["fieldOps"] = [epfphoneFieldOps, epfphoneFieldOpsClose];
+		this.views["fieldOps"] = [epfphoneFieldOps, epfphoneFieldOpsOrders, epfphoneFieldOpsGoThere, epfphoneFieldOpsClose];
 		this.views["communication"] = [epfphoneCommunication, epfphoneMessageList, epfphoneMessageScroll, epfphoneCommunicationClose];
 
 		this.menuIcons["agentStatus"] = epfphoneIconAgentStatus;
@@ -447,6 +473,8 @@ export class InterfaceEpfPhoneScene extends BaseScene {
 		this.menuIcons["recruit"] = epfphoneIconRecruit;
 		this.menuIcons["puffle"] = epfphoneIconPuffle;
 		this.menuIcons["communication"] = epfphoneIconCommunication;
+
+		this.fieldOps = { blocker: epfphoneBlocker, base: epfphoneFieldOps, orders: epfphoneFieldOpsOrders, goThere: epfphoneFieldOpsGoThere };
 
 		this.agent = {
 			layer: agentLayer,
@@ -519,11 +547,13 @@ export class InterfaceEpfPhoneScene extends BaseScene {
 		});
 
 		// Setting all interactives sprites starts here
+		epfphoneBlocker.setInteractive();
 		epfphoneBase.setInteractive({ pixelPerfect: true });
 		epfphoneClose.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		epfphoneHome.setInteractive({ useHandCursor: true });
 		epfphoneCancel.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		epfphoneFlare.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		epfphoneFieldOpsGoThere.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		agentHelp.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		agentClose.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		agentInstructionsClose.setInteractive({ pixelPerfect: true, useHandCursor: true });
@@ -552,6 +582,7 @@ export class InterfaceEpfPhoneScene extends BaseScene {
 		// All interactive events start here
 		addButtonStates(epfphoneCancel, "phone/teleport/cancel");
 		addButtonStates(epfphoneFlare, "phone/puffle/flare");
+		addButtonStates(epfphoneFieldOpsGoThere, "phone/fieldops/goThere");
 		addButtonStates(agentHelp, "phone/agent/help");
 		addButtonStates(agentClose, "phone/agent/close");
 		addButtonStates(agentInstructionsClose, "phone/agent/instructions/close");
@@ -560,7 +591,7 @@ export class InterfaceEpfPhoneScene extends BaseScene {
 		addButtonStates(agentConfirmOk, "phone/agent/confirm/ok");
 		addButtonStates(agentConfirmCancel, "phone/agent/confirm/cancel");
 
-		addCloseStates(epfphoneClose);
+		addCloseStates(this, epfphoneClose);
 
 		epfphoneBase.on("pointerdown", (pointer) => {
 			const pos = epfphonePhone.pointToContainer(pointer);
@@ -601,6 +632,10 @@ export class InterfaceEpfPhoneScene extends BaseScene {
 
 		epfphoneFlare.on("pointerup", () => {
 			callFlare(this);
+		});
+
+		epfphoneFieldOpsGoThere.on("pointerup", () => {
+			goToCommandRoom(this);
 		});
 
 		epfphoneDistortion.on("animationcomplete", () => {

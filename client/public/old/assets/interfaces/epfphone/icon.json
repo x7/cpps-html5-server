@@ -1,1 +1,1406 @@
-{"textures": [{"image": "icon-0.webp", "format": "RGBA8888", "size": {"w": 2048, "h": 125}, "scale": 1, "frames": [{"filename": "epfphone/icon/over", "rotated": false, "trimmed": false, "frame": {"x": 0, "y": 0, "w": 99, "h": 125}, "sourceSize": {"w": 99, "h": 125}, "spriteSourceSize": {"x": 0, "y": 0, "w": 99, "h": 125}}, {"filename": "epfphone/icon/up", "rotated": false, "trimmed": false, "frame": {"x": 101, "y": 0, "w": 74, "h": 102}, "sourceSize": {"w": 74, "h": 102}, "spriteSourceSize": {"x": 0, "y": 0, "w": 74, "h": 102}}]}]}
+{
+  "textures": [
+    {
+      "image": "icon-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 638,
+        "h": 702
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "epfphone/icon/alert/1",
+          "frame": {
+            "x": 101,
+            "y": 257,
+            "w": 75,
+            "h": 108
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 40,
+            "w": 75,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/alert/2",
+          "frame": {
+            "x": 76,
+            "y": 599,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/alertOver/1",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 128
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 48,
+            "y": 32,
+            "w": 105,
+            "h": 128
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/alertOver/2",
+          "frame": {
+            "x": 0,
+            "y": 130,
+            "w": 105,
+            "h": 125
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 48,
+            "y": 35,
+            "w": 105,
+            "h": 125
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/1",
+          "frame": {
+            "x": 189,
+            "y": 0,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/2",
+          "frame": {
+            "x": 189,
+            "y": 108,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/3",
+          "frame": {
+            "x": 178,
+            "y": 327,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/4",
+          "frame": {
+            "x": 0,
+            "y": 383,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/5",
+          "frame": {
+            "x": 76,
+            "y": 383,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/6",
+          "frame": {
+            "x": 254,
+            "y": 327,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/7",
+          "frame": {
+            "x": 265,
+            "y": 0,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/8",
+          "frame": {
+            "x": 265,
+            "y": 108,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/9",
+          "frame": {
+            "x": 260,
+            "y": 216,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/10",
+          "frame": {
+            "x": 330,
+            "y": 324,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/11",
+          "frame": {
+            "x": 234,
+            "y": 542,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/12",
+          "frame": {
+            "x": 390,
+            "y": 540,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/13",
+          "frame": {
+            "x": 406,
+            "y": 324,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/14",
+          "frame": {
+            "x": 412,
+            "y": 216,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/15",
+          "frame": {
+            "x": 412,
+            "y": 216,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/16",
+          "frame": {
+            "x": 412,
+            "y": 216,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/17",
+          "frame": {
+            "x": 412,
+            "y": 216,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/18",
+          "frame": {
+            "x": 412,
+            "y": 216,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/19",
+          "frame": {
+            "x": 412,
+            "y": 216,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/20",
+          "frame": {
+            "x": 412,
+            "y": 216,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/21",
+          "frame": {
+            "x": 341,
+            "y": 0,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/22",
+          "frame": {
+            "x": 341,
+            "y": 108,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/23",
+          "frame": {
+            "x": 107,
+            "y": 0,
+            "w": 80,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 55,
+            "y": 45,
+            "w": 80,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/24",
+          "frame": {
+            "x": 336,
+            "y": 216,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/25",
+          "frame": {
+            "x": 107,
+            "y": 109,
+            "w": 78,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 63,
+            "y": 40,
+            "w": 78,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/26",
+          "frame": {
+            "x": 189,
+            "y": 0,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/27",
+          "frame": {
+            "x": 178,
+            "y": 218,
+            "w": 80,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 55,
+            "y": 45,
+            "w": 80,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/28",
+          "frame": {
+            "x": 189,
+            "y": 0,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/29",
+          "frame": {
+            "x": 107,
+            "y": 109,
+            "w": 78,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 63,
+            "y": 40,
+            "w": 78,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/30",
+          "frame": {
+            "x": 189,
+            "y": 0,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/31",
+          "frame": {
+            "x": 417,
+            "y": 0,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/32",
+          "frame": {
+            "x": 417,
+            "y": 105,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/33",
+          "frame": {
+            "x": 406,
+            "y": 429,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/34",
+          "frame": {
+            "x": 466,
+            "y": 534,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/35",
+          "frame": {
+            "x": 482,
+            "y": 321,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/36",
+          "frame": {
+            "x": 488,
+            "y": 210,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/37",
+          "frame": {
+            "x": 482,
+            "y": 426,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/38",
+          "frame": {
+            "x": 542,
+            "y": 531,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/39",
+          "frame": {
+            "x": 493,
+            "y": 0,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/40",
+          "frame": {
+            "x": 493,
+            "y": 105,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/41",
+          "frame": {
+            "x": 330,
+            "y": 432,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/42",
+          "frame": {
+            "x": 152,
+            "y": 435,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/43",
+          "frame": {
+            "x": 0,
+            "y": 491,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/44",
+          "frame": {
+            "x": 76,
+            "y": 491,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/45",
+          "frame": {
+            "x": 76,
+            "y": 491,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/46",
+          "frame": {
+            "x": 76,
+            "y": 491,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/47",
+          "frame": {
+            "x": 76,
+            "y": 491,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/48",
+          "frame": {
+            "x": 76,
+            "y": 491,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/49",
+          "frame": {
+            "x": 76,
+            "y": 491,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/50",
+          "frame": {
+            "x": 76,
+            "y": 491,
+            "w": 74,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 42,
+            "w": 74,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/51",
+          "frame": {
+            "x": 558,
+            "y": 315,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/52",
+          "frame": {
+            "x": 564,
+            "y": 210,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/53",
+          "frame": {
+            "x": 228,
+            "y": 435,
+            "w": 80,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 55,
+            "y": 47,
+            "w": 80,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/54",
+          "frame": {
+            "x": 558,
+            "y": 420,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/55",
+          "frame": {
+            "x": 310,
+            "y": 540,
+            "w": 78,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 63,
+            "y": 42,
+            "w": 78,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/56",
+          "frame": {
+            "x": 417,
+            "y": 0,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/57",
+          "frame": {
+            "x": 152,
+            "y": 543,
+            "w": 80,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 55,
+            "y": 47,
+            "w": 80,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/58",
+          "frame": {
+            "x": 417,
+            "y": 0,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/59",
+          "frame": {
+            "x": 310,
+            "y": 540,
+            "w": 78,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 63,
+            "y": 42,
+            "w": 78,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/fieldOp/60",
+          "frame": {
+            "x": 417,
+            "y": 0,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/over",
+          "frame": {
+            "x": 0,
+            "y": 257,
+            "w": 99,
+            "h": 124
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 50,
+            "y": 35,
+            "w": 99,
+            "h": 124
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        },
+        {
+          "filename": "epfphone/icon/up",
+          "frame": {
+            "x": 0,
+            "y": 599,
+            "w": 74,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 62,
+            "y": 45,
+            "w": 74,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 194
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

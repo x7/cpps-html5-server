@@ -139,7 +139,7 @@ function createMaskGroup(view, maskClip) {
     const maskSlot = createHiddenSlot(view.scene);
     view.container.add(container);
     container.enableFilters();
-    container.filters.external.addMask(maskSlot.holder);
+    container.filters.external.addMask(maskSlot.holder, false, undefined, view.container.getWorldTransformMatrix());
 
     const group = { container: container, maskSlot: maskSlot, slots: [], used: 0 };
     view.maskGroups.set(maskClip, group);

@@ -38,6 +38,8 @@ export function receiveJoinRoomPacket(response) {
     client.setCoins(roomData.coins);
     client.setEpfAgent(roomData.epfAgent);
     client.setEpfMedals(roomData.epfMedals, roomData.epfCareerMedals);
+    client.setFieldOp(roomData.fieldOp);
+    client.setOnFieldOpSpot(false);
     client.setCurrentRoom(roomData.room);
     clearChatLog();
     closeEpfPhone();

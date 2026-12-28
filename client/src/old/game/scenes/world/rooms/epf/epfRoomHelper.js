@@ -2,8 +2,10 @@ import { startScriptedMovie } from '../../../../../../shared/game/scenes/games/m
 import { countTicks, stopAllSounds } from '../../../../../../shared/game/scenes/games/movie/movieGameHelper.js';
 import { createMovieView, destroyMasks, hitTestPoint, pointerDown, pointerMove, pointerUp, renderLayers, runQueue, tickMovie, useMovie } from '../../../../../../shared/game/scenes/games/movie/moviePlayer.js';
 import { getRoomDepth } from '../../../../../../shared/game/roomDepth.js';
-import { SCENE_CLOSEUP_EPF_WELCOME } from '../../../sceneNames.js';
+import { SCENE_CLOSEUP_EPF_WELCOME, SCENE_CLOSEUP_FIELD_OPS, SCENE_FIELD_OP_COMPLETE, SCENE_GAME_FIELD_OP } from '../../../sceneNames.js';
 import { FOREGROUND_DEPTH } from '../roomScene.js';
+
+const COVER_SCENES = [SCENE_CLOSEUP_EPF_WELCOME, SCENE_CLOSEUP_FIELD_OPS, SCENE_GAME_FIELD_OP, SCENE_FIELD_OP_COMPLETE];
 
 export function startRoomMovie(scene) {
     scene.ui = scene.cache.json.get(scene.assetKey + "ui");
@@ -90,7 +92,7 @@ function runInMovie(scene, action) {
 }
 
 function isRoomCovered(scene) {
-    return !scene.sys.settings.visible || scene.sceneManager.isActive(SCENE_CLOSEUP_EPF_WELCOME);
+    return !scene.sys.settings.visible || COVER_SCENES.some((key) => scene.sceneManager.isActive(key));
 }
 
 export function startRoomScripts(scene) {
@@ -107,7 +109,13 @@ export function hitSnowballTarget(scene, x, y) {
 
 export function updateRoomMovie(scene) {
     if(isRoomCovered(scene)) {
+        scene.wasCovered = true;
         return;
+    }
+
+    if(scene.wasCovered) {
+        scene.wasCovered = false;
+        scene.events.emit("room-uncovered");
     }
 
     const ticks = countTicks(scene, scene.game.loop.delta);

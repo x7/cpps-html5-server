@@ -10,6 +10,7 @@ import org.awesome.dto.Player;
 import org.awesome.game.cardjitsu.NinjaRooms;
 import org.awesome.game.cardjitsu.SenseiVisits;
 import org.awesome.game.epf.EpfAgents;
+import org.awesome.game.epf.FieldOps;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.friends.FriendManager;
 import org.awesome.game.minigames.MinigameManager;
@@ -177,6 +178,10 @@ public class JoinRoomPacket implements PacketHandler {
         roomData.put("users", room.getVisiblePlayers(player));
         roomData.put("epfAgent", EpfAgents.isAgent(packet.schema(), penguin.getId()));
         roomData.put("elitePuffleWhistle", EpfAgents.hasElitePuffleWhistle(packet.schema(), penguin.getId()));
+
+        if(packet.world() == GameWorld.OLD) {
+            roomData.put("fieldOp", FieldOps.getFieldOp(packet.world(), penguin.getId()));
+        }
 
         if(RoomManager.isPlayerRoom(room.getRoomName())) {
             addPlayerRoomData(packet.world(), room.getRoomName(), roomData);

@@ -13,7 +13,7 @@ import { addHint } from '../hintHelper.js';
 import { showBuddyRequest, showBuddyRequestIcon } from './buddy/buddyHelper.js';
 import { createChatLog } from './chatlog/chatLogHelper.js';
 import { sendGetNewspaperPacket, sendReadNewspaperPacket } from '../../../network/packets/penguin/newspaperPacket.js';
-import { openEpfPhone, refreshEpfPhoneIcon } from './epfphone/epfphoneHelper.js';
+import { openEpfPhone, refreshEpfPhoneIcon, showIconState } from './epfphone/epfphoneHelper.js';
 import { SCENE_INTERFACE, SCENE_INTERFACE_BUDDY, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MAIL, SCENE_INTERFACE_MAP, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_SAFE, SCENE_INTERFACE_SETTINGS } from '../sceneNames.js';
 
 export class InterfaceScene extends BaseScene {
@@ -256,7 +256,7 @@ export class InterfaceScene extends BaseScene {
 		interfaceBuddyOnline.visible = false;
 
 		// interfaceEpfPhone
-		const interfaceEpfPhone = this.add.image(51, 705, "epfphoneicon", "epfphone/icon/up");
+		const interfaceEpfPhone = this.add.sprite(-11, 660, "epfphoneicon", "epfphone/icon/up");
 		interfaceEpfPhone.setOrigin(0, 0);
 		interfaceEpfPhone.visible = false;
 
@@ -307,6 +307,39 @@ export class InterfaceScene extends BaseScene {
 			"textureKey": "interface",
 			"framePrefix": "interface/modOver",
 			"frames": Array.from({ length: 20 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "interfacePhoneAlert",
+			"phaserAnimationKey": "interfacePhoneAlertPlay",
+			"textureKey": "epfphoneicon",
+			"framePrefix": "epfphone/icon/alert/",
+			"frames": ["1", "2"],
+			"frameRate": 2.4,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "interfacePhoneAlertOver",
+			"phaserAnimationKey": "interfacePhoneAlertOverPlay",
+			"textureKey": "epfphoneicon",
+			"framePrefix": "epfphone/icon/alertOver/",
+			"frames": ["1", "2"],
+			"frameRate": 2.4,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "interfacePhoneFieldOp",
+			"phaserAnimationKey": "interfacePhoneFieldOpPlay",
+			"textureKey": "epfphoneicon",
+			"framePrefix": "epfphone/icon/fieldOp/",
+			"frames": Array.from({ length: 60 }, (_, i) => String(i + 1)),
 			"frameRate": 24,
 			"repeat": -1
 		});
@@ -432,8 +465,7 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interfaceEpfPhone.on("pointerover", () => {
-			interfaceEpfPhone.setFrame("epfphone/icon/over");
-			interfaceEpfPhone.setPosition(39, 694);
+			showIconState(interfaceEpfPhone, true);
 		});
 
 		interfaceEpfPhone.on("pointerout", () => {

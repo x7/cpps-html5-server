@@ -2,8 +2,8 @@ package org.awesome.websocket.packets.player;
 
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
-import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.PenguinData;
+import org.awesome.game.epf.EpfAgents;
 import org.awesome.game.stamps.StampManager;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
@@ -25,7 +25,7 @@ public class PsaRewardPacket implements PacketHandler {
         }
 
         boolean extraTask = packet.isTrue("extra");
-        PenguinOperations.addEpfMedals(packet.schema(), penguin.getId(), extraTask ? EXTRA_TASK_MEDALS : MISSION_MEDALS);
+        EpfAgents.addMedals(packet.world(), packet.username(), penguin.getId(), extraTask ? EXTRA_TASK_MEDALS : MISSION_MEDALS);
         giveStamps(packet, packet.getNumber("mission", 0), extraTask);
     }
 

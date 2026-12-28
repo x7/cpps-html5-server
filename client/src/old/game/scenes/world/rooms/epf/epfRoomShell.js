@@ -5,7 +5,7 @@ import { ClientPenguin } from '../../../../penguin/clientPenguin.js';
 import { getColorTint } from '../../../../penguin/penguin.js';
 import epfRooms from '../../../../gamedata/world/epfRooms.json';
 import { closeHint, showHint } from '../../../hintHelper.js';
-import { SCENE_CLOSEUP_EPF_WELCOME, SCENE_INTERFACE_PSA_MISSIONS } from '../../../sceneNames.js';
+import { SCENE_CLOSEUP_EPF_WELCOME, SCENE_CLOSEUP_FIELD_OPS, SCENE_INTERFACE_PSA_MISSIONS } from '../../../sceneNames.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
@@ -53,6 +53,7 @@ function createEngine(scene) {
 
 function createShell(scene) {
     const client = ClientPenguin.getClient();
+    const epfService = createEpfService(scene);
 
     return {
         ROOM_INITIATED: "room-initiated",
@@ -72,12 +73,29 @@ function createShell(scene) {
 
             return { x: player.getX() / 2, y: player.getY() / 2 };
         },
+        getEPFService: () => epfService,
         isEPFAgent: () => client.isEpfAgent(),
         sendEPFPhoneRequest: () => {
             client.setEpfAgent(true);
             sendGetPhonePacket();
             refreshEpfPhoneIcon();
         }
+    };
+}
+
+function createEpfService(scene) {
+    const listeners = [];
+    const tellStatus = () => {
+        const { status } = ClientPenguin.getClient().getFieldOp();
+        listeners.forEach(([listener, owner]) => listener.call(owner, status));
+    };
+    listenInRoom(scene, "field-op-changed", tellStatus);
+    listenInRoom(scene, "room-uncovered", tellStatus);
+
+    return {
+        fieldOpStatusReceived: { add: (listener, owner) => listeners.push([listener, owner]) },
+        getFieldOpStatus: tellStatus,
+        setAgentStatus: () => {}
     };
 }
 
@@ -96,7 +114,7 @@ function showContent(scene, name) {
     }
 
     if(name === "field_ops") {
-        onGameTrigger(scene, "spydrills");
+        scene.sceneManager.launch(SCENE_CLOSEUP_FIELD_OPS);
         return;
     }
 

@@ -34,6 +34,8 @@ import { TreasureHuntScene } from "./games/treasurehunt/treasurehunt.js";
 import { AquaGrabberScene } from "./games/aquagrabber/aquagrabber.js";
 import { SystemDefenderScene } from "./games/systemdefender/systemdefender.js";
 import { SpyDrillsScene } from "./games/spydrills/spydrills.js";
+import { FieldOpGameScene } from "./games/fieldop/fieldOpGame.js";
+import { FieldOpCompleteScene } from "./games/fieldop/fieldOpComplete.js";
 import { PsaMission1Scene, PsaMission2Scene, PsaMission3Scene, PsaMission4Scene, PsaMission5Scene, PsaMission6Scene, PsaMission7Scene, PsaMission8Scene, PsaMission9Scene, PsaMission10Scene, PsaMission11Scene } from "./games/psamission/psamission.js";
 import { PuffleRoundupScene } from "./games/roundup/roundup.js";
 import { ServerSelectionScene } from "./servers/servers.js";
@@ -101,6 +103,7 @@ import { PenguinArtScene } from "./closeups/penguinart/penguinArt.js";
 import { TourGuideFormScene } from "./closeups/tourguide/tourForm.js";
 import { MancalaHelpScene } from "./closeups/mancalahelp/mancalahelp.js";
 import { EpfWelcomeScene } from "./closeups/epfwelcome/epfwelcome.js";
+import { FieldOpsScene } from "./closeups/fieldops/fieldops.js";
 import { TownScene } from "./world/rooms/town/town.js";
 import { SnowFortsScene } from "./world/rooms/forts/forts.js";
 import { DocksScene } from "./world/rooms/dock/dock.js";
@@ -228,6 +231,7 @@ export const classScenes = {
     "tourguideformscene": TourGuideFormScene,
     "mancalahelpscene": MancalaHelpScene,
     "epfwelcomescene": EpfWelcomeScene,
+    "fieldopsscene": FieldOpsScene,
     "townscene": TownScene,
     "snowfortsscene": SnowFortsScene,
     "docksscene": DocksScene,
@@ -302,6 +306,8 @@ export const classScenes = {
     "aquagrabberscene": AquaGrabberScene,
     "systemdefenderscene": SystemDefenderScene,
     "spydrillsscene": SpyDrillsScene,
+    "fieldopgamescene": FieldOpGameScene,
+    "fieldopcompletescene": FieldOpCompleteScene,
     "psamission1scene": PsaMission1Scene,
     "psamission2scene": PsaMission2Scene,
     "psamission3scene": PsaMission3Scene,

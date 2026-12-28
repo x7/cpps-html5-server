@@ -23,6 +23,8 @@ export class ClientPenguin extends Penguin {
         this.epfAgent = false;
         this.epfMedals = 0;
         this.epfCareerMedals = 0;
+        this.fieldOp = null;
+        this.onFieldOpSpot = false;
     }
 
     isLocalPlayer() {
@@ -158,6 +160,22 @@ export class ClientPenguin extends Penguin {
     setEpfMedals(medals, careerMedals) {
         this.epfMedals = medals ?? 0;
         this.epfCareerMedals = careerMedals ?? 0;
+    }
+
+    getFieldOp() {
+        return this.fieldOp;
+    }
+
+    setFieldOp(fieldOp) {
+        this.fieldOp = fieldOp;
+    }
+
+    isOnFieldOpSpot() {
+        return this.onFieldOpSpot;
+    }
+
+    setOnFieldOpSpot(onSpot) {
+        this.onFieldOpSpot = onSpot;
     }
 
     getBuddies() {

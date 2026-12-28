@@ -107,6 +107,7 @@ public enum PacketTypes {
     COMPLETE_DRILLS("complete_drills"),
     GET_EPF_PHONE("get_epf_phone"),
     BUY_EPF_ITEM("buy_epf_item"),
+    SET_FIELD_OP_STATUS("set_field_op_status"),
     PSA_REWARD("psa_reward");
 
     private final String packetName;

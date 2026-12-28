@@ -1,4 +1,5 @@
 import { sendMovementPacket } from "../../network/packets/penguin/movementPacket.js";
+import { checkFieldOpSpot, setOnFieldOpSpot } from "../scenes/interfaces/epfphone/epfphoneFieldOps.js";
 import { checkTriggers } from "../scenes/world/rooms/roomSceneHelper.js";
 
 export default class MovementManager {
@@ -28,6 +29,9 @@ export default class MovementManager {
             onArrive: onArrive
         });
         penguin.playFrame(this.waddleFrames[pose]);
+        if(penguin.isLocalPlayer()) {
+            setOnFieldOpSpot(false);
+        }
     }
 
     isMoving(penguin) {
@@ -118,6 +122,7 @@ export default class MovementManager {
         }
 
         if(penguin.isLocalPlayer()) {
+            checkFieldOpSpot(penguin);
             checkTriggers(this.scene);
         }
     }

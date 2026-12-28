@@ -1,0 +1,392 @@
+{
+  "characters": {
+    "gary": {
+      "portrait": 25,
+      "name": "G",
+      "title": "Tech Lead"
+    },
+    "herbert": {
+      "portrait": 10,
+      "name": "Herbert P Bear",
+      "title": "Esquire"
+    },
+    "rookie": {
+      "portrait": 16,
+      "name": "Rookie",
+      "title": "Comm Lead"
+    },
+    "dot": {
+      "portrait": 15,
+      "name": "Dot",
+      "title": "Stealth Lead"
+    },
+    "jetPackGuy": {
+      "portrait": 17,
+      "name": "Jet Pack Guy",
+      "title": "Tactical Lead"
+    },
+    "protobot": {
+      "portrait": 14,
+      "name": "Protobot",
+      "title": "10,000"
+    },
+    "wheelBot": {
+      "portrait": 13,
+      "name": "Wheel Bot",
+      "title": ""
+    }
+  },
+  "fieldOps": [
+    {
+      "room": "TownScene",
+      "x": 830,
+      "y": 430,
+      "game": "circuitmatch",
+      "orders": "Calling all agents!\n\nWe've learned that Herbert has concealed a highly dangerous popcorn device \"near a big letter S\".\n\nWork together to find it, then shut it down with your Spy Phone. Time is running out!"
+    },
+    {
+      "room": "SkiHillScene",
+      "x": 730,
+      "y": 390,
+      "game": "chipmaze",
+      "orders": "Calling all agents!\n\nOur security system is offline - a broken antenna has left us defenseless!\n\nSensors show the antenna is up high, but disguised. Search the island, then use your phone to fix it!"
+    },
+    {
+      "room": "CaveMineScene",
+      "x": 1100,
+      "y": 400,
+      "game": "circuitmatch",
+      "orders": "Calling all agents!\n\nWe've detected an old PSA Spy Phone lost near a \"large light bulb\". It must not be found by Herbert!\n\nSearch the island for the phone, then destroy it by overloading its circuits. We're counting on you!"
+    },
+    {
+      "room": "AtticScene",
+      "x": 330,
+      "y": 610,
+      "game": "chipmaze",
+      "orders": "Calling all agents!\n\nOur surveillance network has had a major black out. We're not sure what, or who, is responsible.\n\nThe broken network computer is disguised inside a couch. Search the island for it, then power it up!"
+    },
+    {
+      "room": "RecyclingPlantScene",
+      "x": 1240,
+      "y": 800,
+      "game": "firewall",
+      "orders": "Calling all agents!\n\nSomeone is using a computer to attack our system! The scanner is holding... for now. Search the island with other agents for the computer responsible, then shut it down. You must hurry!"
+    },
+    {
+      "room": "BeaconScene",
+      "x": 510,
+      "y": 680,
+      "game": "chipmaze",
+      "orders": "We've detected a malfunction with part of the Beacon's power system. The light could burn out any moment!\n\nThe Beacon is vital to public safety. Work together to find the broken system, then power it up."
+    },
+    {
+      "room": "IceRinkScene",
+      "x": 1080,
+      "y": 280,
+      "game": "firewall",
+      "orders": "Someone has been tampering with the island's coin supply. We must handle this situation quietly!\n\nInvestigate the island's cash registers. Fix the one that sets off your Spy Phone. Good luck!"
+    },
+    {
+      "room": "CoffeeShopScene",
+      "x": 740,
+      "y": 480,
+      "game": "chipmaze",
+      "orders": "We have a situation: Someone has tampered with the steamer in the Coffee Shop. It's turned up to dangerous levels!\n\nGo there, and power up a new safety override for the steamer. Make sure all citizens are safe. You must hurry!"
+    },
+    {
+      "room": "LightHouseScene",
+      "x": 110,
+      "y": 830,
+      "game": "circuitmatch",
+      "orders": "We've received information that a speaker somewhere has been rigged to cause \"serious damage.\"\n\nSearch the island together for it, then shut down. We can't take any chances!"
+    },
+    {
+      "room": "SnowFortsScene",
+      "x": 1310,
+      "y": 440,
+      "game": "chipmaze",
+      "orders": "We've detected some strange readings from the Clock Tower... We need to make sure it's safe to use.\n\nWork together at the Snow Forts to power up a new security system. Make sure not to alert the public!"
+    },
+    {
+      "room": "HiddenLakeScene",
+      "x": 190,
+      "y": 700,
+      "game": "firewall",
+      "orders": "We're receiving a distress signal from a wrecked vehicle. Its technology could be used against us!\n\nWork together to track it down, then shut down its computer. It could be anywhere... Good luck!"
+    },
+    {
+      "room": "IceBergScene",
+      "x": 350,
+      "y": 390,
+      "game": "chipmaze",
+      "orders": "We must find out who's been vandalizing the island. We suspect it may not be Herbert...\n\nWe need a new radio scanner. Work together to install the first part, out at sea. Good luck!"
+    },
+    {
+      "room": "BeachScene",
+      "x": 300,
+      "y": 450,
+      "game": "firewall",
+      "orders": "The scanner is only half done, but it's already been damaged. Someone is sabotaging us!\n\nWork together to find the broken part, and restart the system. It's disguised as a buoy."
+    },
+    {
+      "room": "LoungeScene",
+      "x": 200,
+      "y": 590,
+      "game": "chipmaze",
+      "orders": "The new scanner is almost done. Next week I'll have a new Field-Ops tool ready for you.\n\nWork together to install the last part. Look for a place to hide it. I suggest behind a curtain."
+    },
+    {
+      "room": "CaveScene",
+      "x": 820,
+      "y": 530,
+      "game": "codebreak",
+      "orders": "The new scanner is online! We can now locate and intercept radio signals. Great work!\n\nWork together to find an enemy signal, and send it to me. I believe they may be underground."
+    },
+    {
+      "room": "DocksScene",
+      "x": 110,
+      "y": 540,
+      "game": "circuitmatch",
+      "orders": "The signal we intercepted last week was strange. It was just a series of snapping noises.\n\nWe have a hunch. Work together to check all water vehicles for tampering. You must hurry!"
+    },
+    {
+      "room": "BeachScene",
+      "x": 1090,
+      "y": 690,
+      "game": "codebreak",
+      "orders": "Whoever is sabotaging our investigation is very skilled. I'm working on new technology to aid us.\n\nHowever, we need more information. Work together to look for more enemy signals. Check near the ocean."
+    },
+    {
+      "room": "MineScene",
+      "x": 590,
+      "y": 490,
+      "game": "chipmaze",
+      "orders": "The signal we found was just more snapping noises. We have no choice - we must prepare our new defenses.\n\nWork together to power up the last part for next week. It's disguised as a telephone."
+    },
+    {
+      "room": "EpfCommandRoomScene",
+      "x": 520,
+      "y": 300,
+      "game": "commandline",
+      "orders": "Red alert! Our new defenses have detected an advanced computer bug. We're under attack!\n\nWork together to find the infected EPF computer, and fix it. You must hurry!"
+    },
+    {
+      "room": "HiddenLakeScene",
+      "x": 400,
+      "y": 330,
+      "game": "circuitmatch",
+      "orders": "We're still under attack! We've detected what may be a popcorn device - we must prevent another incident!\n\nThe device has been hidden inside a barrel. Work together to search the island, then shut it down."
+    },
+    {
+      "room": "EverydayPhoningFacilityScene",
+      "x": 760,
+      "y": 520,
+      "game": "firewall",
+      "orders": "Our enemies are still attacking! They've infected systems in the Everyday Phoning Facility - we're locked out!\n\nWork together to find and repair the locked system. You'll need to break through EPF security. Good luck!"
+    },
+    {
+      "room": "EpfVrRoomScene",
+      "x": 660,
+      "y": 540,
+      "game": "chipmaze",
+      "orders": "We're still on Red Alert! Enemy programs have damaged systems in the VR Hologram Quarters.\n\nTravel down to the VR HQ, and find the broken hologram panel. Work together to power it up."
+    },
+    {
+      "room": "CoveScene",
+      "x": 1400,
+      "y": 830,
+      "game": "codebreak",
+      "orders": "The attacks on the EPF have stopped. Our enemies have gone quiet - thanks to the effort of our agents.\n\nWe must act. Work together to look for any new enemy signals. Search near the ocean - it's our only clue."
+    },
+    {
+      "room": "PlazaScene",
+      "x": 845,
+      "y": 520,
+      "game": "chipmaze",
+      "orders": "The signal we decoded last week said, \"Our plan is working! Get the parts from the booth!\"\n\nWe must investigate. Work Together to look for this 'booth' and repair any damage you find."
+    },
+    {
+      "room": "SkiVillageScene",
+      "x": 800,
+      "y": 470,
+      "game": "codebreak",
+      "orders": "We have a clue! After last week's Field-Operation, strange tire tracks were found leaving the scene.\n\nThe hidden tracks led right to the Ski Village. Search there for more enemy signals."
+    },
+    {
+      "room": "DanceClubScene",
+      "x": 1080,
+      "y": 680,
+      "game": "commandline",
+      "orders": "We've decoded the message from last week: \"They're onto us! Get what we need from the speakers - now!\"\n\nThere's something strangely familiar about all this... For now, find the speakers and fix any damage."
+    },
+    {
+      "room": "HiddenLakeScene",
+      "x": 190,
+      "y": 700,
+      "game": "circuitmatch",
+      "orders": "The Aquagrabber's security systems just stopped an intruder from stealing its parts!\n\nWe must act quickly. Work together to make sure all other Aquagrabbers are secure."
+    },
+    {
+      "room": "SkiHillScene",
+      "x": 730,
+      "y": 390,
+      "game": "chipmaze",
+      "orders": "More parts have gone missing. A cart was stolen from the Mine, along with a set of inner tubes from the Docks.\n\nWe must be prepared. I'm working on a new Spy Phone feature. Help me finish it by upgrading the EPF radio antenna.",
+      "character": "gary",
+      "message": "Good work Agent! Thanks to you and your fellow agents, the new Communication System is online.\nYou will now receive messages from EPF command through your Spy Phone."
+    },
+    {
+      "room": "DanceClubScene",
+      "x": 650,
+      "y": 430,
+      "game": "commandline",
+      "orders": "Herbert's back - and he's claiming HE rebuilt Protobot. This is extremely serious.\n\nThey may be trying to invade systems other than ours. Check any citizen electronics for infection.",
+      "character": "gary",
+      "message": "Excellent work Agent! You fixed a computer system infected by Protobot.\n\nIf my calculations are correct, Protobot has not yet been fully rebuilt. We still have time to stop Herbert from finishing it.\n\nStay on alert. I'll have more information for you soon."
+    },
+    {
+      "room": "RecyclingPlantScene",
+      "x": 1240,
+      "y": 800,
+      "game": "passcodedecrypt",
+      "orders": "We have evidence that Herbert and Protobot are using citizen computers for their plans. We must act quietly.\n\nWork together to search citizen computers for unusual programs. I have a new tool ready for you to use.",
+      "character": "herbert",
+      "message": "To: UP10K \"Protobot! We've wasted enough time attacking the EPF's System Defender! Those fowl fools are better than I thought.\n\nWe need a new plan. Send the Wheelbot to my lair, I need its design. Oh - and stop calling me 'polar bear'!\""
+    },
+    {
+      "room": "SkiVillageScene",
+      "x": 1030,
+      "y": 520,
+      "game": "gridcommand",
+      "orders": "Red alert! Radar is picking up a large group of incoming mini-wheel bots. We're ready for them this time!\n\nWork together to find the exact spot the bots are headed for. Then use our new radar defense to take them out.",
+      "character": "herbert",
+      "message": "WHAT??! HOW IN THE WORLD DID YOU DESTROY ALL MY BOTS?!\n\nDo you have any idea how long it took to create all of them??? They don't just grow on trees!\n\nMark my words - you will not be so lucky again!"
+    },
+    {
+      "room": "IceRinkScene",
+      "x": 1330,
+      "y": 300,
+      "game": "rhythmhack",
+      "orders": "Agent D has reported an unusual incident with a crab at the Stadium. We must investigate.\n\nWork together to search the entire Stadium. If you run into any locks, your Spy Phones have a new tool.",
+      "character": "herbert",
+      "message": "(Inside of locker #77, you found a hidden note from Herbert!)\n\nProtobot - I think those pesky penguins are on to us. They must have decrypted our messages!\n\nFor now, only send messages with the crabs. We have to take down the EPF communication system!"
+    },
+    {
+      "room": "MineShackScene",
+      "x": 1090,
+      "y": 560,
+      "game": "tumblers",
+      "orders": "Red Alert! Protobot is jamming our entire communication network. We need to get it back online ASAP.\n\nYour Spy Phones have a new tool. Find the source of Protobot's signal, and give it a taste of its own medicine.",
+      "character": "gary",
+      "message": "Good work Agent! You jammed Protobot's signal, and restored EPF communications.\n\nIt will take a few days for me to work out all the bugs, but we'll be back online in no time.\n\nBe ready though - Protobot may try this strategy again."
+    },
+    {
+      "room": "CaveScene",
+      "x": 820,
+      "y": 530,
+      "game": "codebreak",
+      "orders": "Herbert and Protobot seem to have gone quiet again. Now is the time for us to gather intelligence.\n\nLet's turn our attention to the crabs. Work together to look for signals where crabs can be found.",
+      "character": "rookie",
+      "message": "Hey fellow Elite Agent, good work finding this signal! Here's what it said:\n\n\"Click click clickety! O_O Click ka-click. =P\"\n\nI'm 36% sure that this is from a crab. I'm going to try translating it. Wish me luck!"
+    },
+    {
+      "room": "AtticScene",
+      "x": 980,
+      "y": 540,
+      "game": "tumblers",
+      "orders": "Rookie is working on the crab translations, so let's investigate for more secret messages.\n\nWork together to search the island for clues. Check anything with a lock - like chests, suitcases or lockers.",
+      "character": "herbert",
+      "message": "(You discovered a letter from Herbert.)\n\n\"Protobot! Those cursed agents are still a step ahead of us. Be more careful where you're hiding your messages.\n\nDon't do ANYTHING until we have a plan. Let's wait until the next noisy celebration to strike!\""
+    },
+    {
+      "room": "IceBergScene",
+      "x": 150,
+      "y": 570,
+      "game": "tumblers",
+      "orders": "The newspaper has announced an Earth Day Party coming on April 21. That's when we expect Herbert and Protobot to strike!\n\nWe suspect they're discussing the announcement now. Work together to scan remote areas for scrambled radio signals.",
+      "character": "protobot",
+      "message": "(You intercepted a radio signal from Protobot.)\n\nAttention Herbert: A new party has been announced. Code named: 'Earth Day'. Purpose: Celebrate the environment.\n\nProposal: Target natural areas during event. Operation: Total Devastation."
+    },
+    {
+      "room": "DocksScene",
+      "x": 1130,
+      "y": 230,
+      "game": "radarstrike",
+      "orders": "Alert: incoming enemy! One of the Test Bots is headed toward the Dock.\n\nMove in and defend the trees. I've prepared a new remote-controlled snowball radar system for your Spy Phones.",
+      "character": "wheelBot",
+      "message": "Error! Error! Critical damage detected.\n\nSending emergency signal. Operation: Total Devastation failed.\n\nShutting down in 3 - 2 - 1 BZZZZZZZZZK."
+    },
+    {
+      "room": "CoffeeShopScene",
+      "x": 350,
+      "y": 450,
+      "game": "passcodedecrypt",
+      "orders": "Attention - this is only a drill. Agent D has prepared a special Stealth training exercise.\n\nShe has hidden a micro-computer in an everyday object. Search the island for it, but try to remain undetected.",
+      "character": "dot",
+      "message": "Great work agent! Not only did you find the micro-computer, but you cracked its password and stayed undercover. Excellent Stealth skills!\n\nQuestion: do you have a favorite class? Think on it. G will explain more about classes this week."
+    },
+    {
+      "room": "EpfCommandRoomScene",
+      "x": 520,
+      "y": 300,
+      "game": "firewall",
+      "orders": "I have received an unusual coded computer file from an unknown source. I need your help to decode it.\n\nWork together at an EPF computer terminal to crack the file. Be cautious - it could be a trap.",
+      "character": "herbert",
+      "message": "(To: Gerald the Gadget Guy.) I evah a lasoporp rof uoy.\n\nehT tobotorP sah nrow tuo sti emoclew. I thgim redisnoc a pihsrentrap ot laed htiw ti.\n\npeeK ti neewteb su, dna tel em wonk rouy noisiced."
+    },
+    {
+      "room": "CoveScene",
+      "x": 860,
+      "y": 380,
+      "game": "gridcommand",
+      "orders": "Herbert has transmitted us Protobot's and the Test Bots' current location - in the woods north of the Cove.\n\nMove into position, and take them offline. Use tactical H2O cannons, which are only dangerous to robots.",
+      "character": "protobot",
+      "message": "BZZZZZZZZK - ERROR. SEVERE WATER DAMAGE DETECTED.\n\nINTERNAL CIRCUITS COMPROMISED. SYSTEMS SHUTTING DOWN.\n\nMUSt... EscaPE - BZZZZZZZZZZZZZZK."
+    },
+    {
+      "room": "CaveMineScene",
+      "x": 1100,
+      "y": 400,
+      "game": "circuitmatch",
+      "orders": "There are many important machines around the island. We must be ready to protect and fix them at a moment's notice.\n\nFor this training-op, I've hidden a device in one machine that will damage it. Work together to find the device and disable it.",
+      "character": "jetPackGuy",
+      "message": "Good work. Excellent skills. Remember: Tactical agents have great precision and aim, but need to count on other classes.\n\nLook to Stealth agents for strategies, Tech agents for digital defenses, and Comm agents for fast thinking."
+    },
+    {
+      "room": "BoilerRoomScene",
+      "x": 870,
+      "y": 610,
+      "game": "firewall",
+      "orders": "With Herbert contained, we can focus on training. This assignment will test your Tech skills... and our security.\n\nFind the Club Penguin Times archives and test our security systems by trying to break in.",
+      "character": "gary",
+      "message": "Amazing work, Agent! You have great deduction and computer skills.\n\nAs a Tech agent, you always have an edge in computer defenses. But always look to your squad to protect you.\n\nDid you know we have agents on the Club Penguin Times' staff? Interesting, yes?"
+    },
+    {
+      "room": "SnowFortsScene",
+      "x": 1010,
+      "y": 370,
+      "game": "passcodedecrypt",
+      "orders": "We need to keep our communication network secure. The best I can think of is to try breaking in ourselves. Locate our main signal transmitter, hidden in a large 'machine'. See if you can break through EPF security.",
+      "character": "rookie",
+      "message": "You did it! Good work! I can't believe you got through. I guess we'll have to check if our network security is weak! Or maybe you're just too good for the job?\n\nRemember - Comm Agents are great communicators. Hey wait! That must be what 'comm' stands for!"
+    },
+    {
+      "room": "HiddenLakeScene",
+      "x": 720,
+      "y": 470,
+      "game": "codebreak",
+      "orders": "Herbert remains safely in custody, so training can continue. This week, Dot has arranged a Stealth task.\n\nShe has thrown a micro-transmitter into the water. Work together to find its signal, and then crack its code.",
+      "character": "dot",
+      "message": "Agent, that was perfect! Very subtle and focused!\n\nThese skills will come in handy for undercover Stealth agents. And for supporting your squad.\n\nRemember Tech agents, Comm agents and Tactical agents bring their own strengths to the force."
+    },
+    {
+      "room": "EpfCommandRoomScene",
+      "x": 100,
+      "y": 400,
+      "game": "commandline",
+      "orders": "During Halloween, Club Penguin always experiences strange weather. This can cause problems in our security equipment.\n\nCheck all EPF electronics and computers to make sure they're secure. We must be certain Herbert's security won't fail.",
+      "character": "gary",
+      "message": "Excellent work agent. I hadn't detected those security bugs before now - who knows what trouble they could have caused!\n\nAll EPF security should be ready now for any unusual Halloween events. Enjoy the party!"
+    }
+  ]
+}

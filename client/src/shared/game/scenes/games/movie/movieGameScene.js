@@ -43,16 +43,23 @@ export class MovieGameScene extends BaseScene {
         loadMissing(this);
     }
 
-    moveMouse({ x, y }) {
+    moveMouse(pointer) {
+        const { x, y } = this.toStage(pointer);
         pointerMove(this.movie, x, y);
     }
 
-    pressMouse({ x, y }) {
+    pressMouse(pointer) {
+        const { x, y } = this.toStage(pointer);
         pointerDown(this.movie, x, y);
     }
 
-    releaseMouse({ x, y }) {
+    releaseMouse(pointer) {
+        const { x, y } = this.toStage(pointer);
         pointerUp(this.movie, x, y);
+    }
+
+    toStage({ x, y }) {
+        return { x: x - this.movieHolder.x, y: y - this.movieHolder.y };
     }
 
     preloadContent() {

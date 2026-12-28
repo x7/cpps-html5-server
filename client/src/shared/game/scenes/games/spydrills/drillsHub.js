@@ -20,25 +20,34 @@ const DRILLS = {
     tumblers: { Drill: Tumblers, button: "buttonTumblers" }
 };
 
-export function createHub(scene, movieHolder) {
+export function createDrillStage(scene, movieHolder, width, height) {
     scene.movie = startMovie(scene, movieHolder, { frames: {}, playSound: (name) => playSound(scene, name) });
     const root = scene.movie.root;
     const loading = root.attach("loadbar", "loadbar", 10);
-    loading.setPosition((scene.ui.width / 2 - loading.width) / 2, (scene.ui.height / 2 - loading.height) / 2);
+    loading.setPosition((width - loading.width) / 2, (height - loading.height) / 2);
     loading.visible = false;
 
-    const hub = {
+    return {
         scene: scene,
         root: root,
-        screens: createScreens(root),
-        frame: root.attach("GameFrameView", "frame", 20),
         loading: loading,
-        mode: null,
+        scaleX: width / 480,
+        scaleY: height / 300,
         drill: null,
         drillName: null,
-        challenge: null,
-        hasSeenPractice: false,
         animationWaits: new Map()
+    };
+}
+
+export function createHub(scene, movieHolder) {
+    const stage = createDrillStage(scene, movieHolder, scene.ui.width / 2, scene.ui.height / 2);
+    const hub = {
+        ...stage,
+        screens: createScreens(stage.root),
+        frame: stage.root.attach("GameFrameView", "frame", 20),
+        mode: null,
+        challenge: null,
+        hasSeenPractice: false
     };
     bindTitle(hub);
     bindPractice(hub);
@@ -214,9 +223,13 @@ function isPlaying(hub) {
 }
 
 export function launchDrill(hub, name) {
+    showScreen(hub, null, false);
+    loadDrill(hub, name, (won) => endDrill(hub, won));
+}
+
+export function loadDrill(hub, name, onEnd) {
     const scene = hub.scene;
     closeDrill(hub);
-    showScreen(hub, null, false);
     hub.drillName = name;
     hub.loading.visible = !hasGroup(scene, name);
     loadGroups(scene, [name], () => {
@@ -226,24 +239,23 @@ export function launchDrill(hub, name) {
 
         hub.loading.visible = false;
         releaseGroups(scene, ["hub", name]);
-        startDrill(hub, name);
+        startDrill(hub, name, onEnd);
     });
 }
 
-function startDrill(hub, name) {
-    const scene = hub.scene;
+function startDrill(hub, name, onEnd) {
     const stage = hub.root.createEmpty("drill", 11);
     stage.load(name);
-    stage.setScale(scene.ui.width / 2 / 480, scene.ui.height / 2 / 300);
+    stage.setScale(hub.scaleX, hub.scaleY);
 
-    hub.drill = new DRILLS[name].Drill(scene, stage, name, (won) => endDrill(hub, won));
+    hub.drill = new DRILLS[name].Drill(hub.scene, stage, name, onEnd);
     hub.drill.showInstructions();
     if(hub.mode === "challenge") {
         hub.drill.skipInstructions();
     }
 }
 
-function closeDrill(hub) {
+export function closeDrill(hub) {
     stopAllSounds(hub.scene);
     hub.loading.visible = false;
     if(hub.drill != null) {

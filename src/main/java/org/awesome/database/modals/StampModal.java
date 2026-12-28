@@ -2,11 +2,14 @@ package org.awesome.database.modals;
 
 import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
+import org.awesome.game.epf.EpfAgents;
 import org.awesome.util.LogType;
 import org.awesome.util.Logger;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 @DatabaseModal
 public class StampModal {
@@ -41,5 +44,18 @@ public class StampModal {
 
         TableSetup.run(connection, sql);
         Logger.log(LogType.DATABASE, "Table 'stampbook_covers' is ready");
+    }
+
+    @DatabaseInit(order = 5)
+    public static void addMissingMedalStamps(Connection connection) throws SQLException {
+        String sql = """
+            INSERT INTO stamps (user_id, stamp_id, recent)
+            SELECT id, ?, FALSE FROM penguins WHERE epf_career_medals >= ?
+            ON CONFLICT DO NOTHING
+        """;
+        List<Object[]> medalStamps = new ArrayList<>();
+        EpfAgents.MEDAL_STAMPS.forEach((medals, stampId) -> medalStamps.add(new Object[] { stampId, medals }));
+
+        TableSetup.runBatch(connection, sql, medalStamps);
     }
 }

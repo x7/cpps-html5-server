@@ -13,7 +13,7 @@ const PLACEMENT_FIELDS = ["c", "m", "cx", "r", "n", "cd", "b", "gl"];
 const EMPTY_TIMELINE = { states: [new Map()], total: 1, labels: {}, sounds: {}, stops: new Set() };
 
 export const alphaMaps = new Map();
-const timelines = new Map();
+const movieTimelines = new WeakMap();
 let nextPlaceId = 1;
 
 export function useMovie(ui, movie, assetKey, options = {}) {
@@ -25,7 +25,6 @@ export function useMovie(ui, movie, assetKey, options = {}) {
     }
 
     current.movie = movie;
-    timelines.clear();
     alphaMaps.clear();
 }
 
@@ -44,11 +43,20 @@ export function getTimeline(spriteKey) {
         return EMPTY_TIMELINE;
     }
 
+    const timelines = getMovieTimelines(current.movie);
     if(!timelines.has(spriteKey)) {
         timelines.set(spriteKey, buildTimeline(current.movie.sprites[spriteKey]));
     }
 
     return timelines.get(spriteKey);
+}
+
+function getMovieTimelines(movie) {
+    if(!movieTimelines.has(movie)) {
+        movieTimelines.set(movie, new Map());
+    }
+
+    return movieTimelines.get(movie);
 }
 
 function buildTimeline(sprite) {

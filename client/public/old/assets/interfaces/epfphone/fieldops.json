@@ -1,0 +1,125 @@
+{
+  "textures": [
+    {
+      "image": "fieldops-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 722,
+        "h": 628
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "phone/fieldops/goThere",
+          "frame": {
+            "x": 0,
+            "y": 578,
+            "w": 169,
+            "h": 50
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 169,
+            "h": 50
+          },
+          "sourceSize": {
+            "w": 169,
+            "h": 50
+          }
+        },
+        {
+          "filename": "phone/fieldops/goThereDown",
+          "frame": {
+            "x": 342,
+            "y": 578,
+            "w": 169,
+            "h": 50
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 169,
+            "h": 50
+          },
+          "sourceSize": {
+            "w": 169,
+            "h": 50
+          }
+        },
+        {
+          "filename": "phone/fieldops/goThereOver",
+          "frame": {
+            "x": 171,
+            "y": 578,
+            "w": 169,
+            "h": 50
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 169,
+            "h": 50
+          },
+          "sourceSize": {
+            "w": 169,
+            "h": 50
+          }
+        },
+        {
+          "filename": "phone/fieldops/inProgress",
+          "frame": {
+            "x": 362,
+            "y": 0,
+            "w": 360,
+            "h": 576
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 576
+          },
+          "sourceSize": {
+            "w": 360,
+            "h": 576
+          }
+        },
+        {
+          "filename": "phone/fieldops/pending",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 576
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 576
+          },
+          "sourceSize": {
+            "w": 360,
+            "h": 576
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

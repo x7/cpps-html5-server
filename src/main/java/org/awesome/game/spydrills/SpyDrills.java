@@ -1,7 +1,7 @@
 package org.awesome.game.spydrills;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import org.awesome.database.operations.PenguinOperations;
+import org.awesome.game.epf.EpfAgents;
 import org.awesome.game.minigames.MinigameManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.util.JsonUtil;
@@ -41,7 +41,7 @@ public class SpyDrills {
     public static void completeChallenge(GameWorld world, String username, int userId) {
         Integer medals = rewards.remove(world.getUser(username));
         if(medals != null) {
-            PenguinOperations.addEpfMedals(world.getSchema(), userId, medals);
+            EpfAgents.addMedals(world, username, userId, medals);
         }
     }
 

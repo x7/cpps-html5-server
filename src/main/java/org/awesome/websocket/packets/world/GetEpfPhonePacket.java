@@ -3,6 +3,7 @@ package org.awesome.websocket.packets.world;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.game.epf.EpfAgents;
+import org.awesome.game.epf.FieldOps;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.websocket.packets.Packet;
@@ -22,7 +23,7 @@ public class GetEpfPhonePacket implements PacketHandler {
 
     private String getPhoneRoom(GameWorld world) {
         if(world == GameWorld.OLD) {
-            return "EpfCommandRoomScene";
+            return FieldOps.COMMAND_ROOM;
         }
 
         return "EverydayPhoningFacilityScene";

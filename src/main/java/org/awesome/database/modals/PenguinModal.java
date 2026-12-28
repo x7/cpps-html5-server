@@ -109,6 +109,8 @@ public class PenguinModal {
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS username_denied SMALLINT NOT NULL DEFAULT 0;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS epf_medals INTEGER NOT NULL DEFAULT 0;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS epf_career_medals INTEGER NOT NULL DEFAULT 0;
+            ALTER TABLE penguins ADD COLUMN IF NOT EXISTS field_op_week INTEGER NOT NULL DEFAULT 0;
+            ALTER TABLE penguins ADD COLUMN IF NOT EXISTS field_op_status SMALLINT NOT NULL DEFAULT 0;
         """;
 
         TableSetup.run(connection, sql);
