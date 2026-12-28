@@ -22,7 +22,7 @@ public class NinjaRooms {
             return false;
         }
 
-        return !suitDojo || (penguin.isMember() && hasItem(world, penguin, CardData.AMULET, ItemType.NECK));
+        return !suitDojo || hasItem(world, penguin, CardData.AMULET, ItemType.NECK);
     }
 
     private static boolean hasItem(GameWorld world, PenguinData penguin, int itemId, ItemType type) {

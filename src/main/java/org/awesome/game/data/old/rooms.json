@@ -269,6 +269,7 @@
   "FireDojoScene": {
     "display_name": "Fire Dojo",
     "available": true,
+    "member_only": true,
     "max_players": 60,
     "spawn_x": 1280,
     "spawn_y": 620,
@@ -279,6 +280,7 @@
   "WaterDojoScene": {
     "display_name": "Water Dojo",
     "available": true,
+    "member_only": true,
     "max_players": 60,
     "spawn_x": 760,
     "spawn_y": 700,

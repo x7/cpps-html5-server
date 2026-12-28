@@ -10,7 +10,7 @@ import { onGamePromptTrigger } from "../../triggers/gameTrigger";
 import { DOJO_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { sendGetNinjaPacket } from "../../../../../network/packets/world/waddlePacket";
 import { walkToPoint } from "../../walkHelper";
-import { createStoneGlows, joinMemberDojo, onCardWaddle, setupMats } from "./dojoHelper.js";
+import { createStoneGlows, onCardWaddle, setupMats } from "./dojoHelper.js";
 import { lightStones } from "../../../../../../shared/game/scenes/ninjaStones.js";
 import { BOTTOM_LEFT_MAT, BOTTOM_RIGHT_MAT, TOP_LEFT_MAT, TOP_RIGHT_MAT } from "../../../../../../shared/game/scenes/waddle/waddleIds.js";
 
@@ -802,11 +802,11 @@ export class DojoScene extends RoomScene {
 		}]);
 
 		this.triggers.push([dojoFireDojoTriggerOld, () => {
-			joinMemberDojo(this, SCENE_ROOM_FIRE_DOJO, 1300, 636, "game_fire");
+			onJoinRoomTrigger(SCENE_ROOM_FIRE_DOJO, 1300, 636);
 		}]);
 
 		this.triggers.push([dojoWaterDojoTriggerOld, () => {
-			joinMemberDojo(this, SCENE_ROOM_WATER_DOJO, 760, 660, "game_water");
+			onJoinRoomTrigger(SCENE_ROOM_WATER_DOJO, 760, 660);
 		}]);
 
 		this.triggers.push([dojoSnowDojoTriggerOld, () => {

@@ -47,7 +47,11 @@ public class RoomManager {
 
         int[] spawn = { roomConfig.get("spawn_x").asInt(), roomConfig.get("spawn_y").asInt() };
 
-        return new Room(roomName, roomConfig.get("display_name").asText(), roomConfig.get("available").asBoolean(), roomConfig.path("solo").asBoolean(), spawn, readPoints(roomConfig.path("door_spawns")));
+        boolean solo = roomConfig.path("solo").asBoolean();
+        boolean memberOnly = roomConfig.path("member_only").asBoolean();
+        boolean construction = roomConfig.path("construction").asBoolean();
+
+        return new Room(roomName, roomConfig.get("display_name").asText(), roomConfig.get("available").asBoolean(), solo, memberOnly, construction, spawn, readPoints(roomConfig.path("door_spawns")));
     }
 
     private static String getConfigName(String roomName) {

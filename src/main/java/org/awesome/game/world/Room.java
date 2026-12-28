@@ -12,15 +12,19 @@ public class Room {
     private final String displayName;
     private final boolean available;
     private final boolean solo;
+    private final boolean memberOnly;
+    private final boolean construction;
     private final int[] spawn;
     private final List<int[]> doorSpawns;
     private volatile Puck puck;
 
-    public Room(String roomName, String displayName, boolean available, boolean solo, int[] spawn, List<int[]> doorSpawns) {
+    public Room(String roomName, String displayName, boolean available, boolean solo, boolean memberOnly, boolean construction, int[] spawn, List<int[]> doorSpawns) {
         this.roomName = roomName;
         this.displayName = displayName;
         this.available = available;
         this.solo = solo;
+        this.memberOnly = memberOnly;
+        this.construction = construction;
         this.spawn = spawn;
         this.doorSpawns = doorSpawns;
     }
@@ -35,6 +39,14 @@ public class Room {
 
     public boolean isAvailable() {
         return available;
+    }
+
+    public boolean isMemberOnly() {
+        return memberOnly;
+    }
+
+    public boolean isUnderConstruction() {
+        return construction;
     }
 
     public int[] getSpawn(Integer x, Integer y) {

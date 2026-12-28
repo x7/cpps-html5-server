@@ -94,6 +94,10 @@ public class JoinRoomPacket implements PacketHandler {
             return ErrorKey.ROOM_NOT_AVAILABLE;
         }
 
+        if(room.isMemberOnly() && !penguin.isMember()) {
+            return ErrorKey.NOT_MEMBER;
+        }
+
         String roomName = room.getRoomName();
         if(!NinjaRooms.canEnter(world, roomName, penguin)) {
             return ErrorKey.ROOM_NOT_AVAILABLE;

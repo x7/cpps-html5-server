@@ -1,5 +1,7 @@
 import { ClientPenguin } from "../../../game/penguin/clientPenguin.js";
 import { displayError } from "../../../game/scenes/error/errorHelper.js";
+import { NOT_MEMBER } from "../../../game/scenes/error/errorTypes.js";
+import { showMembersOnly } from "../../../../shared/game/membership/membership.js";
 import { hideLoading, showLoading, switchScene } from "../../../game/scenes/loading/loadingHelper.js";
 import { getSceneManager } from "../../../main.js";
 import { PACKET_JOIN_ROOM, PACKET_LEAVE_ROOM } from "../../packetTypes.js";
@@ -17,9 +19,7 @@ export function receiveJoinRoomPacket(response) {
     const current = getSceneManager().getCurrentScene();
 
     if(!packet.success) {
-        hideLoading(current, () => {
-            displayError({ key: packet.errorKey });
-        });
+        hideLoading(current, () => showJoinError(current, packet.errorKey));
         return;
     }
 
@@ -49,6 +49,15 @@ export function receiveJoinRoomPacket(response) {
     getSceneManager().get(scene).waitingPlayers = roomData.users;
 
     switchScene(current, scene, `Joining ${roomData.roomDisplayName}`, { x: roomData.x, y: roomData.y, igloo: roomData.igloo, puffles: roomData.puffles });
+}
+
+function showJoinError(scene, errorKey) {
+    if(errorKey === NOT_MEMBER) {
+        showMembersOnly(scene, "general");
+        return;
+    }
+
+    displayError({ key: errorKey });
 }
 
 export function sendJoinRoomPacket(roomId, x = null, y = null) {

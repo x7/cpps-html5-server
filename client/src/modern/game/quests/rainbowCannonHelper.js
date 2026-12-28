@@ -6,6 +6,7 @@ import { onJoinRoomTrigger } from "../scenes/world/triggers/joinRoomTrigger";
 import { SCENE_CLOSEUP_RAINBOW_CANNON_PROMPT, SCENE_ROOM_CLOUD_FOREST } from "../scenes/sceneNames";
 import { isCannonAvailable, isQuestMember } from "./rainbowPuffleQuest";
 import { playEffect } from "./stationEffects.js";
+import { checkMember } from "../../../shared/game/membership/membership.js";
 
 export function trackCannonStatus(scene, status) {
     const update = () => {
@@ -24,8 +25,11 @@ export function onRainbowCannonTrigger(scene, cannon) {
         return;
     }
 
-    // TODO: non-members got their own oops prompt here, we only have the locked one
-    if(!isQuestMember() || !isCannonAvailable()) {
+    if(!checkMember(scene, "puffle_rainbow")) {
+        return;
+    }
+
+    if(!isCannonAvailable()) {
         scene.sceneManager.launch(SCENE_CLOSEUP_RAINBOW_CANNON_PROMPT);
         return;
     }

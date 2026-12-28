@@ -9,6 +9,8 @@ import { clearChatLog, refreshEpfPhoneIcon } from "../../../game/scenes/interfac
 import eventEmitter from "../../../util/eventEmitter.js";
 import { getSceneManager } from "../../../main.js";
 import { displayError } from "../../../game/scenes/error/errorHelper.js";
+import { NOT_MEMBER } from "../../../game/scenes/error/errorTypes.js";
+import { showMembersOnly } from "../../../../shared/game/membership/membership.js";
 import { saveRoomPenguin } from "../../../../shared/game/login/savedPenguins.js";
 import { getRoomScene } from "../../../../shared/game/igloo/iglooHelper.js";
 import { closeEpfPhone } from "../../../game/scenes/interfaces/epfphone/epfphoneHelper.js";
@@ -25,9 +27,7 @@ export function receiveJoinRoomPacket(response) {
             currentScene: getSceneManager().getCurrentScene(),
             goToScene: null,
             goToSceneText: null,
-            callback: () => {
-                displayError({ key: packet.errorKey });
-            }
+            callback: () => showJoinError(packet.errorKey)
         });
         return;
     }
@@ -75,6 +75,15 @@ export function receiveJoinRoomPacket(response) {
         spawnWaitingPlayers(room);
         runRoomJoinCallback();
     });
+}
+
+function showJoinError(errorKey) {
+    if(errorKey === NOT_MEMBER) {
+        showMembersOnly(getSceneManager().getCurrentScene(), "general");
+        return;
+    }
+
+    displayError({ key: errorKey });
 }
 
 export function runAfterRoomJoin(callback) {
