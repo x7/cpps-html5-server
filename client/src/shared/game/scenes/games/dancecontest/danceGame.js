@@ -1,6 +1,7 @@
 import { getClip } from "../timeline/player/missingClip.js";
 import { getText, playSound, stopMusic } from "../timeline/timelineGameHelper.js";
 import { getTimer, startMusic, DIFFICULTY_EASY, DIFFICULTY_EXPERT, DIFFICULTY_HARD, DIFFICULTY_MEDIUM, getBeatLength, getCoinsWon, getSongNotes, SONGS, getNoteHitPercentage } from "./danceHelper.js";
+import { createFloor, isMultiplayer, leaveFloor, sendScore, updateFloor } from "./danceFloor.js";
 import { createMenu, loadMenu } from "./danceMenus.js";
 import { applyQuality, createAnimation, endAnimation, showSong, startAnimation, updateHUD, removeDancer, TOTAL_DANCE_FRAMES, updateDancer } from "./danceMoves.js";
 import { createNoteManager, destroyNotes, hideNotes, initNotes, updateNotes, getMultiplier, updateNoteBonus, updateNoteCombo } from "./danceNotes.js";
@@ -64,6 +65,7 @@ export function createEngine(scene, movie) {
         qualityCheckTime: getTimer() + 1000,
         lastFPS: 20,
         song: null,
+        floor: createFloor(),
         closed: false
     };
 
@@ -99,6 +101,7 @@ function update(engine) {
         updateDancing(engine);
     }
 
+    updateFloor(engine);
     updateDancefloor(engine.animation);
     updateHUD(engine.animation, engine.scene.gameState.mouseY);
 }
@@ -132,12 +135,12 @@ export function setSong(engine, song) {
 }
 
 export function startSong(engine) {
-    if(engine.isPlayingGame) {
+    if(engine.isPlayingGame || (isMultiplayer(engine) && engine.floor.state !== "dancing")) {
         return;
     }
 
     destroyNotes(engine.notes);
-    const notes = getSongNotes(engine.scene, engine.currentSong, engine.currentDifficulty);
+    const notes = getSongNotes(engine.scene, engine.currentSong, engine.currentDifficulty, engine.floor.random);
     initNotes(engine.notes, notes, NOTE_TIME_ON_SCREEN[engine.currentDifficulty]);
     engine.keyPresses = [];
     startAnimation(engine.animation, SONGS[engine.currentSong].millisPerBar / TOTAL_DANCE_FRAMES);
@@ -179,8 +182,15 @@ function endSong(engine) {
     playApplause(engine);
     endAnimation(engine.animation);
     hideNotes(engine.notes);
-    loadMenu(engine.menu, "songFinished");
     engine.isPlayingGame = false;
+    if(!isMultiplayer(engine)) {
+        loadMenu(engine.menu, "songFinished");
+        return;
+    }
+
+    sendScore(engine);
+    engine.floor.state = "finished";
+    loadMenu(engine.menu, "roundFinished");
 }
 
 export function getRandomTipText(engine) {
@@ -227,6 +237,7 @@ export function destroy(engine) {
         return;
     }
 
+    leaveFloor(engine);
     engine.closed = true;
     engine.song?.stop();
     stopMusic(engine.scene);

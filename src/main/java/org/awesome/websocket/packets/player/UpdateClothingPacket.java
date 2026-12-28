@@ -72,6 +72,7 @@ public class UpdateClothingPacket implements PacketHandler {
         Server server = world.getServerManager().getPlayerServer(username);
         if(server != null) {
             Messenger.sendToServer(server, "update_clothing", Map.of("penguin", Map.of("username", username), "slot", slot, "item_id", itemId));
+            world.getStampManager().onClothing(world, username);
         }
 
         return true;

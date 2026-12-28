@@ -4,7 +4,10 @@ import { RoomScene } from '../roomScene.js';
 import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_ROOM_ICE_RINK, SCENE_ROOM_PLAZA, SCENE_ROOM_SNOW_FORTS, SCENE_ROOM_TOWN, SCENE_CLOSEUP_CLOCK_TOWER } from '../../../sceneNames.js';
 import { updateClockTower } from './fortsHelper.js';
+import { hitClockTarget } from '../../../../../../shared/game/penguin/snowballManager.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
+
+const CLOCK_TARGET = { x: 1345, y: 154, radiusX: 25, radiusY: 30, animation: "fortsClocktowerHitPlay" };
 
 export class SnowFortsScene extends RoomScene {
 	constructor() {
@@ -23,6 +26,13 @@ export class SnowFortsScene extends RoomScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "forts",
 			paths: ["assets/world/rooms/forts/forts.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "fortsclock",
+			paths: ["assets/world/rooms/forts/fortsclock.json"]
 		});
 
 		this.assetManager.load({
@@ -127,7 +137,7 @@ export class SnowFortsScene extends RoomScene {
 		fortsClockBtnDownOverUp.setDepth(185697);
 
 		// fortsClocktower
-		const fortsClocktower = this.add.image(1043.1, -13, "forts", "fortsClocktowerIdle0001");
+		const fortsClocktower = this.add.sprite(1043.1, -13, "fortsclock", "clocktower/clocktower0001");
 		fortsClocktower.setOrigin(0, 0);
 		fortsClocktower.setDepth(73619);
 
@@ -221,6 +231,17 @@ export class SnowFortsScene extends RoomScene {
 			"repeat": -1
 		});
 
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "fortsClocktowerHit",
+			"phaserAnimationKey": "fortsClocktowerHitPlay",
+			"textureKey": "fortsclock",
+			"framePrefix": "clocktower/clocktower",
+			"frames": [...Array.from({ length: 23 }, (_, i) => String(i + 2).padStart(4, "0")), "0001"],
+			"frameRate": 24,
+			"repeat": 0
+		});
+
 		forts822.play("forts822IdlePlay");
 		forts872.play("forts872IdlePlay");
 		// Creating animations ends here
@@ -252,6 +273,14 @@ export class SnowFortsScene extends RoomScene {
 			callback: () => {
 				updateClockTower(fortsClockTimeText, fortsClockMeridiemText, fortsClockDayText);
 			}
+		});
+
+		this.events.on("snowball-land", (snowballManager, snowball, x, y) => {
+			hitClockTarget(fortsClocktower, CLOCK_TARGET, snowballManager, snowball, x, y);
+		});
+
+		this.events.once("shutdown", () => {
+			this.events.off("snowball-land");
 		});
 
 		playMusic(this, "forts_music");

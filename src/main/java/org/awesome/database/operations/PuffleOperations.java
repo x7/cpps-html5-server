@@ -15,6 +15,12 @@ public class PuffleOperations {
         return Query.getAll(schema, sql, PuffleOperations::readPuffle, ownerId);
     }
 
+    public static int countPuffles(String schema, String username) {
+        String sql = "SELECT COUNT(*) FROM puffles JOIN penguins ON penguins.id = puffles.owner_id WHERE penguins.username = ?";
+
+        return Query.getFirst(schema, sql, row -> row.getInt(1), username);
+    }
+
     public static PuffleData getPuffle(String schema, int ownerId, int puffleId) {
         return getPuffles(schema, ownerId).stream().filter(puffle -> puffle.id() == puffleId).findFirst().orElse(null);
     }

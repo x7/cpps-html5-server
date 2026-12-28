@@ -74,9 +74,7 @@ public class PlayerChatPacket implements PacketHandler {
         }
 
         Messenger.sendToServer(packet.server(), "player_chat", Map.of("penguin", packet.playerInfo(), "emoji", emoji, "message", message));
-        if(!emoji.isEmpty()) {
-            world.getStampManager().onEmote(world, packet.username(), emoji);
-        }
+        world.getStampManager().onEmote(world, packet.username(), emoji);
     }
 
     private void saveMessage(Packet packet, String message, String status) {

@@ -6,12 +6,15 @@ import { SCENE_ROOM_ICE_RINK, SCENE_ROOM_PLAZA, SCENE_ROOM_SNOW_FORTS, SCENE_ROO
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SNOW_FORTS_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { hitClockTarget, updateClockTower } from "./snowfortsHelper";
+import { updateClockTower } from "./snowfortsHelper";
+import { hitClockTarget } from "../../../../../../shared/game/penguin/snowballManager.js";
 import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"snowforts_sound_203.mp3"
 ];
+
+const CLOCK_TARGET = { x: 1301, y: 150, radiusX: 18, radiusY: 22, animation: "snowforts_clocktower_hit_animation_play" };
 
 export class SnowFortsScene extends RoomScene {
 	constructor() {
@@ -358,7 +361,7 @@ export class SnowFortsScene extends RoomScene {
 		});
 
 		this.events.on("snowball-land", (snowballManager, snowball, x, y) => {
-			hitClockTarget(snowfortsClocktower, snowballManager, snowball, x, y);
+			hitClockTarget(snowfortsClocktower, CLOCK_TARGET, snowballManager, snowball, x, y);
 		});
 
 		this.events.once("shutdown", () => {

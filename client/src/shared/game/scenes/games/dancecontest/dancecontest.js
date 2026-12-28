@@ -2,6 +2,7 @@ import symbols from "../../../gamedata/games/dancecontest/symbols.json";
 import { runActions } from "../timeline/player/timelinePlayer.js";
 import { findHover } from "../timeline/timelineGameHelper.js";
 import { TimelineGameScene } from "../timeline/timelineGameScene.js";
+import { receiveFloor } from "./danceFloor.js";
 import { handleKeyDown, handleKeyUp } from "./danceMoves.js";
 import { wrapText } from "../timeline/flashText.js";
 import { BUTTON_SCRIPTS, FRAME_SCRIPTS, MOUSE_CLIPS } from "./danceScripts.js";
@@ -39,6 +40,13 @@ export class DanceContestScene extends TimelineGameScene {
     handleKey(handler, event) {
         if(this.gameState.engine != null) {
             handler(this.gameState.engine, event.keyCode);
+            runActions(this);
+        }
+    }
+
+    receiveFloor(packet) {
+        if(this.gameState?.engine != null) {
+            receiveFloor(this.gameState.engine, packet);
             runActions(this);
         }
     }

@@ -3,9 +3,9 @@ package org.awesome.game.stamps.list;
 import org.awesome.annotations.RegisterStamp;
 import org.awesome.game.stamps.StampEvent;
 import org.awesome.game.stamps.base.RoomCountStamp;
+import org.awesome.game.world.GameWorld;
 
-// TODO: old snow forts has no clock target yet, its clock sits somewhere else
-@RegisterStamp(id = 13, old = false)
+@RegisterStamp(id = 13)
 public class ClockTargetStamp extends RoomCountStamp {
     public ClockTargetStamp() {
         super(10);
@@ -17,8 +17,9 @@ public class ClockTargetStamp extends RoomCountStamp {
             return;
         }
 
-        double distanceX = (x - 1301) / 18;
-        double distanceY = (y - 150) / 22;
+        boolean old = event.world() == GameWorld.OLD;
+        double distanceX = old ? (x - 1345) / 25 : (x - 1301) / 18;
+        double distanceY = old ? (y - 154) / 30 : (y - 150) / 22;
         if(distanceX * distanceX + distanceY * distanceY > 1) {
             resetCount(event.username());
             return;

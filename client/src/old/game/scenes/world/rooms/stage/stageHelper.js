@@ -1,3 +1,8 @@
+import { earnStamp } from "../../../../../../shared/game/minigames/gameStamps.js";
+
+const STAGE_CREW_STAMP = 9;
+const SWITCH_COUNT = 8;
+
 export function playStageClip(clip, keys) {
     if(clip.anims.isPlaying) {
         return;
@@ -36,5 +41,12 @@ function showStagePuffle(clip, idle, shown) {
     clip.visible = !shown;
     for(const part of idle) {
         part.visible = shown;
+    }
+}
+
+export function pressStageSwitch(pressedSwitches, switchClip) {
+    pressedSwitches.add(switchClip);
+    if(pressedSwitches.size === SWITCH_COUNT) {
+        earnStamp(STAGE_CREW_STAMP);
     }
 }

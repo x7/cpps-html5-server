@@ -16,13 +16,17 @@ public abstract class OutfitDanceStamp extends StampHandler {
         this.items = items;
     }
 
+    protected OutfitDanceStamp(Set<Integer> items) {
+        this(Set.of(), items);
+    }
+
     @Override
-    public void onDance(StampEvent event) {
-        Player player = event.getPlayer();
-        if(player == null || !event.inRoom(rooms)) {
+    public void onRoomUpdate(StampEvent event) {
+        if(!rooms.isEmpty() && !event.inRoom(rooms)) {
             return;
         }
 
+        Player player = event.getPlayer();
         if(player.isDancing() && isWearingOnly(player, List.of(items))) {
             award(event);
         }

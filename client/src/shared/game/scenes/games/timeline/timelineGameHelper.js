@@ -138,6 +138,9 @@ export function clickTarget(scene, pointer) {
 
     game.hoverTarget = null;
     trackPointer(scene, pointer);
+    if(pressed instanceof ButtonNode && pressed !== game.hoverTarget) {
+        setTargetState(scene, pressed, "up");
+    }
 }
 
 export function playSound(scene, name, volume = 1) {

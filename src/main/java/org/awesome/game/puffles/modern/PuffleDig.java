@@ -27,8 +27,8 @@ public class PuffleDig {
     private static final long COMMAND_COOLDOWN = 120;
 
     private static final int NOTHING = -1;
-    private static final int COINS = 0;
-    private static final int FOOD = 1;
+    static final int COINS = 0;
+    static final int FOOD = 1;
     private static final int FURNITURE = 2;
     private static final int CLOTHING = 3;
     private static final int[] MEMBER_TREASURES = { COINS, FOOD, FURNITURE, CLOTHING, NOTHING };
@@ -51,11 +51,11 @@ public class PuffleDig {
 
         Map<String, Object> treasure = giveTreasure(penguin, puffle, treasureType);
         ModernPuffleOperations.setHasDug(puffle.id());
-        // TODO: dig stamps (489-495) once the modern stamp handlers exist
         treasure.put("found", true);
         treasure.put("first", !puffle.hasDug());
         treasure.put("puffleName", puffle.name());
         PuffleRoom.MODERN.send(penguin.getUsername(), puffle.id(), "puffle_dig", treasure);
+        PuffleDigStamps.onTreasure(penguin, puffle, treasure);
     }
 
     public static long getCooldown(String username) {

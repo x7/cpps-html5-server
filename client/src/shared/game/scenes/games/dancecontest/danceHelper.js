@@ -45,29 +45,15 @@ export function startMusic(scene, isFirst) {
     });
 }
 
-export function showMultiplayerUnavailable(scene) {
-    scene.showFeatureNotAdded();
-    const errorScene = scene.sceneManager.get("ErrorScene");
-    if(errorScene == null) {
-        return;
-    }
-
-    scene.sceneManager.sendToTop("ErrorScene");
-    scene.input.enabled = false;
-    errorScene.events.once("shutdown", () => {
-        scene.input.enabled = true;
-    });
-}
-
 export function getBeatLength({ millisPerBar }) {
     return millisPerBar / BEATS_PER_BAR;
 }
 
-export function getSongNotes(scene, songId, difficulty) {
+export function getSongNotes(scene, songId, difficulty, random) {
     const song = SONGS[songId];
     const beatLength = getBeatLength(song);
     if(difficulty === DIFFICULTY_EXPERT) {
-        return createExpertNotes(beatLength, song.beats);
+        return createExpertNotes(beatLength, song.beats, random);
     }
 
     const { types, beats, lengths } = scene.timeline.data.songs[songId][difficulty];
@@ -79,11 +65,11 @@ export function getSongNotes(scene, songId, difficulty) {
     }));
 }
 
-function createExpertNotes(beatLength, songBeats) {
+function createExpertNotes(beatLength, songBeats, random) {
     const notes = [];
-    const add = (beat, maxBeats) => addNote(notes, beatLength, beat, maxBeats);
+    const add = (beat, maxBeats) => addNote({ notes, beatLength, random }, beat, maxBeats);
     for(let beat = BEATS_PER_BAR; beat < songBeats; beat++) {
-        addExpertBeat(beat, add);
+        addExpertBeat(beat, add, (sides) => Math.floor(random() * sides) === 0);
     }
 
     add(songBeats, 0);
@@ -91,11 +77,7 @@ function createExpertNotes(beatLength, songBeats) {
     return notes;
 }
 
-function chance(sides) {
-    return Math.floor(Math.random() * sides) === 0;
-}
-
-function addExpertBeat(beat, add) {
+function addExpertBeat(beat, add, chance) {
     if(beat % 4 === 0) {
         add(beat, 4);
         if(chance(beat % 8 === 0 ? 2 : 4)) {
@@ -120,10 +102,10 @@ function addExpertBeat(beat, add) {
     }
 }
 
-function addNote(notes, beatLength, beat, maxBeats) {
-    const length = Math.floor(Math.random() * maxBeats) * beatLength;
+function addNote({ notes, beatLength, random }, beat, maxBeats) {
+    const length = Math.floor(random() * maxBeats) * beatLength;
     const time = beat * beatLength;
-    const type = Math.floor(Math.random() * 4);
+    const type = Math.floor(random() * 4);
     const lastNote = notes.findLast((note) => note.type === type);
     if(lastNote == null || time > lastNote.time + lastNote.length) {
         notes.push({ type, time, length });

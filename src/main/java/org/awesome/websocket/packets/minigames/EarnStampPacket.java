@@ -15,6 +15,7 @@ public class EarnStampPacket implements PacketHandler {
         Integer stampId = packet.getNumber("stamp_id");
         if(stampId != null) {
             MinigameManager.earnStamp(packet.world(), packet.username(), stampId);
+            packet.world().getStampManager().onClaim(packet.world(), packet.username(), stampId);
         }
     }
 }

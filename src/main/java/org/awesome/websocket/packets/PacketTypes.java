@@ -102,6 +102,7 @@ public enum PacketTypes {
     JOIN_GAME("join_game"),
     GAME_OVER("game_over"),
     EARN_STAMP("earn_stamp"),
+    DANCE_CONTEST("dance_contest"),
     GET_GAME_SAVE("get_game_save"),
     SAVE_GAME("save_game"),
     ROLL_DRILLS("roll_drills"),

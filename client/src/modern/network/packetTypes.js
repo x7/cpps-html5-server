@@ -96,3 +96,4 @@ export const PACKET_BUY_EPF_ITEM = "buy_epf_item";
 export const PACKET_PSA_REWARD = "psa_reward";
 export const PACKET_MODERATOR_PLAYER = "moderator_player";
 export const PACKET_DIG_COINS = "dig_coins";
+export const PACKET_DANCE_CONTEST = "dance_contest";

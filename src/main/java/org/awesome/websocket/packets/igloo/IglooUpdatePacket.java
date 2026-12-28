@@ -35,5 +35,7 @@ public abstract class IglooUpdatePacket implements PacketHandler {
         for(Player player : room.getPlayers()) {
             Messenger.sendToPlayer(world, player.getUsername(), "igloo_update", message);
         }
+
+        world.getStampManager().onIgloo(world, owner);
     }
 }

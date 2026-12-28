@@ -4,7 +4,7 @@ import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { createCollisionMap } from '../roomSceneHelper.js';
 import { SCENE_CATALOG_COSTUME, SCENE_CLOSEUP_FAIRY_FABLES, SCENE_INTERFACE_SCRIPT, SCENE_ROOM_PLAZA, SCENE_ROOM_STAGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
-import { playStageClip, playStagePuffle, toggleStageFish } from './stageHelper.js';
+import { playStageClip, playStagePuffle, pressStageSwitch, toggleStageFish } from './stageHelper.js';
 
 export class StageScene extends RoomScene {
 	constructor() {
@@ -1484,7 +1484,16 @@ export class StageScene extends RoomScene {
 		stageCostumeBtn.on("pointerout", () => {
 			stageTrunkMcStates.play("stageTrunkClosePlay");
 		});
-		// TODO: Stage Crew stamp (9) once all 8 switches have been pressed
+		const pressedSwitches = new Set();
+		[
+			stageSwitchClip0477, stageSwitchClip1438, stageSwitchClip2448, stageSwitchClip3454,
+			stageSwitchClip4460, stageSwitchClip5473, stageSwitchClip6469, stageSwitchClip7441
+		].forEach((switchClip) => {
+			switchClip.on("pointerup", () => {
+				pressStageSwitch(pressedSwitches, switchClip);
+			});
+		});
+
 		stageSwitchClip0477.on("pointerup", () => {
 			stageSwitch0.play("stageSwitch0PressPlay");
 			toggleStageFish([{ still: stageFish193, swim: stageFishSwim }, { still: stageFish2193, swim: stageFish2Swim }]);

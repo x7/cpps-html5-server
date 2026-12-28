@@ -113,6 +113,13 @@
                     "name": "Party",
                     "stamps": [
                         {
+                            "id": 330,
+                            "name": "Party Puffle",
+                            "description": "Walk your puffle to their party room",
+                            "member": false,
+                            "rank": 0
+                        },
+                        {
                             "id": 184,
                             "name": "Snack Shack",
                             "description": "Serve snacks from a booth, using any food emote",
@@ -124,6 +131,41 @@
                             "name": "Celebration",
                             "description": "Blow out the candles on the Anniversary Cake",
                             "member": false,
+                            "rank": 1
+                        },
+                        {
+                            "id": 189,
+                            "name": "Construction",
+                            "description": "Join in construction at a party with your jackhammer",
+                            "member": false,
+                            "rank": 1
+                        },
+                        {
+                            "id": 190,
+                            "name": "Explorer",
+                            "description": "Visit all the decorated party rooms",
+                            "member": true,
+                            "rank": 1
+                        },
+                        {
+                            "id": 332,
+                            "name": "Food Fight",
+                            "description": "Throw your meal in a place where food is found",
+                            "member": false,
+                            "rank": 1
+                        },
+                        {
+                            "id": 362,
+                            "name": "Go Green",
+                            "description": "Recycle 10 objects at the Recycling Plant",
+                            "member": false,
+                            "rank": 1
+                        },
+                        {
+                            "id": 440,
+                            "name": "Snowboarder",
+                            "description": "Do a snowboard dance at a party",
+                            "member": true,
                             "rank": 1
                         },
                         {
@@ -158,6 +200,20 @@
                             "id": 188,
                             "name": "Scavenger Hunt",
                             "description": "Complete a Scavenger Hunt",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 360,
+                            "name": "Noble Knight",
+                            "description": "Wear a knight costume at the Medieval party",
+                            "member": true,
+                            "rank": 2
+                        },
+                        {
+                            "id": 364,
+                            "name": "Tree Mob",
+                            "description": "Get 10 or more friends to dress up as trees",
                             "member": false,
                             "rank": 2
                         }
@@ -657,6 +713,248 @@
                     ]
                 },
                 {
+                    "id": 38,
+                    "name": "Card-Jitsu",
+                    "stamps": [
+                        {
+                            "id": 230,
+                            "name": "Grasshopper",
+                            "description": "Begin your journey. Earn your white belt",
+                            "member": false,
+                            "rank": 1
+                        },
+                        {
+                            "id": 242,
+                            "name": "Elemental Win",
+                            "description": "Win a match with 3 different elements",
+                            "member": false,
+                            "rank": 1
+                        },
+                        {
+                            "id": 232,
+                            "name": "Fine Student",
+                            "description": "Reach half way. Earn your blue belt",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 238,
+                            "name": "Flawless Victory",
+                            "description": "Win without letting your opponent gain any cards",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 244,
+                            "name": "One Element",
+                            "description": "Win a match with 3 cards of the same element",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 234,
+                            "name": "True Ninja",
+                            "description": "Prove your ninja skills. Earn your black belt",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 236,
+                            "name": "Ninja Master",
+                            "description": "Defeat Sensei and become a Ninja",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 240,
+                            "name": "Match Master",
+                            "description": "Win 25 matches",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 246,
+                            "name": "Sensei Card",
+                            "description": "See the Sensei Power Card",
+                            "member": false,
+                            "rank": 4
+                        },
+                        {
+                            "id": 248,
+                            "name": "Full Dojo",
+                            "description": "Score 9 cards before you win",
+                            "member": false,
+                            "rank": 4
+                        }
+                    ],
+                    "polaroids": [
+                        {
+                            "id": 42,
+                            "stamps": 1
+                        },
+                        {
+                            "id": 43,
+                            "stamps": 5
+                        },
+                        {
+                            "id": 44,
+                            "stamps": 10
+                        }
+                    ]
+                },
+                {
+                    "id": 32,
+                    "name": "Card-Jitsu : Fire",
+                    "stamps": [
+                        {
+                            "id": 252,
+                            "name": "Warm Up",
+                            "description": "Win 10 Fire matches",
+                            "member": false,
+                            "rank": 1
+                        },
+                        {
+                            "id": 254,
+                            "name": "Score Fire",
+                            "description": "Win 1 energy point in a match",
+                            "member": false,
+                            "rank": 1
+                        },
+                        {
+                            "id": 256,
+                            "name": "Fire Midway",
+                            "description": "Earn the coat. Finish 50% of your Fire Ninja journey",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 260,
+                            "name": "Strong Defence",
+                            "description": "Win a match without losing any energy",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 262,
+                            "name": "Fire Suit",
+                            "description": "Complete your Fire Suit",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 264,
+                            "name": "Fire Ninja",
+                            "description": "Defeat Sensei and become a Fire Ninja",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 266,
+                            "name": "Max Energy",
+                            "description": "Win 3 energy points in a match",
+                            "member": false,
+                            "rank": 4
+                        },
+                        {
+                            "id": 268,
+                            "name": "Fire Expert",
+                            "description": "Win 50 matches",
+                            "member": false,
+                            "rank": 4
+                        }
+                    ],
+                    "polaroids": [
+                        {
+                            "id": 45,
+                            "stamps": 1
+                        },
+                        {
+                            "id": 46,
+                            "stamps": 4
+                        },
+                        {
+                            "id": 47,
+                            "stamps": 8
+                        }
+                    ]
+                },
+                {
+                    "id": 34,
+                    "name": "Card-Jitsu : Water",
+                    "stamps": [
+                        {
+                            "id": 270,
+                            "name": "Gong!",
+                            "description": "Win a match and sound the gong",
+                            "member": false,
+                            "rank": 1
+                        },
+                        {
+                            "id": 274,
+                            "name": "Watery Fall",
+                            "description": "Take the plunge! Fall off the Waterfall",
+                            "member": false,
+                            "rank": 1
+                        },
+                        {
+                            "id": 276,
+                            "name": "Water Expert",
+                            "description": "Win 100 matches",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 278,
+                            "name": "Water Midway",
+                            "description": "Earn the coat. Finish 50% of your Water Ninja journey",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 282,
+                            "name": "Water Suit",
+                            "description": "Complete your Water Suit",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 284,
+                            "name": "Water Ninja",
+                            "description": "Defeat Sensei and become a Water Ninja",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 286,
+                            "name": "Two Close",
+                            "description": "Drift to the edge twice and still win the match",
+                            "member": false,
+                            "rank": 4
+                        },
+                        {
+                            "id": 288,
+                            "name": "Skipping Stones",
+                            "description": "Clear 28 stones of any element in a match",
+                            "member": false,
+                            "rank": 4
+                        }
+                    ],
+                    "polaroids": [
+                        {
+                            "id": 48,
+                            "stamps": 1
+                        },
+                        {
+                            "id": 49,
+                            "stamps": 4
+                        },
+                        {
+                            "id": 50,
+                            "stamps": 8
+                        }
+                    ]
+                },
+                {
                     "id": 28,
                     "name": "Cart Surfer",
                     "stamps": [
@@ -931,6 +1229,96 @@
                         {
                             "id": 27,
                             "stamps": 22
+                        }
+                    ]
+                },
+                {
+                    "id": 52,
+                    "name": "Ice Fishing",
+                    "stamps": [
+                        {
+                            "id": 372,
+                            "name": "Snack Attack",
+                            "description": "Feed a fish to a shark",
+                            "member": false,
+                            "rank": 1
+                        },
+                        {
+                            "id": 374,
+                            "name": "Shock King",
+                            "description": "Get 3 shocks from jellyfish and finish the game",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 376,
+                            "name": "Fishtastic",
+                            "description": "Catch 15 fish without any mistakes",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 378,
+                            "name": "Worm Win",
+                            "description": "Finish the game without losing a worm",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 380,
+                            "name": "Crab Cuts",
+                            "description": "Have 3 crabs cut your line and finish the game",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 382,
+                            "name": "Afishionado",
+                            "description": "Catch 45 fish without any mistakes",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 384,
+                            "name": "Gray Goodies",
+                            "description": "Catch 15 gray fish",
+                            "member": true,
+                            "rank": 3
+                        },
+                        {
+                            "id": 386,
+                            "name": "Prize Mullet",
+                            "description": "Capture Mullet",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 388,
+                            "name": "Fly Fisher",
+                            "description": "Catch 63 fish in under 5 minutes",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 390,
+                            "name": "Ace Angler",
+                            "description": "Hook 15 gray fish and Mullet with no worm lost",
+                            "member": true,
+                            "rank": 4
+                        }
+                    ],
+                    "polaroids": [
+                        {
+                            "id": 62,
+                            "stamps": 1
+                        },
+                        {
+                            "id": 63,
+                            "stamps": 5
+                        },
+                        {
+                            "id": 64,
+                            "stamps": 10
                         }
                     ]
                 },
@@ -1259,6 +1647,96 @@
                     ]
                 },
                 {
+                    "id": 54,
+                    "name": "Pizzatron 3000",
+                    "stamps": [
+                        {
+                            "id": 392,
+                            "name": "Food Fiasco",
+                            "description": "Make a mess of the kitchen with 3 wrong pizzas",
+                            "member": false,
+                            "rank": 1
+                        },
+                        {
+                            "id": 394,
+                            "name": "Just Dessert",
+                            "description": "Play Pizzatron in Candy Mode",
+                            "member": false,
+                            "rank": 1
+                        },
+                        {
+                            "id": 396,
+                            "name": "Chef's Hat",
+                            "description": "Make 20 pizzas without any mistakes",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 398,
+                            "name": "Spice Sea",
+                            "description": "Make 3 hot sauce and shrimp pizzas to order",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 400,
+                            "name": "Cocoa Beans",
+                            "description": "Make 3 jellybean and chocolate pizzas to order",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 402,
+                            "name": "Fiery Squids",
+                            "description": "Make 3 hot sauce and squid pizzas to order",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 404,
+                            "name": "Candy Land",
+                            "description": "Make 3 pink sauce and marshmallow pizzas to order",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 406,
+                            "name": "Pizza Chef",
+                            "description": "Make 30 pizzas without any mistakes",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 408,
+                            "name": "Pizza Master",
+                            "description": "Make 40 pizzas without any mistakes",
+                            "member": false,
+                            "rank": 4
+                        },
+                        {
+                            "id": 410,
+                            "name": "Dessert Chef",
+                            "description": "Make 40 candy pizzas without any mistakes",
+                            "member": false,
+                            "rank": 4
+                        }
+                    ],
+                    "polaroids": [
+                        {
+                            "id": 65,
+                            "stamps": 1
+                        },
+                        {
+                            "id": 66,
+                            "stamps": 5
+                        },
+                        {
+                            "id": 67,
+                            "stamps": 10
+                        }
+                    ]
+                },
+                {
                     "id": 19,
                     "name": "Puffle Rescue",
                     "stamps": [
@@ -1468,6 +1946,124 @@
                     ]
                 },
                 {
+                    "id": 46,
+                    "name": "System Defender",
+                    "stamps": [
+                        {
+                            "id": 298,
+                            "name": "Ready For Duty",
+                            "description": "Finish G's tutorial",
+                            "member": false,
+                            "rank": 1
+                        },
+                        {
+                            "id": 300,
+                            "name": "Garbage Disposal",
+                            "description": "Destroy 100 enemies in 1 level",
+                            "member": false,
+                            "rank": 1
+                        },
+                        {
+                            "id": 320,
+                            "name": "Bug Overload",
+                            "description": "Protect the EPF mainframe from rogue bugs",
+                            "member": false,
+                            "rank": 1
+                        },
+                        {
+                            "id": 302,
+                            "name": "Strategic Success",
+                            "description": "Destroy 100 enemies without upgrading cannons",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 304,
+                            "name": "Mono Mechanic",
+                            "description": "Complete a game with only one type of cannon",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 306,
+                            "name": "Tactical Pro",
+                            "description": "Destroy 100 enemies without taking damage",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 308,
+                            "name": "Master Mechanic",
+                            "description": "Fill every open socket with a cannon",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 322,
+                            "name": "Herbert Attacks",
+                            "description": "Complete the level 'Herbert Attacks'",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 324,
+                            "name": "Klutzy Attack",
+                            "description": "Protect the EPF mainframe from Klutzy",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 310,
+                            "name": "Strategic Master",
+                            "description": "Destroy 250 enemies without upgrading",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 312,
+                            "name": "Tactical Ace",
+                            "description": "Destroy 250 enemies without taking damage",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 326,
+                            "name": "Test Bot Trio",
+                            "description": "Protect the EPF mainframe from the Test Bots",
+                            "member": true,
+                            "rank": 3
+                        },
+                        {
+                            "id": 328,
+                            "name": "Protobot Attack",
+                            "description": "Protect the EPF mainframe from Ultimate Protobot",
+                            "member": true,
+                            "rank": 3
+                        },
+                        {
+                            "id": 443,
+                            "name": "Track Herbert",
+                            "description": "Complete the level 'Track Herbert'",
+                            "member": false,
+                            "rank": 4
+                        }
+                    ],
+                    "polaroids": [
+                        {
+                            "id": 53,
+                            "stamps": 1
+                        },
+                        {
+                            "id": 54,
+                            "stamps": 5
+                        },
+                        {
+                            "id": 55,
+                            "stamps": 14
+                        }
+                    ]
+                },
+                {
                     "id": 16,
                     "name": "Thin Ice",
                     "stamps": [
@@ -1547,6 +2143,61 @@
                         {
                             "id": 24,
                             "stamps": 9
+                        }
+                    ]
+                },
+                {
+                    "id": 56,
+                    "name": "Treasure Hunt",
+                    "stamps": [
+                        {
+                            "id": 414,
+                            "name": "Gem Skills",
+                            "description": "Uncover 2 gems in a single game",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 416,
+                            "name": "Collector",
+                            "description": "Collect 8 coins in a single game",
+                            "member": false,
+                            "rank": 2
+                        },
+                        {
+                            "id": 418,
+                            "name": "In the Rough",
+                            "description": "Find a rare treasure",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 420,
+                            "name": "Gem Expert",
+                            "description": "Uncover a gem in only 3 moves",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 422,
+                            "name": "Gem Pro",
+                            "description": "Uncover 2 gems in only 7 moves",
+                            "member": false,
+                            "rank": 4
+                        }
+                    ],
+                    "polaroids": [
+                        {
+                            "id": 68,
+                            "stamps": 1
+                        },
+                        {
+                            "id": 69,
+                            "stamps": 3
+                        },
+                        {
+                            "id": 70,
+                            "stamps": 5
                         }
                     ]
                 }

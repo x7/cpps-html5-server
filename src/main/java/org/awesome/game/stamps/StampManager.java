@@ -7,27 +7,26 @@ import org.awesome.annotations.RegisterStamp;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.database.operations.StampOperations;
 import org.awesome.dto.PenguinData;
+import org.awesome.dto.Player;
 import org.awesome.game.world.GameWorld;
 import org.awesome.util.JsonUtil;
-import org.awesome.util.LogType;
-import org.awesome.util.Logger;
 import org.awesome.websocket.Messenger;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class StampManager {
     public static final StampManager MODERN = new StampManager("", false);
     public static final StampManager OLD = new StampManager("old/", true);
 
     private final JsonNode stamps;
-    private final JsonNode whitelist;
     private final Map<Integer, StampHandler> handlers = new HashMap<>();
+    private final Map<String, Set<Integer>> earnedStamps = new ConcurrentHashMap<>();
 
     private StampManager(String dataFolder, boolean old) {
         stamps = JsonUtil.readGameData(dataFolder + "stamps.json");
-        // TODO: open the rest up as their stamp classes get finished
-        whitelist = JsonUtil.readGameData(dataFolder + "stamp_whitelist.json");
         loadHandlers(old);
     }
 
@@ -48,22 +47,19 @@ public class StampManager {
         return stamps.get(String.valueOf(stampId));
     }
 
-    public void awardStamp(GameWorld world, String username, int stampId) {
-        if(!handlers.containsKey(stampId) || !whitelist.has(String.valueOf(stampId))) {
-            Logger.log(LogType.WARN, "Blocked stamp " + stampId + " for " + username + ", not whitelisted");
-            return;
+    public boolean giveStamp(GameWorld world, String username, int stampId) {
+        Set<Integer> earned = earnedStamps.computeIfAbsent(username, key -> ConcurrentHashMap.newKeySet());
+        if(earned.contains(stampId)) {
+            return false;
         }
 
-        giveStamp(world, username, stampId);
-    }
-
-    public boolean giveStamp(GameWorld world, String username, int stampId) {
         PenguinData penguin = PenguinOperations.getPenguinByUsername(world.getSchema(), username);
         JsonNode stamp = getStamp(stampId);
         if(penguin == null || stamp == null || (stamp.get("member").asBoolean() && !penguin.isMember())) {
             return false;
         }
 
+        earned.add(stampId);
         if(!StampOperations.addStamp(world.getSchema(), penguin.getId(), stampId)) {
             return false;
         }
@@ -81,25 +77,62 @@ public class StampManager {
     public void onJoinRoom(GameWorld world, String username) {
         StampEvent event = createRoomEvent(world, username);
         handlers.values().forEach(handler -> handler.onJoinRoom(event));
+        updateRoom(event);
     }
 
     public void onDance(GameWorld world, String username) {
         StampEvent event = createRoomEvent(world, username);
         handlers.values().forEach(handler -> handler.onDance(event));
+        updateRoom(event);
     }
 
     public void onSnowball(GameWorld world, String username, double x, double y) {
         StampEvent event = createRoomEvent(world, username);
+        Player player = event.getPlayer();
+        if(player != null) {
+            player.setThrownSnowball(true);
+        }
+
         handlers.values().forEach(handler -> handler.onSnowball(event, x, y));
+        updateRoom(event);
     }
 
     public void onEmote(GameWorld world, String username, String emote) {
         StampEvent event = createRoomEvent(world, username);
+        Player player = event.getPlayer();
+        if(player != null) {
+            player.setEmote(emote);
+        }
+
         handlers.values().forEach(handler -> handler.onEmote(event, emote));
+        updateRoom(event);
+    }
+
+    public void onClothing(GameWorld world, String username) {
+        updateRoom(createRoomEvent(world, username));
+    }
+
+    public void onIgloo(GameWorld world, String username) {
+        StampEvent event = createRoomEvent(world, username);
+        handlers.values().forEach(handler -> handler.onIglooUpdate(event));
+    }
+
+    public void onClaim(GameWorld world, String username, int stampId) {
+        StampHandler handler = handlers.get(stampId);
+        if(handler != null) {
+            handler.onClaim(createRoomEvent(world, username));
+        }
     }
 
     public void forget(String username) {
+        earnedStamps.remove(username);
         handlers.values().forEach(handler -> handler.onLeave(username));
+    }
+
+    private void updateRoom(StampEvent event) {
+        if(event.getPlayer() != null) {
+            handlers.values().forEach(handler -> handler.onRoomUpdate(event));
+        }
     }
 
     private StampEvent createRoomEvent(GameWorld world, String username) {

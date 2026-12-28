@@ -2,7 +2,9 @@ import { DOWN, LEFT, RIGHT } from "../keys.js";
 import { getClip } from "../timeline/player/missingClip.js";
 import { getText } from "../timeline/timelineGameHelper.js";
 import { destroy, getRandomTipText, hideDancer, playApplause, setDifficulty, getJudgesOpinion, getPostGameStatsSpeechBubble } from "./danceGame.js";
-import { showMultiplayerUnavailable, DIFFICULTY_EASY, DIFFICULTY_EXPERT, DIFFICULTY_HARD, DIFFICULTY_MEDIUM, FIRST_MEMBER_SONG } from "./danceHelper.js";
+import { getDifficultyOption, getWaitingText, getWinnerText, joinFloor, leaveFloor } from "./danceFloor.js";
+import { DIFFICULTY_EASY, DIFFICULTY_EXPERT, DIFFICULTY_HARD, DIFFICULTY_MEDIUM, FIRST_MEMBER_SONG } from "./danceHelper.js";
+import { setMultiplayerScoreVisibility } from "./danceNotes.js";
 import { checkMember } from "../../../membership/membership.js";
 
 const goTo = (menuName) => (menu) => loadMenu(menu, menuName);
@@ -17,7 +19,31 @@ function pickMultiplayer(menu) {
         return;
     }
 
-    showMultiplayerUnavailable(menu.engine.scene);
+    loadMenu(menu, "pickFloor");
+}
+
+const joinOn = (difficulty) => (menu) => {
+    setDifficulty(menu.engine, difficulty);
+    joinFloor(menu.engine);
+};
+
+const changeTo = (difficulty) => (menu) => {
+    setDifficulty(menu.engine, difficulty);
+    loadMenu(menu, "waiting");
+};
+
+function createDifficultyOptions(onPick) {
+    return [
+        { text: "menu_difficulty_item_easy", onClick: onPick(DIFFICULTY_EASY) },
+        { text: "menu_difficulty_item_medium", onClick: onPick(DIFFICULTY_MEDIUM) },
+        { text: "menu_difficulty_item_hard", onClick: onPick(DIFFICULTY_HARD) },
+        { text: "menu_difficulty_item_expert", onClick: onPick(DIFFICULTY_EXPERT) }
+    ];
+}
+
+function leaveToMainMenu(menu) {
+    leaveFloor(menu.engine);
+    loadMenu(menu, "mainMenu");
 }
 
 function pickSong(menu) {
@@ -74,9 +100,7 @@ const GAME_MENUS = {
         help: "secret_difficulty",
         speech: "menu_difficulty_choice",
         options: [
-            { text: "menu_difficulty_item_easy", onClick: playOn(DIFFICULTY_EASY) },
-            { text: "menu_difficulty_item_medium", onClick: playOn(DIFFICULTY_MEDIUM) },
-            { text: "menu_difficulty_item_hard", onClick: playOn(DIFFICULTY_HARD) },
+            ...createDifficultyOptions(playOn).slice(0, 3),
             { text: "menu_song_item_back", onClick: goTo("mainMenu") }
         ],
         onSecret: goTo("secretDifficulty")
@@ -134,6 +158,75 @@ const RESULT_MENUS = {
         help: "postgame_stats",
         speech: getPostGameStatsSpeechBubble,
         onContinue: goTo("playAgain")
+    }
+};
+
+const MULTIPLAYER_MENUS = {
+    pickFloor: {
+        host: "wait",
+        talk: "talkStart",
+        help: "hidden",
+        speech: "menu_difficulty_choice",
+        options: createDifficultyOptions(joinOn)
+    },
+    connecting: {
+        host: "wait",
+        talk: "talkFinish",
+        help: "hidden"
+    },
+    waiting: {
+        host: "talk",
+        help: "hidden",
+        speech: getWaitingText,
+        options: [
+            { text: getDifficultyOption, onClick: goTo("changeDifficulty") },
+            { text: "menu_multiplayer_response_mainmenu", onClick: leaveToMainMenu }
+        ]
+    },
+    changeDifficulty: {
+        host: "wait",
+        talk: "talkStart",
+        help: "hidden",
+        speech: "menu_difficulty_choice",
+        options: createDifficultyOptions(changeTo)
+    },
+    floorFull: {
+        host: "talk",
+        help: "hidden",
+        speech: "menu_multiplayer_serverfull",
+        onClick: goTo("mainMenu")
+    },
+    roundFinished: {
+        host: "enter",
+        next: "winner"
+    },
+    winner: {
+        host: "talk",
+        speech: getWinnerText,
+        onOpen: (engine) => {
+            setMultiplayerScoreVisibility(engine.animation, false);
+            hideDancer(engine);
+        },
+        onClick: goTo("danceAgain")
+    },
+    danceAgain: {
+        host: "wait",
+        talk: "talkStart",
+        help: "hidden",
+        speech: "menu_singleplayer_postgame",
+        options: [
+            { text: "menu_postgame_viewstats", onClick: goTo("roundStats") },
+            { text: "menu_postgame_joinqueue", onClick: (menu) => joinFloor(menu.engine) },
+            { text: "menu_postgame_mainmenu", onClick: leaveToMainMenu }
+        ],
+        onOpen: (engine) => setMultiplayerScoreVisibility(engine.animation, false)
+    },
+    roundStats: {
+        host: "talk",
+        help: "postgame_stats",
+        speech: getPostGameStatsSpeechBubble,
+        onOpen: (engine) => setMultiplayerScoreVisibility(engine.animation, true),
+        onContinue: goTo("danceAgain")
     }
 };
 
@@ -254,7 +347,7 @@ const LESSON_MENUS = {
     }
 };
 
-const MENUS = { ...START_MENUS, ...GAME_MENUS, ...RESULT_MENUS, ...LESSON_MENUS };
+const MENUS = { ...START_MENUS, ...GAME_MENUS, ...RESULT_MENUS, ...MULTIPLAYER_MENUS, ...LESSON_MENUS };
 
 export function createMenu(engine, movie) {
     getClip(movie, "options.loading").visible = false;
@@ -316,6 +409,14 @@ function showSpeechBubble(menu, { speech, host }) {
     getClip(bubble, "message").text = readText(menu.engine, speech);
     resizeSpeechBubble(bubble);
     bubble.x = host.startsWith("help") ? 180 : 72.5;
+}
+
+export function updateSpeechBubble(menu) {
+    const definition = MENUS[menu.currentMenu];
+    const message = getClip(menu.movie, "speech.message");
+    if(typeof definition.speech === "function" && message.text !== definition.speech(menu.engine)) {
+        showSpeechBubble(menu, definition);
+    }
 }
 
 function resizeSpeechBubble(bubble) {

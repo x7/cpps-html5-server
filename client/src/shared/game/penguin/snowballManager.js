@@ -89,6 +89,19 @@ export class SnowballManager {
     }
 }
 
+export function hitClockTarget(clocktower, target, snowballManager, snowball, x, y) {
+    const distanceX = (x - target.x) / target.radiusX;
+    const distanceY = (y - target.y) / target.radiusY;
+    if(distanceX * distanceX + distanceY * distanceY > 1) {
+        return;
+    }
+
+    snowballManager.removeSnowball(snowball);
+    if(!clocktower.anims.isPlaying) {
+        clocktower.play(target.animation);
+    }
+}
+
 function showLanded(ball, style) {
     if(style.landOrigin != null) {
         ball.setOrigin(style.landOrigin.x, style.landOrigin.y);

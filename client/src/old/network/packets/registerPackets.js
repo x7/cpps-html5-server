@@ -26,6 +26,7 @@ import { receiveMailPacket, receiveNewMailPacket, receiveSendMailPacket } from "
 import { receiveAdoptPufflePacket, receiveBuyPuffleCareItemPacket, receivePuffleMovePacket, receivePuffleUpdatePacket } from "./penguin/pufflePacket.js";
 import { receiveGetWaddlesPacket, receiveJoinWaddlePacket, receiveCardFirePacket, receiveCardWaterPacket, receiveCardJitsuPacket, receiveCardMatchPacket, receiveGetNinjaPacket, receiveSledMovePacket, receiveSledStartPacket, receiveStartWaddlePacket, receiveUpdateWaddlePacket } from "./world/waddlePacket.js";
 import { receiveUpdateTablePacket, TABLE_QUEUES } from "./world/tablePacket.js";
+import { receiveDanceContestPacket } from "./world/danceContestPacket.js";
 import { receivePuckPacket } from "./world/puckPacket.js";
 import { receiveDigCoinsPacket } from "./world/digCoinsPacket.js";
 import { receiveBuyEpfItemPacket, receiveDrillsRolledPacket, receiveFieldOpPacket } from "./world/epfPacket.js";
@@ -96,6 +97,7 @@ const USER_PACKETS = {
     "get_ninja": receiveGetNinjaPacket,
     "gems": receiveGemsPacket,
     "get_puck": receivePuckPacket,
+    "dance_contest": receiveDanceContestPacket,
     "dig_coins": receiveDigCoinsPacket,
     "drills_rolled": receiveDrillsRolledPacket,
     "buy_epf_item": receiveBuyEpfItemPacket,

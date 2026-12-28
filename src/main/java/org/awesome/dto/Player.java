@@ -14,6 +14,8 @@ public class Player {
     private String pose = "down";
     private Map<String, Object> animation;
     private Map<String, Object> puffle;
+    private String emote = "";
+    private boolean thrownSnowball;
     private long lastDig;
 
     public Player(String username, String displayName, double x, double y, int color, boolean member, int membershipBadge, Map<String, Integer> items) {
@@ -100,6 +102,22 @@ public class Player {
         String animationKey = String.valueOf(animation.get("animationKey"));
 
         return animationKey.equals("dance") || animationKey.startsWith("penguin_dance");
+    }
+
+    public String getEmote() {
+        return emote;
+    }
+
+    public void setEmote(String emote) {
+        this.emote = emote;
+    }
+
+    public boolean hasThrownSnowball() {
+        return thrownSnowball;
+    }
+
+    public void setThrownSnowball(boolean thrownSnowball) {
+        this.thrownSnowball = thrownSnowball;
     }
 
     public long getLastDig() {

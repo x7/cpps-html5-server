@@ -56,6 +56,12 @@ public class ModernPuffleOperations {
         PuffleOperations.setWalking(SCHEMA, ownerId, puffleId, walking);
     }
 
+    public static int countDugKinds(int ownerId) {
+        String sql = "SELECT COUNT(DISTINCT CASE WHEN subtype > 0 THEN subtype ELSE type END) FROM puffles WHERE owner_id = ? AND has_dug";
+
+        return Query.getFirst(SCHEMA, sql, row -> row.getInt(1), ownerId);
+    }
+
     public static void setHat(int puffleId, int hat) {
         Query.update(SCHEMA, "UPDATE puffles SET hat = ? WHERE id = ?", hat, puffleId);
     }

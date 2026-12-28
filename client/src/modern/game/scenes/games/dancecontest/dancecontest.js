@@ -1,8 +1,8 @@
 import { DanceContestScene as SharedDanceContestScene } from "../../../../../shared/game/scenes/games/dancecontest/dancecontest";
 import { getColorTint } from "../../../penguin/penguinClothing";
-import { showFeatureNotAdded } from "../../error/errorHelper";
 import { endMinigame, showRoom, startMinigame } from "../gameHelper";
 import { SCENE_GAME_DANCE_CONTEST } from "../../sceneNames";
+import { sendDanceContestPacket } from "../../../../network/packets/world/danceContestPacket.js";
 
 const PURPLE_PUFFLE = 4;
 
@@ -35,7 +35,11 @@ export class DanceContestScene extends SharedDanceContestScene {
         return this.sceneManager.getCurrentScene().client;
     }
 
-    showFeatureNotAdded() {
-        showFeatureNotAdded();
+    getUsername() {
+        return this.getClient().getUsername();
+    }
+
+    sendDanceContest(data) {
+        sendDanceContestPacket(data);
     }
 }
