@@ -590,7 +590,6 @@ export class PizzaParlorScene extends RoomScene {
 			pizzaparlorPizzatronBtnDownOver2.visible = true;
 			pizzaparlorPizzatronBtnDownOver3.visible = true;
 			this.audioManager.play("pizzaparlor_sfx_DoorKitchenOpen");
-			// TODO: showPizzatronHint()
 		});
 
 		pizzaparlorPizzatronBtn.on("pointerout", () => {
@@ -601,7 +600,6 @@ export class PizzaParlorScene extends RoomScene {
 			pizzaparlorPizzatronBtnDownOver2.visible = false;
 			pizzaparlorPizzatronBtnDownOver3.visible = false;
 			this.audioManager.play("pizzaparlor_sfx_DoorKitchenClose");
-			// TODO: hidePizzatronHint()
 		});
 
 		pizzaparlorPlazaBtn.on("pointerover", () => {
@@ -651,7 +649,7 @@ export class PizzaParlorScene extends RoomScene {
 		});
 
 		pizzaparlorCareStationBtn.on("pointerup", () => {
-			// TODO: onCareStationClick()
+			walkToPoint(this, 976, 356);
 		});
 		pizzaparlorPlazaBtn.on("pointerup", () => {
 			walkToPoint(this, 760, 310);

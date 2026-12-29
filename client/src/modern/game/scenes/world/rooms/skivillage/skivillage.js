@@ -3,6 +3,8 @@ import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_CLOSEUP_TOUR_GUIDE, SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_EVERYDAY_PHONING_FACILITY, SCENE_ROOM_PUFFLE_WILD, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_LODGE, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
+import { ClientPenguin } from "../../../../penguin/clientPenguin";
+import { openTourBooth } from "../../../../../../shared/game/penguin/tourGuide.js";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SKI_VILLAGE_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -362,7 +364,7 @@ export class SkiVillageScene extends RoomScene {
 		});
 
 		skivillageTourBtn.on("pointerup", () => {
-			this.sceneManager.launch(SCENE_CLOSEUP_TOUR_GUIDE);
+			openTourBooth(this.sceneManager, ClientPenguin.getClient(), SCENE_CLOSEUP_TOUR_GUIDE);
 		});
 
 		skivillageTourBtn.on("pointerover", () => {

@@ -31,8 +31,7 @@ export function onCardWaddle(scene, id) {
 }
 
 export function joinWithDeck(scene, id, deck, deckPrompt) {
-	const hasDeck = ClientPenguin.getClient().getInventory().some((item) => Number(item.id) === deck);
-	if(!hasDeck) {
+	if(!ClientPenguin.getClient().ownsItem(deck)) {
 		showPrompt("ok", deckPrompt);
 		return;
 	}

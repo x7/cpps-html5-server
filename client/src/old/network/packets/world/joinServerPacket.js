@@ -9,6 +9,7 @@ import { watchActivity } from "../../../../shared/network/playerActivity.js";
 import { sendJoinRoomPacket } from "./joinRoomPacket.js";
 import { sendGetFriendsPacket } from "../friends/friendPacket.js";
 import { sendGetStampsPacket } from "../penguin/stampPacket.js";
+import { sendGetInventoryPacket } from "../penguin/inventoryPacket.js";
 import { sendGetMailPacket } from "../penguin/mailPacket.js";
 import { setIglooLocked } from "../../../../shared/game/igloo/iglooEditorHelper.js";
 
@@ -26,6 +27,7 @@ export function receiveJoinServerPacket(response) {
         setIglooLocked(packet.igloo_locked);
         watchActivity(() => sendGatewayPacket(PACKET_PLAYER_ACTIVE));
 
+        sendGetInventoryPacket();
         sendGetFriendsPacket();
         sendGetStampsPacket(client.getUsername());
         sendGetMailPacket();

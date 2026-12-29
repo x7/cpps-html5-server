@@ -671,8 +671,6 @@ export class CoffeeShopScene extends RoomScene {
 		}]);
 		// Setting triggers ends here
 
-		// TODO: book_mc doesn't go anywhere yet
-
 		// Setting all interactives sprites starts here
 		coffeeshopStairBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		coffeeshopDoorBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
@@ -736,7 +734,6 @@ export class CoffeeShopScene extends RoomScene {
 			coffeeshopBeanBtnDownOver.visible = true;
 			coffeeshopBeanBtnDownOver.play("coffeeshop_bean_btn_down_over_animation_play");
 			this.audioManager.play("coffeeshop_sound_204");
-			// TODO: showBeansHint()
 		});
 
 		coffeeshopBeanBtn.on("pointerout", () => {
@@ -744,7 +741,6 @@ export class CoffeeShopScene extends RoomScene {
 			coffeeshopBeanBtnDownOver.visible = false;
 			coffeeshopBeanBtnDownOver.stop();
 			this.audioManager.stop("coffeeshop_sound_204");
-			// TODO: hideBeansHint()
 		});
 		coffeeshopStairBtn.on("pointerup", () => {
 			walkToPoint(this, 1310, 510);

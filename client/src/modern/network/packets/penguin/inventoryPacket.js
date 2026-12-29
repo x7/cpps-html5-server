@@ -13,12 +13,15 @@ export function sendGetInventoryPacket() {
 
 export function receiveInventoryPacket(response) {
     const packet = parsePacket(response.body);
+    const client = ClientPenguin.getClient();
+    client.setInventory(packet.items);
+
     const missions = getOpenScene(SCENE_INTERFACE_PSA_MISSIONS);
     if(missions != null) {
         setCompletedMissions(missions, packet.items);
     }
 
-    const playerCard = getOpenPlayerCard(ClientPenguin.getClient().getUsername());
+    const playerCard = getOpenPlayerCard(client.getUsername());
     if(playerCard == null || !playerCard.isMine) {
         return;
     }

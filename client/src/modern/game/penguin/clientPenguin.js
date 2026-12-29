@@ -21,6 +21,7 @@ export class ClientPenguin extends Penguin {
         this.moderator = false;
         this.usernameVerified = true;
         this.stamps = [];
+        this.inventory = [];
         this.serverName = "";
         this.safeChat = false;
         this.inventoryType = "all";
@@ -177,6 +178,18 @@ export class ClientPenguin extends Penguin {
 
     setSession(session) {
         this.session = session;
+    }
+
+    getInventory() {
+        return this.inventory;
+    }
+
+    setInventory(inventory) {
+        this.inventory = inventory;
+    }
+
+    ownsItem(itemId) {
+        return this.inventory.some((item) => Number(item.id) === itemId);
     }
 
     getToken() {

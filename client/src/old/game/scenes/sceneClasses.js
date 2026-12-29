@@ -99,6 +99,7 @@ import { FirePathNoteScene } from "./closeups/firepathnote/firepathnote.js";
 import { WaterPathNoteScene } from "./closeups/waterpathnote/waterpathnote.js";
 import { NinjaHideoutPosterScene } from "./closeups/ninjahideout/ninjahideout.js";
 import { CaveMineDigPosterScene } from "./closeups/caveminedigposter/caveminedigposter.js";
+import { GiveTourScene } from "../../../shared/game/scenes/closeups/givetour/givetour.js";
 import { TourGuideScene } from "./closeups/tourguide/tourguide.js";
 import { PenguinArtScene } from "./closeups/penguinart/penguinArt.js";
 import { TourGuideFormScene } from "./closeups/tourguide/tourForm.js";
@@ -229,6 +230,7 @@ export const classScenes = {
     "ninjahideoutposterscene": NinjaHideoutPosterScene,
     "caveminedigposterscene": CaveMineDigPosterScene,
     "tourguidescene": TourGuideScene,
+    "givetourscene": GiveTourScene,
     "penguinartscene": PenguinArtScene,
     "tourguideformscene": TourGuideFormScene,
     "mancalahelpscene": MancalaHelpScene,

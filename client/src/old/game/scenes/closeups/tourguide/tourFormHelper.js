@@ -1,9 +1,9 @@
+import { TOUR_GUIDE_HAT } from '../../../../../shared/game/penguin/tourGuide.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { buyItem } from '../../prompt/buyItemHelper.js';
 import { getOpenScene } from '../../sceneHelper.js';
 import { SCENE_FORM_TOUR_GUIDE } from '../../sceneNames.js';
 
-const TOUR_GUIDE_HAT = 428;
 const MINIMUM_AGE = 45;
 const TOTAL_QUESTIONS = 8;
 const PASSING_SCORE = 7;
@@ -18,7 +18,7 @@ const ACTIONS = {
 
 export function getStartScreen() {
     const client = ClientPenguin.getClient();
-    if(client.getInventory().some((item) => Number(item.id) === TOUR_GUIDE_HAT)) {
+    if(client.ownsItem(TOUR_GUIDE_HAT)) {
         return "already";
     }
 

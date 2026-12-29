@@ -592,7 +592,6 @@ export class DanceclubScene extends RoomScene {
 			danceclubDanceBtnDownOver2.visible = true;
 			danceclubDanceBtnDownOver3.visible = true;
 			danceclubDanceBtnDownOver3.play("danceclub_dance_btn_down_over_3_animation_play");
-			// TODO: showDancingHint()
 		});
 
 		danceclubDanceBtn.on("pointerout", () => {
@@ -602,21 +601,18 @@ export class DanceclubScene extends RoomScene {
 			danceclubDanceBtnDownOver2.visible = false;
 			danceclubDanceBtnDownOver3.visible = false;
 			danceclubDanceBtnDownOver3.stop();
-			// TODO: hideDancingHint()
 		});
 
 		danceclubDjBtn.on("pointerover", () => {
 			danceclubDjBtnUp.visible = false;
 			danceclubDjBtnDownOver.visible = true;
 			danceclubDjBtnDownOver2.visible = true;
-			// TODO: showMixMasterHint()
 		});
 
 		danceclubDjBtn.on("pointerout", () => {
 			danceclubDjBtnUp.visible = true;
 			danceclubDjBtnDownOver.visible = false;
 			danceclubDjBtnDownOver2.visible = false;
-			// TODO: hideMixMasterHint()
 		});
 
 		danceclubPuffleBtn.on("pointerover", () => {

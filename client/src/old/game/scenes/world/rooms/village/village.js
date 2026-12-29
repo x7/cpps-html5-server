@@ -3,6 +3,8 @@ import { createAnimation } from '../../../../../../shared/animations/animations.
 import { RoomScene } from '../roomScene.js';
 import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_EPF_RECRUITMENT, SCENE_ROOM_EVERYDAY_PHONING_FACILITY, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_LODGE, SCENE_ROOM_SKI_VILLAGE, SCENE_CLOSEUP_TOUR_GUIDE } from '../../../sceneNames.js';
+import { ClientPenguin } from '../../../../penguin/clientPenguin.js';
+import { openTourBooth } from '../../../../../../shared/game/penguin/tourGuide.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
 export class SkiVillageScene extends RoomScene {
@@ -258,8 +260,7 @@ export class SkiVillageScene extends RoomScene {
 		});
 
 		villageTourBtn.on("pointerup", () => {
-			// TODO: tour guides get give_tour once tour guides exist
-			this.sceneManager.launch(SCENE_CLOSEUP_TOUR_GUIDE);
+			openTourBooth(this.sceneManager, ClientPenguin.getClient(), SCENE_CLOSEUP_TOUR_GUIDE);
 		});
 		villageTourBtn.on("pointerover", () => {
 			villageTourBtnStates.setFrame("villageTourBtnStates0002");

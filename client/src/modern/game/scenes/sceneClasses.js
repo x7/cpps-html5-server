@@ -116,6 +116,7 @@ import { HotelElevatorScene } from "./closeups/hotelelevator/hotelelevator.js";
 import { RainbowCannonPromptScene } from "./closeups/rainbowcannonprompt/rainbowcannonprompt.js";
 import { RainbowPuffleQuestScene } from "./closeups/rainbowpufflequest/rainbowpufflequest.js";
 import { RainbowAdoptionScene } from "./closeups/rainbowadoption/rainbowadoption.js";
+import { GiveTourScene } from "../../../shared/game/scenes/closeups/givetour/givetour.js";
 import { TourGuideScene } from "./closeups/tourguide/tourguide.js";
 import { PenguinArtScene } from "./closeups/penguinart/penguinArt.js";
 import { MancalaHelpScene } from "./closeups/mancalahelp/mancalahelp.js";
@@ -338,6 +339,7 @@ export const classScenes = {
     "rainbowpufflequestscene": RainbowPuffleQuestScene,
     "rainbowadoptionscene": RainbowAdoptionScene,
     "tourguidescene": TourGuideScene,
+    "givetourscene": GiveTourScene,
     "penguinartscene": PenguinArtScene,
     "mancalahelpscene": MancalaHelpScene,
     "caveminedigposterscene": CaveMineDigPosterScene,

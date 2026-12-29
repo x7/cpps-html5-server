@@ -68,7 +68,7 @@ export class TourGuideScene extends BaseScene {
 		// tourGuideTitle
 		const tourGuideTitle = this.add.text(760, 224, "", {
 			fontFamily: "cpCCComicrazyBoldItal",
-			fontSize: "42px",
+			fontSize: "36px",
 			color: "#ffffff",
 			stroke: "#003366",
 			strokeThickness: 8,

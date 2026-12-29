@@ -1,6 +1,7 @@
 import { say } from "../interfaceHelper";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
-import { SCENE_INTERFACE_QUICK_CHAT } from "../../sceneNames";
+import { SCENE_GAME_PROMPT, SCENE_INTERFACE_QUICK_CHAT } from "../../sceneNames";
+import { TOUR_GUIDE_HAT, TOUR_HAT_REQUIRED } from "../../../../../shared/game/penguin/tourGuide.js";
 import jokes from "../../../gamedata/chat/jokes.json";
 import tourMessages from "../../../gamedata/chat/tourMessages.json";
 
@@ -83,14 +84,14 @@ function sendMessage(scene, message) {
         return;
     }
 
+    if(message.action === "tour") {
+        giveTour(scene);
+        return;
+    }
+
     let text = message.message;
     if(message.action === "joke") {
         text = jokes[Math.floor(Math.random() * jokes.length)];
-    }
-
-    if(message.action === "tour") {
-        // TODO: the original only lets you do this while wearing the tour guide hat (428)
-        text = tourMessages[ClientPenguin.getClient().getCurrentRoom()];
     }
 
     if(text == null) {
@@ -99,4 +100,18 @@ function sendMessage(scene, message) {
 
     say(text);
     scene.sceneManager.stop(SCENE_INTERFACE_QUICK_CHAT);
+}
+
+function giveTour(scene) {
+    const client = ClientPenguin.getClient();
+    scene.sceneManager.stop(SCENE_INTERFACE_QUICK_CHAT);
+    if(client.getItems().head !== TOUR_GUIDE_HAT) {
+        scene.sceneManager.launch(SCENE_GAME_PROMPT, { message: TOUR_HAT_REQUIRED, type: "ok" });
+        return;
+    }
+
+    const text = tourMessages[client.getCurrentRoom()];
+    if(text != null) {
+        say(text);
+    }
 }

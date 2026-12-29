@@ -771,7 +771,7 @@ export class PuffleHotelLobby extends RoomScene {
 			pufflehotellobbyPlazaBtnUp5.visible = false;
 			pufflehotellobbyPlazaBtnUp6.visible = false;
 			pufflehotellobbyPlazaBtnDownOver.visible = true;
-			// TODO: plazaDoorRollOver()
+			this.audioManager.play("pufflehotellobby_sfxPlazaDoorOpen");
 		});
 
 		pufflehotellobbyPlazaBtn.on("pointerout", () => {
@@ -782,19 +782,19 @@ export class PuffleHotelLobby extends RoomScene {
 			pufflehotellobbyPlazaBtnUp5.visible = true;
 			pufflehotellobbyPlazaBtnUp6.visible = true;
 			pufflehotellobbyPlazaBtnDownOver.visible = false;
-			// TODO: plazaDoorRollOut()
+			this.audioManager.play("pufflehotellobby_sfxPlazaDoorClose");
 		});
 
 		pufflehotellobbyPetBtn.on("pointerover", () => {
 			pufflehotellobbyPetBtnUp.visible = false;
 			pufflehotellobbyPetBtnDownOver.visible = true;
-			// TODO: petDoorRollOver()
+			this.audioManager.play("pufflehotellobby_sfxPetDoorOpen");
 		});
 
 		pufflehotellobbyPetBtn.on("pointerout", () => {
 			pufflehotellobbyPetBtnUp.visible = true;
 			pufflehotellobbyPetBtnDownOver.visible = false;
-			// TODO: petDoorRollOut()
+			this.audioManager.play("pufflehotellobby_sfxPetDoorClose");
 		});
 
 		pufflehotellobbyBed02Btn.on("pointerover", () => {

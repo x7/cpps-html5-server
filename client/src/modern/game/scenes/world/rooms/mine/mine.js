@@ -408,13 +408,11 @@ export class MineScene extends RoomScene {
 			mineCartSurferBtnDownOver.visible = true;
 			mineCartSurferBtnDownOver.play("mine_cart_surfer_btn_down_over_animation_play");
 			this.audioManager.play("mine_sound_29");
-			// TODO: cartRollOver()
 		});
 
 		mineCartSurferBtn.on("pointerout", () => {
 			mineCartSurferBtnDownOver.visible = false;
 			mineCartSurferBtnDownOver.stop();
-			// TODO: cartRollOut()
 		});
 
 		mineCartSurferBtn.on("pointerup", () => {

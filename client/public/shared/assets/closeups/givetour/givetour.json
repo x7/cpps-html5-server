@@ -1,0 +1,314 @@
+{
+  "textures": [
+    {
+      "image": "givetour0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1958,
+        "h": 1732
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "givetour/backClose",
+          "frame": {
+            "x": 1912,
+            "y": 1486,
+            "w": 46,
+            "h": 138
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 2,
+            "w": 46,
+            "h": 138
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 223
+          }
+        },
+        {
+          "filename": "givetour/backCloseDown",
+          "frame": {
+            "x": 1823,
+            "y": 1122,
+            "w": 108,
+            "h": 222
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 1,
+            "w": 108,
+            "h": 222
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 223
+          }
+        },
+        {
+          "filename": "givetour/backCloseOver",
+          "frame": {
+            "x": 1823,
+            "y": 674,
+            "w": 108,
+            "h": 222
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 1,
+            "w": 108,
+            "h": 222
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 223
+          }
+        },
+        {
+          "filename": "givetour/backPrev",
+          "frame": {
+            "x": 1823,
+            "y": 1540,
+            "w": 87,
+            "h": 192
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 87,
+            "h": 192
+          },
+          "sourceSize": {
+            "w": 87,
+            "h": 192
+          }
+        },
+        {
+          "filename": "givetour/close",
+          "frame": {
+            "x": 1912,
+            "y": 1346,
+            "w": 46,
+            "h": 138
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 83,
+            "y": 2,
+            "w": 46,
+            "h": 138
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 223
+          }
+        },
+        {
+          "filename": "givetour/closeDown",
+          "frame": {
+            "x": 1823,
+            "y": 898,
+            "w": 108,
+            "h": 222
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 20,
+            "y": 1,
+            "w": 108,
+            "h": 222
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 223
+          }
+        },
+        {
+          "filename": "givetour/closeOver",
+          "frame": {
+            "x": 1823,
+            "y": 450,
+            "w": 108,
+            "h": 222
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 20,
+            "y": 1,
+            "w": 108,
+            "h": 222
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 223
+          }
+        },
+        {
+          "filename": "givetour/coverNext",
+          "frame": {
+            "x": 1823,
+            "y": 1346,
+            "w": 87,
+            "h": 192
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 87,
+            "h": 192
+          },
+          "sourceSize": {
+            "w": 87,
+            "h": 192
+          }
+        },
+        {
+          "filename": "givetour/next",
+          "frame": {
+            "x": 1823,
+            "y": 0,
+            "w": 108,
+            "h": 223
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 108,
+            "h": 223
+          },
+          "sourceSize": {
+            "w": 108,
+            "h": 223
+          }
+        },
+        {
+          "filename": "givetour/page1",
+          "frame": {
+            "x": 1219,
+            "y": 0,
+            "w": 602,
+            "h": 833
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 602,
+            "h": 833
+          },
+          "sourceSize": {
+            "w": 602,
+            "h": 833
+          }
+        },
+        {
+          "filename": "givetour/page2",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1217,
+            "h": 814
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1217,
+            "h": 814
+          },
+          "sourceSize": {
+            "w": 1217,
+            "h": 814
+          }
+        },
+        {
+          "filename": "givetour/page3",
+          "frame": {
+            "x": 0,
+            "y": 816,
+            "w": 1217,
+            "h": 814
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1217,
+            "h": 814
+          },
+          "sourceSize": {
+            "w": 1217,
+            "h": 814
+          }
+        },
+        {
+          "filename": "givetour/page4",
+          "frame": {
+            "x": 1219,
+            "y": 835,
+            "w": 602,
+            "h": 833
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 602,
+            "h": 833
+          },
+          "sourceSize": {
+            "w": 602,
+            "h": 833
+          }
+        },
+        {
+          "filename": "givetour/prev",
+          "frame": {
+            "x": 1823,
+            "y": 225,
+            "w": 108,
+            "h": 223
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 108,
+            "h": 223
+          },
+          "sourceSize": {
+            "w": 108,
+            "h": 223
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

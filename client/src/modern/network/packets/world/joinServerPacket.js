@@ -9,6 +9,7 @@ import { watchActivity } from "../../../../shared/network/playerActivity.js";
 import { sendJoinRoomPacket } from "./joinRoomPacket";
 import { sendGetFriendsPacket } from "../friends/friendPacket";
 import { sendGetStampsPacket } from "../penguin/stampPacket";
+import { sendGetInventoryPacket } from "../penguin/inventoryPacket";
 import { sendGetMailPacket } from "../penguin/mailPacket";
 import { sendPufflePacket } from "../puffle/pufflePacket";
 import { sendSafetyQuizPacket } from "../quests/safetyQuizPacket";
@@ -25,6 +26,7 @@ export function receiveJoinServerPacket(response) {
         client.setAge(packet.age);
         client.setModerator(packet.moderator);
         watchActivity(() => sendGatewayPacket(PACKET_PLAYER_ACTIVE));
+        sendGetInventoryPacket();
         sendGetFriendsPacket();
         sendGetStampsPacket(client.getUsername());
         sendGetMailPacket();

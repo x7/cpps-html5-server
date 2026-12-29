@@ -726,9 +726,6 @@ export class BookRoomScene extends RoomScene {
 			this.sceneManager.launch(SCENE_CLOSEUP_MANCALA_HELP);
 		});
 
-		bookroomArtframesBtn.on("pointerup", () => {
-			// TODO: showContent("ugc_wall")
-		});
 		bookroomDoorBtn.on("pointerup", () => {
 			walkToPoint(this, 1262, 412);
 		});

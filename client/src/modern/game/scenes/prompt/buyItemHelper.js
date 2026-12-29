@@ -66,6 +66,7 @@ export function confirmBuyItem(itemId) {
 
 export function showBuyItemPrompt(item, bought) {
     if(bought) {
+        ClientPenguin.getClient().getInventory().push({ id: item.id, type: item.type });
         getSceneManager().launch(SCENE_BUY_ITEM_PROMPT, { item: item, message: `${item.name} has been added to your inventory.` });
         return;
     }

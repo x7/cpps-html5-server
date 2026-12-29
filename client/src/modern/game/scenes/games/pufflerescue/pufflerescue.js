@@ -28,9 +28,8 @@ export class PuffleRescueScene extends SharedPuffleRescueScene {
         return this.getClient().getUsername();
     }
 
-    // TODO: modern keeps no inventory on the client, only worn items count for now
     hasItem(itemId) {
-        return Object.values(this.getClient().getItems()).includes(itemId);
+        return this.getClient().ownsItem(itemId);
     }
 
     getClient() {

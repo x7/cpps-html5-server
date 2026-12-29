@@ -1,7 +1,7 @@
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { createCollisionMap } from "../roomSceneHelper.js";
-import { SCENE_ROOM_SCHOOL, SCENE_ROOM_SNOW_FORTS, SCENE_ROOM_STADIUM } from "../../../sceneNames";
+import { SCENE_CATALOG_SKATE_PARK, SCENE_ROOM_SCHOOL, SCENE_ROOM_SNOW_FORTS, SCENE_ROOM_STADIUM } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { walkToPoint } from "../../walkHelper";
@@ -386,8 +386,6 @@ export class StadiumScene extends RoomScene {
 			onJoinRoomTrigger(SCENE_ROOM_SNOW_FORTS, 560, 400);
 		}]);
 
-		// TODO: sports_mc doesn't go anywhere yet
-		// TODO: shack_mc doesn't go anywhere yet
 		// stadiumIgloosExit
 		const stadiumIgloosExit = this.physics.add.sprite(1364.3, 271.8, "stadium", "DefineSprite_747");
 		stadiumIgloosExit.setOrigin(0, 0);
@@ -447,6 +445,10 @@ export class StadiumScene extends RoomScene {
 			stadiumSportsBtnUp3.visible = true;
 			stadiumSportsBtnDownOver.visible = false;
 			stadiumSportsBtnDownOver2.visible = false;
+		});
+
+		stadiumSportsBtn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CATALOG_SKATE_PARK);
 		});
 
 		stadiumFortsDoorBtn.on("pointerup", () => {

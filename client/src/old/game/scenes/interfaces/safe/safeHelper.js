@@ -1,11 +1,10 @@
 import { closeMenu, say, sendJoke, sendSafeMessage } from '../interfaceHelper.js';
 import { showPrompt } from '../../prompt/promptHelper.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
+import { TOUR_GUIDE_HAT, TOUR_HAT_REQUIRED } from '../../../../../shared/game/penguin/tourGuide.js';
 import tourMessages from '../../../gamedata/chat/tourMessages.json';
 import { SCENE_INTERFACE_SAFE } from '../../sceneNames.js';
 
-const TOUR_GUIDE_HAT = 428;
-const TOUR_HAT_REQUIRED = "Sorry, you must wear the tour guide\nhat to use this feature";
 
 const MENU_LEFT = 112;
 const MENU_BOTTOM = 870;

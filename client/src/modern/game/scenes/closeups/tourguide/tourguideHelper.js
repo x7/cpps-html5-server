@@ -1,16 +1,12 @@
 import Phaser from "phaser";
+import { TOUR_GUIDE_HAT } from "../../../../../shared/game/penguin/tourGuide.js";
 import tourGuideData from "../../../gamedata/closeups/tourGuide.json";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { SCENE_CLOSEUP_TOUR_GUIDE } from "../../sceneNames";
 import { buyItem } from "../../prompt/buyItemHelper";
 
-const TOUR_GUIDE_HAT = 428;
-
-// TODO: read this from the player's inventory once the server sends it
-let hasTourGuideHat = false;
-
 function getStartScreen() {
-    if(hasTourGuideHat) {
+    if(ClientPenguin.getClient().ownsItem(TOUR_GUIDE_HAT)) {
         return "already";
     }
 
@@ -92,7 +88,6 @@ export function clickActionButton(scene) {
 
     scene.sceneManager.stop(SCENE_CLOSEUP_TOUR_GUIDE);
     if(scene.screen === "success") {
-        hasTourGuideHat = true;
         buyItem(TOUR_GUIDE_HAT);
     }
 }

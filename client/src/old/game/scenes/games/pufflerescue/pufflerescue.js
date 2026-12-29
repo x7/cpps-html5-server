@@ -36,6 +36,6 @@ export class PuffleRescueScene extends SharedPuffleRescueScene {
 	}
 
 	hasItem(itemId) {
-		return ClientPenguin.getClient().getInventory().some((item) => Number(item.id) === itemId);
+		return ClientPenguin.getClient().ownsItem(itemId);
 	}
 }

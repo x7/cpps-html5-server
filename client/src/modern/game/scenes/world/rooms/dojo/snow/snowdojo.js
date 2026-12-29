@@ -435,9 +435,6 @@ export class SnowDojoScene extends RoomScene {
 			snowdojoNinjaBtnDownOver.visible = false;
 		});
 
-		snowdojoGameBtn2.on("pointerout", () => {
-			// TODO: bridgeRollOut()
-		});
 		snowdojoGameBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_CATALOG_NINJA);
 		});
