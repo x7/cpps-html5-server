@@ -20,6 +20,7 @@ export function showEndFrame(scene, frame) {
 	setPiecesVisible([view.stampList], frame === "progress" || frame === "congrats");
 	setPiecesVisible([view.gaugeBar, view.gaugeText], hasGauge);
 	setPiecesVisible([view.howtoButton, view.howtoText], frame === "noNewStamps");
+	setPiecesVisible([view.howtoPage], isHowto);
 	setPiecesVisible([view.info], frame === "congrats" || frame === "completed");
 
 	if(isHowto) {

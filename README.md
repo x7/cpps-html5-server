@@ -56,4 +56,4 @@ The [docs](https://fruitypenguin.com/docs) cover the rest, like hosting it on yo
 
 ## Credits
 
-This project is made by [x7](https://github.com/x7). You're welcome to use it, but if you run it or take any part of it for your own project (rooms, minigames, code, atlases, anything), please credit me with a link back to [this repo](https://github.com/x7/cpps-html5-server). The game also prints a credit in the browser console, so please leave that line in.
+This project was made by me. Feel free to use it, but if you run it or take any part of it for your own project (rooms, minigames, code, atlases, anything), please credit [me](https://github.com/x7) with a link back to [this repo](https://github.com/x7/cpps-html5-server). I also print a credit in the browser console, so please leave that line in.

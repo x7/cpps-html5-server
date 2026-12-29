@@ -26,6 +26,10 @@ export class DanceCatalogScene extends BaseScene {
 		const dancecatalogPage1Art1 = this.add.image(404, 57, "dancecatalog", "dancecatalog/page1Art1");
 		dancecatalogPage1Art1.setOrigin(0, 0);
 
+		// dancecatalogPage1Art5
+		const dancecatalogPage1Art5 = this.add.image(807, 471, "dancecatalog", "dancecatalog/page1Art5");
+		dancecatalogPage1Art5.setOrigin(0, 0);
+
 		// dancecatalogPage1Buy1
 		const dancecatalogPage1Buy1 = this.add.image(643, 284, "dancecatalog", "dancecatalog/page1Buy1");
 		dancecatalogPage1Buy1.setOrigin(0, 0);
@@ -86,6 +90,14 @@ export class DanceCatalogScene extends BaseScene {
 		const dancecatalogPage1Buy6Button = this.add.zone(653, 475, 173, 113);
 		dancecatalogPage1Buy6Button.setOrigin(0, 0);
 
+		// dancecatalogPage1Buy7
+		const dancecatalogPage1Buy7 = this.add.image(795, 468, "dancecatalog", "dancecatalog/page1Buy7");
+		dancecatalogPage1Buy7.setOrigin(0, 0);
+
+		// dancecatalogPage1Buy7Button
+		const dancecatalogPage1Buy7Button = this.add.zone(795, 468, 241, 141);
+		dancecatalogPage1Buy7Button.setOrigin(0, 0);
+
 		// dancecatalogPage1Close
 		const dancecatalogPage1Close = this.add.image(981, 67, "dancecatalog", "dancecatalog/page1Close");
 		dancecatalogPage1Close.setOrigin(0, 0);
@@ -97,6 +109,7 @@ export class DanceCatalogScene extends BaseScene {
 		// dancecatalogPage1
 		const dancecatalogPage1 = this.add.container(0, 0, [
 			dancecatalogPage1Art1,
+			dancecatalogPage1Art5,
 			dancecatalogPage1Buy1,
 			dancecatalogPage1Buy1Button,
 			dancecatalogPage1Art2,
@@ -112,6 +125,8 @@ export class DanceCatalogScene extends BaseScene {
 			dancecatalogPage1Art4,
 			dancecatalogPage1Buy6,
 			dancecatalogPage1Buy6Button,
+			dancecatalogPage1Buy7,
+			dancecatalogPage1Buy7Button,
 			dancecatalogPage1Close,
 			dancecatalogPage1CloseButton
 		]);
@@ -127,6 +142,7 @@ export class DanceCatalogScene extends BaseScene {
 
 		// Setting all interactives sprites starts here
 		setCatalogHitArea(this, dancecatalogPage1CloseButton, "dancecatalog/page1CloseHit", 4);
+		setCatalogHitArea(this, dancecatalogPage1Buy7Button, "dancecatalog/page1Buy7Hit", 4);
 		setCatalogHitArea(this, dancecatalogPage1Buy6Button, "dancecatalog/page1Buy6Hit", 4);
 		setCatalogHitArea(this, dancecatalogPage1Buy5Button, "dancecatalog/page1Buy5Hit", 4);
 		setCatalogHitArea(this, dancecatalogPage1Buy4Button, "dancecatalog/page1Buy4Hit", 4);
@@ -171,6 +187,12 @@ export class DanceCatalogScene extends BaseScene {
 
 		dancecatalogPage1Buy6Button.on("pointerup", () => {
 			buyCatalogItem(5071);
+		});
+
+		addCatalogButtonStates(dancecatalogPage1Buy7Button, dancecatalogPage1Buy7, "dancecatalog/page1Buy7");
+
+		dancecatalogPage1Buy7Button.on("pointerup", () => {
+			buyCatalogItem(5121);
 		});
 
 		addCatalogButtonStates(dancecatalogPage1CloseButton, dancecatalogPage1Close, "dancecatalog/page1Close");

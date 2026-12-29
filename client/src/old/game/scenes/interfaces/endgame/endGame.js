@@ -8,6 +8,13 @@ import { setupStampList, showStampPage } from "./endGameStamps.js";
 import { SCENE_END_GAME } from '../../sceneNames.js';
 
 const TITLE_WIDTH = 530;
+const HOWTO_LINES = [
+	"Complete special tasks in games,",
+	"at parties, and around Club Penguin.",
+	"Click        on your player card",
+	"to access your stamp book",
+	"and learn more."
+];
 
 export class EndGameScene extends BaseScene {
 	constructor() {
@@ -140,6 +147,18 @@ export class EndGameScene extends BaseScene {
 		// endHowtoText
 		const endHowtoText = this.add.text(630.9, 641.4, "How to earn stamps", { ...boldStyle, fontSize: "34px", align: "left" });
 
+		// endHowtoPage
+		const endHowtoPage = this.add.container(494, 252);
+
+		// howtoPageText
+		const howtoPageText = this.add.text(4, 0, HOWTO_LINES, { ...smallStyle, lineSpacing: 4 });
+		endHowtoPage.add(howtoPageText);
+
+		// howtoPageStamp
+		const howtoPageStamp = this.add.image(75, 72, "endgame", "stampIcon");
+		howtoPageStamp.setOrigin(0, 0);
+		endHowtoPage.add(howtoPageStamp);
+
 		// endCloseButton
 		const endCloseButton = this.add.image(1077.2, 132.1, "endgame", "close");
 
@@ -206,6 +225,7 @@ export class EndGameScene extends BaseScene {
 			info: endInfo,
 			howtoButton: endHowtoButton,
 			howtoText: endHowtoText,
+			howtoPage: endHowtoPage,
 			close: endCloseButton
 		};
 		this.stampListBg = stampListBg;
@@ -237,7 +257,6 @@ export class EndGameScene extends BaseScene {
 		stampPrev.on("pointerup", () => showStampPage(this, this.stampPage - 1));
 		stampNext.on("pointerup", () => showStampPage(this, this.stampPage + 1));
 
-		// TODO: how-to page content lives in prompts/end_game_howto.swf, not archived yet
 		endHowtoButton.on("pointerup", () => {
 			this.endFrame = "howto";
 			showEndFrame(this, this.endFrame);

@@ -1,7 +1,6 @@
 import { LoopBank } from "../../../../../shared/game/music/songPlayer.js";
 import { BASS_LOOPS, DRUM_LOOPS, MELODY_LOOPS, MixRecording, getLoops, getSoundKey } from "./mixPacks.js";
 
-const BAR_LENGTH = 889;
 const MAX_ACTIONS = 300;
 const RACK_DELAY = 100;
 const RACKS = [null, "rackmountedDrumLoops", "rackmountedBassLines", "rackmountedMelodyLoops"];
@@ -202,7 +201,8 @@ export class MixBoard {
     }
 
     update() {
-        const progress = (this.scene.time.now - this.startTime) % BAR_LENGTH / BAR_LENGTH;
+        const { barLength } = this.pack;
+        const progress = (this.scene.time.now - this.startTime) % barLength / barLength;
         const frame = Math.round(this.game.child("penguin.animation").totalFrames * progress);
         for(const path of ["penguin", "speakers", "rackmountedDrumLoops.equaliser", "mixer.equaliser"]) {
             this.game.child(`${path}.animation`)?.gotoAndStop(frame);

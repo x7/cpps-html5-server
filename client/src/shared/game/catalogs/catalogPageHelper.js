@@ -102,15 +102,14 @@ export function setCatalogHitArea(scene, button, frame, scale) {
 
 function getHitMask(scene, name) {
     const frame = scene.textures.getFrame(name.split("/")[0], name);
-    const width = frame.cutWidth;
-    const height = frame.cutHeight;
+    const { cutX, cutY, cutWidth, cutHeight, realWidth: width, realHeight: height } = frame;
 
     const canvas = document.createElement("canvas");
     canvas.width = width;
     canvas.height = height;
 
     const context = canvas.getContext("2d", { willReadFrequently: true });
-    context.drawImage(frame.source.image, frame.cutX, frame.cutY, width, height, 0, 0, width, height);
+    context.drawImage(frame.source.image, cutX, cutY, cutWidth, cutHeight, frame.x, frame.y, cutWidth, cutHeight);
 
     return { width, alpha: context.getImageData(0, 0, width, height).data };
 }

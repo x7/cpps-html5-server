@@ -4,8 +4,8 @@
       "image": "dancecatalog0.webp",
       "format": "RGBA8888",
       "size": {
-        "w": 973,
-        "h": 1118
+        "w": 1119,
+        "h": 1120
       },
       "scale": 1,
       "frames": [
@@ -33,8 +33,8 @@
         {
           "filename": "dancecatalog/page1Art2",
           "frame": {
-            "x": 228,
-            "y": 1003,
+            "x": 0,
+            "y": 991,
             "w": 176,
             "h": 115
           },
@@ -54,8 +54,8 @@
         {
           "filename": "dancecatalog/page1Art3",
           "frame": {
-            "x": 885,
-            "y": 72,
+            "x": 1014,
+            "y": 424,
             "w": 67,
             "h": 73
           },
@@ -75,8 +75,8 @@
         {
           "filename": "dancecatalog/page1Art4",
           "frame": {
-            "x": 885,
-            "y": 361,
+            "x": 798,
+            "y": 805,
             "w": 79,
             "h": 49
           },
@@ -94,10 +94,31 @@
           }
         },
         {
+          "filename": "dancecatalog/page1Art5",
+          "frame": {
+            "x": 887,
+            "y": 690,
+            "w": 171,
+            "h": 114
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 171,
+            "h": 114
+          },
+          "sourceSize": {
+            "w": 171,
+            "h": 114
+          }
+        },
+        {
           "filename": "dancecatalog/page1Buy1",
           "frame": {
-            "x": 885,
-            "y": 147,
+            "x": 1014,
+            "y": 499,
             "w": 64,
             "h": 74
           },
@@ -117,8 +138,8 @@
         {
           "filename": "dancecatalog/page1Buy1Down",
           "frame": {
-            "x": 378,
-            "y": 856,
+            "x": 714,
+            "y": 428,
             "w": 148,
             "h": 145
           },
@@ -138,8 +159,8 @@
         {
           "filename": "dancecatalog/page1Buy1Hit",
           "frame": {
-            "x": 632,
-            "y": 950,
+            "x": 732,
+            "y": 669,
             "w": 16,
             "h": 19
           },
@@ -159,8 +180,8 @@
         {
           "filename": "dancecatalog/page1Buy1Over",
           "frame": {
-            "x": 228,
-            "y": 856,
+            "x": 864,
+            "y": 428,
             "w": 148,
             "h": 145
           },
@@ -180,8 +201,8 @@
         {
           "filename": "dancecatalog/page1Buy2",
           "frame": {
-            "x": 528,
-            "y": 950,
+            "x": 714,
+            "y": 805,
             "w": 82,
             "h": 51
           },
@@ -201,8 +222,8 @@
         {
           "filename": "dancecatalog/page1Buy2Down",
           "frame": {
-            "x": 528,
-            "y": 856,
+            "x": 178,
+            "y": 991,
             "w": 218,
             "h": 92
           },
@@ -222,8 +243,8 @@
         {
           "filename": "dancecatalog/page1Buy2Hit",
           "frame": {
-            "x": 951,
-            "y": 164,
+            "x": 178,
+            "y": 1107,
             "w": 21,
             "h": 13
           },
@@ -243,8 +264,8 @@
         {
           "filename": "dancecatalog/page1Buy2Over",
           "frame": {
-            "x": 406,
-            "y": 1003,
+            "x": 712,
+            "y": 575,
             "w": 218,
             "h": 92
           },
@@ -264,8 +285,8 @@
         {
           "filename": "dancecatalog/page1Buy3",
           "frame": {
-            "x": 885,
-            "y": 0,
+            "x": 398,
+            "y": 991,
             "w": 70,
             "h": 70
           },
@@ -285,8 +306,8 @@
         {
           "filename": "dancecatalog/page1Buy3Down",
           "frame": {
-            "x": 712,
-            "y": 417,
+            "x": 714,
+            "y": 142,
             "w": 171,
             "h": 131
           },
@@ -306,8 +327,8 @@
         {
           "filename": "dancecatalog/page1Buy3Hit",
           "frame": {
-            "x": 612,
-            "y": 950,
+            "x": 712,
+            "y": 669,
             "w": 18,
             "h": 18
           },
@@ -327,8 +348,8 @@
         {
           "filename": "dancecatalog/page1Buy3Over",
           "frame": {
-            "x": 712,
-            "y": 284,
+            "x": 887,
+            "y": 142,
             "w": 171,
             "h": 131
           },
@@ -348,8 +369,8 @@
         {
           "filename": "dancecatalog/page1Buy4",
           "frame": {
-            "x": 885,
-            "y": 223,
+            "x": 1060,
+            "y": 0,
             "w": 59,
             "h": 77
           },
@@ -369,8 +390,8 @@
         {
           "filename": "dancecatalog/page1Buy4Down",
           "frame": {
-            "x": 712,
-            "y": 703,
+            "x": 714,
+            "y": 275,
             "w": 147,
             "h": 151
           },
@@ -390,8 +411,8 @@
         {
           "filename": "dancecatalog/page1Buy4Hit",
           "frame": {
-            "x": 957,
-            "y": 0,
+            "x": 178,
+            "y": 1085,
             "w": 16,
             "h": 20
           },
@@ -411,8 +432,8 @@
         {
           "filename": "dancecatalog/page1Buy4Over",
           "frame": {
-            "x": 712,
-            "y": 550,
+            "x": 863,
+            "y": 275,
             "w": 147,
             "h": 151
           },
@@ -432,8 +453,8 @@
         {
           "filename": "dancecatalog/page1Buy5",
           "frame": {
-            "x": 885,
-            "y": 302,
+            "x": 398,
+            "y": 1063,
             "w": 78,
             "h": 57
           },
@@ -453,8 +474,8 @@
         {
           "filename": "dancecatalog/page1Buy5Down",
           "frame": {
-            "x": 712,
-            "y": 142,
+            "x": 714,
+            "y": 0,
             "w": 171,
             "h": 140
           },
@@ -474,8 +495,8 @@
         {
           "filename": "dancecatalog/page1Buy5Hit",
           "frame": {
-            "x": 951,
-            "y": 147,
+            "x": 750,
+            "y": 669,
             "w": 20,
             "h": 15
           },
@@ -495,7 +516,7 @@
         {
           "filename": "dancecatalog/page1Buy5Over",
           "frame": {
-            "x": 712,
+            "x": 887,
             "y": 0,
             "w": 171,
             "h": 140
@@ -516,7 +537,7 @@
         {
           "filename": "dancecatalog/page1Buy6",
           "frame": {
-            "x": 0,
+            "x": 478,
             "y": 1073,
             "w": 80,
             "h": 45
@@ -537,8 +558,8 @@
         {
           "filename": "dancecatalog/page1Buy6Down",
           "frame": {
-            "x": 626,
-            "y": 971,
+            "x": 932,
+            "y": 575,
             "w": 173,
             "h": 113
           },
@@ -558,8 +579,8 @@
         {
           "filename": "dancecatalog/page1Buy6Hit",
           "frame": {
-            "x": 951,
-            "y": 179,
+            "x": 0,
+            "y": 1108,
             "w": 21,
             "h": 12
           },
@@ -579,8 +600,8 @@
         {
           "filename": "dancecatalog/page1Buy6Over",
           "frame": {
-            "x": 748,
-            "y": 856,
+            "x": 712,
+            "y": 690,
             "w": 173,
             "h": 113
           },
@@ -598,10 +619,94 @@
           }
         },
         {
+          "filename": "dancecatalog/page1Buy7",
+          "frame": {
+            "x": 560,
+            "y": 1073,
+            "w": 80,
+            "h": 45
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 96,
+            "w": 80,
+            "h": 45
+          },
+          "sourceSize": {
+            "w": 241,
+            "h": 141
+          }
+        },
+        {
+          "filename": "dancecatalog/page1Buy7Down",
+          "frame": {
+            "x": 243,
+            "y": 848,
+            "w": 241,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 241,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 241,
+            "h": 141
+          }
+        },
+        {
+          "filename": "dancecatalog/page1Buy7Hit",
+          "frame": {
+            "x": 23,
+            "y": 1108,
+            "w": 20,
+            "h": 12
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 24,
+            "w": 20,
+            "h": 12
+          },
+          "sourceSize": {
+            "w": 61,
+            "h": 36
+          }
+        },
+        {
+          "filename": "dancecatalog/page1Buy7Over",
+          "frame": {
+            "x": 0,
+            "y": 848,
+            "w": 241,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 241,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 241,
+            "h": 141
+          }
+        },
+        {
           "filename": "dancecatalog/page1Close",
           "frame": {
-            "x": 801,
-            "y": 971,
+            "x": 1012,
+            "y": 275,
             "w": 53,
             "h": 147
           },
@@ -621,7 +726,7 @@
         {
           "filename": "dancecatalog/page1CloseDown",
           "frame": {
-            "x": 114,
+            "x": 486,
             "y": 848,
             "w": 112,
             "h": 223
@@ -642,8 +747,8 @@
         {
           "filename": "dancecatalog/page1CloseHit",
           "frame": {
-            "x": 923,
-            "y": 412,
+            "x": 1067,
+            "y": 79,
             "w": 43,
             "h": 75
           },
@@ -663,7 +768,7 @@
         {
           "filename": "dancecatalog/page1CloseOver",
           "frame": {
-            "x": 0,
+            "x": 600,
             "y": 848,
             "w": 112,
             "h": 223

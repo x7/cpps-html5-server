@@ -4,13 +4,14 @@ const STOP = 0;
 const MUTE = -1;
 
 export const MIX_PACKS = [
-    { name: "classic", id: 500, label: 0xee4444, loopSeconds: 3.5556 },
-    { name: "festival", id: 506, item: 5038, label: 0x33ccff, loopSeconds: 7.1111 },
-    { name: "jungle", id: 505, item: 5039, label: 0x33cc00, loopSeconds: 6.1936 },
-    { name: "funky", id: 504, item: 5037, label: 0xad5fc6, loopSeconds: 8.3478 },
-    { name: "desibel", id: 503, item: 5071, label: 0xffff00, loopSeconds: 7.5 },
-    { name: "houseblend", id: 502, item: 5072, label: 0xc01298, loopSeconds: 7.5 },
-    { name: "reggaetron", id: 501, item: 5070, label: 0xff9900, loopSeconds: 9.6 }
+    { name: "classic", id: 500, label: 0xee4444, loopSeconds: 3.5556, barLength: 889 },
+    { name: "festival", id: 506, item: 5038, label: 0x33ccff, loopSeconds: 7.1111, barLength: 889 },
+    { name: "jungle", id: 505, item: 5039, label: 0x33cc00, loopSeconds: 6.1936, barLength: 774 },
+    { name: "funky", id: 504, item: 5037, label: 0xad5fc6, loopSeconds: 8.3478, barLength: 1043.5 },
+    { name: "desibel", id: 503, item: 5071, label: 0xffff00, loopSeconds: 7.5, barLength: 937.5 },
+    { name: "houseblend", id: 502, item: 5072, label: 0xc01298, loopSeconds: 7.5, barLength: 937.5 },
+    { name: "reggaetron", id: 501, item: 5070, label: 0xff9900, loopSeconds: 9.6, barLength: 1200 },
+    { name: "halloween", id: 507, item: 5121, label: 0xff9900, loopSeconds: 13.7143, barLength: 889 }
 ];
 
 export const DRUM_LOOPS = ["drumLoopHihatMinimal", "drumLoopBongos", "drumLoopHihats", "drumLoopFlatBeats", "drumLoopFunkyHouse", "drumLoopDeepHouse"];
