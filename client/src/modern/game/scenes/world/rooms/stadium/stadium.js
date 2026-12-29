@@ -5,6 +5,8 @@ import { SCENE_CATALOG_SKATE_PARK, SCENE_ROOM_SCHOOL, SCENE_ROOM_SNOW_FORTS, SCE
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { walkToPoint } from "../../walkHelper";
+import { BallGame } from "../../../../../../shared/game/hockey/ballGame.js";
+import { sendGetPuckPacket, sendPuckMovePacket } from "../../../../../network/packets/world/puckPacket.js";
 
 const ROOM_SOUNDS = [
 	"stadium_sfx_Banner_Down.mp3",
@@ -28,6 +30,8 @@ const ROOM_SOUNDS = [
 	"stadium_sfx_stadium_chant_yellow.mp3"
 ];
 
+const BALL_SOUNDS = { kick: 2, bounce: 2, post: 2, score: 3 };
+
 export class StadiumScene extends RoomScene {
 	constructor() {
 		super(SCENE_ROOM_STADIUM);
@@ -35,6 +39,7 @@ export class StadiumScene extends RoomScene {
 
 	init(data) {
 		super.init(data);
+		this.ballGame = null;
 	}
 
 	preloadContent() {
@@ -66,68 +71,84 @@ export class StadiumScene extends RoomScene {
 		// stadiumBoundingBox
 		const stadiumBoundingBox = this.add.image(90, 234, "stadium", "DefineSprite_53");
 		stadiumBoundingBox.setOrigin(0, 0);
+		stadiumBoundingBox.visible = false;
 
 		// stadiumPuck
 		const stadiumPuck = this.add.image(745.2, 511.7, "stadium", "DefineSprite_56");
 		stadiumPuck.setOrigin(0, 0);
+		stadiumPuck.setDepth(270382);
 
 		// stadiumP9
 		const stadiumP9 = this.add.image(296, 396, "stadium", "DefineSprite_58");
 		stadiumP9.setOrigin(0, 0);
+		stadiumP9.visible = false;
 
 		// stadiumP1
 		const stadiumP1 = this.add.image(1242, 482, "stadium", "DefineSprite_58");
 		stadiumP1.setOrigin(0, 0);
+		stadiumP1.visible = false;
 
 		// stadiumP8
 		const stadiumP8 = this.add.image(254, 486, "stadium", "DefineSprite_58");
 		stadiumP8.setOrigin(0, 0);
+		stadiumP8.visible = false;
 
 		// stadiumP7
 		const stadiumP7 = this.add.image(138, 662, "stadium", "DefineSprite_58");
 		stadiumP7.setOrigin(0, 0);
+		stadiumP7.visible = false;
 
 		// stadiumP6
 		const stadiumP6 = this.add.image(198, 770, "stadium", "DefineSprite_58");
 		stadiumP6.setOrigin(0, 0);
+		stadiumP6.visible = false;
 
 		// stadiumP5
 		const stadiumP5 = this.add.image(420, 806, "stadium", "DefineSprite_58");
 		stadiumP5.setOrigin(0, 0);
+		stadiumP5.visible = false;
 
 		// stadiumP4
 		const stadiumP4 = this.add.image(1112, 802, "stadium", "DefineSprite_58");
 		stadiumP4.setOrigin(0, 0);
+		stadiumP4.visible = false;
 
 		// stadiumP3
 		const stadiumP3 = this.add.image(1378, 776, "stadium", "DefineSprite_58");
 		stadiumP3.setOrigin(0, 0);
+		stadiumP3.visible = false;
 
 		// stadiumP2
 		const stadiumP2 = this.add.image(1350, 668, "stadium", "DefineSprite_58");
 		stadiumP2.setOrigin(0, 0);
+		stadiumP2.visible = false;
 
 		// stadiumP10
 		const stadiumP10 = this.add.image(474, 356, "stadium", "DefineSprite_58");
 		stadiumP10.setOrigin(0, 0);
+		stadiumP10.visible = false;
 
 		// stadiumP0
 		const stadiumP0 = this.add.image(1200, 400, "stadium", "DefineSprite_58");
 		stadiumP0.setOrigin(0, 0);
+		stadiumP0.visible = false;
 
 		// stadiumP11
 		const stadiumP11 = this.add.image(1044, 357, "stadium", "DefineSprite_58");
 		stadiumP11.setOrigin(0, 0);
+		stadiumP11.visible = false;
 
 		// stadiumNetBlockLeft
 		const stadiumNetBlockLeft = this.add.image(139.1013, 449.0279, "stadium", "DefineSprite_59");
 		stadiumNetBlockLeft.setOrigin(0, 0);
+		stadiumNetBlockLeft.visible = false;
 		stadiumNetBlockLeft.scaleX = 1.0062;
 		stadiumNetBlockLeft.scaleY = 0.7431;
 
 		// stadiumNetBlockRight
 		const stadiumNetBlockRight = this.add.image(1217.1235, 458.9892, "stadium", "DefineSprite_59");
 		stadiumNetBlockRight.setOrigin(0, 0);
+		stadiumNetBlockRight.visible = false;
 		stadiumNetBlockRight.scaleX = 1.006;
 		stadiumNetBlockRight.scaleY = 0.7434;
 
@@ -460,11 +481,25 @@ export class StadiumScene extends RoomScene {
 		});
 		// All interactive events end here
 
-
 		super.createContent(this);
+
+		this.ballGame = new BallGame(this, {
+			puck: stadiumPuck,
+			corners: [stadiumP0, stadiumP1, stadiumP2, stadiumP3, stadiumP4, stadiumP5, stadiumP6, stadiumP7, stadiumP8, stadiumP9, stadiumP10, stadiumP11],
+			leftNet: stadiumNetBlockLeft,
+			rightNet: stadiumNetBlockRight,
+			boundingBox: stadiumBoundingBox
+		}, sendPuckMovePacket, (sound) => this.playBallSound(sound));
+		sendGetPuckPacket();
 	}
 
-	update() {
+	update(time, delta) {
 		super.update();
+		this.ballGame?.update(delta);
+	}
+
+	playBallSound(sound) {
+		const version = Math.floor(Math.random() * BALL_SOUNDS[sound]) + 1;
+		this.audioManager.play(`stadium_sfx_${sound}_${version}`);
 	}
 }

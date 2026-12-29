@@ -1,8 +1,12 @@
 import { PACKET_GET_PUCK, PACKET_PUCK_MOVE } from "../../packetTypes.js";
+import { ClientPenguin } from "../../../game/penguin/clientPenguin.js";
 import { getRoom, parsePacket, sendGatewayPacket } from "../packetUtil.js";
 
 export function receivePuckPacket(response) {
-    getRoom()?.hockeyGame?.receivePuck(parsePacket(response.body));
+    const packet = parsePacket(response.body);
+    if(packet.room === ClientPenguin.getClient().getCurrentRoom()) {
+        getRoom()?.ballGame?.receivePuck(packet);
+    }
 }
 
 export function sendGetPuckPacket() {

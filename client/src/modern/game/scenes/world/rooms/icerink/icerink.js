@@ -15,7 +15,7 @@ export class IceRinkScene extends RoomScene {
 
 	init(data) {
 		super.init(data);
-		this.hockeyGame = null;
+		this.ballGame = null;
 	}
 
 	preloadContent() {
@@ -741,7 +741,7 @@ export class IceRinkScene extends RoomScene {
 
 		super.createContent(this);
 
-		this.hockeyGame = new HockeyGame(this, {
+		this.ballGame = new HockeyGame(this, {
 			puck: icerinkPuck,
 			corners: [icerinkP0, icerinkP1, icerinkP2, icerinkP3, icerinkP4, icerinkP5, icerinkP6, icerinkP7, icerinkP8, icerinkP9, icerinkP10, icerinkP11],
 			leftNet: icerinkNetBlockLeft,
@@ -753,6 +753,6 @@ export class IceRinkScene extends RoomScene {
 
 	update(time, delta) {
 		super.update();
-		this.hockeyGame?.update(delta);
+		this.ballGame?.update(delta);
 	}
 }

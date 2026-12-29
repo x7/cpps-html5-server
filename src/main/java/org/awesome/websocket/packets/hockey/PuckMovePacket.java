@@ -9,15 +9,17 @@ import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 
+import java.util.Set;
+
 @RegisterPacket
 @PacketInfo(packetType = PacketTypes.PUCK_MOVE, old = true, inServer = true)
 public class PuckMovePacket implements PacketHandler {
-    private static final String ICE_RINK = "IceRinkScene";
+    private static final Set<String> ROOMS = Set.of("IceRinkScene", "StadiumScene");
 
     @Override
     public void handle(Packet packet) {
         Room room = packet.server().getRoomManager().getPlayerRoom(packet.username());
-        if(room == null || !room.getRoomName().equals(ICE_RINK)) {
+        if(room == null || !ROOMS.contains(room.getRoomName())) {
             return;
         }
 
@@ -29,7 +31,7 @@ public class PuckMovePacket implements PacketHandler {
             return;
         }
 
-        Puck puck = new Puck(x, y, speedX, speedY, System.currentTimeMillis(), packet.playerInfo());
+        Puck puck = new Puck(room.getRoomName(), x, y, speedX, speedY, System.currentTimeMillis(), packet.playerInfo());
         room.setPuck(puck);
         Messenger.sendToServer(packet.server(), "puck_move", puck.toMap());
     }
