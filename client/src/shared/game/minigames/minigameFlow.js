@@ -25,8 +25,8 @@ export function createMinigameFlow(deps) {
         deps.sendGameOver(Math.max(0, Math.floor(score || 0)));
     }
 
-    function leave(scene) {
-        const back = lastRoom;
+    function leave(scene, exitRoom = null) {
+        const back = exitRoom ?? lastRoom;
         lastRoom = null;
         returnToRoom(scene, back);
     }

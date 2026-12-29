@@ -34,6 +34,7 @@ import { TreasureHuntScene } from "./games/treasurehunt/treasurehunt.js";
 import { AquaGrabberScene } from "./games/aquagrabber/aquagrabber.js";
 import { SystemDefenderScene } from "./games/systemdefender/systemdefender.js";
 import { SpyDrillsScene } from "./games/spydrills/spydrills.js";
+import { MixMasterScene } from "./games/mixmaster/mixmaster.js";
 import { FieldOpGameScene } from "./games/fieldop/fieldOpGame.js";
 import { FieldOpCompleteScene } from "./games/fieldop/fieldOpComplete.js";
 import { PsaMission1Scene, PsaMission2Scene, PsaMission3Scene, PsaMission4Scene, PsaMission5Scene, PsaMission6Scene, PsaMission7Scene, PsaMission8Scene, PsaMission9Scene, PsaMission10Scene, PsaMission11Scene } from "./games/psamission/psamission.js";
@@ -64,6 +65,7 @@ import { InterfaceWaddleScene } from "./interfaces/waddle/waddle.js";
 import { IglooEditorScene } from "./interfaces/igloo/iglooEditor.js";
 import { InterfaceIglooMapScene } from "./interfaces/igloo/iglooMap.js";
 import { InterfaceIglooMusicScene } from "./interfaces/igloo/iglooMusic.js";
+import { InterfaceIglooMixesScene } from "./interfaces/igloo/iglooMixes.js";
 import { InterfaceGridviewScene } from "./interfaces/gridview/gridview.js";
 import { AdoptCatalogScene } from "./catalogs/adopt/adoptcatalog.js";
 import { ClothingCatalogScene } from "./catalogs/clothing/clothingcatalog.js";
@@ -100,6 +102,7 @@ import { WaterPathNoteScene } from "./closeups/waterpathnote/waterpathnote.js";
 import { NinjaHideoutPosterScene } from "./closeups/ninjahideout/ninjahideout.js";
 import { CaveMineDigPosterScene } from "./closeups/caveminedigposter/caveminedigposter.js";
 import { GiveTourScene } from "../../../shared/game/scenes/closeups/givetour/givetour.js";
+import { AwardScene } from "./closeups/awards/awards.js";
 import { TourGuideScene } from "./closeups/tourguide/tourguide.js";
 import { PenguinArtScene } from "./closeups/penguinart/penguinArt.js";
 import { TourGuideFormScene } from "./closeups/tourguide/tourForm.js";
@@ -176,6 +179,7 @@ export const classScenes = {
     "interfacepsamissionsscene": InterfacePsaMissionsScene,
     "interfaceigloomapscene": InterfaceIglooMapScene,
     "interfaceigloomusicscene": InterfaceIglooMusicScene,
+    "interfaceigloomixesscene": InterfaceIglooMixesScene,
     "interfacegridviewscene": InterfaceGridviewScene,
     "interfacesafescene": InterfaceSafeScene,
     "interfaceplayercardscene": InterfacePlayerCardScene,
@@ -231,6 +235,7 @@ export const classScenes = {
     "caveminedigposterscene": CaveMineDigPosterScene,
     "tourguidescene": TourGuideScene,
     "givetourscene": GiveTourScene,
+    "awardscene": AwardScene,
     "penguinartscene": PenguinArtScene,
     "tourguideformscene": TourGuideFormScene,
     "mancalahelpscene": MancalaHelpScene,
@@ -310,6 +315,7 @@ export const classScenes = {
     "aquagrabberscene": AquaGrabberScene,
     "systemdefenderscene": SystemDefenderScene,
     "spydrillsscene": SpyDrillsScene,
+    "mixmasterscene": MixMasterScene,
     "fieldopgamescene": FieldOpGameScene,
     "fieldopcompletescene": FieldOpCompleteScene,
     "psamission1scene": PsaMission1Scene,

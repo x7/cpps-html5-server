@@ -1,0 +1,125 @@
+{
+  "textures": [
+    {
+      "image": "award0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 667,
+        "h": 1278
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "s1/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 667,
+            "h": 679
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 667,
+            "h": 679
+          },
+          "sourceSize": {
+            "w": 667,
+            "h": 679
+          }
+        },
+        {
+          "filename": "s2/0",
+          "frame": {
+            "x": 0,
+            "y": 681,
+            "w": 461,
+            "h": 482
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 461,
+            "h": 482
+          },
+          "sourceSize": {
+            "w": 461,
+            "h": 482
+          }
+        },
+        {
+          "filename": "s4/0",
+          "frame": {
+            "x": 0,
+            "y": 1165,
+            "w": 80,
+            "h": 80
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 80,
+            "h": 80
+          },
+          "sourceSize": {
+            "w": 80,
+            "h": 80
+          }
+        },
+        {
+          "filename": "s5/0",
+          "frame": {
+            "x": 33,
+            "y": 1247,
+            "w": 24,
+            "h": 23
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 24,
+            "h": 23
+          },
+          "sourceSize": {
+            "w": 25,
+            "h": 23
+          }
+        },
+        {
+          "filename": "s6/0",
+          "frame": {
+            "x": 0,
+            "y": 1247,
+            "w": 31,
+            "h": 31
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 31,
+            "h": 31
+          },
+          "sourceSize": {
+            "w": 31,
+            "h": 31
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

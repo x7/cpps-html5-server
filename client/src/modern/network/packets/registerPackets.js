@@ -36,6 +36,7 @@ import { PUFFLE_QUEUES } from "./puffle/pufflePacket.js";
 import { RAINBOW_PUFFLE_QUEST_QUEUES } from "./quests/rainbowPuffleQuestPacket.js";
 import { SAFETY_QUIZ_QUEUES } from "./quests/safetyQuizPacket.js";
 import { GAME_QUEUES } from "./world/gamePacket.js";
+import { MUSIC_QUEUES } from "./world/musicPacket.js";
 import { receiveBuyEpfItemPacket, receiveDrillsRolledPacket } from "./world/drillsPacket.js";
 
 const TOPIC_PACKETS = [
@@ -97,7 +98,8 @@ const USER_PACKETS = {
     "drills_rolled": receiveDrillsRolledPacket,
     "buy_epf_item": receiveBuyEpfItemPacket,
     ...TABLE_QUEUES,
-    ...GAME_QUEUES
+    ...GAME_QUEUES,
+    ...MUSIC_QUEUES
 };
 
 export function registerPackets() {

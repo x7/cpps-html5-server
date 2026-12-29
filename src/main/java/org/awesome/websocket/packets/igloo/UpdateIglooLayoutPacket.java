@@ -4,7 +4,6 @@ import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.IglooInventoryOperations;
 import org.awesome.database.operations.IglooLayoutOperations;
-import org.awesome.game.items.ItemWhitelist;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketTypes;
 
@@ -28,7 +27,7 @@ public class UpdateIglooLayoutPacket extends IglooLayoutPacket {
         Integer layoutId = packet.getNumber("layout_id");
         Integer music = packet.getNumber("music");
         List<Map<String, Integer>> furniture = IglooFurnitureValidator.readFurniture(packet);
-        if(layoutId == null || music == null || !ItemWhitelist.canBuy(packet.schema(), ItemWhitelist.MUSIC, music) || furniture == null) {
+        if(layoutId == null || music == null || !IglooMusic.canPlay(packet, music) || furniture == null) {
             return false;
         }
 

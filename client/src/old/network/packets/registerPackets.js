@@ -32,6 +32,7 @@ import { receivePuckPacket } from "./world/puckPacket.js";
 import { receiveDigCoinsPacket } from "./world/digCoinsPacket.js";
 import { receiveBuyEpfItemPacket, receiveDrillsRolledPacket, receiveFieldOpPacket } from "./world/epfPacket.js";
 import { GAME_QUEUES } from "./world/gamePacket.js";
+import { MUSIC_QUEUES } from "./world/musicPacket.js";
 import { receiveFindBuddyPacket, receiveModeratorPlayerPacket, receiveIgnoreUpdatePacket, receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from "./friends/friendPacket.js";
 
 const TOPIC_PACKETS = [
@@ -105,7 +106,8 @@ const USER_PACKETS = {
     "buy_epf_item": receiveBuyEpfItemPacket,
     "field_op": receiveFieldOpPacket,
     ...TABLE_QUEUES,
-    ...GAME_QUEUES
+    ...GAME_QUEUES,
+    ...MUSIC_QUEUES
 };
 
 export function registerPackets() {

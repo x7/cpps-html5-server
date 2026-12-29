@@ -1,9 +1,18 @@
-export function hideRoom(scene) {
+export function pauseRoomMusic(scene) {
     scene.pausedRoomMusic = Array.from(scene.audioManager.musicPlaying.keys());
     for(const key of scene.pausedRoomMusic) {
         scene.audioManager.pause(key);
     }
+}
 
+export function resumeRoomMusic(scene) {
+    for(const key of scene.pausedRoomMusic) {
+        scene.audioManager.resume(key);
+    }
+}
+
+export function hideRoom(scene) {
+    pauseRoomMusic(scene);
     scene.hiddenScenes = [];
     for(const otherScene of scene.scene.manager.getScenes(true)) {
         if(otherScene === scene || !otherScene.sys.settings.visible) {
@@ -18,10 +27,7 @@ export function hideRoom(scene) {
 }
 
 export function showRoom(scene) {
-    for(const key of scene.pausedRoomMusic) {
-        scene.audioManager.resume(key);
-    }
-
+    resumeRoomMusic(scene);
     for(const hiddenScene of scene.hiddenScenes) {
         hiddenScene.sys.setVisible(true);
     }

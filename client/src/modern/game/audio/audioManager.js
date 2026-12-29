@@ -42,6 +42,10 @@ export class AudioManager {
 
         const audioSettings = scene.cache.json.get("audio-json")?.[key];
         const audio = scene.sound.add(key, { ...audioSettings });
+        this.start(key, audio);
+    }
+
+    start(key, audio) {
         audio.setMute(this.shouldMute(key));
         audio.play();
         this.musicPlaying.set(key, audio);

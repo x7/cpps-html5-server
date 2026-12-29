@@ -22,7 +22,10 @@ export function startScriptedMovie(scene, parent) {
 
     const { scripts } = scene.cache.json.get(scene.assetKey + "movie");
 
-    return startMovie(scene, parent, createScripts(scripts.code, hooks));
+    const movieScripts = createScripts(scripts.code, hooks);
+    scene.prepareScripts?.(movieScripts);
+
+    return startMovie(scene, parent, movieScripts, { rootName: scene.rootName });
 }
 
 export function sendInput(movie, device, name) {

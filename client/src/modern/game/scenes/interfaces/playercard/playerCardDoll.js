@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { sendUpdateClothingPacket } from "../../../../network/packets/penguin/updateClothingPacket";
 import { sendPuffleActionPacket } from "../../../../network/packets/puffle/pufflePacket";
 import { getColorTint } from "../../../penguin/penguinClothing";
@@ -22,21 +23,11 @@ export function drawPaperDoll(scene, penguin) {
     }
 
     const items = penguin.getItems();
-    const mascot = isMascot(scene.username);
-    paperDoll.body.setTint(getColorTint(penguin.getColor()));
-    paperDoll.body.setVisible(!mascot);
-    paperDoll.outline.setVisible(!mascot);
-
     if(items.background) {
         addPhoto(scene, paperDoll.photo, items.background);
     }
 
-    for(const slot of getPaperSlots(items, mascot)) {
-        if(items[slot]) {
-            addPaperItem(scene, paperDoll.items, slot, items[slot]);
-        }
-    }
-
+    dressPaperDoll(scene, paperDoll, scene.username, penguin.getColor(), items);
     if(items.pin) {
         addPin(scene, paperDoll.items, items.pin);
     }
@@ -44,6 +35,39 @@ export function drawPaperDoll(scene, penguin) {
     const puffle = roomManager.getRoom()?.getPlayerByUsername(scene.username)?.puffle;
     if(puffle != null) {
         addPufflePaper(scene, paperDoll.items, puffle);
+    }
+}
+
+// a penguin like the one on the player card, but on its own
+
+export function createPaperDoll(scene, username, { color, items }) {
+    const { body, outline } = PAPER_DOLL;
+
+    // dollBody
+    const dollBody = scene.add.image(body.x, body.y, "playercard", "playercard/body");
+    dollBody.setOrigin(0, 0);
+    dollBody.setTintMode(Phaser.TintModes.FILL);
+
+    // dollOutline
+    const dollOutline = scene.add.image(outline.x, outline.y, "playercard", "playercard/outline");
+    dollOutline.setOrigin(0, 0);
+
+    const dollItems = scene.add.container(0, 0);
+    dressPaperDoll(scene, { body: dollBody, outline: dollOutline, items: dollItems }, username, color, items);
+
+    return scene.add.container(0, 0, [dollBody, dollOutline, dollItems]);
+}
+
+function dressPaperDoll(scene, paperDoll, username, color, items) {
+    const mascot = isMascot(username);
+    paperDoll.body.setTint(getColorTint(color));
+    paperDoll.body.setVisible(!mascot);
+    paperDoll.outline.setVisible(!mascot);
+
+    for(const slot of getPaperSlots(items, mascot)) {
+        if(items[slot]) {
+            addPaperItem(scene, paperDoll.items, slot, items[slot], username);
+        }
     }
 }
 
@@ -69,10 +93,14 @@ function addPhoto(scene, parent, itemId) {
     });
 }
 
-function addPaperItem(scene, parent, slot, itemId) {
+function addPaperItem(scene, parent, slot, itemId, username) {
     const key = `paper_${itemId}`;
     loadClothingTexture(scene, key, `assets/clothing/paper/${itemId}.json`, "assets/clothing/paper", () => {
-        const paper = scene.add.image(PAPER_DOLL.origin.x, PAPER_DOLL.origin.y, key, getItemFrame("paper", itemId, scene.username));
+        if(!parent.active) {
+            return;
+        }
+
+        const paper = scene.add.image(PAPER_DOLL.origin.x, PAPER_DOLL.origin.y, key, getItemFrame("paper", itemId, username));
         paper.setOrigin(0.5, 0.5);
         paper.depth = WORLD_SLOTS.indexOf(slot);
         addRemoveOnClick(scene, paper, slot);

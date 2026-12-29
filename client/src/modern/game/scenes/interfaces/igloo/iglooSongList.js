@@ -25,19 +25,43 @@ const ROW_HEIGHT = 60;
 const SONG_STYLE = { fontFamily: "cpBurbankSmall", fontSize: "16px", color: "#3d82c4" };
 
 export function createSongList(scene) {
-    const songs = scene.add.container(297, 183);
-    songs.setScale(0.956);
-    SONGS.forEach((song, index) => {
-        const column = Math.floor(index / SONGS_PER_COLUMN);
-        const row = index % SONGS_PER_COLUMN;
-        songs.add(createSong(scene, song, column * COLUMN_WIDTH, row * ROW_HEIGHT));
-    });
+    const songs = createList(scene, 183);
+    fillList(scene, songs, SONGS);
 
     return songs;
 }
 
+export function createTrackList(scene) {
+    return createList(scene, 310);
+}
+
+// saved tracks have negative music ids
+
+export function showTracks(scene, tracks) {
+    const list = scene.musicMenu.tracks;
+    list.removeAll(true);
+    fillList(scene, list, tracks.map((track) => ({ id: -track.id, name: track.name })));
+    showSelectedSong(scene);
+}
+
+function createList(scene, y) {
+    const list = scene.add.container(297, y);
+    list.setScale(0.956);
+
+    return list;
+}
+
+function fillList(scene, list, songs) {
+    songs.forEach((song, index) => {
+        const column = Math.floor(index / SONGS_PER_COLUMN);
+        const row = index % SONGS_PER_COLUMN;
+        list.add(createSong(scene, song, column * COLUMN_WIDTH, row * ROW_HEIGHT));
+    });
+}
+
 export function showSelectedSong(scene) {
-    for(const song of scene.musicMenu.songs.list) {
+    const { songs, tracks } = scene.musicMenu;
+    for(const song of [...songs.list, ...tracks.list]) {
         const selected = song.songId === scene.editIgloo.music;
         song.background.setFrame(selected ? "iglooeditor16/musicSong2" : "iglooeditor16/musicSong1");
         song.label.setColor(selected ? "#ffffff" : "#3d82c4");

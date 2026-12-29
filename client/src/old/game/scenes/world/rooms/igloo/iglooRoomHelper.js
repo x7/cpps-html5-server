@@ -3,7 +3,9 @@ import { getFloorSpots, pickSpawnSpot } from '../../../../../../shared/game/iglo
 import { addIglooImage, showIglooLayers } from '../../../../../../shared/game/igloo/iglooLayers.js';
 import { keepPufflesInIgloo } from '../../../../puffles/puffleRoomHelper.js';
 import { sendMovementPacket } from '../../../../../network/packets/penguin/movementPacket.js';
-import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
+import { createCollisionMap, playMusic, updateMusic } from '../roomSceneHelper.js';
+import { TrackMusic } from '../../../../../../shared/game/music/trackPlayer.js';
+import { readMix } from '../../../games/mixmaster/mixPacks.js';
 import { getAreasKey, getBlockKey, getIglooKey, getMusicKey, queueIglooAssets } from './iglooAssets.js';
 import { setupIglooDoor, setupIglooExit } from './iglooDoor.js';
 import { setupFurnitureEditing } from './iglooFurnitureEdit.js';
@@ -80,6 +82,11 @@ function showIglooMusic(scene) {
 
     if(scene.igloo.music > 0) {
         playMusic(scene, getMusicKey(scene.igloo.music));
+    }
+
+    if(scene.igloo.music < 0) {
+        scene.music = new TrackMusic(scene, -scene.igloo.music, readMix);
+        updateMusic(scene);
     }
 }
 

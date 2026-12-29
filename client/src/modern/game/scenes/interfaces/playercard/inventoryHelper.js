@@ -6,8 +6,11 @@ import { loadClothingTexture } from "../../../../../shared/game/penguin/clothing
 import { addLoadingSpinner } from "../../../../../shared/game/scenes/loadingSpinner.js";
 import { sendUpdateClothingPacket } from "../../../../network/packets/penguin/updateClothingPacket";
 import { showMembersOnly } from "../../../../../shared/game/membership/membership.js";
+import { openAward } from "../../../../../shared/game/scenes/closeups/awards/awards.js";
+import { SCENE_CLOSEUP_AWARD, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_INTERFACE_PLAYER_CARD } from "../../sceneNames";
 import { fadeLockedIcon, isLockedItem } from "../../../../../shared/game/membership/lockedItems.js";
 
+const AWARD_SCENES = { awardScene: SCENE_CLOSEUP_AWARD, cardScene: SCENE_INTERFACE_PLAYER_CARD, progressScene: SCENE_INTERFACE_NINJA_PROGRESS };
 const LOADING_SPINNER = { texture: "load", frame: "load/spinner0001", animation: "load_spinner_animation" };
 
 export function createInventoryGrid(scene, parent) {
@@ -120,8 +123,8 @@ function wearItem(scene, item) {
     }
 
     const slot = INVENTORY_TYPE_SLOTS[item.type] ?? item.type;
-    // TODO: awards need their own packet
     if(slot === "other") {
+        openAward(scene, item.id, AWARD_SCENES);
         return;
     }
 

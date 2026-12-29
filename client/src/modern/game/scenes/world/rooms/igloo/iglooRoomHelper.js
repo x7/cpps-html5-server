@@ -2,6 +2,8 @@ import { PLACEMENT, getLayout, isSameLayout, loadThen, showFurniture } from "../
 import { getFloorSpots } from "../../../../../../shared/game/igloo/iglooFloor.js";
 import { addIglooImage, showIglooLayers } from "../../../../../../shared/game/igloo/iglooLayers.js";
 import { roomManager } from "../../../../rooms/roomManager.js";
+import { TrackMusic } from "../../../../../../shared/game/music/trackPlayer.js";
+import { readStudioSong } from "../../../games/soundstudio/studioSongs.js";
 import { createCollisionMap } from "../roomSceneHelper.js";
 import { getAreasKey, getBlockKey, getBuildingKey, getLocationKey, getMusicKey, queueIglooAssets } from "./iglooAssets.js";
 import { setupIglooDoor } from "./iglooDoor.js";
@@ -105,6 +107,11 @@ function showIglooMusic(scene) {
         scene.iglooMusic = getMusicKey(scene.igloo.music);
         scene.audioManager.play(scene.iglooMusic);
         scene.audioManager.setLoop(scene.iglooMusic, true);
+    }
+
+    if(scene.igloo.music < 0) {
+        scene.iglooMusic = "igloo_music_track";
+        scene.audioManager.start(scene.iglooMusic, new TrackMusic(scene, -scene.igloo.music, readStudioSong));
     }
 }
 

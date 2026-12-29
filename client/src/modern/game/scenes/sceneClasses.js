@@ -8,6 +8,8 @@ import { IceFishingScene } from "./games/icefishing/icefishing.js";
 import { HydroHopperScene } from "./games/hydrohopper/hydrohopper.js";
 import { PuffleRoundupScene } from "./games/roundup/roundup.js";
 import { DanceContestScene } from "./games/dancecontest/dancecontest.js";
+import { SoundStudioScene, TrackListScene } from "./games/soundstudio/soundstudio.js";
+import { InterfaceDanceMusicScene } from "./interfaces/dancemusic/danceMusic.js";
 import { CatchinWavesScene } from "./games/catchinwaves/catchinwaves.js";
 import { PuffleRescueScene } from "./games/pufflerescue/pufflerescue.js";
 import { JetPackAdventureScene } from "./games/jetpack/jetpack.js";
@@ -117,6 +119,7 @@ import { RainbowCannonPromptScene } from "./closeups/rainbowcannonprompt/rainbow
 import { RainbowPuffleQuestScene } from "./closeups/rainbowpufflequest/rainbowpufflequest.js";
 import { RainbowAdoptionScene } from "./closeups/rainbowadoption/rainbowadoption.js";
 import { GiveTourScene } from "../../../shared/game/scenes/closeups/givetour/givetour.js";
+import { AwardScene } from "./closeups/awards/awards.js";
 import { TourGuideScene } from "./closeups/tourguide/tourguide.js";
 import { PenguinArtScene } from "./closeups/penguinart/penguinArt.js";
 import { MancalaHelpScene } from "./closeups/mancalahelp/mancalahelp.js";
@@ -219,6 +222,9 @@ export const classScenes = {
     "interfacewaddlescene": InterfaceWaddleScene,
     "interfacecardwaddlescene": InterfaceCardWaddleScene,
     "dancecontestscene": DanceContestScene,
+    "soundstudioscene": SoundStudioScene,
+    "tracklistscene": TrackListScene,
+    "interfacedancemusicscene": InterfaceDanceMusicScene,
     "catchinwavesscene": CatchinWavesScene,
     "pufflerescuescene": PuffleRescueScene,
     "jetpackadventurescene": JetPackAdventureScene,
@@ -340,6 +346,7 @@ export const classScenes = {
     "rainbowadoptionscene": RainbowAdoptionScene,
     "tourguidescene": TourGuideScene,
     "givetourscene": GiveTourScene,
+    "awardscene": AwardScene,
     "penguinartscene": PenguinArtScene,
     "mancalahelpscene": MancalaHelpScene,
     "caveminedigposterscene": CaveMineDigPosterScene,

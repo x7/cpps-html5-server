@@ -49,6 +49,7 @@ public enum ErrorKey {
     PLAYER_IN_ROOM("player_in_room"),
     IGLOO_CLOSED("igloo_closed"),
     IGLOO_NOT_SAVED("igloo_not_saved"),
+    TRACK_NOT_SAVED("track_not_saved"),
     KICK("kick"),
     MODERATOR_BAN("moderator_ban"),
     GAME_CHEAT("game_cheat"),

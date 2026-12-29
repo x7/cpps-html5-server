@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import '../shared/game/credits.js';
 import '../shared/game/assets/decodeImages.js';
 import '../shared/game/assets/assetVersion.js';
 import { showHelpWithoutWebgl } from '../shared/game/webgl/webglHelp.js';

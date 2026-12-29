@@ -53,3 +53,7 @@ npm run dev
 Open the link Vite gives you (usually http://localhost:5173) and you're good to go. Pick a version from the home page, or go straight to http://localhost:5173/modern or http://localhost:5173/old. The client expects the server on localhost:8080 so start that first.
 
 The [docs](https://fruitypenguin.com/docs) cover the rest, like hosting it on your own domain, running more than one server and adding packets, items, rooms and minigames. They're also at http://localhost:5173/docs while the client is running.
+
+## Credits
+
+This project is made by [x7](https://github.com/x7). You're welcome to use it, but if you run it or take any part of it for your own project (rooms, minigames, code, atlases, anything), please credit me with a link back to [this repo](https://github.com/x7/cpps-html5-server). The game also prints a credit in the browser console, so please leave that line in.

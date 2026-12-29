@@ -5,19 +5,14 @@ export function getEmptyItems() {
 }
 
 export function loadClothingTexture(scene, key, url, path, callback) {
-    trackClothing(scene, key, url);
-
-    if(scene.textures.exists(key)) {
-        callback();
-        return;
-    }
-
-    scene.load.once(`filecomplete-multiatlas-${key}`, callback);
-    scene.load.multiatlas(key, url, path);
-    startLoading(scene);
+    loadTexture(scene, "multiatlas", key, [url, path], callback);
 }
 
 export function loadImageTexture(scene, key, url, callback) {
+    loadTexture(scene, "image", key, [url], callback);
+}
+
+function loadTexture(scene, type, key, [url, path], callback) {
     trackClothing(scene, key, url);
 
     if(scene.textures.exists(key)) {
@@ -25,8 +20,14 @@ export function loadImageTexture(scene, key, url, callback) {
         return;
     }
 
-    scene.load.once(`filecomplete-image-${key}`, callback);
-    scene.load.image(key, url);
+    const loaded = `filecomplete-${type}-${key}`;
+    const isLoading = scene.load.isLoading() && scene.load.listenerCount(loaded) > 0;
+    scene.load.once(loaded, callback);
+    if(isLoading) {
+        return;
+    }
+
+    scene.load[type](key, url, path);
     startLoading(scene);
 }
 

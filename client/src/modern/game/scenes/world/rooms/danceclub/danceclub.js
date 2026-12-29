@@ -3,12 +3,13 @@ import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { createCollisionMap } from "../roomSceneHelper.js";
-import { SCENE_GAME_DANCE_CONTEST, SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE, SCENE_ROOM_TOWN } from "../../../sceneNames";
+import { SCENE_GAME_DANCE_CONTEST, SCENE_GAME_SOUND_STUDIO, SCENE_INTERFACE_DANCE_MUSIC, SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE, SCENE_ROOM_TOWN } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { DANCE_CLUB_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { onGamePromptTrigger, onGameTrigger } from "../../triggers/gameTrigger";
+import { onGamePromptTrigger } from "../../triggers/gameTrigger";
 import { walkToPoint } from "../../walkHelper";
+import { StageScreen } from "./stageScreen.js";
 
 const ROOM_SOUNDS = [
 	"dance_club_sfx_LightOff.mp3",
@@ -48,6 +49,8 @@ export class DanceclubScene extends RoomScene {
 			"name": "danceclub_walking_trigger",
 			"paths": ["assets/world/rooms/danceclub/danceclub_walking_trigger.png"]
 		});
+
+		StageScreen.preload(this);
 
 		for(const file of ROOM_SOUNDS) {
 			this.assetManager.load({
@@ -314,6 +317,7 @@ export class DanceclubScene extends RoomScene {
 		const danceclubTvscreenMc = this.add.sprite(441.7, -53, "dance_club", "danceclub_tvscreen_mc_idle_0001");
 		danceclubTvscreenMc.setOrigin(0, 0);
 		danceclubTvscreenMc.setDepth(900001);
+		this.stageScreen = new StageScreen(this);
 
 		// danceclubLounge
 		const danceclubLounge = this.add.image(1269.9, 440, "dance_club", "DefineSprite_343");
@@ -525,7 +529,7 @@ export class DanceclubScene extends RoomScene {
 			onJoinRoomTrigger(SCENE_ROOM_BOILER_ROOM, 1120, 640);
 		}]);
 		this.triggers.push([danceclubMixmasterGameTrigger, () => {
-			onGameTrigger(this, "danceclub_mixmaster_game_trigger");
+			onGamePromptTrigger(this, "danceclub_mixmaster_game_trigger", "Would you like to play SoundStudio?", SCENE_GAME_SOUND_STUDIO);
 		}]);
 
 		this.triggers.push([danceclubDancingGameTrigger, () => {
@@ -644,6 +648,7 @@ export class DanceclubScene extends RoomScene {
 		this.audioManager.play(DANCE_CLUB_ROOM_MUSIC);
 
 		super.createContent(this);
+		this.sceneManager.launch(SCENE_INTERFACE_DANCE_MUSIC);
 	}
 
 	update() {

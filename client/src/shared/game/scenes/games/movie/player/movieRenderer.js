@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { getBoundsIn, getScreenMatrix, getListBounds } from "./hitTests.js";
 import { drawInMaskGroup, hideUnusedMaskGroups, applyMaskFilter, applyMaskTexture, createClipMask, createMask, cropToMask, joinMask } from "./masks.js";
-import { IDENTITY, multiply, scaleMatrix, transformBox } from "./matrix.js";
+import { IDENTITY, intersectBox, multiply, scaleMatrix, transformBox } from "./matrix.js";
 import { current, getGroupKey } from "./movieData.js";
 import { drawText } from "./movieText.js";
 import { createSlot, getPieceKey, getTint, mixEffects, placePiece, tintColor } from "./pieces.js";
@@ -166,7 +166,7 @@ export function collectClip(movie, clip, parentMatrix, context, items) {
     };
 
     if(clip.kind !== "button" && isClickable(clip) && !context.capturesMouse) {
-        addHitBox(movie, clip, getHitBox(clip, matrix));
+        addHitBox(movie, clip, getHitBox(clip, matrix), context);
     }
 
     const collect = COLLECTORS[clip.kind];
@@ -238,14 +238,17 @@ function collectButton(movie, clip, matrix, context, items) {
     }
 
     if(!context.capturesMouse) {
-        addHitBox(movie, clip, hitBox);
+        addHitBox(movie, clip, hitBox, context);
     }
 }
 
-function addHitBox(movie, clip, box) {
-    if(box != null) {
-        movie.hitList.push({ clip: clip, box: box });
+function addHitBox(movie, clip, box, context) {
+    if(box == null) {
+        return;
     }
+
+    const mask = current.options.masksHits ? getTextMask(context) : null;
+    movie.hitList.push({ clip: clip, box: intersectBox(mask, box) });
 }
 
 function collectText(movie, clip, matrix, context, items) {
@@ -254,8 +257,18 @@ function collectText(movie, clip, matrix, context, items) {
     }
 
     if(!context.outline) {
-        items.push({ clip: clip, matrix: matrix, alpha: context.alpha, tintClip: context.tintClip, mask: current.options.masksText ? context.mask : context.textMask });
+        items.push({ clip: clip, matrix: matrix, alpha: context.alpha, tintClip: context.tintClip, mask: getTextMask(context) });
     }
+}
+
+function getTextMask({ mask, shape, textMask }) {
+    if(!current.options.masksText) {
+        return textMask;
+    }
+
+    const bounds = current.movie.bounds[shape?.key];
+
+    return bounds == null ? mask : intersectBox(mask, transformBox(bounds, shape.matrix));
 }
 
 function collectLeaf(movie, clip, matrix, context, items) {

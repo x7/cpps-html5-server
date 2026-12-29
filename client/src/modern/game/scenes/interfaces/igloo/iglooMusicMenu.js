@@ -2,9 +2,11 @@ import { showIglooPanel } from "../../../../../shared/game/igloo/iglooEditorHelp
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { onJoinRoomTrigger } from "../../world/triggers/joinRoomTrigger";
 import { SCENE_ROOM_DANCE_CLUB } from "../../sceneNames";
-import { createSongList, showSelectedSong } from "./iglooSongList.js";
+import { getTracks } from "../../../../../shared/game/music/musicTracks.js";
+import { createSongList, createTrackList, showSelectedSong, showTracks } from "./iglooSongList.js";
 
 const MENU_OPEN_Y = 64;
+const STUDIO_SCALE = 0.956;
 
 const BLUE_TEXT = { fontFamily: "cpBurbankSmallBold", color: "#3d82c4", align: "center" };
 const BUTTON_STYLE = { ...BLUE_TEXT, fontSize: "18px" };
@@ -20,7 +22,8 @@ export function createIglooMusicMenu(scene, parts) {
 
     const frame = addImage(scene, 264, 2, "musicFrame");
     const studio = createStudioTab(scene);
-    addInFrontOf(menu, parts.overlay, [frame, ...studio]);
+    const tracks = createTrackList(scene);
+    addInFrontOf(menu, parts.overlay, [frame, ...Object.values(studio), tracks]);
 
     parts.goToButton.setPosition(1000, 105);
     const goToLabel = addLabel(scene, 1114, 127, "Go to SoundStudio", BUTTON_STYLE);
@@ -33,7 +36,7 @@ export function createIglooMusicMenu(scene, parts) {
     const songs = createSongList(scene);
     addInFrontOf(menu, parts.penguinPanel, songs);
 
-    scene.musicMenu = { songs, studio, penguinPanel: parts.penguinPanel };
+    scene.musicMenu = { songs, tracks, studio, penguinPanel: parts.penguinPanel };
     showPenguinTab(scene, true);
 }
 
@@ -57,29 +60,48 @@ export function showPenguinTab(scene, shown) {
     const menu = scene.musicMenu;
     menu.penguinPanel.visible = shown;
     showIglooPanel(menu.songs, shown);
-    for(const part of menu.studio) {
+    showIglooPanel(menu.tracks, !shown);
+    for(const part of Object.values(menu.studio)) {
         part.visible = !shown;
         if(part.input) {
             part.input.enabled = !shown;
         }
     }
+
+    if(!shown) {
+        showSavedTracks(scene);
+    }
+}
+
+async function showSavedTracks(scene) {
+    const { studio } = scene.musicMenu;
+    studio.description.visible = false;
+    const tracks = await getTracks();
+    if(!studio.panel.active || !studio.panel.visible) {
+        return;
+    }
+
+    showTracks(scene, tracks);
+    studio.description.visible = tracks.length === 0;
 }
 
 function createStudioTab(scene) {
     const panel = addImage(scene, 284, 92, "musicStudioPanel");
-    const description = scene.add.text(626, 300, "Members can record and share tracks in SoundStudio!", DESCRIPTION_STYLE);
+    panel.setScale(STUDIO_SCALE);
+    const description = scene.add.text(611, 291, "Members can record and share tracks in SoundStudio!", DESCRIPTION_STYLE);
     description.setOrigin(0.5, 0);
 
-    const goThereButton = addImage(scene, 1033, 206, "musicGoThere");
+    const goThereButton = addImage(scene, 1000, 201, "musicGoThere");
+    goThereButton.setScale(STUDIO_SCALE);
     goThereButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
     addButtonStates(goThereButton, "iglooeditor16/musicGoThere");
     goThereButton.on("pointerup", () => {
         joinSoundStudio();
     });
 
-    const goThereLabel = addLabel(scene, 1167, 242, "Go There!", GO_THERE_STYLE);
+    const goThereLabel = addLabel(scene, 1128, 235, "Go There!", GO_THERE_STYLE);
 
-    return [panel, description, goThereButton, goThereLabel];
+    return { panel, description, goThereButton, goThereLabel };
 }
 
 function addInFrontOf(menu, part, children) {

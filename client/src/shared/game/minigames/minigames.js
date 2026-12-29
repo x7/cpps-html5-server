@@ -15,6 +15,8 @@ const MINIGAMES = {
     MyPuffleScene: { room: 917, name: "Paint By Letters: My Puffle", logo: "mypuffle" },
     BurntOutBulbsScene: { room: 918, name: "Paint By Letters: Burnt out Bulbs", logo: "burntoutbulbs" },
     LimeGreenDojoCleanScene: { room: 919, name: "Paint By Letters: Lime Green Dojo Clean", logo: "limegreendojo" },
+    MixMasterScene: { room: 926, name: "DJ3K" },
+    SoundStudioScene: { room: 926, name: "SoundStudio" },
     PuffleRescueScene: { room: 949, name: "Puffle Rescue", logo: "rescue" },
     SystemDefenderScene: { room: 950, name: "System Defender", logo: "systemdefend" },
     DanceContestScene: { room: 952, name: "Dance Contest", logo: "dancing" },

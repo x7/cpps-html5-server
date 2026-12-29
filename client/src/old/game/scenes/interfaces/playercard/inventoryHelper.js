@@ -6,6 +6,8 @@ import { getCardPlayer } from './cardPlayer.js';
 import { loadItemIcon } from '../../../penguin/penguinClothing.js';
 import { sendUpdateClothingPacket } from '../../../../network/packets/penguin/updateClothingPacket.js';
 import { showMembersOnly } from '../../../../../shared/game/membership/membership.js';
+import { openAward } from '../../../../../shared/game/scenes/closeups/awards/awards.js';
+import { SCENE_CLOSEUP_AWARD, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_INTERFACE_PLAYER_CARD } from '../../sceneNames.js';
 import { fadeLockedIcon, isLockedItem } from '../../../../../shared/game/membership/lockedItems.js';
 
 const GRID_LEFT = 688;
@@ -30,6 +32,7 @@ const ITEM_TYPES = {
 };
 
 const OTHER_TYPES = ["flag", "award", "photo"];
+const AWARD_SCENES = { awardScene: SCENE_CLOSEUP_AWARD, cardScene: SCENE_INTERFACE_PLAYER_CARD, progressScene: SCENE_INTERFACE_NINJA_PROGRESS };
 const WEAR_SLOTS = { flag: "pin", photo: "background", colour: "color" };
 
 export function drawInventory(scene) {
@@ -135,8 +138,8 @@ function wearItem(scene, item) {
     }
 
     const type = ITEM_TYPES[item.type];
-    // TODO: awards need their own packet
     if(type === "award") {
+        openAward(scene, item.id, AWARD_SCENES);
         return;
     }
 

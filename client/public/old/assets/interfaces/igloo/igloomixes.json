@@ -1,0 +1,62 @@
+{
+  "textures": [
+    {
+      "image": "igloomixes0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 133,
+        "h": 206
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "igloomixes/cassetteBtn",
+          "frame": {
+            "x": 0,
+            "y": 114,
+            "w": 119,
+            "h": 92
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 21,
+            "y": 19,
+            "w": 119,
+            "h": 92
+          },
+          "sourceSize": {
+            "w": 160,
+            "h": 130
+          }
+        },
+        {
+          "filename": "igloomixes/cassetteBtnOver",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 133,
+            "h": 112
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 15,
+            "y": 9,
+            "w": 133,
+            "h": 112
+          },
+          "sourceSize": {
+            "w": 160,
+            "h": 130
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

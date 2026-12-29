@@ -5,7 +5,7 @@ import { showIglooLock, showIglooPanel, toggleIglooLock } from '../../../../../s
 import { hideFurnitureSelector, openFurnitureGrid, setupSelectorHitArea, openIglooGrid, startIglooEdit, stopIglooEdit, toggleFurnitureSelector } from './iglooEditorHelper.js';
 import { sendIglooLockPacket } from '../../../../network/packets/world/iglooPacket.js';
 import { checkMember } from '../../../../../shared/game/membership/membership.js';
-import { SCENE_CATALOG_FURNITURE, SCENE_CATALOG_IGLOO, SCENE_IGLOO_EDITOR, SCENE_INTERFACE_IGLOO_MUSIC } from '../../sceneNames.js';
+import { SCENE_CATALOG_FURNITURE, SCENE_CATALOG_IGLOO, SCENE_IGLOO_EDITOR, SCENE_INTERFACE_IGLOO_MIXES, SCENE_INTERFACE_IGLOO_MUSIC } from '../../sceneNames.js';
 
 export class IglooEditorScene extends BaseScene {
 	constructor() {
@@ -18,6 +18,12 @@ export class IglooEditorScene extends BaseScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "iglooeditor",
 			paths: ["assets/interfaces/igloo/iglooeditor.json"]
+		});
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "igloomixes",
+			paths: ["assets/interfaces/igloo/igloomixes.json"]
 		});
 	}
 
@@ -47,6 +53,9 @@ export class IglooEditorScene extends BaseScene {
 		// iglooeditorEditorMusicBtn
 		const iglooeditorEditorMusicBtn = this.add.image(1368, 311, "iglooeditor", "iglooeditor/editorMusicBtn");
 		iglooeditorEditorMusicBtn.setOrigin(0, 0);
+
+		// igloomixesCassetteBtn
+		const igloomixesCassetteBtn = this.add.image(1425, 258, "igloomixes", "igloomixes/cassetteBtn");
 
 		// iglooeditorEditorArt2
 		const iglooeditorEditorArt2 = this.add.image(38, 748, "iglooeditor", "iglooeditor/editorArt2");
@@ -139,6 +148,7 @@ export class IglooEditorScene extends BaseScene {
 			iglooeditorEditorBlocker,
 			iglooeditorEditorFurnitureListBtn,
 			iglooeditorEditorMusicBtn,
+			igloomixesCassetteBtn,
 			iglooeditorEditorArt2,
 			iglooeditorEditorFurnitureCatalogBtn,
 			iglooeditorEditorIglooUpgradeBtn,
@@ -175,6 +185,7 @@ export class IglooEditorScene extends BaseScene {
 		iglooeditorEditorFurnitureSelectorMcButtonsMcAllMc.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		iglooeditorEditorIglooUpgradeBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		iglooeditorEditorFurnitureCatalogBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		igloomixesCassetteBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		iglooeditorEditorMusicBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		iglooeditorEditorFurnitureListBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		iglooeditorRoomLockIglooBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
@@ -209,6 +220,16 @@ export class IglooEditorScene extends BaseScene {
 			}
 
 			this.sceneManager.launch(SCENE_INTERFACE_IGLOO_MUSIC);
+		});
+
+		addButtonStates(igloomixesCassetteBtn, "igloomixes/cassetteBtn");
+
+		igloomixesCassetteBtn.on("pointerup", () => {
+			if(!checkMember(this, "game_dj3k_save")) {
+				return;
+			}
+
+			this.sceneManager.launch(SCENE_INTERFACE_IGLOO_MIXES);
 		});
 
 		addButtonStates(iglooeditorEditorFurnitureCatalogBtn, "iglooeditor/editorFurnitureCatalogBtn");

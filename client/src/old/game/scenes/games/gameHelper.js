@@ -1,7 +1,8 @@
+import { TrackMusic } from '../../../../shared/game/music/trackPlayer.js';
 import { hideInputs, showInputs } from '../inputHelper.js';
 
 export function hideRoom(scene) {
-    scene.pausedSounds = scene.sound.getAllPlaying();
+    scene.pausedSounds = [...scene.sound.getAllPlaying(), ...getPlayingMixes(scene)];
     for(const sound of scene.pausedSounds) {
         sound.pause();
     }
@@ -18,6 +19,12 @@ export function hideRoom(scene) {
     }
 
     hideInputs(scene.game);
+}
+
+function getPlayingMixes(scene) {
+    const music = scene.scene.manager.getScenes(true).map((otherScene) => otherScene.music);
+
+    return music.filter((mix) => mix instanceof TrackMusic && mix.isPlaying);
 }
 
 export function showRoom(scene) {
@@ -46,8 +53,8 @@ export function startMinigame(scene) {
     minigames.start(scene);
 }
 
-export function leaveMinigame(scene) {
-    minigames.leave(scene);
+export function leaveMinigame(scene, exitRoom = null) {
+    minigames.leave(scene, exitRoom);
 }
 
 export function endMinigame(scene, score, exitRoom = null) {

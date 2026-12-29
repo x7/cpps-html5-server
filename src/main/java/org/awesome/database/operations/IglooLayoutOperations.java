@@ -15,13 +15,19 @@ public class IglooLayoutOperations {
     private static final String COLUMNS = "layout.id, layout.slot, layout.building, layout.location, layout.flooring, layout.music, layout.furniture::text, layout.locked, layout.likes, layout.active";
 
     public static List<Map<String, Object>> getLayouts(String schema, int userId) {
-        String insertFirstLayout = "INSERT INTO igloo_layouts (user_id, slot, active) SELECT ?, 1, TRUE WHERE NOT EXISTS (SELECT 1 FROM igloo_layouts WHERE user_id = ?)";
-        Query.update(schema, insertFirstLayout, userId, userId);
+        addFirstLayout(schema, "id", userId);
 
         return Query.getAll(schema, "SELECT " + COLUMNS + " FROM igloo_layouts layout WHERE user_id = ? ORDER BY slot", IglooLayoutOperations::readLayout, userId);
     }
 
+    private static void addFirstLayout(String schema, String column, Object owner) {
+        String sql = "INSERT INTO igloo_layouts (user_id, slot, active) SELECT id, 1, TRUE FROM penguins WHERE " + column + " = ? AND NOT EXISTS (SELECT 1 FROM igloo_layouts WHERE user_id = penguins.id) ON CONFLICT DO NOTHING";
+        Query.update(schema, sql, owner);
+    }
+
     public static Map<String, Object> getActiveLayout(String schema, String username) {
+        addFirstLayout(schema, "username", username);
+
         String sql = "SELECT " + COLUMNS + " FROM igloo_layouts layout JOIN penguins penguin ON penguin.id = layout.user_id WHERE penguin.username = ? AND layout.active";
 
         Map<String, Object> layout = Query.getFirst(schema, sql, IglooLayoutOperations::readLayout, username);

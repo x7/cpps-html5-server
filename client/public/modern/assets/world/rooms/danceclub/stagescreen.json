@@ -1,0 +1,83 @@
+{
+  "textures": [
+    {
+      "image": "stagescreen0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 290,
+        "h": 413
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "stagescreen/front",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 290,
+            "h": 197
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 0,
+            "w": 290,
+            "h": 197
+          },
+          "sourceSize": {
+            "w": 292,
+            "h": 200
+          }
+        },
+        {
+          "filename": "stagescreen/screenOff",
+          "frame": {
+            "x": 0,
+            "y": 199,
+            "w": 229,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 229,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 229,
+            "h": 106
+          }
+        },
+        {
+          "filename": "stagescreen/screenOn",
+          "frame": {
+            "x": 0,
+            "y": 307,
+            "w": 229,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 229,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 229,
+            "h": 106
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

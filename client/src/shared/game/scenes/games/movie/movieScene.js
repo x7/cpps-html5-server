@@ -5,7 +5,7 @@ import { sendInput, startScriptedMovie, typeKey, updatePages } from "./movieScen
 
 export class MovieScene extends MovieGameScene {
     setMovie(settings) {
-        super.setMovie({ ...settings, options: { masks: "groups", keepFieldText: true } });
+        super.setMovie({ ...settings, options: { masks: "groups", keepFieldText: true, ...settings.options } });
     }
 
     createShell() {
@@ -42,9 +42,15 @@ export class MovieScene extends MovieGameScene {
 
     createContent() {
         super.createContent();
+        const handledKeys = new WeakSet();
 
         // All interactive events start here
         this.input.keyboard.on("keydown", (event) => {
+            if(handledKeys.has(event)) {
+                return;
+            }
+
+            handledKeys.add(event);
             this.pressKey(event);
         });
         // All interactive events end here

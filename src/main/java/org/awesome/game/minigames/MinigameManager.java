@@ -51,7 +51,16 @@ public class MinigameManager {
         }
 
         sessions.put(world.getUser(username), session.payOut());
-        awardCoins(world, username, game.path("scoreIsCoins").asBoolean() ? score : score / 10, stampGroup, session.earnedStamps(), false);
+        awardCoins(world, username, getCoins(game, session, score), stampGroup, session.earnedStamps(), false);
+    }
+
+    private static int getCoins(JsonNode game, GameSession session, int score) {
+        int coinsPerMinute = game.path("coinsPerMinute").asInt();
+        if(coinsPerMinute > 0) {
+            return session.getSeconds() * coinsPerMinute / 60;
+        }
+
+        return game.path("scoreIsCoins").asBoolean() ? score : score / 10;
     }
 
     public static void earnStamp(GameWorld world, String username, int stampId) {
