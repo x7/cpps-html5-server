@@ -15,9 +15,7 @@ async function sendRequest(method, path, token, body) {
     }
 
     const request = await fetch(getApiUrl(path), { method, headers, body }).catch(() => null);
-    if(request == null) {
-        return { "errorKey": "server_connection_failed" };
-    }
+    const response = await request?.json().catch(() => null);
 
-    return await request.json();
+    return response ?? { "errorKey": "server_connection_failed" };
 }

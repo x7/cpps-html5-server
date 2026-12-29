@@ -15,6 +15,8 @@ import java.util.List;
 import java.util.Map;
 
 public class Query {
+    private static final ThreadLocal<Boolean> failed = ThreadLocal.withInitial(() -> false);
+
     public interface RowReader<T> {
         T read(ResultSet row) throws Exception;
     }
@@ -128,7 +130,16 @@ public class Query {
         return sql.strip().replaceAll("\\s+", " ");
     }
 
+    public static void forgetFailure() {
+        failed.set(false);
+    }
+
+    public static boolean hasFailed() {
+        return failed.get();
+    }
+
     private static void logError(String sql, Exception error) {
+        failed.set(true);
         Logger.error("Database query failed: " + shorten(sql), error);
     }
 }

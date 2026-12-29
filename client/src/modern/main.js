@@ -4,6 +4,7 @@ import '../shared/game/assets/assetVersion.js';
 import { showHelpWithoutWebgl } from '../shared/game/webgl/webglHelp.js';
 import { SceneManager } from './game/scenes/sceneManager.js';
 import { AssetManager } from '../shared/game/assets/assetManager.js';
+import { showLoadError } from './game/scenes/error/errorHelper.js';
 import { GameManager } from '../shared/game/gameManager.js';
 import { AudioManager } from './game/audio/audioManager.js';
 import { PreloadAssetsScene } from './game/scenes/preload/PreloadAssetsScene.js';
@@ -40,7 +41,7 @@ const game = new Phaser.Game(config);
 
 const gameManager = new GameManager(game);
 const sceneManager = new SceneManager(game);
-const assetManager = new AssetManager(game);
+const assetManager = new AssetManager(game, showLoadError);
 const audioManager = new AudioManager(game, sceneManager, assetManager);
 
 game.registry.set("gameManager", gameManager);

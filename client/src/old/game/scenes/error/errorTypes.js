@@ -5,6 +5,8 @@ export const CONNECTION_LOST = "connection_lost";
 export const SERVER_SHUTDOWN = "server_shutdown";
 export const MULTI_CONNECTIONS = "multi_connections";
 export const TIME_OUT = "time_out";
+export const SESSION_EXPIRED = "session_expired";
+export const LOAD_ERROR = "load_error";
 // Connection errors end here
 
 // Login errors start here

@@ -1,0 +1,419 @@
+{
+  "textures": [
+    {
+      "image": "treasurebook0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 3943,
+        "h": 3896
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "treasurebook/bg",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "treasurebook/bg_close",
+          "frame": {
+            "x": 1399,
+            "y": 962,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "treasurebook/bg_closeDown",
+          "frame": {
+            "x": 1457,
+            "y": 962,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "treasurebook/bg_closeOver",
+          "frame": {
+            "x": 1399,
+            "y": 1020,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "treasurebook/coins",
+          "frame": {
+            "x": 1399,
+            "y": 3096,
+            "w": 1394,
+            "h": 732
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 54,
+            "y": 195,
+            "w": 1394,
+            "h": 732
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "treasurebook/cover",
+          "frame": {
+            "x": 2921,
+            "y": 0,
+            "w": 762,
+            "h": 951
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 379,
+            "y": 9,
+            "w": 762,
+            "h": 951
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "treasurebook/cover_close",
+          "frame": {
+            "x": 1457,
+            "y": 1020,
+            "w": 55,
+            "h": 55
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 1,
+            "w": 55,
+            "h": 55
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "treasurebook/cover_closeDown",
+          "frame": {
+            "x": 1457,
+            "y": 1077,
+            "w": 55,
+            "h": 55
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 1,
+            "w": 55,
+            "h": 55
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "treasurebook/cover_closeOver",
+          "frame": {
+            "x": 1399,
+            "y": 1078,
+            "w": 55,
+            "h": 55
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 1,
+            "w": 55,
+            "h": 55
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "treasurebook/exclusives",
+          "frame": {
+            "x": 0,
+            "y": 2430,
+            "w": 1397,
+            "h": 732
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 54,
+            "y": 195,
+            "w": 1397,
+            "h": 732
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "treasurebook/gotCodeOver",
+          "frame": {
+            "x": 3685,
+            "y": 71,
+            "w": 258,
+            "h": 69
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 258,
+            "h": 69
+          },
+          "sourceSize": {
+            "w": 258,
+            "h": 69
+          }
+        },
+        {
+          "filename": "treasurebook/interstitial",
+          "frame": {
+            "x": 1522,
+            "y": 0,
+            "w": 1396,
+            "h": 893
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 55,
+            "y": 34,
+            "w": 1396,
+            "h": 893
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "treasurebook/page01",
+          "frame": {
+            "x": 1522,
+            "y": 895,
+            "w": 1397,
+            "h": 732
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 54,
+            "y": 195,
+            "w": 1397,
+            "h": 732
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "treasurebook/page02",
+          "frame": {
+            "x": 0,
+            "y": 962,
+            "w": 1397,
+            "h": 732
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 54,
+            "y": 195,
+            "w": 1397,
+            "h": 732
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "treasurebook/page03",
+          "frame": {
+            "x": 1399,
+            "y": 2363,
+            "w": 1397,
+            "h": 731
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 54,
+            "y": 195,
+            "w": 1397,
+            "h": 731
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "treasurebook/page04",
+          "frame": {
+            "x": 1399,
+            "y": 1629,
+            "w": 1397,
+            "h": 732
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 54,
+            "y": 195,
+            "w": 1397,
+            "h": 732
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "treasurebook/page05",
+          "frame": {
+            "x": 0,
+            "y": 1696,
+            "w": 1397,
+            "h": 732
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 54,
+            "y": 195,
+            "w": 1397,
+            "h": 732
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "treasurebook/puffles",
+          "frame": {
+            "x": 0,
+            "y": 3164,
+            "w": 1397,
+            "h": 732
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 54,
+            "y": 195,
+            "w": 1397,
+            "h": 732
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "treasurebook/viewToysOver",
+          "frame": {
+            "x": 3685,
+            "y": 0,
+            "w": 258,
+            "h": 69
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 258,
+            "h": 69
+          },
+          "sourceSize": {
+            "w": 258,
+            "h": 69
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

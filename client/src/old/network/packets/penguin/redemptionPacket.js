@@ -8,8 +8,22 @@ import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
 
 export function subscribeRedemptionPackets() {
     const user = OLD_USER + ClientPenguin.getClient().getUsername();
-    getManager().subscribeUserQueue(user, "redemption", (response) => receiveRedemptionPacket(response, handleRedeemResponse));
-    getManager().subscribeUserQueue(user, "book_question", (response) => receiveRedemptionPacket(response, handleBookQuestion));
+    getManager().subscribeUserQueue(user, "redemption", receiveRedeemPacket);
+    getManager().subscribeUserQueue(user, "book_question", receiveBookQuestionPacket);
+}
+
+export function isWaitingForRedemption() {
+    const scene = getSceneManager().get(SCENE_REDEMPTION);
+
+    return getSceneManager().isActive(SCENE_REDEMPTION) && scene.waitView.visible;
+}
+
+export function receiveRedeemPacket(response) {
+    receiveRedemptionPacket(response, handleRedeemResponse);
+}
+
+export function receiveBookQuestionPacket(response) {
+    receiveRedemptionPacket(response, handleBookQuestion);
 }
 
 export function sendRedeemCodePacket(code) {

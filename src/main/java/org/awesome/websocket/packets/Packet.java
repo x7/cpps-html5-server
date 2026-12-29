@@ -3,6 +3,7 @@ package org.awesome.websocket.packets;
 import org.awesome.auth.PlayerPrincipal;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.PenguinData;
+import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.Server;
@@ -73,5 +74,9 @@ public record Packet(PlayerPrincipal player, Map<String, Object> data) {
 
     public void reply(String queue, Object message) {
         Messenger.sendToPlayer(world(), username(), queue, message);
+    }
+
+    public void replyError(ErrorKey error) {
+        reply("packet_error", Map.of("packet_type", getText("packet_type"), "success", false, "errorKey", error.getKey()));
     }
 }

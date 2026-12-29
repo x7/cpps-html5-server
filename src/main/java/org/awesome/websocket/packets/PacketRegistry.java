@@ -4,6 +4,8 @@ import io.github.classgraph.ClassGraph;
 import io.github.classgraph.ScanResult;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
+import org.awesome.database.Query;
+import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.world.GameWorld;
 import org.awesome.util.LogType;
 import org.awesome.util.Logger;
@@ -30,7 +32,23 @@ public class PacketRegistry {
             return;
         }
 
-        handler.handle(packet);
+        runHandler(handler, packetName, packet);
+    }
+
+    private static void runHandler(PacketHandler handler, String packetName, Packet packet) {
+        Query.forgetFailure();
+
+        try {
+            handler.handle(packet);
+        } catch(RuntimeException error) {
+            Logger.error("PACKET FAILED " + packetName + " from " + packet.username(), error);
+            packet.replyError(ErrorKey.DEFAULT_ERROR);
+            return;
+        }
+
+        if(Query.hasFailed()) {
+            packet.replyError(ErrorKey.DEFAULT_ERROR);
+        }
     }
 
     public static List<String> registerPackets() {

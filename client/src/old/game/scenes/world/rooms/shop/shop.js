@@ -2,9 +2,8 @@ import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js'
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
-import { SCENE_CATALOG_CLOTHING, SCENE_ROOM_GIFT_SHOP, SCENE_ROOM_TOWN } from '../../../sceneNames.js';
+import { SCENE_CATALOG_CLOTHING, SCENE_CATALOG_TREASURE_BOOK, SCENE_ROOM_GIFT_SHOP, SCENE_ROOM_TOWN } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 
 export class GiftShopScene extends RoomScene {
 	constructor() {
@@ -182,7 +181,7 @@ export class GiftShopScene extends RoomScene {
 		shopRedemptionTrigger.angle = 0.7478;
 		shopRedemptionTrigger.alpha = 0.001;
 		this.triggers.push([shopRedemptionTrigger, () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_TREASURE_BOOK);
 		}]);
 
 		// Creating animations starts here
@@ -263,7 +262,7 @@ export class GiftShopScene extends RoomScene {
 		});
 
 		shopRedemptionBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_TREASURE_BOOK);
 		});
 		shopChest.on("pointerover", () => {
 			shopChestStates.setFrame("shopChestStates0002");

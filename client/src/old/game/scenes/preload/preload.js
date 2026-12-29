@@ -1,6 +1,7 @@
 import { BaseScene } from '../../../../shared/game/scenes/baseScene.js';
 import { loadScene } from '../loading/loadingHelper.js';
-import { SCENE_PRELOAD, SCENE_START_SCREEN } from '../sceneNames.js';
+import { takeLoginData } from '../../../../shared/game/login/loginRedirect.js';
+import { SCENE_LOGIN, SCENE_PRELOAD, SCENE_START_SCREEN } from '../sceneNames.js';
 import errorsJson from '../../gamedata/interfaces/errors.json';
 
 export class PreloadScene extends BaseScene {
@@ -15,6 +16,9 @@ export class PreloadScene extends BaseScene {
 	}
 
 	createContent() {
-		loadScene(this, SCENE_START_SCREEN, "Loading Login Screen");
+		const loginData = takeLoginData();
+		const firstScene = loginData == null ? SCENE_START_SCREEN : SCENE_LOGIN;
+
+		loadScene(this, firstScene, "Loading Login Screen", loginData ?? {});
 	}
 }

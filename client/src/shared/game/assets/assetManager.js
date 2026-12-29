@@ -14,6 +14,8 @@ const LOADERS = {
     [ASSET_TYPES.VIDEO]: (loader, name, [path]) => loader.video(name, path)
 };
 
+const REQUIRED_TYPES = [ASSET_TYPES.BITMAP_FONT, ASSET_TYPES.JSON, ASSET_TYPES.MULTIATLAS, ASSET_TYPES.IMAGE];
+
 function isRoomMusic(type, path) {
     return type === ASSET_TYPES.AUDIO && path.includes("assets/world/rooms/") && !path.includes("/igloo/") && path.includes("music");
 }
@@ -23,8 +25,9 @@ function getExtension(path) {
 }
 
 export class AssetManager {
-    constructor(game) {
+    constructor(game, onLoadError) {
         this.game = game;
+        this.onLoadError = onLoadError;
         this.loadedAssets = new Set();
         this.memory = new AssetMemory(game, this.loadedAssets);
     }
@@ -48,12 +51,12 @@ export class AssetManager {
             return;
         }
 
-        this.forgetIfInterrupted(scene, type, name);
+        this.forgetIfMissing(scene, type, name);
         LOADERS[type](scene.load, name, paths);
     }
 
-    // a scene can close before its files are in, they have to load again next time
-    forgetIfInterrupted(scene, type, name) {
+    // a scene can close or lose files before they are in, they have to load again next time
+    forgetIfMissing(scene, type, name) {
         const forget = () => {
             if(this.isLoaded(type, name)) {
                 return;
@@ -64,7 +67,20 @@ export class AssetManager {
         };
 
         scene.events.once("shutdown", forget);
-        scene.load.once("complete", () => scene.events.off("shutdown", forget));
+        scene.load.once("complete", () => {
+            scene.events.off("shutdown", forget);
+            if(!REQUIRED_TYPES.includes(type) || this.isLoaded(type, name)) {
+                return;
+            }
+
+            forget();
+            this.reportLoadError(scene);
+        });
+    }
+
+    reportLoadError(scene) {
+        clearTimeout(this.errorTimer);
+        this.errorTimer = setTimeout(() => this.onLoadError(scene), 0);
     }
 
     isLoaded(type, name) {

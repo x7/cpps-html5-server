@@ -6,8 +6,20 @@ import { parsePacket, sendGatewayPacket } from "../packetUtil";
 
 export function subscribeRedemptionPackets() {
     const username = ClientPenguin.getClient().getUsername();
-    getManager().subscribeUserQueue(username, "redemption", (response) => receiveRedemptionPacket(response, handleRedeemResponse));
-    getManager().subscribeUserQueue(username, "book_question", (response) => receiveRedemptionPacket(response, handleBookQuestion));
+    getManager().subscribeUserQueue(username, "redemption", receiveRedeemPacket);
+    getManager().subscribeUserQueue(username, "book_question", receiveBookQuestionPacket);
+}
+
+export function isWaitingForRedemption() {
+    return getWaitingScene() != null;
+}
+
+export function receiveRedeemPacket(response) {
+    receiveRedemptionPacket(response, handleRedeemResponse);
+}
+
+export function receiveBookQuestionPacket(response) {
+    receiveRedemptionPacket(response, handleBookQuestion);
 }
 
 export function sendRedeemCodePacket(code) {

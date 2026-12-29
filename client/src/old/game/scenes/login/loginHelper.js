@@ -5,6 +5,7 @@ import { showLoading, hideLoading, switchScene, loadScene } from "../loading/loa
 import { SCENE_ACTIVATE, SCENE_FORGOT_PASSWORD, SCENE_REDEMPTION, SCENE_SERVER_SELECTION, SCENE_START_SCREEN } from "../sceneNames.js";
 import { postApi } from "../../../network/apiHelper.js";
 import { connect } from "../../../network/network.js";
+import { showSessionExpired } from "../../../network/packets/world/serverShutdownPacket.js";
 import { ClientPenguin } from "../../penguin/clientPenguin.js";
 import { getColorTint } from "../../penguin/penguin.js";
 import { loadClothingTexture } from "../../../../shared/game/penguin/clothingHelper.js";
@@ -132,7 +133,7 @@ function showLoginError(scene, { errorKey, data }) {
 }
 
 async function startSession(scene, player) {
-    const session = new PlayerSession("old/");
+    const session = new PlayerSession("old/", showSessionExpired);
     session.start(player);
 
     const connected = await connect(session.getAccessToken(), player.username).then(() => true, () => false);

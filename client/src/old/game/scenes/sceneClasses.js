@@ -80,6 +80,7 @@ import { NinjaCatalogScene } from "./catalogs/ninja/ninjacatalog.js";
 import { PetsCatalogScene } from "./catalogs/pets/petscatalog.js";
 import { PirateCatalogScene } from "./catalogs/pirate/piratecatalog.js";
 import { SportCatalogScene } from "./catalogs/sport/sportcatalog.js";
+import { TreasureBookScene } from "./catalogs/treasurebook/treasurebook.js";
 import { BinocularsScene } from "./closeups/binoculars/binoculars.js";
 import { TelescopeScene } from "./closeups/telescope/telescope.js";
 import { FairyFablesScene } from "./closeups/fairyfables/fairyfables.js";
@@ -208,6 +209,7 @@ export const classScenes = {
     "petscatalogscene": PetsCatalogScene,
     "piratecatalogscene": PirateCatalogScene,
     "sportcatalogscene": SportCatalogScene,
+    "treasurebookscene": TreasureBookScene,
     "binocularsscene": BinocularsScene,
     "telescopescene": TelescopeScene,
     "fairyfablesscene": FairyFablesScene,

@@ -112,7 +112,6 @@ export const SCENE_CATALOG_COSTUME = "CostumeCatalogScene";
 export const SCENE_CATALOG_PET_SHOP = "PetShopCatalogScene";
 export const SCENE_CATALOG_ADOPT = "AdoptCatalogScene";
 export const SCENE_CATALOG_EPF = "EpfCatalogScene";
-export const SCENE_CATALOG_TREASURE_BOOK = "TreasureBookScene";
 export const SCENE_CATALOG_PIRATE = "PirateCatalogScene";
 export const SCENE_CATALOG_FURNITURE = "FurnitureCatalogScene";
 export const SCENE_CATALOG_IGLOO = "IglooCatalogScene";
@@ -198,6 +197,7 @@ export const SCENE_CLOSEUP_PENGUIN_ART = "PenguinArtScene";
 export const SCENE_CLOSEUP_MANCALA_HELP = "MancalaHelpScene";
 export { SCENE_MEMBERSHIP } from "../../../shared/game/membership/membership.js";
 export { SCENE_REPORT } from "../../../shared/game/scenes/interfaces/report/reportHelper.js";
+export { SCENE_CATALOG_TREASURE_BOOK } from "../../../shared/game/catalogs/treasurebook/treasurebook.js";
 export { SCENE_MANAGE_ACCOUNT } from "../../../shared/game/scenes/interfaces/account/manageAccountHelper.js";
 export { SCENE_NEWS_FORM } from "../../../shared/game/scenes/interfaces/newspaper/newsFormHelper.js";
 // Scene names end here

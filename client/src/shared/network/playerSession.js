@@ -1,8 +1,9 @@
 import { getApiUrl } from "./serverUrl.js";
 
 export class PlayerSession {
-    constructor(apiPrefix) {
+    constructor(apiPrefix, onExpired) {
         this.apiPrefix = apiPrefix;
+        this.onExpired = onExpired;
         this.accessToken = null;
         this.refreshToken = null;
         this.refreshTimer = null;
@@ -37,8 +38,8 @@ export class PlayerSession {
         }).catch(() => null);
 
         if(request?.status === 401) {
-            // TODO: send the player back to login when the session is gone
             this.stop();
+            this.onExpired();
             return;
         }
 

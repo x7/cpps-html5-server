@@ -5,6 +5,7 @@ export const WEBSOCKET_DISONNECTED = "websocket_disconnected";
 export const SERVER_SHUTDOWN = "server_shutdown";
 export const MULTI_CONNECTIONS = "multi_connections";
 export const TIME_OUT = "time_out";
+export const SESSION_EXPIRED = "session_expired";
 export const LOAD_ERROR = "load_error";
 export const DEFAULT_ERROR = "default_error";
 // Connection errors end here

@@ -8,6 +8,7 @@ import org.awesome.dto.ItemData;
 import org.awesome.dto.ItemType;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
+import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.puffles.PuffleManager;
 import org.awesome.game.puffles.modern.ModernPuffleManager;
 import org.awesome.game.world.GameWorld;
@@ -26,7 +27,13 @@ public class UpdateClothingPacket implements PacketHandler {
     public void handle(Packet packet) {
         String slot = packet.getText("slot");
         int itemId = packet.getNumber("item_id", -1);
-        if(!canWear(packet, slot, itemId) || !setItem(packet.world(), packet.username(), slot, itemId) || !slot.equals("hand")) {
+        ErrorKey error = checkItem(packet, slot, itemId);
+        if(error != null) {
+            packet.replyError(error);
+            return;
+        }
+
+        if(!setItem(packet.world(), packet.username(), slot, itemId) || !slot.equals("hand")) {
             return;
         }
 
@@ -40,23 +47,25 @@ public class UpdateClothingPacket implements PacketHandler {
         }
     }
 
-    private boolean canWear(Packet packet, String slot, int itemId) {
-        if(!PenguinData.isWearSlot(slot) || itemId < 0) {
-            return false;
+    private ErrorKey checkItem(Packet packet, String slot, int itemId) {
+        if(!PenguinData.isWearSlot(slot) || itemId < 0 || (itemId == 0 && PenguinData.COLOR_SLOT.equals(slot))) {
+            return ErrorKey.DEFAULT_ERROR;
         }
 
         if(itemId == 0) {
-            return !PenguinData.COLOR_SLOT.equals(slot);
+            return null;
         }
 
         if(!InventoryOperations.hasItem(packet.schema(), packet.userId(), itemId, ItemType.fromSlot(slot).getId())) {
-            return false;
+            return ErrorKey.DEFAULT_ERROR;
         }
 
         ItemData item = InventoryOperations.getItem(packet.schema(), itemId);
-        PenguinData penguin = packet.findPenguin();
+        if(item != null && item.member() && !packet.isMember()) {
+            return ErrorKey.NOT_MEMBER;
+        }
 
-        return item == null || !item.member() || (penguin != null && penguin.isMember());
+        return null;
     }
 
     public static boolean setItem(GameWorld world, String username, String slot, int itemId) {

@@ -13,7 +13,10 @@ import { sendGetMailPacket } from "../penguin/mailPacket";
 import { sendPufflePacket } from "../puffle/pufflePacket";
 import { sendSafetyQuizPacket } from "../quests/safetyQuizPacket";
 
+let joiningServer = false;
+
 export function receiveJoinServerPacket(response) {
+    joiningServer = false;
     const packet = parsePacket(response.body);
     if(packet.success) {
         const client = ClientPenguin.getClient();
@@ -41,6 +44,11 @@ export function receiveJoinServerPacket(response) {
     });
 }
 
+export function isJoiningServer() {
+    return joiningServer;
+}
+
 export function sendJoinServerPacket(serverId) {
+    joiningServer = true;
     sendGatewayPacket(PACKET_JOIN_SERVER, { "server_id": serverId });
 }

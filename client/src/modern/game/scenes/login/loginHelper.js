@@ -1,8 +1,9 @@
 import { connect } from "../../../network/network.js";
+import { showSessionExpired } from "../../../network/packets/world/serverShutdownPacket.js";
 import { ClientPenguin } from "../../penguin/clientPenguin.js";
 import { rememberDisplayNames } from "../../../../shared/game/penguin/displayNames.js";
 import { displayError } from "../error/errorHelper";
-import { ACCOUNT_NOT_ACTIVATE, USERNAME_DENIED, LOGIN_NO_USERNAME_PROVIDED, LOGIN_NO_PASSWORD_PROVIDED, LOGIN_INFORMATION_DOESNT_MATCH } from "../error/errorTypes";
+import { ACCOUNT_NOT_ACTIVATE, FAILED_TO_CONNECT_TO_SERVER, USERNAME_DENIED, LOGIN_NO_USERNAME_PROVIDED, LOGIN_NO_PASSWORD_PROVIDED, LOGIN_INFORMATION_DOESNT_MATCH } from "../error/errorTypes";
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
 import { SCENE_LOGIN, SCENE_START_SCREEN } from "../sceneNames.js";
 import { takeSceneAfterLogin } from "../unlockitems/unlockItemsHelper.js";
@@ -91,7 +92,7 @@ export async function login({ username, password, scene }) {
 
         rememberDisplayNames(response.data);
         const accountName = response.data.username;
-        const session = new PlayerSession("");
+        const session = new PlayerSession("", showSessionExpired);
         session.start(response.data);
 
         await connect(session.getAccessToken(), accountName).catch((error) => {
@@ -115,7 +116,7 @@ export async function login({ username, password, scene }) {
             "goToScene": null,
             "goToSceneText": null,
             "callback": () => {
-                displayError({ errorMessage: error.errorReason });
+                displayError({ key: FAILED_TO_CONNECT_TO_SERVER });
             }
         });
     }

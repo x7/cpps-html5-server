@@ -12,7 +12,10 @@ import { sendGetStampsPacket } from "../penguin/stampPacket.js";
 import { sendGetMailPacket } from "../penguin/mailPacket.js";
 import { setIglooLocked } from "../../../../shared/game/igloo/iglooEditorHelper.js";
 
+let joiningServer = false;
+
 export function receiveJoinServerPacket(response) {
+    joiningServer = false;
     const packet = parsePacket(response.body);
     if(packet.success) {
         const client = ClientPenguin.getClient();
@@ -35,6 +38,11 @@ export function receiveJoinServerPacket(response) {
     });
 }
 
+export function isJoiningServer() {
+    return joiningServer;
+}
+
 export function sendJoinServerPacket(serverId) {
+    joiningServer = true;
     sendGatewayPacket(PACKET_JOIN_SERVER, { "server_id": serverId });
 }

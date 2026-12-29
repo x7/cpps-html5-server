@@ -29,6 +29,11 @@
         "color": "",
         "redirect": "close"
     },
+    "session_expired": {
+        "text": "Your login has expired. Please log in again.",
+        "color": "",
+        "redirect": "close"
+    },
     "load_error": {
         "text": "Load Error\nPlease clear your cache and try again",
         "color": "",
@@ -154,6 +159,16 @@
         "color": "",
         "redirect": "close"
     },
+    "igloo_not_saved": {
+        "text": "Your igloo couldn't be saved. Please try again.",
+        "color": "",
+        "redirect": "close"
+    },
+    "stampbook_cover_not_saved": {
+        "text": "Your stamp book cover couldn't be saved. Please try again.",
+        "color": "",
+        "redirect": "close"
+    },
     "kick": {
         "text": "A moderator has removed you from this server. Please be careful what you say and do online and remember to follow the Club Penguin rules.",
         "color": "",
@@ -251,6 +266,16 @@
     },
     "item_not_exist": {
         "text": "This item is not currently available.",
+        "color": "",
+        "redirect": "close"
+    },
+    "duplicate_igloo": {
+        "text": "You already have this igloo.",
+        "color": "",
+        "redirect": "close"
+    },
+    "duplicate_floor": {
+        "text": "You already have this flooring.",
         "color": "",
         "redirect": "close"
     },

@@ -41,6 +41,7 @@ public class JoinRoomPacket implements PacketHandler {
         Server server = packet.server();
         PenguinData penguin = packet.findPenguin();
         if(penguin == null) {
+            packet.replyError(ErrorKey.DEFAULT_ERROR);
             return;
         }
 

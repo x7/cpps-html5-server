@@ -94,7 +94,7 @@ export class LoginScene extends BaseScene {
 		loginBackHit.setOrigin(0, 0);
 
 		// loginRedemptionTitle
-		const loginRedemptionTitle = this.add.image(503, 85, "loginRedemption", "login/redemptionTitle");
+		const loginRedemptionTitle = this.add.image(503, 40, "loginRedemption", "login/redemptionTitle");
 		loginRedemptionTitle.setOrigin(0, 0);
 		loginRedemptionTitle.visible = this.redemption;
 

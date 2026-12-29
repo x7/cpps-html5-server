@@ -2,6 +2,7 @@ package org.awesome.websocket.packets.igloo;
 
 import org.awesome.database.operations.IglooOperations;
 import org.awesome.dto.Player;
+import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.RoomManager;
@@ -17,9 +18,11 @@ public abstract class IglooUpdatePacket implements PacketHandler {
 
     @Override
     public void handle(Packet packet) {
-        if(update(packet)) {
-            sendIgloo(packet);
+        if(!update(packet)) {
+            packet.replyError(ErrorKey.IGLOO_NOT_SAVED);
         }
+
+        sendIgloo(packet);
     }
 
     public static void sendIgloo(Packet packet) {

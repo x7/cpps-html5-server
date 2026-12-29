@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../shared/animations/animations.js";
 import { BaseScene } from "../../../../shared/game/scenes/baseScene.js";
 import { ASSET_TYPES } from "../../../../shared/game/assets/assetTypes.js";
+import { takeLoginData } from "../../../../shared/game/login/loginRedirect.js";
 import { displayLoading, removeLoading } from "../loading/loadingHelper.js";
 import * as SceneNames from "../sceneNames.js";
 import penguinAnimations from "../../../animations/penguin.json";
@@ -95,7 +96,7 @@ export class PreloadAssetsScene extends BaseScene {
 
         removeLoading({
             "currentScene": SceneNames.SCENE_PRELOAD_ASSETS,
-            "goToScene": SceneNames.SCENE_START_SCREEN,
+            "goToScene": takeLoginData() == null ? SceneNames.SCENE_START_SCREEN : SceneNames.SCENE_LOGIN,
             "goToSceneText": "Loading Start",
             "callback": null
         });

@@ -23,6 +23,14 @@
         "text": "Auto Disconnect, your penguin has been idle for more than 10 minutes",
         "code": ""
     },
+    "session_expired": {
+        "text": "Your login has expired. Please log in again.",
+        "code": ""
+    },
+    "load_error": {
+        "text": "Load Error\nPlease clear your cache and try again",
+        "code": ""
+    },
     "login_no_username_provided": {
         "text": "You must provide your Penguin Name to enter Club Penguin",
         "code": "c140"
@@ -169,6 +177,14 @@
     },
     "igloo_closed": {
         "text": "Sorry, you can't visit this igloo.",
+        "code": ""
+    },
+    "igloo_not_saved": {
+        "text": "Your igloo couldn't be saved. Please try again.",
+        "code": ""
+    },
+    "stampbook_cover_not_saved": {
+        "text": "Your stamp book cover couldn't be saved. Please try again.",
         "code": ""
     },
     "room_not_available": {

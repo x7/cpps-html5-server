@@ -3,6 +3,7 @@ package org.awesome.websocket.packets.stamps;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.StampOperations;
+import org.awesome.game.errors.ErrorKey;
 import org.awesome.util.JsonUtil;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
@@ -30,12 +31,14 @@ public class SetStampbookCoverPacket implements PacketHandler {
         int highlight = packet.getNumber("highlight", 0);
         int pattern = packet.getNumber("pattern", -1);
         int clasp = packet.getNumber("clasp", 0);
-        if(!isValidStyle(colour, highlight, pattern, clasp) || !packet.isMember()) {
+        if(!packet.isMember()) {
+            packet.replyError(ErrorKey.NOT_MEMBER);
             return;
         }
 
         List<Map<String, Integer>> items = readItems(packet);
-        if(items == null) {
+        if(items == null || !isValidStyle(colour, highlight, pattern, clasp)) {
+            packet.replyError(ErrorKey.STAMPBOOK_COVER_NOT_SAVED);
             return;
         }
 

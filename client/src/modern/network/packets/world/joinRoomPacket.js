@@ -96,6 +96,10 @@ function runRoomJoinCallback() {
     callback?.();
 }
 
+export function isJoiningRoom() {
+    return joiningRoom != null;
+}
+
 export function sendJoinRoomPacket(roomId, x = null, y = null) {
     const sceneManager = getSceneManager();
 

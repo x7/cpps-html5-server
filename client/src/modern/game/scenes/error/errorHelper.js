@@ -1,15 +1,15 @@
 import { getGameManager, getSceneManager } from "../../../main";
-import { SCENE_ERROR } from "../sceneNames";
-import { FEATURE_NOT_ADDED } from "./errorTypes";
+import { SCENE_ERROR, SCENE_LOADING } from "../sceneNames";
+import { DEFAULT_ERROR, FEATURE_NOT_ADDED, LOAD_ERROR } from "./errorTypes";
 
 let errors = null;
 let errorCallback = null;
 
-export function displayError({ errorMessage = "No error message provided", key = null, replacements = {}, callback = null, button = "Okay" }) {
+export function displayError({ errorMessage = null, key = null, replacements = {}, callback = null, button = "Okay" }) {
     const sceneManager = getSceneManager();
 
     errorCallback = callback;
-    sceneManager.launch(SCENE_ERROR, { "message": getErrorText(key, replacements, errorMessage), "button": button });
+    sceneManager.launch(SCENE_ERROR, { "message": getErrorText(key, replacements, errorMessage ?? getErrorText(DEFAULT_ERROR)), "button": button });
 }
 
 export function getErrorText(key, replacements = {}, errorMessage = "") {
@@ -44,4 +44,18 @@ export function removeError() {
 
 export function showFeatureNotAdded() {
     displayError({ key: FEATURE_NOT_ADDED });
+}
+
+export function showLoadError(scene) {
+    if(scene.scene.key === SCENE_ERROR) {
+        return;
+    }
+
+    displayError({ key: LOAD_ERROR, callback: reloadIfStuck });
+}
+
+function reloadIfStuck() {
+    if(getSceneManager().isActive(SCENE_LOADING)) {
+        window.location.reload();
+    }
 }

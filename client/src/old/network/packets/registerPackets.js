@@ -11,6 +11,7 @@ import { receiveAddPlayerPacket } from "./world/addPlayerPacket.js";
 import { receiveBannedMessagePacket, receiveChatPacket } from "./world/chatPacket.js";
 import { receiveModerationPacket } from "./world/moderationPacket.js";
 import { receiveServerShutdownPacket, receiveTimeOutPacket } from "./world/serverShutdownPacket.js";
+import { receivePacketErrorPacket } from "./world/packetErrorPacket.js";
 import { receiveNewspaperPacket } from "./penguin/newspaperPacket.js";
 import { receiveBuyIglooItemPacket, receiveFurnitureListPacket, receiveIglooListPacket, receiveIglooUpdatePacket } from "./world/iglooPacket.js";
 import { receivePlayAnimationPacket } from "./penguin/playAnimationPacket.js";
@@ -50,7 +51,8 @@ const TOPIC_PACKETS = [
 const CONNECTION_PACKETS = {
     "moderation": receiveModerationPacket,
     "server_shutdown": receiveServerShutdownPacket,
-    "time_out": receiveTimeOutPacket
+    "time_out": receiveTimeOutPacket,
+    "packet_error": receivePacketErrorPacket
 };
 
 const USER_PACKETS = {

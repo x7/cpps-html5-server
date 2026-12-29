@@ -4,6 +4,7 @@ import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
 import { SCENE_ERROR, SCENE_SERVER_SELECTION, SCENE_UNLOCK_ITEMS, SCENE_UNLOCK_ITEMS_BOOK_QUESTION, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_EARNED, SCENE_UNLOCK_ITEMS_ENTER_CODE } from '../sceneNames.js';
 import { displayError } from '../error/errorHelper.js';
 import { sendBookQuestionPacket } from '../../../network/packets/penguin/redemptionPacket.js';
+import { reloadToLogin } from "../../../../shared/game/login/loginRedirect.js";
 import { addButtonStates } from "../../../../shared/game/scenes/buttonHelper.js";
 
 const ATLAS = "unlockitems";
@@ -100,7 +101,7 @@ export function goToUnlockScene(scene, sceneKey, data = {}) {
 
 export function logOutToUnlockItems() {
 	sessionStorage.setItem(REDEEM_AFTER_LOGIN, "true");
-	window.location.reload();
+	reloadToLogin();
 }
 
 export function takeSceneAfterLogin() {

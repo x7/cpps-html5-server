@@ -1,5 +1,4 @@
-import { getApiUrl } from "../../shared/network/serverUrl.js";
-import { SERVER_CONNECTION_FAILED } from "../game/scenes/error/errorTypes.js";
+import { postJson } from "../../shared/network/postJson.js";
 
 export async function postApi(scene, path, body) {
     if(scene.submitting) {
@@ -7,16 +6,8 @@ export async function postApi(scene, path, body) {
     }
 
     scene.submitting = true;
-    const request = await fetch(getApiUrl("old/" + path), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body)
-    }).catch(() => null);
+    const response = await postJson("old/" + path, body);
     scene.submitting = false;
 
-    if(request == null) {
-        return { "errorKey": SERVER_CONNECTION_FAILED };
-    }
-
-    return await request.json();
+    return response;
 }

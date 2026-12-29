@@ -22,6 +22,7 @@ import { receiveJoinServerPacket } from "./world/joinServerPacket.js";
 import { receiveBannedMessagePacket } from "./world/bannedMessagePacket.js";
 import { receiveModerationPacket } from "./world/moderationPacket.js";
 import { receiveServerShutdownPacket, receiveTimeOutPacket } from "./world/serverShutdownPacket.js";
+import { receivePacketErrorPacket } from "./world/packetErrorPacket.js";
 import { receiveWarningPacket } from "./world/warningPacket.js";
 import { receiveInventoryPacket } from "./penguin/inventoryPacket.js";
 import { receiveBuyItemPacket } from "./penguin/buyItemPacket.js";
@@ -54,7 +55,8 @@ const TOPIC_PACKETS = [
 const CONNECTION_PACKETS = {
     "moderation": receiveModerationPacket,
     "server_shutdown": receiveServerShutdownPacket,
-    "time_out": receiveTimeOutPacket
+    "time_out": receiveTimeOutPacket,
+    "packet_error": receivePacketErrorPacket
 };
 
 const USER_PACKETS = {
