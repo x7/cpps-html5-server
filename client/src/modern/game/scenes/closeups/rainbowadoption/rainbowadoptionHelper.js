@@ -3,11 +3,11 @@ import { sendPufflePacket } from "../../../../network/packets/puffle/pufflePacke
 import { displayError } from "../../error/errorHelper";
 import { finishAdoption } from "../../catalogs/adopt/adoptDialogHelper";
 import { addCenteredText } from "../../catalogs/adopt/adoptText.js";
-import { addNameInput, addNameMirror } from "../../catalogs/adopt/nameInput.js";
+import { addNameInput, addNameMirror, hideNameUntilErrorClosed } from "../../catalogs/adopt/nameInput.js";
 import { sendRainbowPuffleQuestPacket } from "../../../../network/packets/quests/rainbowPuffleQuestPacket";
 import { isQuestMember, isRainbowAdoptable } from "../../../quests/rainbowPuffleQuest";
 import { checkMember } from "../../../../../shared/game/membership/membership.js";
-import { SCENE_CLOSEUP_RAINBOW_ADOPTION, SCENE_ERROR } from "../../sceneNames";
+import { SCENE_CLOSEUP_RAINBOW_ADOPTION } from "../../sceneNames";
 import { walkToPoint } from "../../world/walkHelper";
 
 const RAINBOW_TYPE = 10;
@@ -119,19 +119,4 @@ function onRainbowAdopted(scene, packet) {
 function showNameError(scene) {
     displayError({ key: "redemption_puffle_invalid" });
     hideNameUntilErrorClosed(scene);
-}
-
-function hideNameUntilErrorClosed(scene) {
-    scene.nameMirror.setText(scene.nameInput.node.value);
-    scene.nameMirror.visible = true;
-    scene.nameInput.setVisible(false);
-    scene.scene.get(SCENE_ERROR).events.once("shutdown", () => {
-        if(!scene.sys.isActive()) {
-            return;
-        }
-
-        scene.nameMirror.visible = false;
-        scene.nameInput.setVisible(true);
-        scene.nameInput.node.focus();
-    });
 }

@@ -8,6 +8,7 @@ import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.IglooItemData;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.errors.ErrorKey;
+import org.awesome.game.items.ItemWhitelist;
 import org.awesome.game.world.GameWorld;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
@@ -69,7 +70,7 @@ public class BuyIglooItemPacket implements PacketHandler {
     }
 
     private ErrorKey checkPurchase(Packet packet, PenguinData penguin, IglooItemData item) {
-        if(item == null) {
+        if(item == null || !ItemWhitelist.canBuy(packet.schema(), item.type(), item.id())) {
             return ErrorKey.ITEM_NOT_EXIST;
         }
 

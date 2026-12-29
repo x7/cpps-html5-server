@@ -6,8 +6,8 @@ import org.awesome.database.operations.InventoryOperations;
 import org.awesome.dto.ItemData;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.errors.ErrorKey;
+import org.awesome.game.items.ItemWhitelist;
 import org.awesome.game.mascots.MascotManager;
-import org.awesome.game.quests.SafetyQuiz;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
@@ -23,7 +23,7 @@ public class BuyItemPacket implements PacketHandler {
         }
 
         ItemData item = findItem(packet);
-        ErrorKey error = checkPurchase(packet.schema(), penguin, item);
+        ErrorKey error = checkPurchase(packet, penguin, item);
         packet.reply("buy_item", PurchaseHelper.buy(packet, penguin, error, item == null ? null : item.toMap(),
             () -> InventoryOperations.buyItem(packet.schema(), penguin.getId(), item)));
     }
@@ -40,12 +40,20 @@ public class BuyItemPacket implements PacketHandler {
         return itemId == null ? null : InventoryOperations.getItem(packet.schema(), itemId);
     }
 
-    private ErrorKey checkPurchase(String schema, PenguinData penguin, ItemData item) {
-        if(item == null || item.id() == SafetyQuiz.SWEATER) {
+    private boolean isAvailable(Packet packet, ItemData item) {
+        if(packet.data().get("mascot") instanceof String) {
+            return ItemWhitelist.canEarn(packet.schema(), ItemWhitelist.ITEMS, item.id());
+        }
+
+        return ItemWhitelist.canBuy(packet.schema(), ItemWhitelist.ITEMS, item.id());
+    }
+
+    private ErrorKey checkPurchase(Packet packet, PenguinData penguin, ItemData item) {
+        if(item == null || !isAvailable(packet, item)) {
             return ErrorKey.ITEM_NOT_EXIST;
         }
 
-        if(InventoryOperations.hasItem(schema, penguin.getId(), item.id(), item.type())) {
+        if(InventoryOperations.hasItem(packet.schema(), penguin.getId(), item.id(), item.type())) {
             return ErrorKey.ITEM_IN_HOUSE;
         }
 

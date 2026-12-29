@@ -4,6 +4,7 @@ import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.RedemptionOperations;
 import org.awesome.game.errors.ErrorKey;
+import org.awesome.game.items.ItemWhitelist;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
@@ -31,7 +32,9 @@ public class SendBookAnswerPacket implements PacketHandler {
         }
 
         List<Integer> bookItems = List.of(BOOK_ITEM);
-        List<Integer> awards = RedemptionOperations.countMissingItems(packet.schema(), packet.userId(), bookItems) > 0 ? bookItems : List.of();
+        boolean available = ItemWhitelist.canEarn(packet.schema(), ItemWhitelist.ITEMS, BOOK_ITEM);
+        boolean missing = RedemptionOperations.countMissingItems(packet.schema(), packet.userId(), bookItems) > 0;
+        List<Integer> awards = available && missing ? bookItems : List.of();
         if(!RedemptionOperations.redeemBook(packet.schema(), packet.userId(), bookId, awards, BOOK_COINS)) {
             RedemptionHelper.sendError(packet, RedemptionHelper.REDEMPTION, ErrorKey.REDEMPTION_BOOK_ALREADY_REDEEMED);
             return;

@@ -7,6 +7,7 @@ import org.awesome.dto.ItemData;
 import org.awesome.dto.ItemType;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
+import org.awesome.game.items.ItemWhitelist;
 import org.awesome.game.world.GameWorld;
 import org.awesome.websocket.Messenger;
 
@@ -94,13 +95,16 @@ public class CardJitsuManager {
     }
 
     public static void giveDeck(String schema, int userId, int deckId) {
-        CardOperations.addCards(schema, userId, CardData.getDeckCards(deckId));
+        List<int[]> cards = CardData.getDeckCards(deckId).stream()
+            .filter(card -> ItemWhitelist.canEarn(schema, ItemWhitelist.CARDS, card[0]))
+            .toList();
+        CardOperations.addCards(schema, userId, cards);
         giveItem(schema, userId, deckId);
     }
 
     public static void giveItem(String schema, int userId, int itemId) {
         ItemData item = InventoryOperations.getItem(schema, itemId);
-        if(item != null) {
+        if(item != null && ItemWhitelist.canEarn(schema, ItemWhitelist.ITEMS, itemId)) {
             InventoryOperations.addItem(schema, userId, item.id(), item.type());
         }
     }

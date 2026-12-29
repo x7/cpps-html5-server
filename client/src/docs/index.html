@@ -691,12 +691,14 @@ export function receiveDiceRolledPacket(response) {
                 </ul>
 
                 <h3>Selling it or giving it away</h3>
+                <p>Players can only get items that are in <code>item_whitelist.json</code>, one file for each island. Anything else shows "This item is not currently available." Put things players buy or pick up under <code>catalogs</code>, and prizes the server hands out, like ninja belts and EPF gear, under <code>rewards</code>. Igloo things, puffles and Card-Jitsu cards work the same way, in <code>igloo_whitelist.json</code>, <code>puffle_whitelist.json</code> and <code>card_whitelist.json</code>. Restart the server after changing one.</p>
+                <pre><code>"99001": "Straw Hat"</code></pre>
                 <p>In a catalogue, import <code>buyCatalogItem</code> from <code>catalogHelper</code> and call it from a button. It asks the player first, and the server checks the price:</p>
                 <pre><code>strawHatBuyButton.on("pointerup", () => {
     buyCatalogItem(99001);
 });</code></pre>
                 <p>A free pin hidden in a room works the same way, with a cost of 0. To give an item to one player, use Inventory on their page in the moderation panel.</p>
-                <p class="note">Players can ask the server for any item in the file, even one that isn't in a catalogue. Don't put something rare in there for 0 coins.</p>
+                <p class="note">Players can ask the server for anything under <code>catalogs</code>, even if no button sells it. Don't put something rare in there for 0 coins. Items from unlock codes or the moderation panel don't have to be in the file.</p>
             </section>
 
             <section id="mascots">
@@ -943,15 +945,15 @@ export class SnowTossScene extends BaseScene {
                 <p>On modern, floors go in <code>floors/&lt;id&gt;.json</code> and locations in <code>locations/&lt;id&gt;.json</code>. In <code>game/data/old/igloo_items.json</code> an igloo also has <code>spawns</code>, the spots players can appear at.</p>
 
                 <h3>Selling it</h3>
-                <p>From a catalogue, import <code>buyIglooItem</code> and use <code>"Furniture"</code>, <code>"IglooUpgrade"</code>, <code>"IglooFloor"</code> or <code>"IglooLocation"</code>:</p>
+                <p>Add its ID to <code>igloo_whitelist.json</code> under <code>catalogs</code>, in <code>furniture</code>, <code>igloo</code>, <code>floor</code> or <code>location</code>. From a catalogue, import <code>buyIglooItem</code> and use <code>"Furniture"</code>, <code>"IglooUpgrade"</code>, <code>"IglooFloor"</code> or <code>"IglooLocation"</code>:</p>
                 <pre><code>buyIglooItem("Furniture", 99001);</code></pre>
             </section>
 
             <section id="postcards">
                 <h2>Postcards</h2>
                 <ol>
-                    <li>Add the ID and subject to a category in <code>game/data/postcards.json</code>, and in <code>game/data/old/postcards.json</code> for old.</li>
-                    <li>Make the same change in <code>game/gamedata/interfaces/postcards.json</code> in the client.</li>
+                    <li>Add the ID and subject under <code>catalogs</code> in <code>game/data/postcard_whitelist.json</code>, and in <code>game/data/old/postcard_whitelist.json</code> for old, like <code>"9001": "Snow Maze"</code>. Players can't send a postcard that isn't there. The ones under <code>system</code> are sent by the game, like when a puffle is adopted.</li>
+                    <li>Add it to a category in <code>game/gamedata/interfaces/postcards.json</code> in the client, so it shows up in the postcard book.</li>
                     <li>Put the picture at <code>client/public/shared/assets/postcards/&lt;id&gt;.webp</code>.</li>
                     <li>Add where the player's name goes to <code>postcards.json</code> in the same folder. Copy another card and move the numbers.</li>
                 </ol>

@@ -8,6 +8,7 @@ import org.awesome.dto.ItemData;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.epf.EpfAgents;
 import org.awesome.game.errors.ErrorKey;
+import org.awesome.game.items.ItemWhitelist;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
@@ -54,7 +55,7 @@ public class BuyEpfItemPacket implements PacketHandler {
     }
 
     private ErrorKey checkPurchase(String schema, PenguinData penguin, ItemData item, int medals) {
-        if(item == null || !EpfAgents.isAgent(schema, penguin.getId())) {
+        if(item == null || !ItemWhitelist.canEarn(schema, ItemWhitelist.ITEMS, item.id()) || !EpfAgents.isAgent(schema, penguin.getId())) {
             return ErrorKey.ITEM_NOT_EXIST;
         }
 

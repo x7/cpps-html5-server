@@ -5,6 +5,7 @@ import org.awesome.database.operations.PuffleOperations;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.PuffleData;
 import org.awesome.game.errors.ErrorKey;
+import org.awesome.game.items.ItemWhitelist;
 import org.awesome.game.mail.MailManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.websocket.packets.Packet;
@@ -20,7 +21,6 @@ public class PuffleShop {
     private static final int MAX_PUFFLES = 18;
     private static final int MAX_FREE_PUFFLES = 2;
     private static final int ADOPT_COST = 800;
-    private static final int PUFFLE_TYPES = 10;
     private static final Set<Integer> FREE_TYPES = Set.of(0, 5);
     private static final int ADOPT_POSTCARD = 111;
 
@@ -50,7 +50,7 @@ public class PuffleShop {
     }
 
     private static ErrorKey checkAdopt(PenguinData penguin, int type) {
-        if(type < 0 || type >= PUFFLE_TYPES) {
+        if(!ItemWhitelist.canBuy(SCHEMA, ItemWhitelist.PUFFLES, type)) {
             return ErrorKey.ITEM_NOT_EXIST;
         }
 
@@ -97,7 +97,7 @@ public class PuffleShop {
     }
 
     private static ErrorKey checkCareItem(PenguinData penguin, PuffleCareItem item) {
-        if(item == null) {
+        if(item == null || !ItemWhitelist.canBuy(SCHEMA, ItemWhitelist.PUFFLE_ITEMS, item.id())) {
             return ErrorKey.ITEM_NOT_EXIST;
         }
 

@@ -6,6 +6,8 @@ const POSTCARDS_PER_PAGE = 6;
 
 const COINS_TEXT = "Failed to send Postcard.\nYou need more coins.";
 const FULL_TEXT = "This penguin's mailbox is full. Your postcard could not be sent. Please try again later.";
+const UNAVAILABLE_TEXT = "This postcard is not currently available.";
+const RESULT_TEXTS = { coins: COINS_TEXT, unavailable: UNAVAILABLE_TEXT };
 
 export function createBook(scene, categories) {
     scene.pages = flattenCategories(categories, POSTCARDS_PER_PAGE);
@@ -155,6 +157,6 @@ export function showSendResult(scene, packet) {
         return;
     }
 
-    scene.resultText.full.setText(packet.error === "coins" ? COINS_TEXT : FULL_TEXT);
+    scene.resultText.full.setText(RESULT_TEXTS[packet.error] ?? FULL_TEXT);
     showView(scene, "full");
 }

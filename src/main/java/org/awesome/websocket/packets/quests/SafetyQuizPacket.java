@@ -3,6 +3,7 @@ package org.awesome.websocket.packets.quests;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.InventoryOperations;
+import org.awesome.game.items.ItemWhitelist;
 import org.awesome.game.quests.SafetyQuiz;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
@@ -17,7 +18,8 @@ public class SafetyQuizPacket implements PacketHandler {
 
     @Override
     public void handle(Packet packet) {
-        if(packet.isTrue("collect") && SafetyQuiz.isPassed(packet.data().get("answers"))) {
+        boolean available = ItemWhitelist.canEarn(packet.schema(), ItemWhitelist.ITEMS, SafetyQuiz.SWEATER);
+        if(available && packet.isTrue("collect") && SafetyQuiz.isPassed(packet.data().get("answers"))) {
             InventoryOperations.addItem(packet.schema(), packet.userId(), SafetyQuiz.SWEATER, BODY);
         }
 

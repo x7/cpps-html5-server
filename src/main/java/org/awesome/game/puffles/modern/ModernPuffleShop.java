@@ -6,6 +6,7 @@ import org.awesome.database.operations.RainbowPuffleQuestOperations;
 import org.awesome.dto.ModernPuffleData;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.errors.ErrorKey;
+import org.awesome.game.items.ItemWhitelist;
 import org.awesome.game.mail.MailManager;
 import org.awesome.game.puffles.PuffleHelper;
 import org.awesome.game.quests.RainbowPuffleQuest;
@@ -72,7 +73,8 @@ public class ModernPuffleShop {
     private static ErrorKey checkAdopt(PenguinData penguin, int type, int subtype, JsonNode puffle) {
         boolean locked = type == GOLD_TYPE || (type == RAINBOW_TYPE && !RainbowPuffleQuest.canAdopt(penguin));
         boolean wrongParent = subtype > 0 && puffle != null && puffle.path("parent").asInt(-1) != type;
-        if(puffle == null || locked || wrongParent) {
+        boolean available = ItemWhitelist.canBuy(WORLD.getSchema(), ItemWhitelist.PUFFLES, subtype > 0 ? subtype : type);
+        if(puffle == null || !available || locked || wrongParent) {
             return ErrorKey.ITEM_NOT_EXIST;
         }
 
@@ -106,8 +108,12 @@ public class ModernPuffleShop {
         Messenger.sendToPlayer(WORLD, penguin.getUsername(), "adopt_puffle", response);
     }
 
+    private static JsonNode getShopItem(int itemId) {
+        return ItemWhitelist.canBuy(WORLD.getSchema(), ItemWhitelist.PUFFLE_ITEMS, itemId) ? PuffleCatalog.getItem(itemId) : null;
+    }
+
     public static void sendItemInfo(PenguinData penguin, int itemId) {
-        JsonNode item = PuffleCatalog.getItem(itemId);
+        JsonNode item = getShopItem(itemId);
         if(item == null) {
             Messenger.sendToPlayer(WORLD, penguin.getUsername(), "puffle_buy_info", Map.of("errorKey", ErrorKey.ITEM_NOT_EXIST.getKey()));
             return;
@@ -124,7 +130,7 @@ public class ModernPuffleShop {
     }
 
     public static void buyItem(PenguinData penguin, int itemId) {
-        JsonNode item = PuffleCatalog.getItem(itemId);
+        JsonNode item = getShopItem(itemId);
         ErrorKey error = checkItem(penguin, item);
         if(error != null) {
             sendInventory(penguin, null, error);
@@ -190,7 +196,9 @@ public class ModernPuffleShop {
     }
 
     public static void giveItem(int ownerId, int itemId, int quantity) {
-        ModernPuffleOperations.buyItem(ownerId, itemId, quantity, 0, MAX_ITEMS);
+        if(ItemWhitelist.canEarn(WORLD.getSchema(), ItemWhitelist.PUFFLE_ITEMS, itemId)) {
+            ModernPuffleOperations.buyItem(ownerId, itemId, quantity, 0, MAX_ITEMS);
+        }
     }
 
     public static void sendInventory(PenguinData penguin, Integer coins, ErrorKey error) {

@@ -10,6 +10,7 @@ import org.awesome.dto.IglooItemData;
 import org.awesome.dto.ItemData;
 import org.awesome.dto.ModernPuffleData;
 import org.awesome.dto.PenguinData;
+import org.awesome.game.items.ItemWhitelist;
 import org.awesome.game.puffles.PuffleRoom;
 
 import java.time.Instant;
@@ -34,6 +35,7 @@ public class PuffleDig {
     private static final int[] MEMBER_TREASURES = { COINS, FOOD, FURNITURE, CLOTHING, NOTHING };
 
     private static final Map<String, Long> lastDigs = new ConcurrentHashMap<>();
+    private static final Map<String, String> TREASURE_TYPES = Map.of("food", ItemWhitelist.PUFFLE_ITEMS, "furniture", ItemWhitelist.FURNITURE, "clothing", ItemWhitelist.ITEMS);
 
     public static void dig(PenguinData penguin, boolean onCommand) {
         ModernPuffleData puffle = ModernPuffleOperations.getWalkingPuffle(penguin.getId());
@@ -137,7 +139,9 @@ public class PuffleDig {
     }
 
     private static List<Integer> getShuffledTreasure(String treasureName, ModernPuffleData puffle) {
+        String type = TREASURE_TYPES.get(treasureName);
         List<Integer> itemIds = PuffleCatalog.getTreasure(treasureName, puffle.getKind());
+        itemIds.removeIf(itemId -> !ItemWhitelist.canEarn(SCHEMA, type, itemId));
         Collections.shuffle(itemIds);
 
         return itemIds;

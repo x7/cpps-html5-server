@@ -22,11 +22,13 @@ public class StampManager {
     public static final StampManager OLD = new StampManager("old/", true);
 
     private final JsonNode stamps;
+    private final JsonNode whitelist;
     private final Map<Integer, StampHandler> handlers = new HashMap<>();
     private final Map<String, Set<Integer>> earnedStamps = new ConcurrentHashMap<>();
 
     private StampManager(String dataFolder, boolean old) {
         stamps = JsonUtil.readGameData(dataFolder + "stamps.json");
+        whitelist = JsonUtil.readGameData(dataFolder + "stamp_whitelist.json");
         loadHandlers(old);
     }
 
@@ -47,7 +49,15 @@ public class StampManager {
         return stamps.get(String.valueOf(stampId));
     }
 
+    public boolean isWhitelisted(int stampId) {
+        return whitelist.has(String.valueOf(stampId));
+    }
+
     public boolean giveStamp(GameWorld world, String username, int stampId) {
+        if(!isWhitelisted(stampId)) {
+            return false;
+        }
+
         Set<Integer> earned = earnedStamps.computeIfAbsent(username, key -> ConcurrentHashMap.newKeySet());
         if(earned.contains(stampId)) {
             return false;

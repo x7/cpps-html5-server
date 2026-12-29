@@ -7,7 +7,7 @@ import { displayError } from "../../error/errorHelper";
 import { showAdoptCongrats } from "./adoptCongratsHelper";
 import { createPuffle } from "./adoptDialogPuffle.js";
 import { addTopCenteredText } from "./adoptText.js";
-import { addNameInput } from "./nameInput.js";
+import { addNameInput, addNameMirror, hideNameUntilErrorClosed } from "./nameInput.js";
 import { SCENE_CATALOG_ADOPT, SCENE_CATALOG_ADOPT_DIALOG } from "../../sceneNames";
 
 const ENABLED_COLOR = "#543810";
@@ -100,6 +100,7 @@ function createNameInput(scene) {
     const input = addNameInput(scene, NAME_BOX);
     input.node.addEventListener("input", () => onNameInput(scene));
     scene.nameInput = input;
+    scene.nameMirror = addNameMirror(scene, NAME_BOX);
 }
 
 function onNameInput(scene) {
@@ -153,7 +154,10 @@ export function finishAdoption(packet, scenes, options = {}) {
 }
 
 function onPuffleAdopted(scene, packet) {
-    finishAdoption(packet, [SCENE_CATALOG_ADOPT_DIALOG, SCENE_CATALOG_ADOPT]);
+    const adopted = finishAdoption(packet, [SCENE_CATALOG_ADOPT_DIALOG, SCENE_CATALOG_ADOPT]);
+    if(!adopted) {
+        hideNameUntilErrorClosed(scene);
+    }
 }
 
 function setInputState(scene, state) {

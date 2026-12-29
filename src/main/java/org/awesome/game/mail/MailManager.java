@@ -9,30 +9,28 @@ import org.awesome.game.world.GameWorld;
 import org.awesome.util.JsonUtil;
 import org.awesome.websocket.Messenger;
 
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 public class MailManager {
     private static final int POSTCARD_COST = 10;
     private static final int MAX_MAIL = 100;
 
-    private static final Set<Integer> modernPostcards = loadPostcards("postcards.json");
-    private static final Set<Integer> oldPostcards = loadPostcards("old/postcards.json");
+    private static final Map<GameWorld, JsonNode> whitelists = Map.of(
+        GameWorld.MODERN, JsonUtil.readGameData("postcard_whitelist.json"),
+        GameWorld.OLD, JsonUtil.readGameData("old/postcard_whitelist.json")
+    );
 
-    private static Set<Integer> loadPostcards(String postcardsFile) {
-        Set<Integer> postcardIds = new HashSet<>();
-        for(JsonNode category : JsonUtil.readGameData(postcardsFile)) {
-            category.get("postcards").forEach(postcard -> postcardIds.add(postcard.get("id").asInt()));
-        }
-
-        return postcardIds;
+    private static boolean isWhitelisted(GameWorld world, String group, int postcardId) {
+        return whitelists.get(world).path(group).has(String.valueOf(postcardId));
     }
 
     public static String sendPostcard(GameWorld world, PenguinData sender, PenguinData recipient, int postcardId) {
-        Set<Integer> postcards = world == GameWorld.OLD ? oldPostcards : modernPostcards;
-        if(recipient == null || recipient.getId() == sender.getId() || !postcards.contains(postcardId)) {
+        if(!isWhitelisted(world, "catalogs", postcardId)) {
+            return "unavailable";
+        }
+
+        if(recipient == null || recipient.getId() == sender.getId()) {
             return "not_found";
         }
 
@@ -59,6 +57,10 @@ public class MailManager {
     }
 
     public static void sendSystemPostcard(GameWorld world, int recipientId, String recipient, int postcardId, String details) {
+        if(!isWhitelisted(world, "system", postcardId)) {
+            return;
+        }
+
         MailItem mail = MailOperations.sendSystemMail(world.getSchema(), recipientId, postcardId, details, MAX_MAIL);
         if(mail != null) {
             Messenger.sendToPlayer(world, recipient, "receive_mail", mail.toMap());

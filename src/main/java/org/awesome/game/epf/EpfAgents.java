@@ -3,6 +3,7 @@ package org.awesome.game.epf;
 import org.awesome.database.operations.InventoryOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.ItemType;
+import org.awesome.game.items.ItemWhitelist;
 import org.awesome.game.world.GameWorld;
 
 import java.util.Map;
@@ -58,6 +59,8 @@ public class EpfAgents {
     }
 
     public static void givePhone(String schema, int userId) {
-        InventoryOperations.addItem(schema, userId, SPY_PHONE, ItemType.AWARD.getId());
+        if(ItemWhitelist.canEarn(schema, ItemWhitelist.ITEMS, SPY_PHONE)) {
+            InventoryOperations.addItem(schema, userId, SPY_PHONE, ItemType.AWARD.getId());
+        }
     }
 }

@@ -4,18 +4,17 @@ import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.IglooInventoryOperations;
 import org.awesome.database.operations.IglooLayoutOperations;
+import org.awesome.game.items.ItemWhitelist;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketTypes;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 @RegisterPacket
 @PacketInfo(packetType = PacketTypes.UPDATE_IGLOO_LAYOUT)
 public class UpdateIglooLayoutPacket extends IglooLayoutPacket {
-    private static final Set<Integer> MUSIC = Set.of(0, 3, 8, 28, 55, 56, 57, 58, 101, 222, 242, 342, 351, 506, 596);
     private static final int NO_BUILDING = 0;
     private static final Map<String, String> ITEM_TYPES = Map.of("building", "igloo", "location", "location", "flooring", "floor");
     private static final Map<String, Integer> DEFAULT_ITEMS = Map.of(
@@ -29,7 +28,7 @@ public class UpdateIglooLayoutPacket extends IglooLayoutPacket {
         Integer layoutId = packet.getNumber("layout_id");
         Integer music = packet.getNumber("music");
         List<Map<String, Integer>> furniture = IglooFurnitureValidator.readFurniture(packet);
-        if(layoutId == null || music == null || !MUSIC.contains(music) || furniture == null) {
+        if(layoutId == null || music == null || !ItemWhitelist.canBuy(packet.schema(), ItemWhitelist.MUSIC, music) || furniture == null) {
             return false;
         }
 

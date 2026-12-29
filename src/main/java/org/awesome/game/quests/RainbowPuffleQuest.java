@@ -9,6 +9,7 @@ import org.awesome.dto.ItemData;
 import org.awesome.dto.ModernPuffleData;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.RainbowPuffleQuestData;
+import org.awesome.game.items.ItemWhitelist;
 import org.awesome.game.world.GameWorld;
 import org.awesome.websocket.Messenger;
 
@@ -131,7 +132,7 @@ public class RainbowPuffleQuest {
 
     private static Map<String, Object> giveItem(PenguinData penguin, int itemId) {
         ItemData item = InventoryOperations.getItem(SCHEMA, itemId);
-        if(item == null || ownsItem(penguin, itemId)) {
+        if(item == null || !ItemWhitelist.canEarn(SCHEMA, ItemWhitelist.ITEMS, itemId) || ownsItem(penguin, itemId)) {
             return null;
         }
 

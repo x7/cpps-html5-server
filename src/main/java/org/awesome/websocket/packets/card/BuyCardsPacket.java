@@ -9,6 +9,7 @@ import org.awesome.game.cardjitsu.Card;
 import org.awesome.game.cardjitsu.CardData;
 import org.awesome.game.cardjitsu.CardJitsuManager;
 import org.awesome.game.errors.ErrorKey;
+import org.awesome.game.items.ItemWhitelist;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
@@ -33,7 +34,7 @@ public class BuyCardsPacket implements PacketHandler {
         }
 
         String schema = packet.schema();
-        List<Integer> unowned = pickCards(CardOperations.getCards(schema, penguin.getId()));
+        List<Integer> unowned = pickCards(schema, CardOperations.getCards(schema, penguin.getId()));
         List<Integer> boughtCards = new ArrayList<>();
         ErrorKey error = checkPurchase(penguin, unowned);
 
@@ -61,15 +62,16 @@ public class BuyCardsPacket implements PacketHandler {
             return coins;
         }
 
-        boughtCards.addAll(pickCards(CardJitsuManager.getOrGiveCards(schema, userId)));
+        boughtCards.addAll(pickCards(schema, CardJitsuManager.getOrGiveCards(schema, userId)));
         CardOperations.addCards(schema, userId, boughtCards.stream().map(cardId -> new int[] { cardId, 1 }).toList());
 
         return coins;
     }
 
-    private List<Integer> pickCards(Map<Integer, Integer> ownedCards) {
+    private List<Integer> pickCards(String schema, Map<Integer, Integer> ownedCards) {
         List<Integer> unowned = new ArrayList<>(CardData.getAllCards().stream()
             .filter(card -> card.power() > 0 && !ownedCards.containsKey(card.id()))
+            .filter(card -> ItemWhitelist.canEarn(schema, ItemWhitelist.CARDS, card.id()))
             .map(Card::id)
             .toList());
         Collections.shuffle(unowned);

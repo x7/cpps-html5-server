@@ -1,9 +1,13 @@
+import { SCENE_ERROR } from "../../sceneNames";
+
 const TEXT_COLOR = "#181a2c";
 const MAX_LENGTH = 12;
+const INPUT_PADDING = 2;
 
 export function addNameInput(scene, layout) {
     const style = `
         box-sizing: border-box;
+        padding: 0 ${INPUT_PADDING}px;
         width: ${layout.width}px;
         height: ${layout.height}px;
         font-size: ${layout.fontSize}px;
@@ -28,13 +32,30 @@ export function addNameInput(scene, layout) {
 }
 
 export function addNameMirror(scene, layout) {
-    const text = scene.add.text(layout.x, layout.y, "", {
+    const centered = layout.align === "center";
+    const x = centered ? layout.x : layout.x - layout.width / 2 + INPUT_PADDING;
+    const text = scene.add.text(x, layout.y, "", {
         fontFamily: "cpBurbankSmallBold",
         fontSize: `${layout.fontSize}px`,
         color: TEXT_COLOR
     });
-    text.setOrigin(layout.align === "center" ? 0.5 : 0, 0.5);
+    text.setOrigin(centered ? 0.5 : 0, 0.5);
     text.visible = false;
 
     return text;
+}
+
+export function hideNameUntilErrorClosed(scene) {
+    scene.nameMirror.setText(scene.nameInput.node.value);
+    scene.nameMirror.visible = true;
+    scene.nameInput.setVisible(false);
+    scene.scene.get(SCENE_ERROR).events.once("shutdown", () => {
+        if(!scene.sys.isActive()) {
+            return;
+        }
+
+        scene.nameMirror.visible = false;
+        scene.nameInput.setVisible(true);
+        scene.events.once("render", () => scene.nameInput.node.focus());
+    });
 }
