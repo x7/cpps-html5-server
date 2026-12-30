@@ -69,6 +69,7 @@ export class StampBookScene extends BaseScene {
 		this.page = CONTENTS_PAGE;
 		this.listPage = 0;
 		this.owned = new Set();
+		this.pins = [];
 		this.listLabelY = this.look.listLabelY;
 		this.styles = this.look.styles;
 		const titleStyle = { ...this.look.title, color: "#666666" };
@@ -293,6 +294,18 @@ export class StampBookScene extends BaseScene {
 		const pinsHeader = this.add.image(232.4, 128.5, "stampbook", "stampbook/header/9001");
 		pinsView.add(pinsHeader);
 
+		// pinsList
+		const pinsList = this.add.container(186.2, 223.9);
+		pinsView.add(pinsList);
+
+		// pinsScrollUp
+		const pinsScrollUp = this.add.image(1330.9, 251.4, "stampbook", "stampbook/scrollUp");
+		pinsView.add(pinsScrollUp);
+
+		// pinsScrollDown
+		const pinsScrollDown = this.add.image(1330.9, 733.7, "stampbook", "stampbook/scrollDown");
+		pinsView.add(pinsScrollDown);
+
 		// recentView
 		const recentView = this.add.container(0, 0);
 		recentView.visible = false;
@@ -430,6 +443,9 @@ export class StampBookScene extends BaseScene {
 		this.descTitle = descTitle;
 		this.descText = descText;
 		this.pinsView = pinsView;
+		this.pinsList = pinsList;
+		this.pinsScrollUp = pinsScrollUp;
+		this.pinsScrollDown = pinsScrollDown;
 		this.recentView = recentView;
 		this.recentBox = recentBox;
 		this.recentTop = recentTop;
@@ -457,6 +473,8 @@ export class StampBookScene extends BaseScene {
 		subScrollDown.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		stampsScrollUp.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		stampsScrollDown.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		pinsScrollUp.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		pinsScrollDown.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		recentBlocker.setInteractive();
 		recentClose.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		recentLeft.setInteractive({ pixelPerfect: true, useHandCursor: true });
@@ -473,6 +491,8 @@ export class StampBookScene extends BaseScene {
 		addButtonStates(subScrollDown, "stampbook/scrollDown");
 		addButtonStates(stampsScrollUp, "stampbook/scrollUp");
 		addButtonStates(stampsScrollDown, "stampbook/scrollDown");
+		addButtonStates(pinsScrollUp, "stampbook/scrollUp");
+		addButtonStates(pinsScrollDown, "stampbook/scrollDown");
 		addButtonStates(startCurl, "stampbook/startCurl");
 		addButtonStates(recentClose, "recent/close");
 		addButtonStates(recentLeft, "recent/left");
@@ -519,6 +539,14 @@ export class StampBookScene extends BaseScene {
 		});
 
 		stampsScrollDown.on("pointerup", () => {
+			scrollPage(this, 1);
+		});
+
+		pinsScrollUp.on("pointerup", () => {
+			scrollPage(this, -1);
+		});
+
+		pinsScrollDown.on("pointerup", () => {
 			scrollPage(this, 1);
 		});
 

@@ -63,7 +63,7 @@ export function receiveJoinRoomPacket(response) {
         currentScene: getSceneManager().getCurrentScene(),
         goToScene: getRoomScene(roomName),
         goToSceneText: `Joining ${roomData.roomDisplayName}`,
-        goToSceneData: { "players": players, "igloo": roomData.igloo, "puffles": roomData.puffles },
+        goToSceneData: { "players": players, "igloo": roomData.igloo, "puffles": roomData.puffles, "pins": roomData.pins },
         callback: null
     });
 

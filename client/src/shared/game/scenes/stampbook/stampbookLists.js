@@ -1,4 +1,5 @@
 import { addButtonStates } from "../buttonHelper.js";
+import { createPin } from "./stampbookPins.js";
 import { createStamp, hideDescription } from "./stampDescription.js";
 
 const LIST_COLOUR = "#5E5E5E";
@@ -7,6 +8,7 @@ const LIST_OVER_COLOUR = "#333333";
 const CONTENTS = { left: 186, top: 214, columns: 2, columnWidth: 399, rowHeight: 80 };
 const SUBCATEGORIES = { left: 0, top: 0, columns: 3, columnWidth: 358, rowHeight: 90, perPage: 15 };
 const STAMPS = { left: 58, top: 54, columns: 4, columnWidth: 176, rowHeight: 168, perPage: 16 };
+const PINS = { left: 55.85, top: 51.9, columns: 7, columnWidth: 151.7, rowHeight: 143.8, perPage: 28 };
 
 const TAB_X = 1433;
 const FIRST_TAB_Y = 241;
@@ -115,6 +117,11 @@ export function showList(scene, category, openCategory) {
         return;
     }
 
+    if(category.pins) {
+        showPins(scene);
+        return;
+    }
+
     showStamps(scene, category.stamps);
 }
 
@@ -137,10 +144,20 @@ function showStamps(scene, stamps) {
         return createStamp(scene, stamp, spot.x, spot.y, () => descriptionSpot);
     });
 
-    scene.stampsScrollUp.visible = hasPrevious;
-    scene.stampsScrollDown.visible = hasNext;
-    setEnabled(scene.stampsScrollUp, "stampbook/scrollUp", hasPrevious);
-    setEnabled(scene.stampsScrollDown, "stampbook/scrollDown", hasNext);
+    setScrollShown(scene.stampsScrollUp, "stampbook/scrollUp", hasPrevious);
+    setScrollShown(scene.stampsScrollDown, "stampbook/scrollDown", hasNext);
+}
+
+function showPins(scene) {
+    const { hasPrevious, hasNext } = fillList(scene, scene.pinsList, scene.pins, PINS, (pin, spot) => createPin(scene, pin, spot.x, spot.y));
+
+    setScrollShown(scene.pinsScrollUp, "stampbook/scrollUp", hasPrevious);
+    setScrollShown(scene.pinsScrollDown, "stampbook/scrollDown", hasNext);
+}
+
+function setScrollShown(button, frame, shown) {
+    button.visible = shown;
+    setEnabled(button, frame, shown);
 }
 
 function fillList(scene, list, items, grid, createItem) {

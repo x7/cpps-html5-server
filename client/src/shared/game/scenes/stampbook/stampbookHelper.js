@@ -11,8 +11,9 @@ export function createStampLists(scene) {
     createContents(scene, (category) => openCategory(scene, category));
 }
 
-export function setOwnedStamps(scene, stamps) {
+export function setOwnedStamps(scene, stamps, pins = []) {
     scene.owned = new Set(stamps);
+    scene.pins = pins;
     for(const field of scene.coverStamps) {
         field.setText(`Total Stamps ${getStampTotal(scene, scene.book.categories)}`);
     }
@@ -132,8 +133,9 @@ function showHeader(scene, visible) {
 
 function showCategory(scene, category) {
     if(category.pins) {
-        setHeader(scene, "Your Pins:", "0");
+        setHeader(scene, "Your Pins:", scene.pins.length);
         scene.pinsView.visible = true;
+        showList(scene, category);
         return;
     }
 

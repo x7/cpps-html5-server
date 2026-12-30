@@ -72,7 +72,7 @@ export function receiveStampsPacket(response) {
 
     const book = getOpenScene(SCENE_INTERFACE_STAMP_BOOK);
     if(book != null && isSameUsername(book.username, packet.username)) {
-        setOwnedStamps(book, packet.stamps);
+        setOwnedStamps(book, packet.stamps, packet.pins);
     }
 }
 
@@ -90,10 +90,9 @@ export function loadStampBook(scene) {
     const client = ClientPenguin.getClient();
     scene.polaroidTint = getColorTint(client.getColor());
     sendGetStampbookCoverPacket(scene.username);
+    sendGetStampsPacket(scene.username);
     if(!isSameUsername(scene.username, client.getUsername())) {
         setOwnedStamps(scene, []);
-        sendGetStampsPacket(scene.username);
-
         return;
     }
 

@@ -221,6 +221,23 @@ export function ItemIcon({ id, size }) {
     return <ArtCanvas artKey={"icon:" + id} render={() => renderIcon(id)} size={size} />;
 }
 
+async function renderRoomPin(id) {
+    const item = await loadItem("icons", id);
+    if(item == null) {
+        return renderMissingIcon();
+    }
+
+    const { sourceSize } = item.frame;
+    const canvas = makeCanvas(sourceSize.w, sourceSize.h);
+    drawItem(canvas.getContext("2d"), item, sourceSize.w / 2, sourceSize.h / 2);
+
+    return canvas;
+}
+
+export function RoomPin({ id }) {
+    return <ArtCanvas artKey={"room-pin:" + id} render={() => renderRoomPin(id)} size={200} fill />;
+}
+
 export function Penguin({ penguin, size, fill }) {
     return <ArtCanvas artKey={getPenguinKey(penguin)} render={() => renderPenguin(penguin)} size={size} fill={fill} />;
 }

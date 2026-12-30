@@ -1,7 +1,6 @@
 import { sendUpdateClothingPacket } from '../../../../network/packets/penguin/updateClothingPacket.js';
 import { getColorTint } from '../../../penguin/penguin.js';
-import { loadItemIcon } from '../../../penguin/penguinClothing.js';
-import { WORLD_SLOTS, loadClothingTexture, loadImageTexture } from '../../../../../shared/game/penguin/clothingHelper.js';
+import { WORLD_SLOTS, loadClothingTexture, loadImageTexture, loadItemIcon } from '../../../../../shared/game/penguin/clothingHelper.js';
 import { getItemFrame } from '../../../../../shared/game/penguin/amulet.js';
 import { getCardPlayer, isLocalCard } from './cardPlayer.js';
 

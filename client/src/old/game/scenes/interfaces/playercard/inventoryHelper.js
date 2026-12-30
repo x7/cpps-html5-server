@@ -3,7 +3,7 @@ import { addLoadingSpinner } from '../../../../../shared/game/scenes/loadingSpin
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { getItemFrame } from '../../../../../shared/game/penguin/amulet.js';
 import { getCardPlayer } from './cardPlayer.js';
-import { loadItemIcon } from '../../../penguin/penguinClothing.js';
+import { loadItemIcon } from '../../../../../shared/game/penguin/clothingHelper.js';
 import { sendUpdateClothingPacket } from '../../../../network/packets/penguin/updateClothingPacket.js';
 import { showMembersOnly } from '../../../../../shared/game/membership/membership.js';
 import { openAward } from '../../../../../shared/game/scenes/closeups/awards/awards.js';

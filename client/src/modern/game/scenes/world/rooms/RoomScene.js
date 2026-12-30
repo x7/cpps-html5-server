@@ -5,6 +5,8 @@ import { RoomMouseMovement } from "../../../inputs/roomMouseMovement";
 import { RoomKeyPressed } from "../../../inputs/roomKeyPressed";
 import MovementManager from "../../../penguin/movementManager";
 import { SCENE_INTERFACE } from "../../sceneNames";
+import { buyItem } from "../../prompt/buyItemHelper";
+import { addRoomPins } from "../../../../../shared/game/scenes/world/rooms/roomPins.js";
 import { refreshNuggetHud } from "../../../quests/goldPuffleQuest.js";
 import { onWalkingTrigger } from "../triggers/walkingTrigger";
 import { runTrigger, checkHitTriggers } from "./roomSceneHelper.js";
@@ -16,6 +18,8 @@ export class RoomScene extends BaseScene {
 
     init(data) {
         super.init(data);
+
+        this.pins = data.pins ?? [];
 
         // Triggers
         this.triggers = [];
@@ -58,6 +62,8 @@ export class RoomScene extends BaseScene {
 
             checkHitTriggers(this);
         });
+
+        addRoomPins(this, buyItem);
 
         // Load interface
         this.sceneManager.launch(SCENE_INTERFACE);

@@ -47,3 +47,8 @@ export function loadSpriteItem(scene, itemId, callback) {
     const path = `assets/clothing/sprites/${itemId}`;
     loadClothingTexture(scene, `clothing_${itemId}`, `${path}/${itemId}.json`, path, callback);
 }
+
+export function loadItemIcon(scene, itemId, callback, folder = "icons") {
+    const path = `assets/clothing/${folder}`;
+    loadClothingTexture(scene, `${folder}_${itemId}`, `${path}/${itemId}.json`, path, callback);
+}

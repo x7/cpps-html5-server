@@ -3,11 +3,14 @@ package org.awesome.websocket.packets.player;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.InventoryOperations;
+import org.awesome.database.operations.PinOperations;
 import org.awesome.dto.ItemData;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.items.ItemWhitelist;
+import org.awesome.game.items.Pins;
 import org.awesome.game.mascots.MascotManager;
+import org.awesome.game.world.Room;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
@@ -36,8 +39,9 @@ public class BuyItemPacket implements PacketHandler {
         }
 
         Integer itemId = packet.getNumber("item_id");
+        ItemData item = itemId == null ? null : InventoryOperations.getItem(packet.schema(), itemId);
 
-        return itemId == null ? null : InventoryOperations.getItem(packet.schema(), itemId);
+        return item != null && isHiddenPin(packet, item) ? item.asFree() : item;
     }
 
     private boolean isAvailable(Packet packet, ItemData item) {
@@ -45,7 +49,13 @@ public class BuyItemPacket implements PacketHandler {
             return ItemWhitelist.canEarn(packet.schema(), ItemWhitelist.ITEMS, item.id());
         }
 
-        return ItemWhitelist.canBuy(packet.schema(), ItemWhitelist.ITEMS, item.id());
+        return isHiddenPin(packet, item) || ItemWhitelist.canBuy(packet.schema(), ItemWhitelist.ITEMS, item.id());
+    }
+
+    private boolean isHiddenPin(Packet packet, ItemData item) {
+        Room room = packet.world().getServerManager().getPlayerRoom(packet.username());
+
+        return room != null && Pins.isPin(item.id(), item.type()) && PinOperations.isHidden(packet.schema(), room.getRoomName(), item.id());
     }
 
     private ErrorKey checkPurchase(Packet packet, PenguinData penguin, ItemData item) {

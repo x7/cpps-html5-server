@@ -80,6 +80,8 @@
     .lineup { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
     .name .photo { height: 140px; }
     .name .photo .art { width: 140px; height: 140px; }
+    .post:has(.pin-spot) { flex-direction: column; }
+    .post > .pin-spot { flex: none; width: 100%; }
     .message { flex-wrap: wrap; gap: 4px 12px; }
     .message > .icon { display: none; }
     .message > .head { align-self: flex-start; }

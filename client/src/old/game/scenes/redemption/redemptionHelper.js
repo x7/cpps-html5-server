@@ -1,5 +1,5 @@
 import books from "../../gamedata/redemption/books.json";
-import { loadItemIcon } from "../../penguin/penguinClothing.js";
+import { loadItemIcon } from "../../../../shared/game/penguin/clothingHelper.js";
 import { getErrorText } from "../error/errorHelper.js";
 import { hideInputs, showInputs } from "../inputHelper.js";
 import { loadScene } from "../loading/loadingHelper.js";

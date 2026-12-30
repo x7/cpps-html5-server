@@ -5,6 +5,7 @@ import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.FriendOperations;
 import org.awesome.database.operations.IglooOperations;
 import org.awesome.database.operations.PenguinOperations;
+import org.awesome.database.operations.PinOperations;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
 import org.awesome.game.cardjitsu.NinjaRooms;
@@ -185,6 +186,8 @@ public class JoinRoomPacket implements PacketHandler {
         roomData.put("users", room.getVisiblePlayers(player));
         roomData.put("epfAgent", EpfAgents.isAgent(packet.schema(), penguin.getId()));
         roomData.put("elitePuffleWhistle", EpfAgents.hasElitePuffleWhistle(packet.schema(), penguin.getId()));
+
+        roomData.put("pins", PinOperations.getRoomPins(packet.schema(), room.getRoomName()));
 
         if(packet.world() == GameWorld.OLD) {
             roomData.put("fieldOp", FieldOps.getFieldOp(packet.world(), penguin.getId()));

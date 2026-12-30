@@ -5,6 +5,8 @@ import MovementManager from '../../../penguin/movementManager.js';
 import { RoomMouseMovement } from '../../../inputs/roomMouseMovement.js';
 import { RoomKeyPressed } from '../../../inputs/roomKeyPressed.js';
 import { SCENE_INTERFACE } from '../../sceneNames.js';
+import { buyItem } from "../../prompt/buyItemHelper.js";
+import { addRoomPins } from "../../../../../shared/game/scenes/world/rooms/roomPins.js";
 import { addPlayer } from "./roomSceneHelper.js";
 import { hitTest } from "../../../../../shared/game/scenes/world/rooms/roomHitTest.js";
 
@@ -20,6 +22,7 @@ export class RoomScene extends BaseScene {
         super.init(data);
         this.spawnX = data.x;
         this.spawnY = data.y;
+        this.pins = data.pins ?? [];
         this.triggers = [];
         this.music = null;
         this.editing = false;
@@ -51,6 +54,8 @@ export class RoomScene extends BaseScene {
         for(const player of waiting) {
             addPlayer(this, player);
         }
+
+        addRoomPins(this, buyItem);
 
         this.sceneManager.launch(SCENE_INTERFACE);
         this.startUpdate = true;

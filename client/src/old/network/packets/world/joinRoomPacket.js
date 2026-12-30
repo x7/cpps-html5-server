@@ -48,7 +48,7 @@ export function receiveJoinRoomPacket(response) {
     const scene = getRoomScene(roomData.room);
     getSceneManager().get(scene).waitingPlayers = roomData.users;
 
-    switchScene(current, scene, `Joining ${roomData.roomDisplayName}`, { x: roomData.x, y: roomData.y, igloo: roomData.igloo, puffles: roomData.puffles });
+    switchScene(current, scene, `Joining ${roomData.roomDisplayName}`, { x: roomData.x, y: roomData.y, igloo: roomData.igloo, puffles: roomData.puffles, pins: roomData.pins });
 }
 
 function showJoinError(scene, errorKey) {

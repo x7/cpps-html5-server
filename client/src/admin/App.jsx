@@ -11,6 +11,7 @@ import Home from "./pages/Home.jsx";
 import Log from "./pages/Log.jsx";
 import Login from "./pages/Login.jsx";
 import Newspaper from "./pages/Newspaper.jsx";
+import Pins from "./pages/Pins.jsx";
 import Players from "./pages/Players.jsx";
 import Reports from "./pages/Reports.jsx";
 import Staff from "./pages/Staff.jsx";
@@ -25,6 +26,7 @@ const PAGES = [
     { key: "players", label: "Players", component: Players },
     { key: "log", label: "Log", component: Log },
     { key: "blog", label: "Blog", component: Blog, adminOnly: true },
+    { key: "pins", label: "Pins", component: Pins, adminOnly: true },
     { key: "staff", label: "Staff", component: Staff, adminOnly: true }
 ];
 

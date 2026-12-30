@@ -1,7 +1,7 @@
 import { ASSET_TYPES } from "../../assets/assetTypes.js";
 
 const POSTCARD_PATH = "/shared/assets/postcards";
-const POSTCARD_FONTS = ["cpCCFaceFront", "cpCCFaceFrontItal", "cpCCFaceFrontBoldItal", "cpComicSansBold"];
+const POSTCARD_FONTS = ["cpCCFaceFront", "cpCCFaceFrontItal", "cpCCFaceFrontBoldItal", "cpComicSansBold", "cpPolitica"];
 const TEXT_ORIGIN = { left: 0, center: 0.5, right: 1 };
 const MAIL_SCENES = ["InterfaceMailScene", "InterfacePostcardsScene"];
 
@@ -86,7 +86,7 @@ function setLoading(spinner, shown) {
 }
 
 function addCardText(scene, holder, field, value) {
-    const style = { fontFamily: field.font, fontSize: `${field.size}px`, color: field.color };
+    const style = { fontFamily: field.font, fontSize: `${field.size}px`, color: field.color, letterSpacing: field.spacing ?? 0 };
     const origin = TEXT_ORIGIN[field.align];
     const x = field.x + 4 + (field.w - 8) * origin;
     const text = scene.add.text(x, field.y, value, style);

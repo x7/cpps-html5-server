@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.Set;
 
 public class EpfAgents {
-    private static final int SPY_PHONE = 800;
+    public static final int SPY_PHONE = 800;
     private static final int ELITE_PUFFLE_WHISTLE = 5060;
     public static final Map<Integer, Integer> MEDAL_STAMPS = Map.of(1, 197, 5, 198, 10, 199, 25, 200, 50, 201);
     private static final Set<Integer> OLD_GEAR = Set.of(
