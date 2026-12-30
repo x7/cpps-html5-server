@@ -1,4 +1,5 @@
 import { postJson } from "../../../../network/postJson.js";
+import { shrinkPicture } from "../../../../network/shrinkPicture.js";
 import { addPiece } from "./newspaperPieces.js";
 
 export const SCENE_NEWS_FORM = "NewsFormScene";
@@ -9,7 +10,6 @@ const PICTURE_PROMPTS = {
 };
 
 const MAX_COMMENT_LENGTH = 800;
-const MAX_PICTURE_SIZE = 1200;
 
 const BOX_STYLE = "width: 569px; height: 220px; background: #ffffff center / contain no-repeat; border: 2px solid #000000; box-sizing: border-box; padding: 4px; outline: none; resize: none; font-family: Arial; font-size: 32px; color: #000000;";
 const PICTURE_STYLE = "line-height: 208px; text-align: center; cursor: pointer;";
@@ -80,21 +80,6 @@ async function pickPicture(scene, fileInput) {
     const box = scene.formBox.node;
     box.firstChild.textContent = "";
     box.style.backgroundImage = `url(${scene.picture})`;
-}
-
-function shrinkPicture(bitmap) {
-    const scale = Math.min(1, MAX_PICTURE_SIZE / Math.max(bitmap.width, bitmap.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-
-    const context = canvas.getContext("2d");
-    context.fillStyle = "#ffffff";
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    bitmap.close();
-
-    return canvas.toDataURL("image/jpeg", 0.85);
 }
 
 export async function sendForm(scene) {

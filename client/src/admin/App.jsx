@@ -5,6 +5,7 @@ import { followLink, goTo, readRoute } from "./route.js";
 import Header from "./components/Header.jsx";
 import Notices from "./components/Notices.jsx";
 import { Empty } from "./components/States.jsx";
+import Blog from "./pages/Blog.jsx";
 import Chat from "./pages/Chat.jsx";
 import Home from "./pages/Home.jsx";
 import Log from "./pages/Log.jsx";
@@ -23,6 +24,7 @@ const PAGES = [
     { key: "chat", label: "Chat", component: Chat },
     { key: "players", label: "Players", component: Players },
     { key: "log", label: "Log", component: Log },
+    { key: "blog", label: "Blog", component: Blog, adminOnly: true },
     { key: "staff", label: "Staff", component: Staff, adminOnly: true }
 ];
 

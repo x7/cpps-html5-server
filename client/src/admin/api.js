@@ -28,7 +28,8 @@ export async function request(method, path, body, world = currentWorld) {
     const options = {
         method: method,
         credentials: "same-origin",
-        keepalive: method === "POST",
+        // keepalive requests cant carry a picture
+        keepalive: method === "POST" && body?.picture == null,
         headers: { "Content-Type": "application/json", "X-Cpps-Admin": "1" }
     };
     if(body != null) {

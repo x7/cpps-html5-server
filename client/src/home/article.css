@@ -1,34 +1,43 @@
-.terms-top {
+.page-top {
     padding: 28px max(24px, calc((100% - var(--page)) / 2));
     background: var(--sky);
 }
 
-.terms-top h1 {
+.page-top h1 {
     color: #fff;
     font-size: clamp(32px, 5vw, 52px);
 }
 
-.terms {
+.article {
     max-width: calc(var(--page) + 48px);
     margin: 0 auto;
     padding: 40px 24px 56px;
 }
 
-.terms h2 {
+.article h2 {
     margin-bottom: 8px;
     font-size: 28px;
 }
 
-.terms p {
+.article p {
     max-width: 65ch;
     margin-bottom: 32px;
 }
 
-.terms p:last-child {
+.article p:last-child {
     margin-bottom: 0;
 }
 
-.terms a {
+.article a {
     color: var(--ink);
     font-weight: 700;
+}
+
+.article ul {
+    max-width: 65ch;
+    margin: -20px 0 32px 24px;
+}
+
+.article li {
+    margin-bottom: 6px;
 }

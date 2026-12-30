@@ -4,7 +4,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 const GAMES = ["modern", "old"];
-const SITE_PAGES = { "/": "home", "/docs": "docs", "/docs/": "docs", "/safety": "safety", "/safety/": "safety", "/terms": "terms", "/terms/": "terms" };
+const SITE_PAGES = ["home", "docs", "safety", "terms", "whats-new", "parents", "help"];
 
 function findGame(path, host) {
     const name = path.split("/")[1];
@@ -20,6 +20,14 @@ function findGame(path, host) {
     return null;
 }
 
+function findSitePage(path) {
+    if(path === "/") {
+        return "home";
+    }
+
+    return SITE_PAGES.find((page) => path === `/${page}` || path === `/${page}/`);
+}
+
 const sitePages = {
     name: "site-pages",
     enforce: "post",
@@ -28,7 +36,7 @@ const sitePages = {
             const [path, query] = request.url.split("?");
             const game = findGame(path, request.headers.host ?? "");
             const search = query ? `?${query}` : "";
-            const page = game ?? SITE_PAGES[path];
+            const page = game ?? findSitePage(path);
             if(page != null) {
                 request.url = `/src/${page}/index.html` + search;
             }
@@ -42,7 +50,7 @@ const sitePages = {
     },
     generateBundle(options, bundle) {
         for(const file of Object.values(bundle)) {
-            file.fileName = file.fileName.replace(/^src\/home\/index\.html$/, "index.html").replace(/^src\/(\w+)\/index\.html$/, "$1/index.html");
+            file.fileName = file.fileName.replace(/^src\/home\/index\.html$/, "index.html").replace(/^src\/([\w-]+)\/index\.html$/, "$1/index.html");
         }
     }
 };
@@ -78,17 +86,14 @@ export default defineConfig(({ command }) => ({
             ignored: ["**/public/**"]
         },
         proxy: {
-            "/api/admin": "http://localhost:8080"
+            "/api/admin": "http://localhost:8080",
+            "/api/blog": "http://localhost:8080"
         }
     },
     build: {
         rollupOptions: {
             input: {
-                ...Object.fromEntries(GAMES.map((game) => [game, `src/${game}/index.html`])),
-                home: "src/home/index.html",
-                docs: "src/docs/index.html",
-                safety: "src/safety/index.html",
-                terms: "src/terms/index.html",
+                ...Object.fromEntries([...GAMES, ...SITE_PAGES].map((page) => [page, `src/${page}/index.html`])),
                 admin: "admin/index.html"
             }
         }

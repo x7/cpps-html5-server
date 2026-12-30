@@ -126,6 +126,7 @@ export const LOG_ACTIONS = [
     { key: "set coins", label: "Coins" },
     { key: "give item", label: "Items given" },
     { key: "remove item", label: "Items removed" },
+    { key: "add post", label: "Blog posts" },
     { key: "login", label: "Sign ins" },
     { key: "staff", label: "Staff" }
 ];
@@ -148,6 +149,9 @@ const ACTIONS = {
     "set coins": { done: "Coins changed", icon: "coins", text: "set the coins of" },
     "give item": { done: "Item given", icon: "gift", tone: "good", text: "gave an item to" },
     "remove item": { done: "Item removed", icon: "t-shirt", tone: "bad", text: "took an item from" },
+    "add post": { icon: "pencil-simple", tone: "good", text: "posted", isStaff: true },
+    "edit post": { icon: "pencil-simple", text: "edited the post", isStaff: true },
+    "delete post": { icon: "x", tone: "bad", text: "deleted the post", isStaff: true },
     "login": { icon: "sign-in", text: "signed in" },
     "staff": { icon: "user-plus" },
     "add moderator": { icon: "user-plus", tone: "good", text: "added", after: "to staff", isStaff: true },

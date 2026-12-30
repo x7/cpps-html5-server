@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="News from the island.">
+    <title>What's New | Fruity Penguin</title>
+    <link rel="icon" type="image/png" href="/modern/assets/site/favicon.ico">
+    <link rel="stylesheet" href="/src/home/style.css">
+    <link rel="stylesheet" href="/src/home/article.css">
+    <link rel="stylesheet" href="/src/whats-new/blog.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="site-logo" href="/" aria-label="Fruity Penguin home">
+            <img src="/modern/assets/site/logo.webp" alt="" width="270" height="126">
+        </a>
+
+        <nav class="site-nav">
+            <a href="/#games">Games</a>
+            <a href="/#host">Host your own</a>
+            <a href="/docs/">Docs</a>
+            <a href="https://github.com/x7/cpps-html5-server">GitHub</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-top blog-top">
+            <h1>What's New</h1>
+            <nav class="islands-nav" aria-label="Island">
+                <a href="/whats-new/?world=old">Classic</a>
+                <a href="/whats-new/?world=modern">Modern</a>
+            </nav>
+        </section>
+
+        <div class="posts" id="posts"></div>
+        <p class="blog-note" id="note" role="status">Loading...</p>
+        <button class="older" id="older" type="button" hidden>Older posts</button>
+    </main>
+
+    <footer>
+        <p>A fan project. Not affiliated with or endorsed by Disney.</p>
+    </footer>
+
+    <script type="module" src="/src/whats-new/blog.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+.blog-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+}
+
+.islands-nav {
+    display: flex;
+    gap: 24px;
+}
+
+.islands-nav a {
+    padding: 4px 0;
+    border-bottom: 3px solid transparent;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.islands-nav a:hover,
+.islands-nav a[aria-current] {
+    border-color: var(--yellow);
+}
+
+.posts article,
+.blog-note:not(:empty),
+.older {
+    width: min(720px, 100% - 48px);
+    margin: 0 auto;
+}
+
+.posts article {
+    padding: 40px 0;
+    border-bottom: 2px solid var(--ice);
+}
+
+.posts h2 {
+    font-size: 32px;
+    overflow-wrap: anywhere;
+}
+
+.posts time {
+    display: block;
+    margin: 6px 0 16px;
+    font-size: 17px;
+}
+
+.posts img {
+    display: block;
+    max-width: 100%;
+    margin-bottom: 16px;
+    border-radius: 10px;
+}
+
+.posts p {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.blog-note:not(:empty) {
+    padding: 56px 0;
+    font-size: 22px;
+    text-align: center;
+}
+
+.older {
+    display: block;
+    width: auto;
+    margin: 32px auto 56px;
+    padding: 12px 28px;
+    border: 0;
+    border-radius: 10px;
+    color: #fff;
+    background: var(--ink);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.older:hover {
+    background: var(--sky);
+}
+
+.older[hidden] {
+    display: none;
+}
