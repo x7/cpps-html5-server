@@ -819,24 +819,87 @@
           }
         },
         {
-          "filename": "login/saveLabels",
+          "filename": "login/saveTitle",
           "frame": {
             "x": 1066,
             "y": 0,
-            "w": 856,
-            "h": 633
+            "w": 760,
+            "h": 83
           },
           "rotated": false,
           "trimmed": false,
           "spriteSourceSize": {
             "x": 0,
             "y": 0,
-            "w": 856,
-            "h": 633
+            "w": 760,
+            "h": 83
           },
           "sourceSize": {
-            "w": 856,
-            "h": 633
+            "w": 760,
+            "h": 83
+          }
+        },
+        {
+          "filename": "login/saveText",
+          "frame": {
+            "x": 1110,
+            "y": 595,
+            "w": 198,
+            "h": 26
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 198,
+            "h": 26
+          },
+          "sourceSize": {
+            "w": 198,
+            "h": 26
+          }
+        },
+        {
+          "filename": "login/noSaveText",
+          "frame": {
+            "x": 1463,
+            "y": 579,
+            "w": 136,
+            "h": 54
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 136,
+            "h": 54
+          },
+          "sourceSize": {
+            "w": 136,
+            "h": 54
+          }
+        },
+        {
+          "filename": "login/learnMoreText",
+          "frame": {
+            "x": 1795,
+            "y": 601,
+            "w": 127,
+            "h": 18
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 127,
+            "h": 18
+          },
+          "sourceSize": {
+            "w": 127,
+            "h": 18
           }
         }
       ]

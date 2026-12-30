@@ -151,7 +151,3 @@ export function openActivatePage(scene) {
         email: scene.emailInput.node.value
     });
 }
-
-export function openSafetyPage() {
-    window.open("/safety/", "_blank");
-}

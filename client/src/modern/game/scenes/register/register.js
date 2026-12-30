@@ -5,6 +5,7 @@ import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { MAX_PASSWORD_LENGTH } from '../../../../shared/game/register/passwordRules.js';
 import { SCENE_REGISTER } from '../sceneNames.js';
 import swatchData from '../../gamedata/register/colorSwatches.json';
+import { openSafetyPage, openTermsPage } from "../../../../shared/game/sitePages.js";
 
 // Todo: Error prompts
 
@@ -185,6 +186,7 @@ export class RegisterScene extends BaseScene {
 
 		// registerTermsLink
 		const registerTermsLink = this.add.text(registerTermsText.x + registerTermsText.width, 716, "Terms of Use", LINK_STYLE);
+		registerTermsLink.setInteractive({ useHandCursor: true });
 
 		// registerRulesBox
 		const registerRulesBox = this.add.rectangle(830, 760, 34, 34, 0xFFFFFF);
@@ -203,6 +205,7 @@ export class RegisterScene extends BaseScene {
 
 		// registerRulesLink
 		const registerRulesLink = this.add.text(registerRulesText.x + registerRulesText.width, 766, "Club Penguin Rules", LINK_STYLE);
+		registerRulesLink.setInteractive({ useHandCursor: true });
 
 		// registerNextButton
 		const registerNextButton = this.add.image(1088.4, 810, "create", "create-module/nextButton");
@@ -274,6 +277,14 @@ export class RegisterScene extends BaseScene {
 
 		registerRulesBox.on("pointerdown", () => {
 			toggleCheckbox(this, registerRulesCheck, "agreedRules", this.errors.rules);
+		});
+
+		registerTermsLink.on("pointerup", () => {
+			openTermsPage();
+		});
+
+		registerRulesLink.on("pointerup", () => {
+			openSafetyPage();
 		});
 
 		addButtonStates(registerNextButton, "create-module/nextButton");

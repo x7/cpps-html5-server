@@ -85,8 +85,9 @@ function createTickle(x, y, startTime) {
 function isTickling(scene, gesture, { x, y }) {
     const { tickle } = gesture;
     if(scene.time.now - tickle.startTime > TICKLE_TIME) {
-        gesture.tickle = createTickle(x, y, scene.time.now);
-        return false;
+        tickle.startTime = scene.time.now;
+        tickle.across.turnedAt = tickle.across.position;
+        tickle.down.turnedAt = tickle.down.position;
     }
 
     if(hasTurned(tickle.across, x)) {

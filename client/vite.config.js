@@ -4,7 +4,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 const GAMES = ["modern", "old"];
-const SITE_PAGES = { "/": "home", "/docs": "docs", "/docs/": "docs", "/safety": "safety", "/safety/": "safety" };
+const SITE_PAGES = { "/": "home", "/docs": "docs", "/docs/": "docs", "/safety": "safety", "/safety/": "safety", "/terms": "terms", "/terms/": "terms" };
 
 function findGame(path, host) {
     const name = path.split("/")[1];
@@ -88,6 +88,7 @@ export default defineConfig(({ command }) => ({
                 home: "src/home/index.html",
                 docs: "src/docs/index.html",
                 safety: "src/safety/index.html",
+                terms: "src/terms/index.html",
                 admin: "admin/index.html"
             }
         }

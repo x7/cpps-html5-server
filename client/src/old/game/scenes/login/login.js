@@ -7,6 +7,7 @@ import { loadScene } from '../loading/loadingHelper.js';
 import { setCheckbox, toggleRememberMe, toggleRememberPassword, showPrompt, savePassword, submitLogin, openForgotPassword, SAVED_CLIENT } from './loginHelper.js';
 import { showFirstView, showNewPlayer, forgetPenguin, dropSavedToken } from '../../../../shared/game/login/savedPenguinViews.js';
 import { SCENE_CREATE, SCENE_LOGIN, SCENE_START_SCREEN } from '../sceneNames.js';
+import { openSafetyPage } from '../../../../shared/game/sitePages.js';
 
 export class LoginScene extends BaseScene {
 	constructor() {
@@ -228,12 +229,21 @@ export class LoginScene extends BaseScene {
 		const loginLearnMoreButton = this.add.image(1015, 739, "login", "login/learnMoreButton");
 		loginLearnMoreButton.setOrigin(0, 0);
 
-		// loginSaveLabels
-		const loginSaveLabels = this.add.image(322, 158, "login", "login/saveLabels");
-		loginSaveLabels.setOrigin(0, 0);
+		// loginSaveTitle
+		const loginSaveTitle = this.add.image(322, 158, "login", "login/saveTitle");
+		loginSaveTitle.setOrigin(0, 0);
+
+		// loginSaveText
+		const loginSaveText = this.add.image(461.5, 761, "login", "login/saveText");
+
+		// loginNoSaveText
+		const loginNoSaveText = this.add.image(782.5, 762, "login", "login/noSaveText");
+
+		// loginLearnMoreText
+		const loginLearnMoreText = this.add.image(1111.5, 769.5, "login", "login/learnMoreText");
 
 		// loginSavePrompt
-		const loginSavePrompt = this.add.container(0, 0, [loginSaveBlocker, loginSaveBox, loginSaveButton, loginNoSaveButton, loginCloseButton, loginLearnMoreButton, loginSaveLabels]);
+		const loginSavePrompt = this.add.container(0, 0, [loginSaveBlocker, loginSaveBox, loginSaveButton, loginNoSaveButton, loginCloseButton, loginLearnMoreButton, loginSaveTitle, loginSaveText, loginNoSaveText, loginLearnMoreText]);
 		loginSavePrompt.visible = false;
 
 		// Dom elements start here
@@ -459,7 +469,7 @@ export class LoginScene extends BaseScene {
 		});
 
 		loginLearnMoreButton.on("pointerup", () => {
-			
+			openSafetyPage();
 		});
 
 		loginSelectionDifferentHit.on("pointerup", () => {

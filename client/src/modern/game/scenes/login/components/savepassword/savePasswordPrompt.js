@@ -2,6 +2,7 @@ import { closeSavePasswordPrompt, startWarningImages } from './savePasswordPromp
 import { BaseScene } from '../../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { SCENE_LOGIN_SHARED_PASSWORD } from '../../../sceneNames.js';
+import { openSafetyPage } from '../../../../../../shared/game/sitePages.js';
 
 export class LoginSavePasswordPromptScene extends BaseScene {
 	constructor() {
@@ -63,9 +64,14 @@ export class LoginSavePasswordPromptScene extends BaseScene {
 		loginSavePasswordExitButtonHover.setOrigin(0, 0);
 		loginSavePasswordExitButtonHover.visible = false;
 
-		// loginSavePasswordLabels
-		const loginSavePasswordLabels = this.add.image(365.2, 736.3, "savepassword", "save-password/labels");
-		loginSavePasswordLabels.setOrigin(0, 0);
+		// loginSavePasswordSaveText
+		const loginSavePasswordSaveText = this.add.image(460.7, 765.3, "savepassword", "save-password/saveText");
+
+		// loginSavePasswordDontSaveText
+		const loginSavePasswordDontSaveText = this.add.image(781.7, 766.3, "savepassword", "save-password/dontSaveText");
+
+		// loginSavePasswordLearnMoreText
+		const loginSavePasswordLearnMoreText = this.add.image(1113.2, 773.8, "savepassword", "save-password/learnText");
 
         // Setting all interactives sprites starts here
         loginSavePasswordSavePasswordButton.setInteractive({ useHandCursor: true });
@@ -118,7 +124,7 @@ export class LoginSavePasswordPromptScene extends BaseScene {
         });
 
         loginSavePasswordLearnMoreButtonHover.on("pointerup", () => {
-            // learn more page redirect here + close scene
+            openSafetyPage();
         });
 
         loginSavePasswordExitButton.on("pointerover", () => {

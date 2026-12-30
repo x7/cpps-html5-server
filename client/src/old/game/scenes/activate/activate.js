@@ -2,7 +2,7 @@ import { BaseScene } from "../../../../shared/game/scenes/baseScene.js";
 import { ASSET_TYPES } from "../../../../shared/game/assets/assetTypes.js";
 import { addButtonStates } from "../../../../shared/game/scenes/buttonHelper.js";
 import { addActivateInput, goToLogin, resendEmail } from "./activateHelper.js";
-import { openSafetyPage } from "../create/createHelper.js";
+import { openSafetyPage } from "../../../../shared/game/sitePages.js";
 import { SCENE_ACTIVATE } from "../sceneNames.js";
 
 export class ActivateScene extends BaseScene {

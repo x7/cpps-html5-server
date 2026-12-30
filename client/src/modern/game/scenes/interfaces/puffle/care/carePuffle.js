@@ -155,7 +155,6 @@ function reactToGesture(scene, gesture) {
         return;
     }
 
-    // TODO: send pufflegesture once the server handles it
     playReactionWhenIdle(scene, GESTURE_REACTIONS[gesture]);
 }
 
