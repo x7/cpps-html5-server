@@ -2,6 +2,7 @@ import { BaseScene } from "../../../../shared/game/scenes/baseScene.js";
 import { ASSET_TYPES } from "../../../../shared/game/assets/assetTypes.js";
 import { addButtonStates } from "../../../../shared/game/scenes/buttonHelper.js";
 import { addActivateInput, goToLogin, resendEmail } from "./activateHelper.js";
+import { openSafetyPage } from "../create/createHelper.js";
 import { SCENE_ACTIVATE } from "../sceneNames.js";
 
 export class ActivateScene extends BaseScene {
@@ -134,13 +135,19 @@ export class ActivateScene extends BaseScene {
 		// Setting global instances ends here
 
 		// Setting all interactives sprites starts here
+		activateSafety.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		activateContinue.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		activateBack.setInteractive({ useHandCursor: true });
 		activateClose.setInteractive({ useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addButtonStates(activateSafety, "create/safety");
 		addButtonStates(activateContinue, "create/protectContinue");
+
+		activateSafety.on("pointerup", () => {
+			openSafetyPage();
+		});
 
 		activateContinue.on("pointerup", () => {
 			this.submit();

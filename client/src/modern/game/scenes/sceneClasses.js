@@ -126,6 +126,7 @@ import { GoldAdoptionScene } from "./closeups/goldadoption/goldAdoption.js";
 import { WildPuffleChooserScene } from "./closeups/wildpuffles/wildPuffleChooser.js";
 import { WildAdoptionScene } from "./closeups/wildpuffles/wildAdoption.js";
 import { WildCarePromptScene } from "./closeups/wildcareprompt/wildcareprompt.js";
+import { TrickPromptScene } from "./closeups/trickprompt/trickprompt.js";
 import { GiveTourScene } from "../../../shared/game/scenes/closeups/givetour/givetour.js";
 import { AwardScene } from "./closeups/awards/awards.js";
 import { TourGuideScene } from "./closeups/tourguide/tourguide.js";
@@ -360,6 +361,7 @@ export const classScenes = {
     "wildpufflechooserscene": WildPuffleChooserScene,
     "wildadoptionscene": WildAdoptionScene,
     "wildcarepromptscene": WildCarePromptScene,
+    "trickpromptscene": TrickPromptScene,
     "tourguidescene": TourGuideScene,
     "givetourscene": GiveTourScene,
     "awardscene": AwardScene,

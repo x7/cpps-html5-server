@@ -104,6 +104,7 @@ export const SCENE_CLOSEUP_GOLD_ADOPTION = "GoldAdoptionScene";
 export const SCENE_CLOSEUP_WILD_PUFFLE_CHOOSER = "WildPuffleChooserScene";
 export const SCENE_CLOSEUP_WILD_ADOPTION = "WildAdoptionScene";
 export const SCENE_CLOSEUP_WILD_CARE_PROMPT = "WildCarePromptScene";
+export const SCENE_CLOSEUP_TRICK_PROMPT = "TrickPromptScene";
 export const SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST = "RainbowPuffleQuestScene";
 export const SCENE_CLOSEUP_TOUR_GUIDE = "TourGuideScene";
 export const SCENE_CLOSEUP_CAVE_MINE_DIG_POSTER = "CaveMineDigPosterScene";

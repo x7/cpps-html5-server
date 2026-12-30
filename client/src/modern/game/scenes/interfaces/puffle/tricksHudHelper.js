@@ -1,9 +1,11 @@
 import Phaser from "phaser";
+import { getSceneManager } from "../../../../main";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { getMyPuffles, getMyWalkingPuffle, getPuffleBaseColour } from "../../../puffles/puffleHelper";
 import { offDigStateChange, onDigStateChange } from "../../../puffles/puffleDigHelper.js";
 import { sendPufflePacket } from "../../../../network/packets/puffle/pufflePacket";
 import eventEmitter from "../../../../util/eventEmitter";
+import { SCENE_CLOSEUP_TRICK_PROMPT } from "../../sceneNames";
 import { HUD_X, HUD_Y, addHudImage } from "./tricksHudImage";
 import { createDigButton, showDigButton } from "./tricksHudDig";
 
@@ -46,8 +48,17 @@ function createTrickButton(hud, trick, trickId) {
 
 export function openTricksHud(scene) {
     const hud = scene.tricksHud;
-    // TODO: puffle_tricks_no_puffle.swf and puffle_tricks_not_walking.swf prompts aren't archived
-    if(hud.container.visible || getMyPuffles().length === 0 || getMyWalkingPuffle() == null) {
+    if(hud.container.visible) {
+        return;
+    }
+
+    if(getMyPuffles().length === 0) {
+        getSceneManager().launch(SCENE_CLOSEUP_TRICK_PROMPT, { prompt: "noPuffle" });
+        return;
+    }
+
+    if(getMyWalkingPuffle() == null) {
+        getSceneManager().launch(SCENE_CLOSEUP_TRICK_PROMPT, { prompt: "notWalking" });
         return;
     }
 

@@ -54,7 +54,6 @@ function addQuantity(scene, itemBox, item) {
 }
 
 function showMissingIcon(scene, itemBox) {
-    // TODO: some hats and foods have no archived icon, they show the original load error
     const error = addCareImage(scene, ICON_MIDDLE, ICON_MIDDLE, "errorIcon");
     error.setScale(ERROR_SCALE);
     itemBox.add(error);

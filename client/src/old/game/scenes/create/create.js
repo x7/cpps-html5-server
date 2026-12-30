@@ -3,7 +3,7 @@ import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js';
 import { restrictInput } from '../inputHelper.js';
 import { MAX_PASSWORD_LENGTH } from '../../../../shared/game/register/passwordRules.js';
-import { showCreateView, startAgain, setCheckbox, selectRulesLanguage, submitRules, selectPenguinColor, submitChoose, submitProtect, openActivatePage } from './createHelper.js';
+import { showCreateView, startAgain, setCheckbox, selectRulesLanguage, submitRules, selectPenguinColor, submitChoose, submitProtect, openActivatePage, openSafetyPage } from './createHelper.js';
 import { SCENE_CREATE } from '../sceneNames.js';
 
 export class CreateScene extends BaseScene {
@@ -441,7 +441,7 @@ export class CreateScene extends BaseScene {
 		addButtonStates(createLanguageTurkish, "create/languageOption");
 
 		createSafety.on("pointerup", () => {
-			// TODO: open the player safety page
+			openSafetyPage();
 		});
 
 		createStartAgain.on("pointerup", () => {
