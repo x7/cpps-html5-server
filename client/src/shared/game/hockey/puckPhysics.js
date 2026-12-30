@@ -4,12 +4,10 @@ const IDLE_TICKS = 1000;
 const PUCK_RADIUS = 16;
 
 export class PuckPhysics {
-    constructor(rink, onTouch) {
+    constructor(rink) {
         this.rink = rink;
-        this.onTouch = onTouch;
         this.puck = rink.puck;
         this.idleTicks = 0;
-        this.lastNet = null;
         this.reset();
     }
 
@@ -33,7 +31,6 @@ export class PuckPhysics {
             this.hitNet(net);
         }
 
-        this.lastNet = net;
         this.hitWalls();
     }
 
@@ -77,13 +74,8 @@ export class PuckPhysics {
 
     hitNet(net) {
         if(this.isGoal(net)) {
-            this.onTouch("score");
             this.reset();
             return;
-        }
-
-        if(net !== this.lastNet) {
-            this.onTouch("post");
         }
 
         this.scaleSpeed(-1);
@@ -127,7 +119,6 @@ export class PuckPhysics {
     }
 
     bounceOff({ width, height, length }) {
-        this.onTouch("bounce");
         const speedAlongWall = (this.speedX * width + this.speedY * height) / length;
 
         this.speedX = 2 * speedAlongWall * width / length - this.speedX;

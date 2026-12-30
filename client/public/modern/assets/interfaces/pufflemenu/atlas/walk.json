@@ -1,0 +1,83 @@
+{
+  "textures": [
+    {
+      "image": "walk0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 720,
+        "h": 469
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "Ws1/0",
+          "frame": {
+            "x": 0,
+            "y": 226,
+            "w": 188,
+            "h": 243
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 188,
+            "h": 243
+          },
+          "sourceSize": {
+            "w": 188,
+            "h": 243
+          }
+        },
+        {
+          "filename": "Ws2/0",
+          "frame": {
+            "x": 190,
+            "y": 226,
+            "w": 15,
+            "h": 24
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 15,
+            "h": 24
+          },
+          "sourceSize": {
+            "w": 15,
+            "h": 24
+          }
+        },
+        {
+          "filename": "Ws5/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 720,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 720,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 720,
+            "h": 224
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

@@ -5,10 +5,9 @@ const TICK_TIME = 1000 / 24;
 const MAX_MISSED_TICKS = 3000;
 const MIN_HIT_DISTANCE = 40;
 const HIT_SLOWNESS = 6;
-const MAX_SOUND_DELAY = 12;
 
 export class BallGame {
-    constructor(scene, { puck, corners, leftNet, rightNet, boundingBox }, sendPuckMove, playSound = () => {}) {
+    constructor(scene, { puck, corners, leftNet, rightNet, boundingBox }, sendPuckMove) {
         const middle = puck.getCenter();
         puck.setOrigin(0.5);
         puck.setPosition(middle.x, middle.y);
@@ -16,8 +15,6 @@ export class BallGame {
         this.scene = scene;
         this.puck = puck;
         this.sendPuckMove = sendPuckMove;
-        this.playSound = playSound;
-        this.isMuted = false;
         this.lastWalk = null;
         this.pendingHits = 0;
         this.time = 0;
@@ -27,7 +24,7 @@ export class BallGame {
             leftNet: leftNet.getBounds(),
             rightNet: rightNet.getBounds(),
             area: boundingBox.getBounds()
-        }, (sound) => this.makeSound(sound));
+        });
         this.lastPosition = { x: middle.x, y: middle.y };
     }
 
@@ -68,25 +65,15 @@ export class BallGame {
 
         const missedTicks = Math.min(MAX_MISSED_TICKS, Math.floor(age / TICK_TIME));
         this.pendingHits = 0;
-        this.isMuted = missedTicks > MAX_SOUND_DELAY;
         this.hitPuck(x, y, speedX, speedY);
         for(let tick = 0; tick < missedTicks; tick++) {
             this.tick();
-        }
-
-        this.isMuted = false;
-    }
-
-    makeSound(sound) {
-        if(!this.isMuted && !this.physics.isStopped()) {
-            this.playSound(sound);
         }
     }
 
     hitPuck(x, y, speedX, speedY) {
         this.lastPosition = { x: this.puck.x, y: this.puck.y };
         this.physics.hit(x, y, speedX, speedY);
-        this.makeSound("kick");
     }
 
     checkPlayerHit() {

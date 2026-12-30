@@ -79,6 +79,7 @@ export const SCENE_CATALOG_ADOPT_CONGRATS = "AdoptCongratsScene";
 export const SCENE_INTERFACE_FIRST_DIG = "InterfaceFirstDigScene";
 export const SCENE_INTERFACE_TREASURE_NOTICE = "InterfaceTreasureNoticeScene";
 export const SCENE_INTERFACE_TREASURE_TIPS = "TreasureTipsScene";
+export const SCENE_INTERFACE_PUFFLE_MENU = "PuffleMenuScene";
 export const SCENE_INTERFACE_PUFFLE_CARE = "InterfacePuffleCareScene";
 export const SCENE_INTERFACE_DANCE_MUSIC = "InterfaceDanceMusicScene";
 export const SCENE_CLOSEUP_BINOCULARS = "BinocularsScene";

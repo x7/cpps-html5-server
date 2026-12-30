@@ -23,6 +23,7 @@ const TELEPORT_ROOMS = [
     ["Ski Hill", rooms.SCENE_ROOM_SKI_HILL],
     ["Snow Forts", rooms.SCENE_ROOM_SNOW_FORTS],
     ["Ice Rink", rooms.SCENE_ROOM_ICE_RINK],
+    ["Stadium", rooms.SCENE_ROOM_STADIUM],
     ["Boiler Room", rooms.SCENE_ROOM_BOILER_ROOM],
     ["Dock", rooms.SCENE_ROOM_DOCKS],
     ["Beach", rooms.SCENE_ROOM_BEACH],
@@ -42,7 +43,8 @@ const roomList = { x: 12.7, y: 102.8, width: 307, height: 357, rowHeight: 48.5 }
 
 export function createRoomList(scene) {
     const list = scene.epfphone_roomList;
-    const named = TELEPORT_ROOMS.filter(([, room]) => scene.sceneManager.get(room) != null).map(([name, room]) => ({ name, room }));
+    const hiddenRoom = scene.stadium ? rooms.SCENE_ROOM_ICE_RINK : rooms.SCENE_ROOM_STADIUM;
+    const named = TELEPORT_ROOMS.filter(([, room]) => room !== hiddenRoom && scene.sceneManager.get(room) != null).map(([name, room]) => ({ name, room }));
     named.sort((first, second) => first.name.localeCompare(second.name));
 
     named.forEach((entry, idx) => {

@@ -1,0 +1,83 @@
+{
+  "textures": [
+    {
+      "image": "puffle_food0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1520,
+        "h": 1101
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "puffle_food/layer0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "puffle_food/buy",
+          "frame": {
+            "x": 0,
+            "y": 962,
+            "w": 532,
+            "h": 139
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 888,
+            "y": 714,
+            "w": 532,
+            "h": 139
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "puffle_food/close",
+          "frame": {
+            "x": 534,
+            "y": 962,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1409,
+            "y": 71,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

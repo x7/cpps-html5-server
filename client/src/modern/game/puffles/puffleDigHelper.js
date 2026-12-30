@@ -59,7 +59,7 @@ function finishMyDig(packet) {
     }
 }
 
-function setDigEnabled(enabled) {
+export function setDigEnabled(enabled) {
     for(const listener of digListeners) {
         listener(enabled);
     }

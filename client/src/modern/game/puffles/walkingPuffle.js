@@ -4,6 +4,7 @@ import { getPuffleColour, getPuffleTexture, loadPuffleJson, loadPuffleSprite } f
 import { PuffleHat } from "./puffleHat";
 import { showPuffleRadialMenu } from "../scenes/interfaces/puffle/radialMenuHelper";
 
+const MEAL_FOLDER = "eat";
 const FX = "pufflefx";
 const STILL_EMOTES = {
     digFail: () => Math.round(Math.random() * 2) + 2
@@ -183,6 +184,10 @@ export class WalkingPuffle {
         this.playClip("tricks", `${trick};`, null, null, callback);
     }
 
+    playMeal(waitFrames, callback) {
+        this.playClip(MEAL_FOLDER, "eat;", null, null, callback, waitFrames);
+    }
+
     playDig(dig, callback) {
         const scene = this.holder.scene;
         loadPuffleJson(scene, "puffle_dig_items", "assets/puffles/dig/items.json", (data) => {
@@ -237,7 +242,7 @@ export class WalkingPuffle {
         return image;
     }
 
-    playClip(folder, prefix, clipLength, onFrame, callback) {
+    playClip(folder, prefix, clipLength, onFrame, callback, waitFrames = 0) {
         this.finishClip(this.clip);
         const scene = this.holder.scene;
         const puffle = this.puffle;
@@ -260,9 +265,18 @@ export class WalkingPuffle {
             sprite.setDisplayOrigin(this.clipX, this.clipY);
             stage.add(sprite);
 
-            const clip = { stage, callback, done: false, endsAt: Date.now() + length * this.frameTime };
-            stage.once("destroy", () => completeClip(clip));
-            clip.timer = playFrames(sprite, name, length, this.frameTime, (index) => onFrame?.(index, length, stage), () => this.finishClip(clip));
+            const clip = { stage, callback, done: false, endsAt: Date.now() + (waitFrames + length) * this.frameTime };
+            stage.once("destroy", () => {
+                // meals don't follow you to the next room
+                if(folder === MEAL_FOLDER) {
+                    clip.endsAt = 0;
+                    this.busyUntil = 0;
+                }
+
+                completeClip(clip);
+            });
+            clip.timer = playFrames(sprite, name, length, this.frameTime, (index) => onFrame?.(index, length, stage), () => this.finishClip(clip), null, waitFrames);
+            showClipFrame(sprite, `${name}1`);
             this.clip = clip;
             this.busyUntil = clip.endsAt;
             this.sync();
@@ -413,8 +427,8 @@ function placeIcon(icon, matrix) {
     icon.setScale(scaleX * icon.iconScale, scaleY * icon.iconScale);
 }
 
-function playFrames(sprite, name, length, delay, onFrame, callback, still) {
-    let index = 0;
+function playFrames(sprite, name, length, delay, onFrame, callback, still, waitFrames = 0) {
+    let index = -waitFrames;
     const timer = sprite.scene.time.addEvent({
         delay: delay,
         loop: true,
@@ -426,7 +440,7 @@ function playFrames(sprite, name, length, delay, onFrame, callback, still) {
                 return;
             }
 
-            showClipFrame(sprite, `${name}${still ?? index}`);
+            showClipFrame(sprite, `${name}${still ?? Math.max(index, 1)}`);
             onFrame?.(index);
         }
     });

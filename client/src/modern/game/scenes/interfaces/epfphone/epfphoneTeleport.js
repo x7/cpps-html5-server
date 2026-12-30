@@ -20,6 +20,7 @@ const TELEPORT_ROOMS = [
     ["Lodge Attic", rooms.SCENE_ROOM_ATTIC],
     ["Mountain", rooms.SCENE_ROOM_SKI_HILL],
     ["Snow Forts", rooms.SCENE_ROOM_SNOW_FORTS],
+    ["Ice Rink", rooms.SCENE_ROOM_ICE_RINK],
     ["Stadium", rooms.SCENE_ROOM_STADIUM],
     ["Boiler Room", rooms.SCENE_ROOM_BOILER_ROOM],
     ["Dock", rooms.SCENE_ROOM_DOCKS],
@@ -47,7 +48,8 @@ const scrollBar = { top: 121.8, bottom: 440.5, step: 12 };
 
 export function createRoomList(scene) {
     const list = scene.epfphone_roomList;
-    const teleportRooms = TELEPORT_ROOMS.filter(([, room]) => getSceneManager().get(room) != null);
+    const hiddenRoom = scene.stadium ? rooms.SCENE_ROOM_ICE_RINK : rooms.SCENE_ROOM_STADIUM;
+    const teleportRooms = TELEPORT_ROOMS.filter(([, room]) => room !== hiddenRoom && getSceneManager().get(room) != null);
     teleportRooms.sort((first, second) => first[0].toLowerCase().localeCompare(second[0].toLowerCase()));
 
     teleportRooms.forEach(([name, room], idx) => {

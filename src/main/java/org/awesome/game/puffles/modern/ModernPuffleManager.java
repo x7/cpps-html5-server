@@ -25,6 +25,8 @@ public class ModernPuffleManager {
     public static final int MAX_PUFFLES = 75;
     private static final int MAX_IGLOO_PUFFLES = 10;
     private static final int SLEEP_ITEM = 37;
+    private static final String FOOD_STATION_ROOM = "PizzaParlorScene";
+    private static final Set<Integer> FOOD_STATION_ITEMS = Set.of(7, 117, 119);
     private static final Set<Integer> PUFFLE_HAND_ITEMS = Set.of(750, 751, 752, 753, 754, 755, 756, 757, 758, 759, 1235, 5060, 5230);
     private static final GameWorld WORLD = GameWorld.MODERN;
 
@@ -135,6 +137,30 @@ public class ModernPuffleManager {
 
     public static void rest(PenguinData penguin, ModernPuffleData puffle) {
         care(penguin, puffle, SLEEP_ITEM, "rest");
+    }
+
+    public static void orderFood(PenguinData penguin, int itemId) {
+        Room room = WORLD.getServerManager().getPlayerRoom(penguin.getUsername());
+        ModernPuffleData puffle = ModernPuffleOperations.getWalkingPuffle(penguin.getId());
+        if(room == null || !FOOD_STATION_ROOM.equals(room.getRoomName()) || puffle == null || !FOOD_STATION_ITEMS.contains(itemId)) {
+            return;
+        }
+
+        JsonNode item = PuffleCatalog.getItem(itemId);
+        if(ModernPuffleShop.isMembersOnly(penguin, item)) {
+            sendError(penguin, ErrorKey.NOT_MEMBER);
+            return;
+        }
+
+        int coins = PenguinOperations.spendCoins(WORLD.getSchema(), penguin.getId(), item.path("cost").asInt());
+        if(coins < 0) {
+            sendError(penguin, ErrorKey.NOT_ENOUGH_COINS);
+            return;
+        }
+
+        ModernPuffleData updatedPuffle = applyItem(puffle, item, itemId);
+        ModernPuffleOperations.setStats(updatedPuffle);
+        sendUpdate(penguin, updatedPuffle, "eat", Map.of("item", itemId, "coins", coins));
     }
 
     private static ModernPuffleData applyItem(ModernPuffleData puffle, JsonNode item, int itemId) {

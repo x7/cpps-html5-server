@@ -28,6 +28,14 @@ export function useMovie(ui, movie, assetKey, options = {}) {
     alphaMaps.clear();
 }
 
+// for movies that share the screen with another movie
+export function runWithMovie(scene, action) {
+    const { ui, movie, assetKey, options } = current;
+    useMovie(scene.ui, scene.cache.json.get(scene.assetKey + "movie"), scene.assetKey, scene.movieOptions);
+    action();
+    useMovie(ui, movie, assetKey, options);
+}
+
 export function getGroupKey(group = "") {
     return current.assetKey + group;
 }

@@ -1,9 +1,8 @@
 import { startScriptedMovie } from '../../../../../../shared/game/scenes/games/movie/movieSceneHelper.js';
 import { countTicks, stopAllSounds } from '../../../../../../shared/game/scenes/games/movie/movieGameHelper.js';
-import { createMovieView, destroyMasks, hitTestPoint, pointerDown, pointerMove, pointerUp, renderLayers, runQueue, tickMovie, useMovie } from '../../../../../../shared/game/scenes/games/movie/moviePlayer.js';
-import { getRoomDepth } from '../../../../../../shared/game/roomDepth.js';
+import { destroyMasks, hitTestPoint, pointerDown, pointerMove, pointerUp, renderLayers, runQueue, tickMovie, useMovie } from '../../../../../../shared/game/scenes/games/movie/moviePlayer.js';
+import { createMovieLayers } from '../../../../../../shared/game/scenes/world/rooms/roomMovie.js';
 import { SCENE_CLOSEUP_EPF_WELCOME, SCENE_CLOSEUP_FIELD_OPS, SCENE_FIELD_OP_COMPLETE, SCENE_GAME_FIELD_OP } from '../../../sceneNames.js';
-import { FOREGROUND_DEPTH } from '../roomScene.js';
 
 const COVER_SCENES = [SCENE_CLOSEUP_EPF_WELCOME, SCENE_CLOSEUP_FIELD_OPS, SCENE_GAME_FIELD_OP, SCENE_FIELD_OP_COMPLETE];
 
@@ -15,7 +14,7 @@ export function startRoomMovie(scene) {
     const { root } = scene.movie;
     scene.collisionMap = { isWalkable: (x, y) => !hitTestPoint(root.child("block_mc"), x / 2, y / 2) };
     scene.triggers = findTriggers(scene, root.child("triggers_mc"));
-    scene.layers = createLayers(scene, root.children);
+    scene.layers = createMovieLayers(scene, root.children);
     renderLayers(scene.movie, scene.layers);
 
     onPointer(scene, "pointermove", pointerMove);
@@ -35,34 +34,6 @@ function closeRoomMovie(scene) {
 
 function useRoomMovie(scene) {
     useMovie(scene.ui, scene.cache.json.get(scene.assetKey + "movie"), scene.assetKey, scene.movieOptions);
-}
-
-function createLayers(scene, clips) {
-    const layers = clips.map((clip) => {
-        const view = createMovieView(scene, scene.children);
-        const depth = getClipDepth(clip);
-        view.container.setDepth(depth);
-
-        return { clip, view, depth };
-    });
-
-    return layers.sort((first, second) => first.depth - second.depth);
-}
-
-function getClipDepth(clip) {
-    if(clip.name === "interface_mc") {
-        return FOREGROUND_DEPTH + 1;
-    }
-
-    if(clip.name === "foreground_mc") {
-        return FOREGROUND_DEPTH;
-    }
-
-    if(clip.x > 0 && clip.y > 0) {
-        return getRoomDepth(clip.y * 2, Math.floor(clip.x));
-    }
-
-    return clip.depth / 10000;
 }
 
 function findTriggers(scene, triggers) {

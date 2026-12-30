@@ -41,6 +41,7 @@ public class ModernPufflePacket implements PacketHandler {
             case "adopt" -> ModernPuffleShop.adopt(penguin, packet.getNumber("type", 0), packet.getNumber("subtype", 0), packet.getText("name"));
             case "buy_info" -> ModernPuffleShop.sendItemInfo(penguin, packet.getNumber("item_id", 0));
             case "buy" -> ModernPuffleShop.buyItem(penguin, packet.getNumber("item_id", 0));
+            case "order" -> ModernPuffleManager.orderFood(penguin, packet.getNumber("item_id", 0));
             case "trick" -> ModernPuffleManager.doTrick(penguin, packet.getNumber("trick", 0));
             case "dig" -> PuffleDig.dig(penguin, packet.isTrue("command"));
             default -> Logger.log(LogType.WARN, "Unknown puffle action " + action);

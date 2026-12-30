@@ -21,6 +21,7 @@ export class InterfaceEpfPhoneScene extends BaseScene {
 		this.fieldOps = {};
 		this.closing = false;
 		this.homeEnabled = true;
+		this.stadium = false;
 		this.teleporting = false;
 		this.teleportTimer = null;
 		this.phoneDrag = null;

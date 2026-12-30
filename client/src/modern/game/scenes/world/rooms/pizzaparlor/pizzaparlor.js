@@ -3,12 +3,17 @@ import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { createCollisionMap } from "../roomSceneHelper.js";
-import { SCENE_GAME_PIZZATRON, SCENE_ROOM_PIZZA_PARLOR, SCENE_ROOM_PLAZA } from "../../../sceneNames";
+import { SCENE_GAME_PIZZATRON, SCENE_INTERFACE_PUFFLE_MENU, SCENE_ROOM_PIZZA_PARLOR, SCENE_ROOM_PLAZA } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { PIZZA_PARLOR_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { onGamePromptTrigger } from "../../triggers/gameTrigger";
-import { walkToPoint } from "../../walkHelper";
+import { walkToPoint, walkToTrigger } from "../../walkHelper";
+import { isNewTriggerEntry } from "../../triggers/triggerHelper";
+import { getMyPenguin } from "../../../../puffles/puffleTrickHelper";
+import { queueMovie } from "../../../../../../shared/game/scenes/games/movie/movieGameHelper.js";
+import { setRoomMovie } from "../../../../../../shared/game/scenes/world/rooms/roomMovie.js";
+import { PizzaOven } from "./pizzaOven.js";
 
 const ROOM_SOUNDS = [
 	"pizzaparlor_sfx_DoorFrontClose.mp3",
@@ -23,8 +28,17 @@ const ROOM_SOUNDS = [
 	"pizzaparlor_sound_114.mp3",
 	"pizzaparlor_sound_197.mp3",
 	"pizzaparlor_sound_205.mp3",
-	"pizzaparlor_sound_96.mp3"
+	"pizzaparlor_sound_96.mp3",
+	"pizzaparlor_sound_stats.mp3"
 ];
+
+function openPuffleMenu(scene) {
+	if(getMyPenguin()?.walkingPuffle.isBusy()) {
+		return;
+	}
+
+	scene.sceneManager.launch(SCENE_INTERFACE_PUFFLE_MENU);
+}
 
 export class PizzaParlorScene extends RoomScene {
 	constructor() {
@@ -33,9 +47,13 @@ export class PizzaParlorScene extends RoomScene {
 
 	init(data) {
 		super.init(data);
+		this.pizzaOven = null;
+		setRoomMovie(this, { assetKey: "pizzaoven", assetPath: "assets/world/rooms/pizzaparlor/oven", groups: ["pizza", "stats"] });
 	}
 
 	preloadContent() {
+		queueMovie(this);
+
 		this.assetManager.load({
 			scene: this,
 			type: ASSET_TYPES.MULTIATLAS,
@@ -79,39 +97,12 @@ export class PizzaParlorScene extends RoomScene {
 		const pizzaparlorBackground45 = this.add.image(-171.3, -20, "pizzaparlor", "DefineSprite_45");
 		pizzaparlorBackground45.setOrigin(0, 0);
 
-		// pizzaparlorCareStation
-		const pizzaparlorCareStation = this.add.image(940.7, 39.9, "pizzaparlor", "pizzaparlor_care_station_idle_0001");
-		pizzaparlorCareStation.setOrigin(0, 0);
-
-		// pizzaparlorCareStation22
-		const pizzaparlorCareStation22 = this.add.sprite(1092.4, 271, "pizzaparlor", "pizzaparlor_care_station_2_2_idle_0001");
-		pizzaparlorCareStation22.setOrigin(0, 0);
-
-		// pizzaparlorCareStation3
-		const pizzaparlorCareStation3 = this.add.image(925.5, -73.2, "pizzaparlor", "pizzaparlor_care_station_3_idle_0001");
-		pizzaparlorCareStation3.setOrigin(0, 0);
-
-		// pizzaparlorCareStation4
-		const pizzaparlorCareStation4 = this.add.sprite(1124.6106, 309.4654, "pizzaparlor", "pizzaparlor_care_station_4_idle_0001");
-		pizzaparlorCareStation4.setOrigin(0, 0);
-
-		// pizzaparlorCareStation5
-		const pizzaparlorCareStation5 = this.add.image(1530, 0, "pizzaparlor", "pizzaparlor_care_station_5_idle_0001");
-		pizzaparlorCareStation5.setOrigin(0, 0);
+		this.pizzaOven = new PizzaOven(this);
 
 		// pizzaparlorCareStationBtn
 		const pizzaparlorCareStationBtn = this.add.image(925.2, 40, "pizzaparlor", "Shape_92");
 		pizzaparlorCareStationBtn.setOrigin(0, 0);
 		pizzaparlorCareStationBtn.alpha = 0.001;
-
-		// pizzaparlorCareStationBtnUp
-		const pizzaparlorCareStationBtnUp = this.add.image(925.4, -420.2, "pizzaparlor", "DefineSprite_91");
-		pizzaparlorCareStationBtnUp.setOrigin(0, 0);
-
-		// pizzaparlorCareStationBtnDownOver
-		const pizzaparlorCareStationBtnDownOver = this.add.image(925.4, 39.8, "pizzaparlor", "DefineSprite_91");
-		pizzaparlorCareStationBtnDownOver.setOrigin(0, 0);
-		pizzaparlorCareStationBtnDownOver.visible = false;
 
 		// pizzaparlorKitchen
 		const pizzaparlorKitchen = this.add.sprite(257, 79.3, "pizzaparlor", "DefineSprite_122/DefineSprite_122_0001");
@@ -447,50 +438,6 @@ export class PizzaParlorScene extends RoomScene {
 		// Creating animations starts here
 		createAnimation({
 			"scene": this,
-			"logicalAnimationKey": "pizzaparlor_care_station_2_2_idle",
-			"phaserAnimationKey": "pizzaparlor_care_station_2_2_idle_play",
-			"textureKey": "pizzaparlor",
-			"framePrefix": "pizzaparlor_care_station_2_2_idle_",
-			"frames": Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "pizzaparlor_care_station_2_2_care_station_btn_over",
-			"phaserAnimationKey": "pizzaparlor_care_station_2_2_care_station_btn_over_play",
-			"textureKey": "pizzaparlor",
-			"framePrefix": "pizzaparlor_care_station_2_2_care_station_btn_over_",
-			"frames": Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "pizzaparlor_care_station_4_idle",
-			"phaserAnimationKey": "pizzaparlor_care_station_4_idle_play",
-			"textureKey": "pizzaparlor",
-			"framePrefix": "pizzaparlor_care_station_4_idle_",
-			"frames": Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "pizzaparlor_care_station_4_care_station_btn_over",
-			"phaserAnimationKey": "pizzaparlor_care_station_4_care_station_btn_over_play",
-			"textureKey": "pizzaparlor",
-			"framePrefix": "pizzaparlor_care_station_4_care_station_btn_over_",
-			"frames": Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
 			"logicalAnimationKey": "pizzaparlor_register_206_animation",
 			"phaserAnimationKey": "pizzaparlor_register_206_animation_play",
 			"textureKey": "pizzaparlor",
@@ -511,8 +458,6 @@ export class PizzaParlorScene extends RoomScene {
 			"repeat": 0
 		});
 
-		pizzaparlorCareStation22.play("pizzaparlor_care_station_2_2_idle_play");
-		pizzaparlorCareStation4.play("pizzaparlor_care_station_4_idle_play");
 		pizzaparlorRegister196.visible = true;
 		pizzaparlorRegister204.visible = false;
 		pizzaparlorRegister206.visible = false;
@@ -547,6 +492,11 @@ export class PizzaParlorScene extends RoomScene {
 		this.triggers.push([pizzaparlorPizzatronGameTrigger, () => {
 			onGamePromptTrigger(this, "pizzaparlor_pizzatron_game_trigger", "Would you like to play\nPizzatron 3000?", SCENE_GAME_PIZZATRON);
 		}]);
+		this.triggers.push([pizzaparlorCareStation2, () => {
+			if(isNewTriggerEntry(this, "pizzaparlor_care_station_trigger")) {
+				openPuffleMenu(this);
+			}
+		}]);
 		// Setting triggers ends here
 
 		// Setting all interactives sprites starts here
@@ -569,17 +519,11 @@ export class PizzaParlorScene extends RoomScene {
 		addHint(this, pizzaparlorPizzatronBtn, "pizzatron_hint", 330, 134);
 
 		pizzaparlorCareStationBtn.on("pointerover", () => {
-			pizzaparlorCareStationBtnUp.visible = false;
-			pizzaparlorCareStationBtnDownOver.visible = true;
-			pizzaparlorCareStation22.play({ key: "pizzaparlor_care_station_2_2_care_station_btn_over_play", startFrame: pizzaparlorCareStation22.anims.currentFrame.index - 1 });
-			pizzaparlorCareStation4.play({ key: "pizzaparlor_care_station_4_care_station_btn_over_play", startFrame: pizzaparlorCareStation4.anims.currentFrame.index - 1 });
+			this.pizzaOven.setHover(true);
 		});
 
 		pizzaparlorCareStationBtn.on("pointerout", () => {
-			pizzaparlorCareStationBtnUp.visible = true;
-			pizzaparlorCareStationBtnDownOver.visible = false;
-			pizzaparlorCareStation22.play({ key: "pizzaparlor_care_station_2_2_idle_play", startFrame: pizzaparlorCareStation22.anims.currentFrame.index - 1 });
-			pizzaparlorCareStation4.play({ key: "pizzaparlor_care_station_4_idle_play", startFrame: pizzaparlorCareStation4.anims.currentFrame.index - 1 });
+			this.pizzaOven.setHover(false);
 		});
 
 		pizzaparlorPizzatronBtn.on("pointerover", () => {
@@ -649,7 +593,7 @@ export class PizzaParlorScene extends RoomScene {
 		});
 
 		pizzaparlorCareStationBtn.on("pointerup", () => {
-			walkToPoint(this, 976, 356);
+			walkToTrigger(this, pizzaparlorCareStation2, 976, 356, () => openPuffleMenu(this));
 		});
 		pizzaparlorPlazaBtn.on("pointerup", () => {
 			walkToPoint(this, 760, 310);
@@ -701,7 +645,8 @@ export class PizzaParlorScene extends RoomScene {
 		super.createContent(this);
 	}
 
-	update() {
+	update(time, delta) {
 		super.update();
+		this.pizzaOven?.update(delta);
 	}
 }

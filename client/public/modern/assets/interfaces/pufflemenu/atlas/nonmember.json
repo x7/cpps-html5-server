@@ -1,0 +1,146 @@
+{
+  "textures": [
+    {
+      "image": "nonmember0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 580,
+        "h": 724
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "Ns1/0",
+          "frame": {
+            "x": 0,
+            "y": 458,
+            "w": 360,
+            "h": 112
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 112
+          },
+          "sourceSize": {
+            "w": 360,
+            "h": 112
+          }
+        },
+        {
+          "filename": "Ns7/0",
+          "frame": {
+            "x": 0,
+            "y": 572,
+            "w": 281,
+            "h": 75
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 281,
+            "h": 75
+          },
+          "sourceSize": {
+            "w": 281,
+            "h": 75
+          }
+        },
+        {
+          "filename": "Ns9/0",
+          "frame": {
+            "x": 566,
+            "y": 0,
+            "w": 14,
+            "h": 22
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 14,
+            "h": 22
+          },
+          "sourceSize": {
+            "w": 15,
+            "h": 22
+          }
+        },
+        {
+          "filename": "Ns10/0",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 486,
+            "h": 456
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 486,
+            "h": 456
+          },
+          "sourceSize": {
+            "w": 486,
+            "h": 456
+          }
+        },
+        {
+          "filename": "Ns11/0",
+          "frame": {
+            "x": 0,
+            "y": 649,
+            "w": 281,
+            "h": 75
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 281,
+            "h": 75
+          },
+          "sourceSize": {
+            "w": 281,
+            "h": 75
+          }
+        },
+        {
+          "filename": "Ns13/0",
+          "frame": {
+            "x": 283,
+            "y": 572,
+            "w": 281,
+            "h": 75
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 281,
+            "h": 75
+          },
+          "sourceSize": {
+            "w": 281,
+            "h": 75
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}
