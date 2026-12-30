@@ -9,6 +9,7 @@ import org.awesome.util.Logger;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -25,6 +26,7 @@ public class InventoryModal {
                 cost INTEGER NOT NULL DEFAULT 0,
                 member BOOLEAN NOT NULL DEFAULT FALSE
             );
+            ALTER TABLE items ADD COLUMN IF NOT EXISTS released DATE;
             CREATE TABLE IF NOT EXISTS inventory (
                 user_id INTEGER NOT NULL REFERENCES penguins(id) ON DELETE CASCADE,
                 type INTEGER NOT NULL,
@@ -45,12 +47,13 @@ public class InventoryModal {
         List<Object[]> rows = new ArrayList<>();
         for(Map.Entry<String, JsonNode> entry : items.properties()) {
             JsonNode item = entry.getValue();
-            rows.add(new Object[] { Integer.parseInt(entry.getKey()), item.get("name").asText(), item.get("type").asInt(), item.get("cost").asInt(), item.get("member").asBoolean() });
+            LocalDate released = item.has("released") ? LocalDate.parse(item.get("released").asText()) : null;
+            rows.add(new Object[] { Integer.parseInt(entry.getKey()), item.get("name").asText(), item.get("type").asInt(), item.get("cost").asInt(), item.get("member").asBoolean(), released });
         }
 
         String sql = """
-            INSERT INTO items (id, name, type, cost, member) VALUES (?, ?, ?, ?, ?)
-            ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, type = EXCLUDED.type, cost = EXCLUDED.cost, member = EXCLUDED.member
+            INSERT INTO items (id, name, type, cost, member, released) VALUES (?, ?, ?, ?, ?, ?)
+            ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, type = EXCLUDED.type, cost = EXCLUDED.cost, member = EXCLUDED.member, released = EXCLUDED.released
         """;
         TableSetup.runBatch(connection, sql, rows);
 

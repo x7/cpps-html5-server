@@ -26,6 +26,7 @@ public class PinOperations {
     public static List<Map<String, Object>> getPlayerPins(String schema, int userId) {
         String sql = """
             SELECT items.id, items.name, items.type, items.member, COALESCE(
+                items.released,
                 (SELECT MIN(starts_on) FROM hidden_pins WHERE item_id = items.id AND starts_on <= CURRENT_DATE),
                 inventory.obtained_at::date
             )::text AS released
