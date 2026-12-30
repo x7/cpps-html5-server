@@ -5,6 +5,7 @@ import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.friends.FriendManager;
+import org.awesome.game.mascots.MascotManager;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
@@ -18,7 +19,7 @@ public class FindPlayerPacket implements PacketHandler {
     public void handle(Packet packet) {
         String name = packet.getText("target");
         PenguinData target = PenguinOperations.getPenguinByUsername(packet.schema(), name);
-        if(target == null) {
+        if(target == null || MascotManager.isMascot(packet.world(), target.getUsername())) {
             packet.reply("find_player", Map.of("playerId", 0, "name", name));
             return;
         }

@@ -7,6 +7,7 @@ import { closePreview, createBook, openBook, pageBuddies, pageCards, sendPostcar
 import { sendMailPacket } from "../../../../network/packets/penguin/mailPacket.js";
 import { ClientPenguin } from "../../../penguin/clientPenguin.js";
 import { getFriendList } from "../friends/friendsHelper.js";
+import { isMascot } from "../../../../../shared/game/penguin/mascots.js";
 import { SCENE_INTERFACE_POSTCARDS } from "../../sceneNames.js";
 import { onJoinRoomTrigger } from "../../world/triggers/joinRoomTrigger.js";
 import postcardsData from "../../../gamedata/interfaces/postcards.json";
@@ -266,7 +267,7 @@ export class InterfacePostcardsScene extends BaseScene {
         };
         this.packets = { send: sendMailPacket };
         this.joinRoom = (room) => onJoinRoomTrigger(room);
-        this.getBuddies = () => getFriendList();
+        this.getBuddies = () => getFriendList().filter((friend) => !isMascot(friend.username));
 
         // Setting all interactives sprites starts here
         bookDim.setInteractive();

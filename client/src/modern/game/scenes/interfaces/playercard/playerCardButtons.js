@@ -19,6 +19,7 @@ const CARD_BUTTONS = [
     { name: "report", x: 622, hint: "report_hint" }
 ];
 
+const MASCOT_BUTTONS = ["buddy", "gift"];
 const GIFT_BUTTON = { name: "gift", x: 322.1, hint: "free_item_hint" };
 
 const BUTTON_ACTIONS = {
@@ -55,7 +56,7 @@ export function createOtherCardButtons(scene, container) {
     const buttons = mascot ? CARD_BUTTONS.with(1, GIFT_BUTTON) : CARD_BUTTONS;
     scene.cardButtons = {};
     for(const button of buttons) {
-        if(mascot && button.name !== "gift") {
+        if(mascot && !MASCOT_BUTTONS.includes(button.name)) {
             container.add(scene.add.image(button.x, 707, "playercard-extra", `buttons/${button.name}Disabled`));
             continue;
         }

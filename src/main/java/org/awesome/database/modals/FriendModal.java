@@ -21,6 +21,7 @@ public class FriendModal {
                 PRIMARY KEY (user_id, friend_id)
             );
             ALTER TABLE friends ADD COLUMN IF NOT EXISTS best_friend BOOLEAN NOT NULL DEFAULT FALSE;
+            CREATE INDEX IF NOT EXISTS friends_friend_id ON friends (friend_id);
         """;
 
         TableSetup.run(connection, sql);

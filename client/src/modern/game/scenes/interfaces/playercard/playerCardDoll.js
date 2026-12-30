@@ -71,7 +71,7 @@ function dressPaperDoll(scene, paperDoll, username, color, items) {
     }
 }
 
-function getPaperSlots(items, mascot) {
+export function getPaperSlots(items, mascot) {
     if(!mascot) {
         return WORLD_SLOTS;
     }

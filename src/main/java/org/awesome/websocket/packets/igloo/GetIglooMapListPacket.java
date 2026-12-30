@@ -9,6 +9,7 @@ import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.FriendEntry;
 import org.awesome.dto.OnlinePlayer;
 import org.awesome.game.friends.FriendManager;
+import org.awesome.game.mascots.MascotManager;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.RoomManager;
 import org.awesome.game.world.Server;
@@ -53,6 +54,10 @@ public class GetIglooMapListPacket implements PacketHandler {
         Map<String, OnlinePlayer> onlinePlayers = OnlineOperations.getPlayers(schema);
         List<Map<String, Object>> igloos = new ArrayList<>();
         for(FriendEntry friend : friends) {
+            if(MascotManager.isMascot(server.getWorld(), friend.username())) {
+                continue;
+            }
+
             if(FriendManager.findOnSameServer(onlinePlayers, username, friend.username()) != null) {
                 igloos.add(createFriendIgloo(server, schema, friend));
             }

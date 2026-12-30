@@ -1,6 +1,7 @@
 import { getColorTint } from "../../../penguin/penguinClothing";
-import { WORLD_SLOTS } from "../../../../../shared/game/penguin/clothingHelper.js";
+import { isMascot } from "../../../../../shared/game/penguin/mascots.js";
 import { PAPER_DOLL } from "../playercard/playerCardData";
+import { getPaperSlots } from "../playercard/playerCardDoll";
 
 const avatars = new Map();
 const atlases = new Map();
@@ -55,10 +56,11 @@ export function loadFriendAvatar(textures, player, size, photo) {
 
 async function renderAvatar(player, size, photo) {
     const items = player.items ?? {};
+    const mascot = isMascot(player.username ?? "");
     const card = await loadAtlas("assets/interfaces/playercard/playercard.json");
 
     const pending = [];
-    for(const slot of WORLD_SLOTS) {
+    for(const slot of getPaperSlots(items, mascot)) {
         if(items[slot]) {
             pending.push(getSprite("paper", items[slot]));
         }
@@ -85,8 +87,11 @@ async function renderAvatar(player, size, photo) {
         context.drawImage(background, PAPER_DOLL.photo.x, PAPER_DOLL.photo.y);
     }
 
-    context.drawImage(tint(card.get("playercard/body"), getColorTint(player.color)), body.x, body.y);
-    draw(context, card.get("playercard/outline"), outline.x, outline.y);
+    if(!mascot) {
+        context.drawImage(tint(card.get("playercard/body"), getColorTint(player.color)), body.x, body.y);
+        draw(context, card.get("playercard/outline"), outline.x, outline.y);
+    }
+
     for(const sprite of clothes) {
         draw(context, sprite, origin.x, origin.y, 0.5);
     }

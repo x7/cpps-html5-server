@@ -122,7 +122,7 @@ public class FriendManager {
 
         Map<String, OnlinePlayer> onlinePlayers = OnlineOperations.getPlayers(world.getSchema());
         Map<String, Object> status = createFriend(world, penguin.getUsername(), online ? onlinePlayers.get(penguin.getUsername()) : null);
-        for(FriendEntry friend : FriendOperations.getFriends(world.getSchema(), penguin.getId())) {
+        for(FriendEntry friend : FriendOperations.getPlayersWithFriend(world.getSchema(), penguin.getId())) {
             boolean sameServer = findOnSameServer(onlinePlayers, friend.username(), penguin.getUsername()) != null;
             if(sameServer == online && isInServer(onlinePlayers.get(friend.username()))) {
                 Messenger.sendToPlayer(world, friend.username(), "friend_online", status);

@@ -17,6 +17,16 @@ public class FriendOperations {
         return getPlayers(schema, sql, userId);
     }
 
+    public static List<FriendEntry> getPlayersWithFriend(String schema, int friendId) {
+        String sql = """
+            SELECT penguins.id, penguins.username, friends.best_friend FROM friends
+            JOIN penguins ON penguins.id = friends.user_id
+            WHERE friends.friend_id = ?
+        """;
+
+        return getPlayers(schema, sql, friendId);
+    }
+
     public static List<FriendEntry> getRequests(String schema, int userId) {
         String sql = """
             SELECT penguins.id, penguins.username, FALSE FROM friend_requests
@@ -40,6 +50,10 @@ public class FriendOperations {
         String sql = "INSERT INTO friends (user_id, friend_id) VALUES (?, ?), (?, ?) ON CONFLICT DO NOTHING";
 
         return Query.update(schema, sql, userId, friendId, friendId, userId) >= 0;
+    }
+
+    public static boolean addMascot(String schema, int userId, int mascotId) {
+        return Query.update(schema, "INSERT INTO friends (user_id, friend_id) VALUES (?, ?) ON CONFLICT DO NOTHING", userId, mascotId) > 0;
     }
 
     public static boolean removeFriend(String schema, int userId, int friendId) {
