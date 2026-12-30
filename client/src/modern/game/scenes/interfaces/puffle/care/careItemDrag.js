@@ -4,7 +4,7 @@ import { SCENE_INTERFACE_PUFFLE_CARE } from "../../../sceneNames";
 import { ITEM_ICON_SCALE, addItemIcon } from "./careImageHelper";
 import { fadeCareHat } from "./careHat";
 import { getCareItem, isDisliked, isFavourite, isLiked } from "./careItemData";
-import { isOverPuffle, playReaction } from "./carePuffle";
+import { isOverPuffle, playReaction, playReactionWhenIdle } from "./carePuffle";
 
 const PICK_UP_TIME = 250;
 const DROP_DELAY = 200;
@@ -37,8 +37,8 @@ export function startDrag(scene, item, pointer) {
         drag.canDrop = true;
     });
 
-    if(item.info.type !== "head") {
-        playReaction(scene, getPickUpReaction(item));
+    if(item.id !== scene.puffle.hat) {
+        playReactionWhenIdle(scene, getPickUpReaction(item));
     }
 }
 
@@ -63,7 +63,6 @@ function addDragIcon(scene, item, pointer, alpha) {
 }
 
 function getPickUpReaction(item) {
-    // TODO: the base colours take these from the puppet library, which isn't archived
     if(isDisliked(item)) {
         return "NegativeReaction";
     }
@@ -113,7 +112,7 @@ export function dropItem(scene) {
         return;
     }
 
-    if(enjoysItem(drag.item)) {
+    if(!overPuffle && enjoysItem(drag.item)) {
         playReaction(scene, "Disappointment");
     }
 }

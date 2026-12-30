@@ -1,12 +1,11 @@
 import Phaser from "phaser";
-import { followSimplePuffle, removeCareHat, showCareHat } from "./careHat";
-import { createSimplePuffle, playSimpleReaction } from "./careSimplePuffle";
+import { hatFollowsBody, removeCareHat, showCareHat } from "./careHat";
+import { createReaction, hasReaction, playReactionFrame, setupReactions } from "./careReaction";
 import { createGestureAreas, endGesture, trackGesture } from "./puffleGestures";
 import { getPuffleLook, isHungry, isTired } from "./puffleMood";
 import { createPart, getMiddleStop, playNextFrame, playPart, showFrame } from "./pufflePart";
 import { createPupils, followPointer, lookAhead } from "./pufflePupils";
 
-const RIGGED_COLOURS = ["blue", "pink", "black", "red", "white", "orange", "rainbow", "gold"];
 const ART_ORIGIN = { x: 336, y: 408 };
 const ART_SCALE = 2.4;
 const PUFFLE = { x: 590, y: 529, scale: 1 };
@@ -27,8 +26,7 @@ export function getPuffleTexture(artColour) {
 
 export function createCarePuffle(scene, onHatPressed) {
     scene.carePuffle = {
-        holder: null,
-        simplePuffle: null,
+        holder: scene.add.container(0, 0),
         idle: null,
         hat: null,
         onHatPressed,
@@ -38,19 +36,7 @@ export function createCarePuffle(scene, onHatPressed) {
         timeSinceFrame: 0
     };
 
-    // TODO: green, purple, yellow, brown, cat and dog use their adoption art, their care art isn't archived
-    if(!RIGGED_COLOURS.includes(scene.artColour)) {
-        const simplePuffle = createSimplePuffle(scene, getPuffleTexture(scene.artColour));
-        scene.carePuffle.simplePuffle = simplePuffle;
-        scene.carePuffle.holder = scene.add.container(0, 0, [simplePuffle]);
-        showCareHat(scene);
-        return;
-    }
-
-    const { x, y, scale } = scene.artColour === "white" ? WHITE_PUFFLE : PUFFLE;
-    const holder = scene.add.container(x, y);
-    holder.setScale(scale);
-    scene.carePuffle.holder = holder;
+    setupReactions(scene);
     scene.input.on("pointermove", (pointer) => trackGesture(scene, pointer));
     scene.input.on("pointerup", (pointer) => endGesture(scene, pointer));
     showIdle(scene);
@@ -62,7 +48,6 @@ export function updateCarePuffle(scene, delta) {
         return;
     }
 
-    followSimplePuffle(carePuffle);
     if(carePuffle.idle != null) {
         followPointer(scene, carePuffle.idle.pupils, delta);
     }
@@ -88,12 +73,19 @@ function playPuffleFrame(scene) {
         return;
     }
 
-    playNextFrame(reaction);
-    if(reaction.frame >= reaction.lastFrame) {
-        reaction.sprites[0].destroy();
+    const isOver = playReactionFrame(scene, reaction);
+    hatFollowsBody(scene.carePuffle);
+    if(isOver) {
+        removeCareHat(scene.carePuffle);
+        reaction.root.destroy();
         scene.carePuffle.reaction = null;
         showNextReaction(scene);
     }
+}
+
+function placeHolder(scene, { x, y, scale }) {
+    scene.carePuffle.holder.setPosition(x, y);
+    scene.carePuffle.holder.setScale(scale);
 }
 
 export function isOverPuffle(scene, image) {
@@ -116,6 +108,8 @@ function addPufflePart(scene, animations) {
 
 function showIdle(scene) {
     const { puffle, carePuffle } = scene;
+    placeHolder(scene, scene.artColour === "white" ? WHITE_PUFFLE : PUFFLE);
+
     const look = getPuffleLook(puffle);
     const idle = { body: addPufflePart(scene, [`body/${look.body}`]) };
     addPuffleImage(scene, `hair/${look.hair}/1`);
@@ -162,17 +156,18 @@ function reactToGesture(scene, gesture) {
     }
 
     // TODO: send pufflegesture once the server handles it
-    playReaction(scene, GESTURE_REACTIONS[gesture]);
+    playReactionWhenIdle(scene, GESTURE_REACTIONS[gesture]);
+}
+
+export function playReactionWhenIdle(scene, name) {
+    if(scene.carePuffle.reaction == null && !scene.carePuffle.gettingReady) {
+        playReaction(scene, name);
+    }
 }
 
 export function playReaction(scene, name) {
-    const { carePuffle, artColour } = scene;
-    if(carePuffle?.simplePuffle != null) {
-        playSimpleReaction(carePuffle.simplePuffle, name);
-        return;
-    }
-
-    if(carePuffle == null || !scene.textures.get(getPuffleTexture(artColour)).has(`${artColour}/reaction/${name}/1`)) {
+    const { carePuffle } = scene;
+    if(carePuffle == null || !hasReaction(scene, name) || carePuffle.waitingReactions.includes(name)) {
         return;
     }
 
@@ -214,6 +209,9 @@ function showNextReaction(scene) {
         scene.gesture = null;
     }
 
-    carePuffle.reaction = addPufflePart(scene, [`reaction/${name}`]);
-    playPart(carePuffle.reaction, START_FRAME);
+    placeHolder(scene, PUFFLE);
+    carePuffle.reaction = createReaction(scene, name, ART_SCALE);
+    if(carePuffle.reaction.wearsHat) {
+        showCareHat(scene);
+    }
 }

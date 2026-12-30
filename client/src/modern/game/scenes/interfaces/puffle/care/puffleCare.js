@@ -4,6 +4,7 @@ import { SCENE_INTERFACE_PUFFLE_CARE } from "../../../sceneNames";
 import { getPuffleColour } from "../../../../puffles/puffleHelper";
 import { createPuffleCare } from "./puffleCareHelper";
 import { getPuffleTexture, updateCarePuffle } from "./carePuffle";
+import { preloadReactions } from "./careReaction";
 
 export class InterfacePuffleCareScene extends BaseScene {
 	constructor() {
@@ -52,6 +53,8 @@ export class InterfacePuffleCareScene extends BaseScene {
 			name: getPuffleTexture(this.artColour),
 			paths: [`assets/puffles/care/rig/${this.artColour}.json`]
 		});
+
+		preloadReactions(this);
 
 		this.assetManager.load({
 			scene: this,

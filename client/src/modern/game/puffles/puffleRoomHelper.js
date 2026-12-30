@@ -10,8 +10,7 @@ const CARE_FRAMES = {
     sleep: 25,
     play: 27,
     superplay: 28,
-    food: 31,
-    care: 34
+    bubblegum: 29
 };
 
 export function createRoomPuffles(scene, owner, puffles) {
@@ -62,11 +61,7 @@ export function getOwnerPuffleScene(owner) {
 }
 
 export function getCareFrame(packet) {
-    if(packet.type === "play" && packet.play === "superplay") {
-        return CARE_FRAMES.superplay;
-    }
-
-    return CARE_FRAMES[packet.type] ?? CARE_FRAMES.care;
+    return CARE_FRAMES[packet.play];
 }
 
 function getOpenRoomScene(room, sceneName) {

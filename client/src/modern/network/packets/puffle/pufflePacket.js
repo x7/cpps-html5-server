@@ -115,7 +115,10 @@ function handleWalk(packet) {
 
 function handleCare(packet) {
     handleHat(packet);
-    getRoomPuffle(packet)?.showFrame(getCareFrame(packet));
+    const frame = getCareFrame(packet);
+    if(frame != null) {
+        getRoomPuffle(packet)?.showFrame(frame);
+    }
 }
 
 function handleHat(packet) {
