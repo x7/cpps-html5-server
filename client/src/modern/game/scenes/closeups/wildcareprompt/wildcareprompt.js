@@ -7,7 +7,6 @@ import { SCENE_CLOSEUP_WILD_CARE_PROMPT, SCENE_ROOM_PUFFLE_HOTEL_LOBBY } from ".
 
 const TEXT_STYLE = { fontFamily: "cpBurbankSmall", fontSize: "32px", color: "#ffffff", align: "center" };
 const BUTTON_STYLE = { ...TEXT_STYLE, fontSize: "28px" };
-const LOBBY_DOOR = { x: 760, y: 420 };
 
 export class WildCarePromptScene extends BaseScene {
 	constructor() {
@@ -82,7 +81,7 @@ export class WildCarePromptScene extends BaseScene {
 		wildcarepromptGoButton.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CLOSEUP_WILD_CARE_PROMPT);
 			sendPuffleActionPacket(this.puffle.id, "walk", { walking: true });
-			sendJoinRoomPacket(SCENE_ROOM_PUFFLE_HOTEL_LOBBY, LOBBY_DOOR.x, LOBBY_DOOR.y);
+			sendJoinRoomPacket(SCENE_ROOM_PUFFLE_HOTEL_LOBBY);
 		});
 		// All interactive events end here
 

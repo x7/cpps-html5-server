@@ -31,8 +31,6 @@ const PUFFLE_COLOURS = {
     1020: "yellow1020"
 };
 
-const FIRST_WILD_PUFFLE = 1008;
-
 export const TREASURE_COINS = 0;
 export const TREASURE_FOOD = 1;
 export const TREASURE_FURNITURE = 2;
@@ -51,7 +49,7 @@ function getPuffleKind(puffle) {
 }
 
 export function isWildPuffle(puffle) {
-    return puffle.subtype >= FIRST_WILD_PUFFLE;
+    return puffle.subtype > 0;
 }
 
 export function getPuffleColour(puffle) {
