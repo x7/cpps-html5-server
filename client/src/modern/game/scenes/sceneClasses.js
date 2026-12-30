@@ -87,6 +87,9 @@ import { InterfaceChatLogScene } from "./interfaces/chatlog/chatLog.js";
 import { InterfaceNewspaperScene } from "./interfaces/newspaper/newspaper.js";
 import { BookScene, LibraryScene } from "./interfaces/library/library.js";
 import { PuffleMenuScene } from "./interfaces/pufflemenu/puffleMenu.js";
+import { GoldBerryMachineScene } from "./interfaces/goldquest/goldBerryMachine.js";
+import { GoldQuestScene } from "./interfaces/goldquest/goldQuest.js";
+import { InterfaceNuggetHudScene } from "./interfaces/goldquest/nuggetHud.js";
 import { TreasureTipsScene } from "./interfaces/puffle/treasuretips/treasureTips.js";
 import { PuffleHandbookScene } from "./interfaces/puffle/handbook/puffleHandbook.js";
 import { NewsArchiveScene } from "./interfaces/newsarchive/newsArchive.js";
@@ -119,6 +122,7 @@ import { HotelElevatorScene } from "./closeups/hotelelevator/hotelelevator.js";
 import { RainbowCannonPromptScene } from "./closeups/rainbowcannonprompt/rainbowcannonprompt.js";
 import { RainbowPuffleQuestScene } from "./closeups/rainbowpufflequest/rainbowpufflequest.js";
 import { RainbowAdoptionScene } from "./closeups/rainbowadoption/rainbowadoption.js";
+import { GoldAdoptionScene } from "./closeups/goldadoption/goldAdoption.js";
 import { WildPuffleChooserScene } from "./closeups/wildpuffles/wildPuffleChooser.js";
 import { WildAdoptionScene } from "./closeups/wildpuffles/wildAdoption.js";
 import { WildCarePromptScene } from "./closeups/wildcareprompt/wildcareprompt.js";
@@ -319,6 +323,9 @@ export const classScenes = {
     "pufflehandbookscene": PuffleHandbookScene,
     "treasuretipsscene": TreasureTipsScene,
     "pufflemenuscene": PuffleMenuScene,
+    "goldberrymachinescene": GoldBerryMachineScene,
+    "goldquestscene": GoldQuestScene,
+    "interfacenuggethudscene": InterfaceNuggetHudScene,
     "newsarchivescene": NewsArchiveScene,
     "iglooeditorscene": IglooEditorScene,
     "interfaceigloomapscene": InterfaceIglooMapScene,
@@ -349,6 +356,7 @@ export const classScenes = {
     "rainbowcannonpromptscene": RainbowCannonPromptScene,
     "rainbowpufflequestscene": RainbowPuffleQuestScene,
     "rainbowadoptionscene": RainbowAdoptionScene,
+    "goldadoptionscene": GoldAdoptionScene,
     "wildpufflechooserscene": WildPuffleChooserScene,
     "wildadoptionscene": WildAdoptionScene,
     "wildcarepromptscene": WildCarePromptScene,

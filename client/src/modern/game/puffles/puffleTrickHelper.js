@@ -27,7 +27,7 @@ export function getMyPenguin() {
     return getRoomPlayer(ClientPenguin.getClient().getUsername());
 }
 
-function setMovementLocked(penguin, locked) {
+export function setMovementLocked(penguin, locked) {
     if(penguin.isLocalPlayer()) {
         penguin.movementLocked = locked;
     }

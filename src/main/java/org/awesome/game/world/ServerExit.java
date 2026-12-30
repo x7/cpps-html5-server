@@ -8,6 +8,7 @@ import org.awesome.game.cardjitsu.snow.SnowManager;
 import org.awesome.game.cardjitsu.water.WaterManager;
 import org.awesome.game.dance.DanceManager;
 import org.awesome.game.minigames.MinigameManager;
+import org.awesome.game.quests.GoldPuffleQuest;
 import org.awesome.game.spydrills.SpyDrills;
 import org.awesome.game.tables.TableManager;
 import org.awesome.game.waddles.WaddleManager;
@@ -43,6 +44,10 @@ public class ServerExit {
         SenseiVisits.end(world, username);
 
         world.getServerManager().removePlayer(username);
+        if(world == GameWorld.MODERN) {
+            GoldPuffleQuest.stopGoldenState(username);
+        }
+
         Messenger.sendToServer(server, "disconnect", Map.of("username", username));
     }
 }

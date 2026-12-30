@@ -1,7 +1,7 @@
 import { getSceneManager } from "../../main";
 import { SCENE_INTERFACE_FIRST_DIG } from "../scenes/sceneNames";
 import { showTreasureNotice } from "../scenes/interfaces/puffle/treasureNoticeHelper";
-import { getRoomPlayer, TREASURE_CLOTHING, TREASURE_COINS, TREASURE_FURNITURE } from "./puffleHelper";
+import { getRoomPlayer, TREASURE_CLOTHING, TREASURE_COINS, TREASURE_FURNITURE, TREASURE_NUGGETS } from "./puffleHelper";
 import { getTreasureIcon } from "./treasureIcon.js";
 
 let digListeners = [];
@@ -68,6 +68,10 @@ export function setDigEnabled(enabled) {
 function getDigAnimation(packet) {
     if(packet.treasure === TREASURE_COINS) {
         return "coins";
+    }
+
+    if(packet.treasure === TREASURE_NUGGETS) {
+        return "nugget";
     }
 
     if(packet.treasure === TREASURE_FURNITURE) {

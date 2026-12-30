@@ -3,8 +3,10 @@ import { getSceneManager } from "../../main";
 import { sendPufflePacket } from "../../network/packets/puffle/pufflePacket";
 import { SCENE_ROOM_BACKYARD, SCENE_ROOM_IGLOO } from "../../../shared/game/igloo/iglooHelper";
 import { getMyWalkingPuffle } from "./puffleHelper";
+import { isPuffleGolden } from "../quests/goldPuffleQuest.js";
 
-const ONE_MINUTE = 60000;
+const DIG_DELAY = 60000;
+const GOLDEN_DIG_DELAY = 50000;
 const SEARCH_EMOTE_CHANCE = 25;
 
 let lastDigTime = Date.now();
@@ -14,7 +16,8 @@ export function onPlayerMoveDone(penguin) {
         return;
     }
 
-    if(Date.now() >= lastDigTime + ONE_MINUTE) {
+    const golden = isPuffleGolden();
+    if(Date.now() >= lastDigTime + (golden ? GOLDEN_DIG_DELAY : DIG_DELAY)) {
         lastDigTime = Date.now();
         sendPufflePacket("dig", { command: false });
         return;
@@ -22,7 +25,7 @@ export function onPlayerMoveDone(penguin) {
 
     // TODO: skip when the puffle stands in water once rooms have environment hit areas
     if(Phaser.Math.Between(1, 100) <= SEARCH_EMOTE_CHANCE) {
-        penguin.walkingPuffle.showEmote("digSearch");
+        penguin.walkingPuffle.showEmote(golden ? "nuggetSearch" : "digSearch");
     }
 }
 

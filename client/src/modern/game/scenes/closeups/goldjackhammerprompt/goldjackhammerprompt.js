@@ -1,12 +1,9 @@
 import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
-import { getMyPuffles } from "../../../puffles/puffleHelper";
+import { NUGGETS_NEEDED, getNuggets, hasMaxPuffles } from "../../../quests/goldPuffleQuest.js";
 import { SCENE_CLOSEUP_GOLD_JACKHAMMER_PROMPT, SCENE_ROOM_PET_SHOP } from "../../sceneNames";
 import { onJoinRoomTrigger } from "../../world/triggers/joinRoomTrigger";
-
-const MAX_PUFFLES = 75;
-const NUGGETS_NEEDED = 15;
 
 export class GoldJackhammerPromptScene extends BaseScene {
 	constructor() {
@@ -69,10 +66,9 @@ export class GoldJackhammerPromptScene extends BaseScene {
 		goldjackhammerpromptNeedText.setShadow(1.4, 1.4, "#000000", 0);
 		goldjackhammerpromptDescription.setShadow(1.4, 1.4, "#000000", 0);
 
-		// TODO: use the real nugget count once puffles can dig up gold nuggets
-		goldjackhammerpromptNuggetsText.setText(`0/${NUGGETS_NEEDED}`);
+		goldjackhammerpromptNuggetsText.setText(`${getNuggets()}/${NUGGETS_NEEDED}`);
 
-		if(getMyPuffles().length >= MAX_PUFFLES) {
+		if(hasMaxPuffles()) {
 			goldjackhammerpromptWindow.visible = false;
 			goldjackhammerpromptPuffleWindow.visible = true;
 			goldjackhammerpromptNuggetsText.visible = false;

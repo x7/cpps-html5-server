@@ -13,7 +13,7 @@ export function addNameInput(scene, layout) {
         font-size: ${layout.fontSize}px;
         font-family: cpBurbankSmallBold;
         text-align: ${layout.align ?? "left"};
-        color: ${TEXT_COLOR};
+        color: ${layout.color ?? TEXT_COLOR};
         background: transparent;
         border: none;
         outline: none;
@@ -37,7 +37,7 @@ export function addNameMirror(scene, layout) {
     const text = scene.add.text(x, layout.y, "", {
         fontFamily: "cpBurbankSmallBold",
         fontSize: `${layout.fontSize}px`,
-        color: TEXT_COLOR
+        color: layout.color ?? TEXT_COLOR
     });
     text.setOrigin(centered ? 0.5 : 0, 0.5);
     text.visible = false;

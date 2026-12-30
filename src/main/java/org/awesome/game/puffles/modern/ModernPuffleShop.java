@@ -9,6 +9,7 @@ import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.items.ItemWhitelist;
 import org.awesome.game.mail.MailManager;
 import org.awesome.game.puffles.PuffleHelper;
+import org.awesome.game.quests.GoldPuffleQuest;
 import org.awesome.game.quests.RainbowPuffleQuest;
 import org.awesome.game.world.GameWorld;
 import org.awesome.websocket.Messenger;
@@ -48,9 +49,18 @@ public class ModernPuffleShop {
             return;
         }
 
+        if(type == GOLD_TYPE && !GoldPuffleQuest.payAdoption(penguin)) {
+            sendAdoptResponse(penguin, ErrorKey.ITEM_NOT_EXIST, penguin.getCoins(), null);
+            return;
+        }
+
         String puffleName = PuffleHelper.formatName(name.trim());
         int[] adopted = ModernPuffleOperations.adoptPuffle(penguin.getId(), puffleName, type, subtype, puffle.path("cost").asInt(), ModernPuffleManager.MAX_PUFFLES);
         if(adopted == null) {
+            if(type == GOLD_TYPE) {
+                GoldPuffleQuest.refundAdoption(penguin);
+            }
+
             sendAdoptResponse(penguin, ErrorKey.NOT_ENOUGH_COINS, penguin.getCoins(), null);
             return;
         }
@@ -65,13 +75,17 @@ public class ModernPuffleShop {
             RainbowPuffleQuestOperations.finishAdoption(penguin.getId());
         }
 
+        if(type == GOLD_TYPE) {
+            GoldPuffleQuest.sendQuest(penguin);
+        }
+
         ModernPuffleManager.moveExtraPuffleToBackyard(penguin);
         MailManager.sendSystemPostcard(WORLD, penguin.getId(), penguin.getUsername(), ADOPT_POSTCARD, puffleName);
         sendAdoptResponse(penguin, null, adopted[1], ModernPuffleOperations.getPuffle(penguin.getId(), adopted[0]));
     }
 
     private static ErrorKey checkAdopt(PenguinData penguin, int type, int subtype, JsonNode puffle) {
-        boolean locked = type == GOLD_TYPE || (type == RAINBOW_TYPE && !RainbowPuffleQuest.canAdopt(penguin));
+        boolean locked = (type == GOLD_TYPE && !GoldPuffleQuest.canAdopt(penguin)) || (type == RAINBOW_TYPE && !RainbowPuffleQuest.canAdopt(penguin));
         boolean wrongParent = subtype > 0 && puffle != null && puffle.path("parent").asInt(-1) != type;
         boolean available = ItemWhitelist.canBuy(WORLD.getSchema(), ItemWhitelist.PUFFLES, subtype > 0 ? subtype : type);
         if(puffle == null || !available || locked || wrongParent) {

@@ -35,6 +35,7 @@ export const TREASURE_COINS = 0;
 export const TREASURE_FOOD = 1;
 export const TREASURE_FURNITURE = 2;
 export const TREASURE_CLOTHING = 3;
+export const TREASURE_NUGGETS = 4;
 
 export function getCareIconFrame(asset) {
     return `care_icons/${asset.replace(".swf", "")}`;

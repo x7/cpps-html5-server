@@ -1,12 +1,8 @@
-import eventEmitter from "../../../../util/eventEmitter";
-import { sendPufflePacket } from "../../../../network/packets/puffle/pufflePacket";
-import { displayError } from "../../error/errorHelper";
 import { finishAdoption } from "../../catalogs/adopt/adoptForm.js";
 import { addCenteredText } from "../../catalogs/adopt/adoptText.js";
-import { addNameInput, addNameMirror, hideNameUntilErrorClosed } from "../../catalogs/adopt/nameInput.js";
+import { setupQuestAdoption } from "../../catalogs/adopt/questAdoption.js";
 import { sendRainbowPuffleQuestPacket } from "../../../../network/packets/quests/rainbowPuffleQuestPacket";
 import { isQuestMember, isRainbowAdoptable } from "../../../quests/rainbowPuffleQuest";
-import { checkMember } from "../../../../../shared/game/membership/membership.js";
 import { SCENE_CLOSEUP_RAINBOW_ADOPTION } from "../../sceneNames";
 import { walkToPoint } from "../../world/walkHelper";
 
@@ -52,71 +48,22 @@ export function createRainbowAdoption(scene, adoptButton) {
     const adoptLabel = addCenteredText(scene, 1111, 671, "Adopt", { fontFamily: "cpBurbankSmallBold", fontSize: "40px", color: "#ffffff" });
     scene.adoptParts = [adoptButton, adoptLabel];
 
-    scene.nameInput = addNameInput(scene, NAME_BOX);
-    scene.nameMirror = addNameMirror(scene, NAME_BOX);
-    scene.pendingName = null;
-    scene.onPuffleName = (packet) => onPuffleName(scene, packet);
-    scene.onPuffleAdopted = (packet) => onRainbowAdopted(scene, packet);
-    eventEmitter.on("puffle-name", scene.onPuffleName);
-    eventEmitter.on("puffle-adopted", scene.onPuffleAdopted);
-    scene.events.once("shutdown", () => {
-        eventEmitter.off("puffle-name", scene.onPuffleName);
-        eventEmitter.off("puffle-adopted", scene.onPuffleAdopted);
+    setupQuestAdoption(scene, {
+        type: RAINBOW_TYPE,
+        popup: "puffle_rainbow",
+        nameBox: NAME_BOX,
+        onAdopted: (packet) => onRainbowAdopted(scene, packet)
     });
-}
-
-export function adoptRainbowPuffle(scene) {
-    const name = scene.nameInput.node.value.trim();
-    if(scene.pendingName != null) {
-        return;
-    }
-
-    if(name.length === 0) {
-        showNameError(scene);
-        return;
-    }
-
-    if(!checkMember(scene, "puffle_rainbow")) {
-        return;
-    }
-
-    scene.pendingName = name;
-    sendPufflePacket("check_name", { name: name });
-}
-
-function onPuffleName(scene, packet) {
-    if(packet.name !== scene.pendingName) {
-        return;
-    }
-
-    if(!packet.valid) {
-        scene.pendingName = null;
-        showNameError(scene);
-        return;
-    }
-
-    sendPufflePacket("adopt", { type: RAINBOW_TYPE, subtype: 0, name: packet.name });
 }
 
 function onRainbowAdopted(scene, packet) {
-    scene.pendingName = null;
-    const adopted = finishAdoption(packet, [], {
+    finishAdoption(packet, [], {
         closeWith: [SCENE_CLOSEUP_RAINBOW_ADOPTION],
         walkIcon: { key: "rainbowadoption", frame: "rainbowadoption/puffleIcon" }
     });
-
-    if(!adopted) {
-        hideNameUntilErrorClosed(scene);
-        return;
-    }
 
     scene.nameInput.setVisible(false);
     for(const part of scene.adoptParts) {
         part.visible = false;
     }
-}
-
-function showNameError(scene) {
-    displayError({ key: "redemption_puffle_invalid" });
-    hideNameUntilErrorClosed(scene);
 }

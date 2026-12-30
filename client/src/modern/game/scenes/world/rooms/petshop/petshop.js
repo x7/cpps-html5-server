@@ -12,6 +12,10 @@ import { startPuffleTubes } from "./petshopTubes.js";
 import { PET_SHOP_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { onGamePromptTrigger } from "../../triggers/gameTrigger";
 import { walkToPoint } from "../../walkHelper";
+import { queueMovie } from "../../../../../../shared/game/scenes/games/movie/movieGameHelper.js";
+import { setRoomMovie } from "../../../../../../shared/game/scenes/world/rooms/roomMovie.js";
+import { onGoldBerryTrigger } from "../../../../quests/goldBerryHelper.js";
+import { BerryStation } from "./berryStation.js";
 
 const ROOM_SOUNDS = [
 	"petshop_sfx_DoorMiddleClose.mp3",
@@ -40,9 +44,13 @@ export class PetShopScene extends RoomScene {
 
 	init(data) {
 		super.init(data);
+		this.berryStation = null;
+		setRoomMovie(this, { assetKey: "berrystation", assetPath: "assets/world/rooms/petshop/berrystation", groups: ["pet"] });
 	}
 
 	preloadContent() {
+		queueMovie(this);
+
 		this.assetManager.load({
 			scene: this,
 			type: ASSET_TYPES.MULTIATLAS,
@@ -229,201 +237,7 @@ export class PetShopScene extends RoomScene {
 		const petshopSignExit = this.add.sprite(1429, 126.8, "petshop", "DefineSprite_460/DefineSprite_460_0001");
 		petshopSignExit.setOrigin(0, 0);
 
-		// petshopGoldberrymachine
-		const petshopGoldberrymachine = this.add.image(477.9, 17.9, "petshop", "petshop_goldberrymachine_idle_0001");
-		petshopGoldberrymachine.setOrigin(0, 0);
-
-		// petshopGoldberrymachine2
-		const petshopGoldberrymachine2 = this.add.sprite(571.1, 30.1, "petshop", "petshop_goldberrymachine_2_idle_0001");
-		petshopGoldberrymachine2.setOrigin(0, 0);
-
-		// petshopGoldberrymachine3
-		const petshopGoldberrymachine3 = this.add.sprite(579.3, 30.9, "petshop", "petshop_goldberrymachine_3_idle_0001");
-		petshopGoldberrymachine3.setOrigin(0, 0);
-
-		// petshopGoldberrymachine4
-		const petshopGoldberrymachine4 = this.add.sprite(587.3, 32.9, "petshop", "petshop_goldberrymachine_4_idle_0001");
-		petshopGoldberrymachine4.setOrigin(0, 0);
-
-		// petshopGoldberrymachine5
-		const petshopGoldberrymachine5 = this.add.sprite(594.9, 35.5, "petshop", "petshop_goldberrymachine_5_idle_0001");
-		petshopGoldberrymachine5.setOrigin(0, 0);
-
-		// petshopGoldberrymachine6
-		const petshopGoldberrymachine6 = this.add.sprite(601.7, 39.3, "petshop", "petshop_goldberrymachine_6_idle_0001");
-		petshopGoldberrymachine6.setOrigin(0, 0);
-
-		// petshopGoldberrymachine7
-		const petshopGoldberrymachine7 = this.add.sprite(608.3, 44.1, "petshop", "petshop_goldberrymachine_7_idle_0001");
-		petshopGoldberrymachine7.setOrigin(0, 0);
-
-		// petshopGoldberrymachine8
-		const petshopGoldberrymachine8 = this.add.sprite(614.1, 49.9, "petshop", "petshop_goldberrymachine_8_idle_0001");
-		petshopGoldberrymachine8.setOrigin(0, 0);
-
-		// petshopGoldberrymachine9
-		const petshopGoldberrymachine9 = this.add.sprite(618.9, 56.3, "petshop", "petshop_goldberrymachine_9_idle_0001");
-		petshopGoldberrymachine9.setOrigin(0, 0);
-
-		// petshopGoldberrymachine10
-		const petshopGoldberrymachine10 = this.add.sprite(622.5, 63.5, "petshop", "petshop_goldberrymachine_10_idle_0001");
-		petshopGoldberrymachine10.setOrigin(0, 0);
-
-		// petshopGoldberrymachine11
-		const petshopGoldberrymachine11 = this.add.sprite(625.3, 71.1, "petshop", "petshop_goldberrymachine_11_idle_0001");
-		petshopGoldberrymachine11.setOrigin(0, 0);
-
-		// petshopGoldberrymachine12
-		const petshopGoldberrymachine12 = this.add.sprite(627.1, 79.1, "petshop", "petshop_goldberrymachine_12_idle_0001");
-		petshopGoldberrymachine12.setOrigin(0, 0);
-
-		// petshopGoldberrymachine13
-		const petshopGoldberrymachine13 = this.add.sprite(627.7, 87.1, "petshop", "petshop_goldberrymachine_13_idle_0001");
-		petshopGoldberrymachine13.setOrigin(0, 0);
-
-		// petshopGoldberrymachine14
-		const petshopGoldberrymachine14 = this.add.sprite(627.1, 95.1, "petshop", "petshop_goldberrymachine_14_idle_0001");
-		petshopGoldberrymachine14.setOrigin(0, 0);
-
-		// petshopGoldberrymachine15
-		const petshopGoldberrymachine15 = this.add.sprite(625.3, 102.9, "petshop", "petshop_goldberrymachine_15_idle_0001");
-		petshopGoldberrymachine15.setOrigin(0, 0);
-
-		// petshopGoldberrymachine16
-		const petshopGoldberrymachine16 = this.add.sprite(622.3, 110.5, "petshop", "petshop_goldberrymachine_16_idle_0001");
-		petshopGoldberrymachine16.setOrigin(0, 0);
-
-		// petshopGoldberrymachine17
-		const petshopGoldberrymachine17 = this.add.sprite(618.3, 117.7, "petshop", "petshop_goldberrymachine_17_idle_0001");
-		petshopGoldberrymachine17.setOrigin(0, 0);
-
-		// petshopGoldberrymachine18
-		const petshopGoldberrymachine18 = this.add.sprite(613.5, 124.1, "petshop", "petshop_goldberrymachine_18_idle_0001");
-		petshopGoldberrymachine18.setOrigin(0, 0);
-
-		// petshopGoldberrymachine19
-		const petshopGoldberrymachine19 = this.add.sprite(607.7, 129.7, "petshop", "petshop_goldberrymachine_19_idle_0001");
-		petshopGoldberrymachine19.setOrigin(0, 0);
-
-		// petshopGoldberrymachine20
-		const petshopGoldberrymachine20 = this.add.sprite(601.1, 134.3, "petshop", "petshop_goldberrymachine_20_idle_0001");
-		petshopGoldberrymachine20.setOrigin(0, 0);
-
-		// petshopGoldberrymachine21
-		const petshopGoldberrymachine21 = this.add.sprite(594.1, 138.3, "petshop", "petshop_goldberrymachine_21_idle_0001");
-		petshopGoldberrymachine21.setOrigin(0, 0);
-
-		// petshopGoldberrymachine22
-		const petshopGoldberrymachine22 = this.add.sprite(586.7, 141.5, "petshop", "petshop_goldberrymachine_22_idle_0001");
-		petshopGoldberrymachine22.setOrigin(0, 0);
-
-		// petshopGoldberrymachine23
-		const petshopGoldberrymachine23 = this.add.sprite(578.9, 143.3, "petshop", "petshop_goldberrymachine_23_idle_0001");
-		petshopGoldberrymachine23.setOrigin(0, 0);
-
-		// petshopGoldberrymachine24
-		const petshopGoldberrymachine24 = this.add.sprite(570.9, 144.1, "petshop", "petshop_goldberrymachine_24_idle_0001");
-		petshopGoldberrymachine24.setOrigin(0, 0);
-
-		// petshopGoldberrymachine25
-		const petshopGoldberrymachine25 = this.add.sprite(562.9, 144.1, "petshop", "petshop_goldberrymachine_25_idle_0001");
-		petshopGoldberrymachine25.setOrigin(0, 0);
-
-		// petshopGoldberrymachine26
-		const petshopGoldberrymachine26 = this.add.sprite(554.9, 142.5, "petshop", "petshop_goldberrymachine_26_idle_0001");
-		petshopGoldberrymachine26.setOrigin(0, 0);
-
-		// petshopGoldberrymachine27
-		const petshopGoldberrymachine27 = this.add.sprite(547.3, 139.9, "petshop", "petshop_goldberrymachine_27_idle_0001");
-		petshopGoldberrymachine27.setOrigin(0, 0);
-
-		// petshopGoldberrymachine28
-		const petshopGoldberrymachine28 = this.add.sprite(540.1, 136.1, "petshop", "petshop_goldberrymachine_28_idle_0001");
-		petshopGoldberrymachine28.setOrigin(0, 0);
-
-		// petshopGoldberrymachine29
-		const petshopGoldberrymachine29 = this.add.sprite(533.5, 131.5, "petshop", "petshop_goldberrymachine_29_idle_0001");
-		petshopGoldberrymachine29.setOrigin(0, 0);
-
-		// petshopGoldberrymachine30
-		const petshopGoldberrymachine30 = this.add.sprite(527.7, 125.7, "petshop", "petshop_goldberrymachine_30_idle_0001");
-		petshopGoldberrymachine30.setOrigin(0, 0);
-
-		// petshopGoldberrymachine31
-		const petshopGoldberrymachine31 = this.add.sprite(522.9, 119.3, "petshop", "petshop_goldberrymachine_31_idle_0001");
-		petshopGoldberrymachine31.setOrigin(0, 0);
-
-		// petshopGoldberrymachine32
-		const petshopGoldberrymachine32 = this.add.sprite(519.1, 112.1, "petshop", "petshop_goldberrymachine_32_idle_0001");
-		petshopGoldberrymachine32.setOrigin(0, 0);
-
-		// petshopGoldberrymachine33
-		const petshopGoldberrymachine33 = this.add.sprite(516.1, 104.3, "petshop", "petshop_goldberrymachine_33_idle_0001");
-		petshopGoldberrymachine33.setOrigin(0, 0);
-
-		// petshopGoldberrymachine34
-		const petshopGoldberrymachine34 = this.add.sprite(514.3, 96.3, "petshop", "petshop_goldberrymachine_34_idle_0001");
-		petshopGoldberrymachine34.setOrigin(0, 0);
-
-		// petshopGoldberrymachine35
-		const petshopGoldberrymachine35 = this.add.sprite(513.7, 88.3, "petshop", "petshop_goldberrymachine_35_idle_0001");
-		petshopGoldberrymachine35.setOrigin(0, 0);
-
-		// petshopGoldberrymachine36
-		const petshopGoldberrymachine36 = this.add.sprite(514.1, 80.5, "petshop", "petshop_goldberrymachine_36_idle_0001");
-		petshopGoldberrymachine36.setOrigin(0, 0);
-
-		// petshopGoldberrymachine37
-		const petshopGoldberrymachine37 = this.add.sprite(515.7, 72.7, "petshop", "petshop_goldberrymachine_37_idle_0001");
-		petshopGoldberrymachine37.setOrigin(0, 0);
-
-		// petshopGoldberrymachine38
-		const petshopGoldberrymachine38 = this.add.sprite(518.3, 64.9, "petshop", "petshop_goldberrymachine_38_idle_0001");
-		petshopGoldberrymachine38.setOrigin(0, 0);
-
-		// petshopGoldberrymachine39
-		const petshopGoldberrymachine39 = this.add.sprite(522.3, 57.7, "petshop", "petshop_goldberrymachine_39_idle_0001");
-		petshopGoldberrymachine39.setOrigin(0, 0);
-
-		// petshopGoldberrymachine40
-		const petshopGoldberrymachine40 = this.add.sprite(527.1, 51.1, "petshop", "petshop_goldberrymachine_40_idle_0001");
-		petshopGoldberrymachine40.setOrigin(0, 0);
-
-		// petshopGoldberrymachine41
-		const petshopGoldberrymachine41 = this.add.sprite(532.7, 45.3, "petshop", "petshop_goldberrymachine_41_idle_0001");
-		petshopGoldberrymachine41.setOrigin(0, 0);
-
-		// petshopGoldberrymachine42
-		const petshopGoldberrymachine42 = this.add.sprite(539.3, 40.3, "petshop", "petshop_goldberrymachine_42_idle_0001");
-		petshopGoldberrymachine42.setOrigin(0, 0);
-
-		// petshopGoldberrymachine43
-		const petshopGoldberrymachine43 = this.add.sprite(546.5, 36.1, "petshop", "petshop_goldberrymachine_43_idle_0001");
-		petshopGoldberrymachine43.setOrigin(0, 0);
-
-		// petshopGoldberrymachine44
-		const petshopGoldberrymachine44 = this.add.sprite(554.5, 32.9, "petshop", "petshop_goldberrymachine_44_idle_0001");
-		petshopGoldberrymachine44.setOrigin(0, 0);
-
-		// petshopGoldberrymachine45
-		const petshopGoldberrymachine45 = this.add.sprite(562.7, 30.9, "petshop", "petshop_goldberrymachine_45_idle_0001");
-		petshopGoldberrymachine45.setOrigin(0, 0);
-
-		// petshopGoldberrymachine46
-		const petshopGoldberrymachine46 = this.add.image(508.7, 38.2, "petshop", "petshop_goldberrymachine_46_idle_0001");
-		petshopGoldberrymachine46.setOrigin(0, 0);
-
-		// petshopGoldberrymachine47
-		const petshopGoldberrymachine47 = this.add.sprite(518.1012, 32.6012, "petshop", "petshop_goldberrymachine_47_idle_0001");
-		petshopGoldberrymachine47.setOrigin(0, 0);
-
-		// petshopGoldberrymachine48
-		const petshopGoldberrymachine48 = this.add.sprite(518.5012, 37.6012, "petshop", "petshop_goldberrymachine_48_idle_0001");
-		petshopGoldberrymachine48.setOrigin(0, 0);
-
-		// petshopGoldberrymachine49
-		const petshopGoldberrymachine49 = this.add.sprite(555.0509, 37.3509, "petshop", "petshop_goldberrymachine_49_idle_0001");
-		petshopGoldberrymachine49.setOrigin(0, 0);
+		this.berryStation = new BerryStation(this);
 
 		// petshopBackground490
 		const petshopBackground490 = this.add.image(140.7, -21.5, "petshop", "DefineSprite_490");
@@ -454,9 +268,7 @@ export class PetShopScene extends RoomScene {
 		petshopGoldBerryBtnDownOver.setOrigin(0, 0);
 		petshopGoldBerryBtnDownOver.visible = false;
 
-		// petshopSpout
-		const petshopSpout = this.add.sprite(411.8, 219, "petshop", "DefineSprite_513/DefineSprite_513_0001");
-		petshopSpout.setOrigin(0, 0);
+		this.berryStation.addLayer("spout_mc");
 
 		// petshopHousePuffles
 		const petshopHousePuffles = this.add.image(185.28, 179.4, "petshop", "petshop_house_puffles_idle_0001");
@@ -582,9 +394,7 @@ export class PetShopScene extends RoomScene {
 		const petshopRugPuffles = this.add.sprite(539.4, 570.1, "petshop", "DefineSprite_675/DefineSprite_675_0001");
 		petshopRugPuffles.setOrigin(0, 0);
 
-		// petshopFlyingBerry
-		const petshopFlyingBerry = this.add.sprite(-49.8, 208.7, "petshop", "DefineSprite_682/DefineSprite_682_0001");
-		petshopFlyingBerry.setOrigin(0, 0);
+		this.berryStation.addLayer("flyingBerry_mc");
 
 		// petshop685
 		const petshop685 = this.add.image(1389.4095, 549.2152, "petshop", "DefineSprite_685");
@@ -922,523 +732,6 @@ export class PetShopScene extends RoomScene {
 
 		createAnimation({
 			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_2_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_2_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_2_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_3_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_3_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_3_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_4_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_4_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_4_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_5_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_5_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_5_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_6_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_6_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_6_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_7_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_7_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_7_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_8_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_8_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_8_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_9_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_9_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_9_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_10_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_10_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_10_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_11_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_11_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_11_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_12_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_12_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_12_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_13_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_13_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_13_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_14_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_14_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_14_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_15_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_15_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_15_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_16_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_16_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_16_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_17_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_17_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_17_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_18_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_18_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_18_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_19_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_19_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_19_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_20_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_20_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_20_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_21_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_21_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_21_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_22_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_22_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_22_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_23_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_23_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_23_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_24_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_24_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_24_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_25_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_25_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_25_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_26_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_26_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_26_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_27_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_27_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_27_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_28_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_28_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_28_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_29_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_29_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_29_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_30_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_30_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_30_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_31_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_31_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_31_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_32_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_32_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_32_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_33_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_33_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_33_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_34_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_34_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_34_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_35_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_35_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_35_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_36_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_36_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_36_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_37_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_37_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_37_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_38_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_38_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_38_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_39_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_39_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_39_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_40_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_40_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_40_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_41_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_41_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_41_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_42_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_42_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_42_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_43_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_43_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_43_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_44_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_44_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_44_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_45_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_45_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_45_idle_",
-			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_47_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_47_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_47_idle_",
-			"frames": Array.from({ length: 350 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_48_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_48_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_48_idle_",
-			"frames": Array.from({ length: 350 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_goldberrymachine_49_idle",
-			"phaserAnimationKey": "petshop_goldberrymachine_49_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_goldberrymachine_49_idle_",
-			"frames": Array.from({ length: 350 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
 			"logicalAnimationKey": "petshop_black_2_idle",
 			"phaserAnimationKey": "petshop_black_2_idle_play",
 			"textureKey": "petshop",
@@ -1459,53 +752,6 @@ export class PetShopScene extends RoomScene {
 			"repeat": 0
 		});
 
-		petshopGoldberrymachine2.play("petshop_goldberrymachine_2_idle_play");
-		petshopGoldberrymachine3.play("petshop_goldberrymachine_3_idle_play");
-		petshopGoldberrymachine4.play("petshop_goldberrymachine_4_idle_play");
-		petshopGoldberrymachine5.play("petshop_goldberrymachine_5_idle_play");
-		petshopGoldberrymachine6.play("petshop_goldberrymachine_6_idle_play");
-		petshopGoldberrymachine7.play("petshop_goldberrymachine_7_idle_play");
-		petshopGoldberrymachine8.play("petshop_goldberrymachine_8_idle_play");
-		petshopGoldberrymachine9.play("petshop_goldberrymachine_9_idle_play");
-		petshopGoldberrymachine10.play("petshop_goldberrymachine_10_idle_play");
-		petshopGoldberrymachine11.play("petshop_goldberrymachine_11_idle_play");
-		petshopGoldberrymachine12.play("petshop_goldberrymachine_12_idle_play");
-		petshopGoldberrymachine13.play("petshop_goldberrymachine_13_idle_play");
-		petshopGoldberrymachine14.play("petshop_goldberrymachine_14_idle_play");
-		petshopGoldberrymachine15.play("petshop_goldberrymachine_15_idle_play");
-		petshopGoldberrymachine16.play("petshop_goldberrymachine_16_idle_play");
-		petshopGoldberrymachine17.play("petshop_goldberrymachine_17_idle_play");
-		petshopGoldberrymachine18.play("petshop_goldberrymachine_18_idle_play");
-		petshopGoldberrymachine19.play("petshop_goldberrymachine_19_idle_play");
-		petshopGoldberrymachine20.play("petshop_goldberrymachine_20_idle_play");
-		petshopGoldberrymachine21.play("petshop_goldberrymachine_21_idle_play");
-		petshopGoldberrymachine22.play("petshop_goldberrymachine_22_idle_play");
-		petshopGoldberrymachine23.play("petshop_goldberrymachine_23_idle_play");
-		petshopGoldberrymachine24.play("petshop_goldberrymachine_24_idle_play");
-		petshopGoldberrymachine25.play("petshop_goldberrymachine_25_idle_play");
-		petshopGoldberrymachine26.play("petshop_goldberrymachine_26_idle_play");
-		petshopGoldberrymachine27.play("petshop_goldberrymachine_27_idle_play");
-		petshopGoldberrymachine28.play("petshop_goldberrymachine_28_idle_play");
-		petshopGoldberrymachine29.play("petshop_goldberrymachine_29_idle_play");
-		petshopGoldberrymachine30.play("petshop_goldberrymachine_30_idle_play");
-		petshopGoldberrymachine31.play("petshop_goldberrymachine_31_idle_play");
-		petshopGoldberrymachine32.play("petshop_goldberrymachine_32_idle_play");
-		petshopGoldberrymachine33.play("petshop_goldberrymachine_33_idle_play");
-		petshopGoldberrymachine34.play("petshop_goldberrymachine_34_idle_play");
-		petshopGoldberrymachine35.play("petshop_goldberrymachine_35_idle_play");
-		petshopGoldberrymachine36.play("petshop_goldberrymachine_36_idle_play");
-		petshopGoldberrymachine37.play("petshop_goldberrymachine_37_idle_play");
-		petshopGoldberrymachine38.play("petshop_goldberrymachine_38_idle_play");
-		petshopGoldberrymachine39.play("petshop_goldberrymachine_39_idle_play");
-		petshopGoldberrymachine40.play("petshop_goldberrymachine_40_idle_play");
-		petshopGoldberrymachine41.play("petshop_goldberrymachine_41_idle_play");
-		petshopGoldberrymachine42.play("petshop_goldberrymachine_42_idle_play");
-		petshopGoldberrymachine43.play("petshop_goldberrymachine_43_idle_play");
-		petshopGoldberrymachine44.play("petshop_goldberrymachine_44_idle_play");
-		petshopGoldberrymachine45.play("petshop_goldberrymachine_45_idle_play");
-		petshopGoldberrymachine47.play("petshop_goldberrymachine_47_idle_play");
-		petshopGoldberrymachine48.play("petshop_goldberrymachine_48_idle_play");
-		petshopGoldberrymachine49.play("petshop_goldberrymachine_49_idle_play");
 		petshopBlack2.play("petshop_black_2_idle_play");
 		createAnimation({
 			"scene": this,
@@ -2064,6 +1310,10 @@ export class PetShopScene extends RoomScene {
 		this.triggers.push([petshopPufflescapeGameTrigger, () => {
 			onGamePromptTrigger(this, "petshop_pufflescape_game_trigger", "Would you like to play Puffle Scape?", SCENE_GAME_PUFFLE_SCAPE);
 		}]);
+
+		this.triggers.push([petshopGoldBerry, () => {
+			onGoldBerryTrigger(this);
+		}]);
 		// Setting triggers ends here
 
 		// Setting all interactives sprites starts here
@@ -2159,13 +1409,13 @@ export class PetShopScene extends RoomScene {
 		petshopGoldBerryBtn.on("pointerover", () => {
 			petshopGoldBerryBtnUp.visible = false;
 			petshopGoldBerryBtnDownOver.visible = true;
-			petshopSpout.setFrame("DefineSprite_513/DefineSprite_513_0011");
+			this.berryStation.setHover(true);
 		});
 
 		petshopGoldBerryBtn.on("pointerout", () => {
 			petshopGoldBerryBtnUp.visible = true;
 			petshopGoldBerryBtnDownOver.visible = false;
-			petshopSpout.setFrame("DefineSprite_513/DefineSprite_513_0001");
+			this.berryStation.setHover(false);
 		});
 
 		petshopBook.on("pointerover", () => {
@@ -2262,7 +1512,8 @@ export class PetShopScene extends RoomScene {
 		super.createContent(this);
 	}
 
-	update() {
+	update(time, delta) {
 		super.update();
+		this.berryStation?.update(delta);
 	}
 }

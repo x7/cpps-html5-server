@@ -8,6 +8,7 @@ import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.puffles.PuffleRoom;
+import org.awesome.game.quests.GoldPuffleQuest;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.RoomManager;
@@ -32,7 +33,7 @@ public class ModernPuffleManager {
 
     public static void sendPuffles(PenguinData penguin) {
         Messenger.sendToPlayer(WORLD, penguin.getUsername(), "puffles", Map.of(
-            "puffles", ModernPuffleOperations.getPuffles(penguin.getId()).stream().map(ModernPuffleData::toMap).toList(),
+            "puffles", ModernPuffleOperations.getPuffles(penguin.getId()).stream().map(puffle -> toMap(penguin, puffle)).toList(),
             "items", ModernPuffleShop.getInventory(penguin.getId()),
             "digCooldown", PuffleDig.getCooldown(penguin.getUsername())
         ));
@@ -47,8 +48,9 @@ public class ModernPuffleManager {
 
         ModernPuffleOperations.setWalking(penguin.getId(), puffle.id(), walking);
         PuffleRoom.MODERN.forgetPosition(puffle.id());
+        GoldPuffleQuest.stopGoldenState(penguin.getUsername());
         ModernPuffleData updatedPuffle = ModernPuffleOperations.getPuffle(penguin.getId(), puffle.id());
-        setPlayerPuffle(penguin.getUsername(), walking ? updatedPuffle.toMap() : null);
+        setPlayerPuffle(penguin.getUsername(), walking ? toMap(penguin, updatedPuffle) : null);
         if(walking && isPuffleHandItem(penguin.getItem("hand"))) {
             UpdateClothingPacket.setItem(WORLD, penguin.getUsername(), "hand", 0);
         }
@@ -108,7 +110,7 @@ public class ModernPuffleManager {
 
             coins = ModernPuffleOperations.buyItem(penguin.getId(), itemId, 1, cost, ModernPuffleShop.MAX_ITEMS);
             if(coins < 0) {
-                sendError(penguin, ErrorKey.NOT_ENOUGH_COINS);
+                sendNotEnoughCoins(penguin);
                 return;
             }
         }
@@ -156,7 +158,7 @@ public class ModernPuffleManager {
 
         int coins = PenguinOperations.spendCoins(WORLD.getSchema(), penguin.getId(), item.path("cost").asInt());
         if(coins < 0) {
-            sendError(penguin, ErrorKey.NOT_ENOUGH_COINS);
+            sendNotEnoughCoins(penguin);
             return;
         }
 
@@ -188,10 +190,15 @@ public class ModernPuffleManager {
         ModernPuffleOperations.setHat(puffle.id(), hatId);
         ModernPuffleData updatedPuffle = ModernPuffleOperations.getPuffle(penguin.getId(), puffle.id());
         if(updatedPuffle.walking()) {
-            setPlayerPuffle(penguin.getUsername(), updatedPuffle.toMap());
+            setPlayerPuffle(penguin.getUsername(), toMap(penguin, updatedPuffle));
         }
 
         sendUpdate(penguin, updatedPuffle, "hat", Map.of());
+    }
+
+    public static void refreshWalkingPuffle(PenguinData penguin, ModernPuffleData puffle, String action, Map<String, Object> details) {
+        setPlayerPuffle(penguin.getUsername(), toMap(penguin, puffle));
+        sendUpdate(penguin, puffle, action, details);
     }
 
     public static void swapRoom(PenguinData penguin, ModernPuffleData puffle, boolean backyard) {
@@ -237,7 +244,7 @@ public class ModernPuffleManager {
     public static Map<String, Object> getWalkingPuffle(PenguinData penguin) {
         ModernPuffleData puffle = ModernPuffleOperations.getWalkingPuffle(penguin.getId());
 
-        return puffle == null ? null : puffle.toMap();
+        return puffle == null ? null : toMap(penguin, puffle);
     }
 
     public static void moveExtraPuffleToBackyard(PenguinData penguin) {
@@ -266,8 +273,19 @@ public class ModernPuffleManager {
         return PuffleRoom.MODERN.addPosition(puffle.toMap());
     }
 
+    private static Map<String, Object> toMap(PenguinData penguin, ModernPuffleData puffle) {
+        Map<String, Object> details = puffle.toMap();
+        details.put("golden", GoldPuffleQuest.isGolden(penguin.getUsername(), puffle.id()));
+
+        return details;
+    }
+
     private static void sendIglooFull(PenguinData penguin) {
         sendError(penguin, ErrorKey.IGLOO_PUFFLE_LIMIT);
+    }
+
+    public static void sendNotEnoughCoins(PenguinData penguin) {
+        sendError(penguin, ErrorKey.NOT_ENOUGH_COINS);
     }
 
     private static void sendError(PenguinData penguin, ErrorKey error) {
@@ -277,7 +295,7 @@ public class ModernPuffleManager {
     private static void sendUpdate(PenguinData penguin, ModernPuffleData puffle, String action, Map<String, Object> details) {
         Map<String, Object> update = new HashMap<>(details);
         update.put("action", action);
-        update.put("puffle", puffle.toMap());
+        update.put("puffle", toMap(penguin, puffle));
         PuffleRoom.MODERN.send(penguin.getUsername(), puffle.id(), "puffle_update", update);
     }
 }

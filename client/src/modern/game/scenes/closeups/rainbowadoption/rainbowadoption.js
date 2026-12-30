@@ -2,7 +2,8 @@ import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { SCENE_CLOSEUP_RAINBOW_ADOPTION } from "../../sceneNames";
-import { adoptRainbowPuffle, createRainbowAdoption } from "./rainbowadoptionHelper";
+import { adoptQuestPuffle } from "../../catalogs/adopt/questAdoption.js";
+import { createRainbowAdoption } from "./rainbowadoptionHelper";
 
 export class RainbowAdoptionScene extends BaseScene {
 	constructor() {
@@ -57,7 +58,7 @@ export class RainbowAdoptionScene extends BaseScene {
 		addButtonStates(rainbowadoptionAdoptButton, "rainbowadoption/adopt");
 
 		rainbowadoptionAdoptButton.on("pointerup", () => {
-			adoptRainbowPuffle(this);
+			adoptQuestPuffle(this);
 		});
 
 		rainbowadoptionCloseButton.on("pointerup", () => {

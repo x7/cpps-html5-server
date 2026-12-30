@@ -75,6 +75,6 @@ function closeAdoptCongrats(scene) {
     }
 }
 
-function walkAdoptedPuffle(puffle) {
+export function walkAdoptedPuffle(puffle) {
     sendPuffleActionPacket(puffle.id, "walk", { walking: true });
 }

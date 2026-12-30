@@ -12,6 +12,7 @@ import org.awesome.dto.ModernPuffleData;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.items.ItemWhitelist;
 import org.awesome.game.puffles.PuffleRoom;
+import org.awesome.game.quests.GoldPuffleQuest;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -25,6 +26,7 @@ import java.util.concurrent.ThreadLocalRandom;
 public class PuffleDig {
     private static final String SCHEMA = Database.MODERN;
     private static final long DIG_COOLDOWN = 60;
+    private static final long GOLDEN_DIG_COOLDOWN = 50;
     private static final long COMMAND_COOLDOWN = 120;
 
     private static final int NOTHING = -1;
@@ -32,6 +34,7 @@ public class PuffleDig {
     static final int FOOD = 1;
     private static final int FURNITURE = 2;
     private static final int CLOTHING = 3;
+    static final int GOLD_NUGGETS = 4;
     private static final int[] MEMBER_TREASURES = { COINS, FOOD, FURNITURE, CLOTHING, NOTHING };
 
     private static final Map<String, Long> lastDigs = new ConcurrentHashMap<>();
@@ -39,8 +42,7 @@ public class PuffleDig {
 
     public static void dig(PenguinData penguin, boolean onCommand) {
         ModernPuffleData puffle = ModernPuffleOperations.getWalkingPuffle(penguin.getId());
-        long allowedCooldown = onCommand ? 0 : COMMAND_COOLDOWN - DIG_COOLDOWN;
-        if(puffle == null || getCooldown(penguin.getUsername()) > allowedCooldown) {
+        if(puffle == null || getCooldown(penguin.getUsername()) > getAllowedCooldown(penguin, puffle, onCommand)) {
             return;
         }
 
@@ -66,7 +68,21 @@ public class PuffleDig {
         return Math.max(0, COMMAND_COOLDOWN - (Instant.now().getEpochSecond() - lastDig));
     }
 
+    private static long getAllowedCooldown(PenguinData penguin, ModernPuffleData puffle, boolean onCommand) {
+        if(onCommand) {
+            return 0;
+        }
+
+        boolean golden = GoldPuffleQuest.isGolden(penguin.getUsername(), puffle.id());
+
+        return COMMAND_COOLDOWN - (golden ? GOLDEN_DIG_COOLDOWN : DIG_COOLDOWN);
+    }
+
     private static int pickTreasure(PenguinData penguin, ModernPuffleData puffle) {
+        if(GoldPuffleQuest.canDigNuggets(penguin, puffle)) {
+            return GOLD_NUGGETS;
+        }
+
         ThreadLocalRandom random = ThreadLocalRandom.current();
         long age = ChronoUnit.DAYS.between(Instant.ofEpochSecond(puffle.adopted()), Instant.now());
         double treasureChance = (age / 365.0 + puffle.getHealth() / 400.0 * 2) / 3;
@@ -82,6 +98,7 @@ public class PuffleDig {
             case FOOD -> giveFood(penguin, puffle);
             case FURNITURE -> giveFurniture(penguin, puffle);
             case CLOTHING -> giveClothing(penguin, puffle);
+            case GOLD_NUGGETS -> giveNuggets(penguin);
             default -> null;
         };
 
@@ -92,6 +109,14 @@ public class PuffleDig {
         int amount = ThreadLocalRandom.current().nextInt(10, 250);
         Map<String, Object> treasure = createTreasure(COINS, 0, amount, false);
         treasure.put("coins", PenguinOperations.addCoins(SCHEMA, penguin.getId(), amount));
+
+        return treasure;
+    }
+
+    private static Map<String, Object> giveNuggets(PenguinData penguin) {
+        int amount = GoldPuffleQuest.digNuggets(penguin);
+        Map<String, Object> treasure = createTreasure(GOLD_NUGGETS, 0, amount, true);
+        treasure.put("asset", amount + "_gold_nuggets.swf");
 
         return treasure;
     }

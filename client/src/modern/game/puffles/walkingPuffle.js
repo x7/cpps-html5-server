@@ -2,6 +2,7 @@ import { advanceTick, getLoopFrame } from "../../../shared/game/penguin/frameHel
 import { loadClothingTexture } from "../../../shared/game/penguin/clothingHelper.js";
 import { getPuffleColour, getPuffleTexture, loadPuffleJson, loadPuffleSprite } from "./puffleHelper";
 import { PuffleHat } from "./puffleHat";
+import { PuffleShine } from "./puffleShine.js";
 import { showPuffleRadialMenu } from "../scenes/interfaces/puffle/radialMenuHelper";
 
 const MEAL_FOLDER = "eat";
@@ -18,6 +19,8 @@ export class WalkingPuffle {
         this.ground = null;
         this.sprite = null;
         this.hat = null;
+        this.glow = [];
+        this.shine = null;
         this.clip = null;
         this.emote = null;
         this.tick = { pose: null, count: 1 };
@@ -89,6 +92,11 @@ export class WalkingPuffle {
         this.sprite = scene.add.sprite(0, 0, getPuffleTexture("walk", colour), `${colour}/0;1`);
         this.sprite.setDisplayOrigin(this.registration, this.registration);
         this.holder.add(this.sprite);
+        if(colour === "gold") {
+            this.shine = new PuffleShine(scene, this.sprite, this.frameTime);
+            this.holder.add(this.shine.image);
+        }
+
         if(this.penguin.isLocalPlayer()) {
             this.sprite.setInteractive({ pixelPerfect: true, useHandCursor: true });
             this.sprite.on("pointerup", () => showPuffleRadialMenu(this.puffle, this.sprite));
@@ -97,6 +105,8 @@ export class WalkingPuffle {
         if(this.puffle.hat > 0) {
             this.putOnHat(scene);
         }
+
+        this.showGlow();
 
         if(this.isBusy()) {
             scene.time.delayedCall(this.busyUntil - Date.now(), () => this.sync());
@@ -109,6 +119,40 @@ export class WalkingPuffle {
         this.hat = new PuffleHat(scene, this.puffle.hat, "walk", () => this.sync());
         this.holder.addAt(this.hat.back, this.holder.getIndex(this.sprite));
         this.holder.add(this.hat.front);
+    }
+
+    // gold O'berry glow
+    showGlow() {
+        if(this.sprite == null || !this.puffle.golden || this.glow.length > 0) {
+            return;
+        }
+
+        const { scene } = this.holder;
+        const back = scene.add.image(0, 0, "__DEFAULT");
+        const front = scene.add.image(0, 0, "__DEFAULT");
+        this.glow = [back, front];
+        this.holder.addAt(back, this.holder.getIndex(this.hat?.back ?? this.sprite));
+        this.holder.add(front);
+        this.syncGlow();
+        loadPuffleSprite(scene, "fx", FX, () => {
+            if(!back.active) {
+                return;
+            }
+
+            back.setTexture(getPuffleTexture("fx", FX), `${FX}/goldBack/1`);
+            front.setTexture(getPuffleTexture("fx", FX), `${FX}/goldFront/1`);
+            for(const image of this.glow) {
+                image.setDisplayOrigin(this.fxX, this.fxY);
+            }
+
+            this.syncGlow();
+        });
+    }
+
+    syncGlow() {
+        for(const image of this.glow) {
+            image.visible = this.sprite.visible && image.texture.key !== "__DEFAULT";
+        }
     }
 
     setHidden(hidden) {
@@ -171,6 +215,9 @@ export class WalkingPuffle {
         if(frame != null) {
             this.sprite.setFrame(frame);
         }
+
+        this.syncGlow();
+        this.shine?.sync();
 
         if(!this.sprite.visible) {
             this.hat?.hide();
@@ -369,6 +416,8 @@ export class WalkingPuffle {
         this.ground = null;
         this.sprite = null;
         this.hat = null;
+        this.glow = [];
+        this.shine = null;
         this.emote = null;
         this.tick = { pose: null, count: 1 };
     }

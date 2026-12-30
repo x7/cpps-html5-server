@@ -22,6 +22,7 @@ export function createGameMovie(scene) {
     scene.input.on("pointerdown", (pointer) => scene.pressMouse(pointer));
     scene.input.on("pointerup", (pointer) => scene.releaseMouse(pointer));
     scene.events.once("shutdown", () => {
+        scene.closed = true;
         scene.input.setDefaultCursor("default");
         removeKeys(scene);
         releaseAllGroups(scene);

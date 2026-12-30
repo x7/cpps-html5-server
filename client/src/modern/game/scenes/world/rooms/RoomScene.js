@@ -5,6 +5,7 @@ import { RoomMouseMovement } from "../../../inputs/roomMouseMovement";
 import { RoomKeyPressed } from "../../../inputs/roomKeyPressed";
 import MovementManager from "../../../penguin/movementManager";
 import { SCENE_INTERFACE } from "../../sceneNames";
+import { refreshNuggetHud } from "../../../quests/goldPuffleQuest.js";
 import { onWalkingTrigger } from "../triggers/walkingTrigger";
 import { runTrigger, checkHitTriggers } from "./roomSceneHelper.js";
 
@@ -63,6 +64,8 @@ export class RoomScene extends BaseScene {
         if(this.sceneManager.isActive(SCENE_INTERFACE)) {
             this.sceneManager.sendToTop(SCENE_INTERFACE);
         }
+
+        refreshNuggetHud();
 
         // add a shutdown event for stopping all music once this is called
         this.events.once("shutdown", this.audioManager.stopAllMusic, this.audioManager);

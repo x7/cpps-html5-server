@@ -1,6 +1,6 @@
 import { getSceneManager } from "../../../../main";
 import { loadClothingTexture } from "../../../../../shared/game/penguin/clothingHelper.js";
-import { getCareIconFrame, TREASURE_COINS, TREASURE_FOOD, TREASURE_FURNITURE } from "../../../puffles/puffleHelper";
+import { getCareIconFrame, TREASURE_COINS, TREASURE_FOOD, TREASURE_FURNITURE, TREASURE_NUGGETS } from "../../../puffles/puffleHelper";
 import { SCENE_INTERFACE_TREASURE_NOTICE } from "../../sceneNames";
 
 const TEXTURE = "treasurenotice";
@@ -48,6 +48,7 @@ function showCoinsNotice(scene) {
 
 function showItemNotice(scene) {
     const { packet } = scene;
+    const { title, message } = getNoticeText(packet);
     const badge = addNoticeImage(scene, "badge");
     badge.visible = packet.member;
 
@@ -56,8 +57,8 @@ function showItemNotice(scene) {
         addNoticeImage(scene, "item"),
         badge,
         sparkles,
-        scene.add.text(980, 23, "Puffle Treasure", TITLE_STYLE),
-        scene.add.text(980, 57, `${packet.name} was added to your inventory!`, ITEM_STYLE)
+        scene.add.text(980, 23, title, TITLE_STYLE),
+        scene.add.text(980, 57, message, ITEM_STYLE)
     ]);
 
     const icon = getIcon(packet);
@@ -74,9 +75,22 @@ function showItemNotice(scene) {
     });
 }
 
+function getNoticeText({ treasure, puffleName, quantity, name }) {
+    if(treasure !== TREASURE_NUGGETS) {
+        return { title: "Puffle Treasure", message: `${name} was added to your inventory!` };
+    }
+
+    return { title: "Gold Puffle Quest", message: `${puffleName} found ${quantity} gold ${quantity === 1 ? "nugget" : "nuggets"}!` };
+}
+
 function getIcon({ treasure, item, asset }) {
+    const careIcon = { key: "careicons", path: "assets/puffles/careicons", file: "careicons" };
     if(treasure === TREASURE_FOOD) {
-        return { key: "careicons", path: "assets/puffles/careicons", file: "careicons", frame: getCareIconFrame(asset), x: 884, y: 76, scale: 0.75 };
+        return { ...careIcon, frame: getCareIconFrame(asset), x: 884, y: 76, scale: 0.75 };
+    }
+
+    if(treasure === TREASURE_NUGGETS) {
+        return { ...careIcon, frame: getCareIconFrame(asset), x: 872, y: 74, scale: 0.7 };
     }
 
     const itemIcon = { file: item, frame: `icons/${item}`, x: 872, y: 74, scale: 1.1 };

@@ -2,7 +2,7 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { createCollisionMap } from "../roomSceneHelper.js";
-import { SCENE_CLOSEUP_CAVE_MINE_DIG_POSTER, SCENE_CLOSEUP_GOLD_JACKHAMMER_PROMPT, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_HIDDEN_LAKE, SCENE_ROOM_MINE } from "../../../sceneNames";
+import { SCENE_CLOSEUP_CAVE_MINE_DIG_POSTER, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_HIDDEN_LAKE, SCENE_ROOM_MINE } from "../../../sceneNames";
 import { buyItem } from "../../../prompt/buyItemHelper";
 import { isNewTriggerEntry } from "../../triggers/triggerHelper";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
@@ -11,7 +11,10 @@ import { CAVE_MINE_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { walkToPoint } from "../../walkHelper";
 import { PENGUIN_DANCE_DEFAULT } from "../../../../../animations/animationKeys";
 import { loadDigCoins, setupCoinDigging, updateCoinDigging } from "../../../../../../shared/game/scenes/world/rooms/coinDigging";
-import { checkMember } from "../../../../../../shared/game/membership/membership";
+import { queueMovie } from "../../../../../../shared/game/scenes/games/movie/movieGameHelper.js";
+import { setRoomMovie } from "../../../../../../shared/game/scenes/world/rooms/roomMovie.js";
+import { onJackhammerTrigger } from "../../../../quests/goldRevealHelper.js";
+import { GoldReveal } from "./goldReveal.js";
 import { sendDigCoinsPacket } from "../../../../../network/packets/world/digCoinsPacket";
 import specialMoves from "../../../../gamedata/penguin/specialMoves.json";
 
@@ -37,9 +40,13 @@ export class CaveMineScene extends RoomScene {
 
 	init(data) {
 		super.init(data);
+		this.goldReveal = null;
+		setRoomMovie(this, { assetKey: "goldreveal", assetPath: "assets/world/rooms/cavemine/goldreveal", groups: ["mine"] });
 	}
 
 	preloadContent() {
+		queueMovie(this);
+
 		this.assetManager.load({
 			scene: this,
 			type: ASSET_TYPES.MULTIATLAS,
@@ -311,23 +318,12 @@ export class CaveMineScene extends RoomScene {
 		cavemineBackground8431.setOrigin(0, 0);
 		cavemineBackground8431.angle = -5.0001;
 
-		// cavemineGoldRevealBg
-		const cavemineGoldRevealBg = this.add.image(-1, -81, "cavemine", "cavemine_gold_reveal_bg_idle_0001");
-		cavemineGoldRevealBg.setOrigin(0, 0);
+		this.goldReveal = new GoldReveal(this);
 
 		// cavemineGoldRevealBgBtn
 		const cavemineGoldRevealBgBtn = this.add.image(87.5, -40, "cavemine", "Shape_94");
 		cavemineGoldRevealBgBtn.setOrigin(0, 0);
 		cavemineGoldRevealBgBtn.alpha = 0.001;
-
-		// cavemineGoldRevealBgBtnUp
-		const cavemineGoldRevealBgBtnUp = this.add.image(88, -440, "cavemine", "DefineSprite_93");
-		cavemineGoldRevealBgBtnUp.setOrigin(0, 0);
-
-		// cavemineGoldRevealBgBtnDownOver
-		const cavemineGoldRevealBgBtnDownOver = this.add.image(88, -40, "cavemine", "DefineSprite_93");
-		cavemineGoldRevealBgBtnDownOver.setOrigin(0, 0);
-		cavemineGoldRevealBgBtnDownOver.visible = false;
 
 		// cavemine499
 		const cavemine499 = this.add.image(282.3, 284.2, "cavemine", "DefineSprite_499");
@@ -405,11 +401,6 @@ export class CaveMineScene extends RoomScene {
 		const cavemine537 = this.add.image(249.1, -42, "cavemine", "DefineSprite_537");
 		cavemine537.setOrigin(0, 0);
 		cavemine537.setDepth(370380);
-
-		// cavemineGoldRevealObj
-		const cavemineGoldRevealObj = this.add.image(59, -81, "cavemine", "cavemine_gold_reveal_obj_idle_0001");
-		cavemineGoldRevealObj.setOrigin(0, 0);
-		cavemineGoldRevealObj.setDepth(185380);
 
 		// cavemineForeground590
 		const cavemineForeground590 = this.add.image(-142.5, -42.5, "cavemine", "DefineSprite_590");
@@ -872,9 +863,7 @@ export class CaveMineScene extends RoomScene {
 		}]);
 
 		this.triggers.push([cavemineGoldPuffle, () => {
-			if(isNewTriggerEntry(this, "cavemine_goldpuffle") && checkMember(this, "gold_quest")) {
-				this.sceneManager.launch(SCENE_CLOSEUP_GOLD_JACKHAMMER_PROMPT);
-			}
+			onJackhammerTrigger(this);
 		}]);
 		// Setting triggers ends here
 
@@ -928,13 +917,11 @@ export class CaveMineScene extends RoomScene {
 		});
 
 		cavemineGoldRevealBgBtn.on("pointerover", () => {
-			cavemineGoldRevealBgBtnUp.visible = false;
-			cavemineGoldRevealBgBtnDownOver.visible = true;
+			this.goldReveal.setHover(true);
 		});
 
 		cavemineGoldRevealBgBtn.on("pointerout", () => {
-			cavemineGoldRevealBgBtnUp.visible = true;
-			cavemineGoldRevealBgBtnDownOver.visible = false;
+			this.goldReveal.setHover(false);
 		});
 
 		cavemineEnterMineBtn.on("pointerover", () => {
@@ -994,5 +981,6 @@ export class CaveMineScene extends RoomScene {
 	update(time, delta) {
 		super.update();
 		updateCoinDigging(this, delta);
+		this.goldReveal?.update(delta);
 	}
 }

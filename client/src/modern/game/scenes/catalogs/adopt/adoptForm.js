@@ -136,9 +136,13 @@ function onPuffleName(scene, packet) {
     setInputState(scene, packet.valid ? "nameApproved" : "nameRejected");
 }
 
+export function showAdoptionError(packet) {
+    displayError({ key: packet.errorKey, replacements: { "%number%": packet.max } });
+}
+
 export function finishAdoption(packet, scenes, options = {}) {
     if(!packet.success) {
-        displayError({ key: packet.errorKey, replacements: { "%number%": packet.max } });
+        showAdoptionError(packet);
         return false;
     }
 

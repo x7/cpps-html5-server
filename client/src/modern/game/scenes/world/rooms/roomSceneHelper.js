@@ -11,7 +11,9 @@ export function checkHitTriggers(scene) {
 }
 
 export function runTrigger(scene, callback) {
-    if(scene.leftForGame || scene.movementManager.isMoving(scene.client)) {
+    const { client, movementManager } = scene;
+    const hasWalked = movementManager.getClientWalks() > 0;
+    if(scene.leftForGame || !hasWalked || movementManager.isMoving(client)) {
         return;
     }
 

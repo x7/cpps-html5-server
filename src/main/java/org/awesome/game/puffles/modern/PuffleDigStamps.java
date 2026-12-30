@@ -60,6 +60,7 @@ public class PuffleDigStamps {
                     give(username, TASTY_TREASURE);
                 }
             }
+            case PuffleDig.GOLD_NUGGETS -> {}
             default -> give(username, TREASURE_BOX);
         }
     }
