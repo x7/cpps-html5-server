@@ -1,5 +1,6 @@
 package org.awesome.database.operations;
 
+import org.awesome.database.Database;
 import org.awesome.database.Query;
 import org.awesome.dto.PenguinData;
 import org.awesome.util.PasswordHelper;
@@ -63,11 +64,13 @@ public class PenguinOperations {
 
     public static boolean createPenguin(String schema, String username, String password, String email, int color, boolean emailVerified) {
         String sql = """
-            INSERT INTO penguins (username, password, email_address, color, email_verified, username_verified)
-            SELECT ?, ?, ?, ?, ?, 0 WHERE NOT EXISTS (SELECT 1 FROM penguins WHERE LOWER(email_address) = LOWER(?))
+            INSERT INTO penguins (username, password, email_address, color, email_verified, username_verified, completed_intro)
+            SELECT ?, ?, ?, ?, ?, 0, ? WHERE NOT EXISTS (SELECT 1 FROM penguins WHERE LOWER(email_address) = LOWER(?))
         """;
 
-        return Query.update(schema, sql, username, PasswordHelper.hashPassword(password), email, color, emailVerified ? 1 : 0, email) > 0;
+        boolean completedIntro = !Database.MODERN.equals(schema);
+
+        return Query.update(schema, sql, username, PasswordHelper.hashPassword(password), email, color, emailVerified ? 1 : 0, completedIntro, email) > 0;
     }
 
     public static boolean isEmailTaken(String schema, String email) {

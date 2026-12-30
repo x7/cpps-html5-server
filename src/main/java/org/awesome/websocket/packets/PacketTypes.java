@@ -60,6 +60,7 @@ public enum PacketTypes {
     BUY_PUFFLE_CARE_ITEM("buy_puffle_care_item"),
     RAINBOW_PUFFLE_QUEST("rainbow_puffle_quest"),
     GOLD_PUFFLE_QUEST("gold_puffle_quest"),
+    INTRO_QUESTS("intro_quests"),
     SAFETY_QUIZ("safety_quiz"),
     REDEEM_CODE("redeem_code"),
     GET_BOOK_QUESTION("get_book_question"),

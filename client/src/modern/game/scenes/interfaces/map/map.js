@@ -2,6 +2,7 @@ import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { addMapHints, addMapNavigation, exitMenu, switchMenu, togglePetGames } from "./mapHelper";
 import { SCENE_MAP, SCENE_ROOM_BEACH, SCENE_ROOM_COVE, SCENE_ROOM_DOCKS, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_FOREST, SCENE_ROOM_ICE_BERG, SCENE_ROOM_ICE_RINK, SCENE_ROOM_MINE_SHACK, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_PARK, SCENE_ROOM_PUFFLE_WILD, SCENE_ROOM_SKATE_PARK, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_VILLAGE, SCENE_ROOM_SNOW_FORTS, SCENE_ROOM_TOWN } from "../../sceneNames";
+import { addQuestLogToMap } from "../../../quests/introQuests.js";
 import { sendJoinRoomPacket } from "../../../../network/packets/world/joinRoomPacket";
 
 export class MapScene extends BaseScene {
@@ -1266,5 +1267,6 @@ export class MapScene extends BaseScene {
 
         addMapNavigation(this);
         addMapHints(this);
+        addQuestLogToMap(this);
     }   
 }

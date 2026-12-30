@@ -89,6 +89,8 @@ import { BookScene, LibraryScene } from "./interfaces/library/library.js";
 import { PuffleMenuScene } from "./interfaces/pufflemenu/puffleMenu.js";
 import { GoldBerryMachineScene } from "./interfaces/goldquest/goldBerryMachine.js";
 import { GoldQuestScene } from "./interfaces/goldquest/goldQuest.js";
+import { InterfaceIntroGuideScene } from "./interfaces/introguide/introGuide.js";
+import { InterfaceQuestLogScene } from "./interfaces/questlog/questLog.js";
 import { InterfaceNuggetHudScene } from "./interfaces/goldquest/nuggetHud.js";
 import { TreasureTipsScene } from "./interfaces/puffle/treasuretips/treasureTips.js";
 import { PuffleHandbookScene } from "./interfaces/puffle/handbook/puffleHandbook.js";
@@ -326,6 +328,8 @@ export const classScenes = {
     "pufflemenuscene": PuffleMenuScene,
     "goldberrymachinescene": GoldBerryMachineScene,
     "goldquestscene": GoldQuestScene,
+    "interfaceintroguidescene": InterfaceIntroGuideScene,
+    "interfacequestlogscene": InterfaceQuestLogScene,
     "interfacenuggethudscene": InterfaceNuggetHudScene,
     "newsarchivescene": NewsArchiveScene,
     "iglooeditorscene": IglooEditorScene,

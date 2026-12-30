@@ -1,0 +1,1784 @@
+{
+  "textures": [
+    {
+      "image": "questlog0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2987,
+        "h": 3425
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "questlog/arrow1",
+          "frame": {
+            "x": 1782,
+            "y": 894,
+            "w": 59,
+            "h": 64
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 59,
+            "h": 64
+          },
+          "sourceSize": {
+            "w": 59,
+            "h": 64
+          }
+        },
+        {
+          "filename": "questlog/back",
+          "frame": {
+            "x": 607,
+            "y": 2849,
+            "w": 293,
+            "h": 74
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 293,
+            "h": 74
+          },
+          "sourceSize": {
+            "w": 293,
+            "h": 74
+          }
+        },
+        {
+          "filename": "questlog/backDown",
+          "frame": {
+            "x": 2406,
+            "y": 3339,
+            "w": 293,
+            "h": 74
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 293,
+            "h": 74
+          },
+          "sourceSize": {
+            "w": 293,
+            "h": 74
+          }
+        },
+        {
+          "filename": "questlog/backOver",
+          "frame": {
+            "x": 2656,
+            "y": 1596,
+            "w": 293,
+            "h": 74
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 293,
+            "h": 74
+          },
+          "sourceSize": {
+            "w": 293,
+            "h": 74
+          }
+        },
+        {
+          "filename": "questlog/cardRay",
+          "frame": {
+            "x": 2450,
+            "y": 1470,
+            "w": 204,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 204,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 204,
+            "h": 204
+          }
+        },
+        {
+          "filename": "questlog/close",
+          "frame": {
+            "x": 1467,
+            "y": 3147,
+            "w": 50,
+            "h": 50
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 50,
+            "h": 50
+          },
+          "sourceSize": {
+            "w": 50,
+            "h": 50
+          }
+        },
+        {
+          "filename": "questlog/dock/bar",
+          "frame": {
+            "x": 1843,
+            "y": 418,
+            "w": 1144,
+            "h": 90
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1144,
+            "h": 90
+          },
+          "sourceSize": {
+            "w": 1144,
+            "h": 90
+          }
+        },
+        {
+          "filename": "questlog/dock/igloo",
+          "frame": {
+            "x": 2929,
+            "y": 510,
+            "w": 58,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 58,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 58,
+            "h": 56
+          }
+        },
+        {
+          "filename": "questlog/dock/player",
+          "frame": {
+            "x": 1722,
+            "y": 894,
+            "w": 58,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 58,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 58,
+            "h": 56
+          }
+        },
+        {
+          "filename": "questlog/igloo/bg",
+          "frame": {
+            "x": 1019,
+            "y": 1924,
+            "w": 410,
+            "h": 803
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 410,
+            "h": 803
+          },
+          "sourceSize": {
+            "w": 410,
+            "h": 803
+          }
+        },
+        {
+          "filename": "questlog/igloo/box",
+          "frame": {
+            "x": 1912,
+            "y": 1198,
+            "w": 61,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 61,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 61,
+            "h": 61
+          }
+        },
+        {
+          "filename": "questlog/igloo/boxDone",
+          "frame": {
+            "x": 1912,
+            "y": 1261,
+            "w": 61,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 61,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 61,
+            "h": 61
+          }
+        },
+        {
+          "filename": "questlog/igloo/card",
+          "frame": {
+            "x": 1722,
+            "y": 510,
+            "w": 410,
+            "h": 190
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 410,
+            "h": 190
+          },
+          "sourceSize": {
+            "w": 410,
+            "h": 190
+          }
+        },
+        {
+          "filename": "questlog/igloo/cardDown",
+          "frame": {
+            "x": 1626,
+            "y": 3147,
+            "w": 410,
+            "h": 190
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 410,
+            "h": 190
+          },
+          "sourceSize": {
+            "w": 410,
+            "h": 190
+          }
+        },
+        {
+          "filename": "questlog/igloo/cardIcon",
+          "frame": {
+            "x": 1415,
+            "y": 3147,
+            "w": 50,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 50,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 50,
+            "h": 52
+          }
+        },
+        {
+          "filename": "questlog/igloo/cardOver",
+          "frame": {
+            "x": 1722,
+            "y": 702,
+            "w": 410,
+            "h": 190
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 410,
+            "h": 190
+          },
+          "sourceSize": {
+            "w": 410,
+            "h": 190
+          }
+        },
+        {
+          "filename": "questlog/igloo/check",
+          "frame": {
+            "x": 2870,
+            "y": 510,
+            "w": 57,
+            "h": 53
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 53
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 53
+          }
+        },
+        {
+          "filename": "questlog/igloo/collect",
+          "frame": {
+            "x": 2450,
+            "y": 1880,
+            "w": 362,
+            "h": 100
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 362,
+            "h": 100
+          },
+          "sourceSize": {
+            "w": 362,
+            "h": 100
+          }
+        },
+        {
+          "filename": "questlog/igloo/collectDown",
+          "frame": {
+            "x": 2450,
+            "y": 2084,
+            "w": 362,
+            "h": 100
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 362,
+            "h": 100
+          },
+          "sourceSize": {
+            "w": 362,
+            "h": 100
+          }
+        },
+        {
+          "filename": "questlog/igloo/collectOver",
+          "frame": {
+            "x": 2450,
+            "y": 1982,
+            "w": 362,
+            "h": 100
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 362,
+            "h": 100
+          },
+          "sourceSize": {
+            "w": 362,
+            "h": 100
+          }
+        },
+        {
+          "filename": "questlog/igloo/flying",
+          "frame": {
+            "x": 2586,
+            "y": 0,
+            "w": 315,
+            "h": 292
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 315,
+            "h": 292
+          },
+          "sourceSize": {
+            "w": 315,
+            "h": 292
+          }
+        },
+        {
+          "filename": "questlog/igloo/locked",
+          "frame": {
+            "x": 2450,
+            "y": 2387,
+            "w": 360,
+            "h": 98
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 98
+          },
+          "sourceSize": {
+            "w": 360,
+            "h": 98
+          }
+        },
+        {
+          "filename": "questlog/igloo/prize",
+          "frame": {
+            "x": 2134,
+            "y": 827,
+            "w": 258,
+            "h": 239
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 258,
+            "h": 239
+          },
+          "sourceSize": {
+            "w": 258,
+            "h": 239
+          }
+        },
+        {
+          "filename": "questlog/igloo/prizeDone",
+          "frame": {
+            "x": 1843,
+            "y": 894,
+            "w": 258,
+            "h": 239
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 258,
+            "h": 239
+          },
+          "sourceSize": {
+            "w": 258,
+            "h": 239
+          }
+        },
+        {
+          "filename": "questlog/igloo/prizeReady",
+          "frame": {
+            "x": 1522,
+            "y": 962,
+            "w": 258,
+            "h": 239
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 258,
+            "h": 239
+          },
+          "sourceSize": {
+            "w": 258,
+            "h": 239
+          }
+        },
+        {
+          "filename": "questlog/igloo/ray",
+          "frame": {
+            "x": 0,
+            "y": 2926,
+            "w": 470,
+            "h": 470
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 470,
+            "h": 470
+          },
+          "sourceSize": {
+            "w": 470,
+            "h": 470
+          }
+        },
+        {
+          "filename": "questlog/igloo/rewardBg",
+          "frame": {
+            "x": 1415,
+            "y": 2729,
+            "w": 389,
+            "h": 416
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 389,
+            "h": 416
+          },
+          "sourceSize": {
+            "w": 389,
+            "h": 416
+          }
+        },
+        {
+          "filename": "questlog/igloo/task",
+          "frame": {
+            "x": 1522,
+            "y": 1203,
+            "w": 388,
+            "h": 112
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 388,
+            "h": 112
+          },
+          "sourceSize": {
+            "w": 388,
+            "h": 112
+          }
+        },
+        {
+          "filename": "questlog/igloo/todo",
+          "frame": {
+            "x": 1626,
+            "y": 3339,
+            "w": 388,
+            "h": 80
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 388,
+            "h": 80
+          },
+          "sourceSize": {
+            "w": 388,
+            "h": 80
+          }
+        },
+        {
+          "filename": "questlog/map/arrow",
+          "frame": {
+            "x": 1782,
+            "y": 1135,
+            "w": 64,
+            "h": 59
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 64,
+            "h": 59
+          },
+          "sourceSize": {
+            "w": 64,
+            "h": 59
+          }
+        },
+        {
+          "filename": "questlog/map/background",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1720,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1720,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1720,
+            "h": 960
+          }
+        },
+        {
+          "filename": "questlog/map/border",
+          "frame": {
+            "x": 0,
+            "y": 962,
+            "w": 1520,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "questlog/map/legend",
+          "frame": {
+            "x": 944,
+            "y": 3201,
+            "w": 680,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 680,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 680,
+            "h": 224
+          }
+        },
+        {
+          "filename": "questlog/map/place_1",
+          "frame": {
+            "x": 607,
+            "y": 2729,
+            "w": 258,
+            "h": 118
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 258,
+            "h": 118
+          },
+          "sourceSize": {
+            "w": 258,
+            "h": 118
+          }
+        },
+        {
+          "filename": "questlog/map/place_1Over",
+          "frame": {
+            "x": 2656,
+            "y": 1470,
+            "w": 271,
+            "h": 124
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 271,
+            "h": 124
+          },
+          "sourceSize": {
+            "w": 271,
+            "h": 124
+          }
+        },
+        {
+          "filename": "questlog/map/place_2",
+          "frame": {
+            "x": 2196,
+            "y": 1929,
+            "w": 244,
+            "h": 136
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 244,
+            "h": 136
+          },
+          "sourceSize": {
+            "w": 244,
+            "h": 136
+          }
+        },
+        {
+          "filename": "questlog/map/place_2Over",
+          "frame": {
+            "x": 2190,
+            "y": 1580,
+            "w": 255,
+            "h": 143
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 255,
+            "h": 143
+          },
+          "sourceSize": {
+            "w": 255,
+            "h": 143
+          }
+        },
+        {
+          "filename": "questlog/map/place_3",
+          "frame": {
+            "x": 2903,
+            "y": 184,
+            "w": 81,
+            "h": 80
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 81,
+            "h": 80
+          },
+          "sourceSize": {
+            "w": 81,
+            "h": 80
+          }
+        },
+        {
+          "filename": "questlog/map/place_3Over",
+          "frame": {
+            "x": 2087,
+            "y": 98,
+            "w": 90,
+            "h": 89
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 90,
+            "h": 89
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 89
+          }
+        },
+        {
+          "filename": "questlog/panel",
+          "frame": {
+            "x": 0,
+            "y": 1924,
+            "w": 605,
+            "h": 1000
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 605,
+            "h": 1000
+          },
+          "sourceSize": {
+            "w": 605,
+            "h": 1000
+          }
+        },
+        {
+          "filename": "questlog/puffle/bg",
+          "frame": {
+            "x": 1431,
+            "y": 1924,
+            "w": 410,
+            "h": 803
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 410,
+            "h": 803
+          },
+          "sourceSize": {
+            "w": 410,
+            "h": 803
+          }
+        },
+        {
+          "filename": "questlog/puffle/box",
+          "frame": {
+            "x": 1912,
+            "y": 1324,
+            "w": 61,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 61,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 61,
+            "h": 61
+          }
+        },
+        {
+          "filename": "questlog/puffle/boxDone",
+          "frame": {
+            "x": 1912,
+            "y": 1387,
+            "w": 61,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 61,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 61,
+            "h": 61
+          }
+        },
+        {
+          "filename": "questlog/puffle/card",
+          "frame": {
+            "x": 2038,
+            "y": 3147,
+            "w": 410,
+            "h": 190
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 410,
+            "h": 190
+          },
+          "sourceSize": {
+            "w": 410,
+            "h": 190
+          }
+        },
+        {
+          "filename": "questlog/puffle/cardDown",
+          "frame": {
+            "x": 2458,
+            "y": 702,
+            "w": 410,
+            "h": 190
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 410,
+            "h": 190
+          },
+          "sourceSize": {
+            "w": 410,
+            "h": 190
+          }
+        },
+        {
+          "filename": "questlog/puffle/cardIcon",
+          "frame": {
+            "x": 2394,
+            "y": 827,
+            "w": 62,
+            "h": 53
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 53
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 53
+          }
+        },
+        {
+          "filename": "questlog/puffle/cardOver",
+          "frame": {
+            "x": 2458,
+            "y": 510,
+            "w": 410,
+            "h": 190
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 410,
+            "h": 190
+          },
+          "sourceSize": {
+            "w": 410,
+            "h": 190
+          }
+        },
+        {
+          "filename": "questlog/puffle/check",
+          "frame": {
+            "x": 2870,
+            "y": 565,
+            "w": 57,
+            "h": 53
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 53
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 53
+          }
+        },
+        {
+          "filename": "questlog/puffle/collect",
+          "frame": {
+            "x": 1975,
+            "y": 1725,
+            "w": 363,
+            "h": 100
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 363,
+            "h": 100
+          },
+          "sourceSize": {
+            "w": 363,
+            "h": 100
+          }
+        },
+        {
+          "filename": "questlog/puffle/collectDown",
+          "frame": {
+            "x": 1975,
+            "y": 1827,
+            "w": 363,
+            "h": 100
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 363,
+            "h": 100
+          },
+          "sourceSize": {
+            "w": 363,
+            "h": 100
+          }
+        },
+        {
+          "filename": "questlog/puffle/collectOver",
+          "frame": {
+            "x": 2450,
+            "y": 1778,
+            "w": 363,
+            "h": 100
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 363,
+            "h": 100
+          },
+          "sourceSize": {
+            "w": 363,
+            "h": 100
+          }
+        },
+        {
+          "filename": "questlog/puffle/flying",
+          "frame": {
+            "x": 2196,
+            "y": 510,
+            "w": 260,
+            "h": 315
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 260,
+            "h": 315
+          },
+          "sourceSize": {
+            "w": 260,
+            "h": 315
+          }
+        },
+        {
+          "filename": "questlog/puffle/locked",
+          "frame": {
+            "x": 2450,
+            "y": 2287,
+            "w": 361,
+            "h": 98
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 361,
+            "h": 98
+          },
+          "sourceSize": {
+            "w": 361,
+            "h": 98
+          }
+        },
+        {
+          "filename": "questlog/puffle/prize",
+          "frame": {
+            "x": 1760,
+            "y": 1580,
+            "w": 213,
+            "h": 258
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 213,
+            "h": 258
+          },
+          "sourceSize": {
+            "w": 213,
+            "h": 258
+          }
+        },
+        {
+          "filename": "questlog/puffle/prizeDone",
+          "frame": {
+            "x": 1975,
+            "y": 1135,
+            "w": 213,
+            "h": 258
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 213,
+            "h": 258
+          },
+          "sourceSize": {
+            "w": 213,
+            "h": 258
+          }
+        },
+        {
+          "filename": "questlog/puffle/prizeReady",
+          "frame": {
+            "x": 1975,
+            "y": 1395,
+            "w": 213,
+            "h": 258
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 213,
+            "h": 258
+          },
+          "sourceSize": {
+            "w": 213,
+            "h": 258
+          }
+        },
+        {
+          "filename": "questlog/puffle/ray",
+          "frame": {
+            "x": 472,
+            "y": 2926,
+            "w": 470,
+            "h": 470
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 470,
+            "h": 470
+          },
+          "sourceSize": {
+            "w": 470,
+            "h": 470
+          }
+        },
+        {
+          "filename": "questlog/puffle/rewardBg",
+          "frame": {
+            "x": 2196,
+            "y": 0,
+            "w": 388,
+            "h": 416
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 388,
+            "h": 416
+          },
+          "sourceSize": {
+            "w": 388,
+            "h": 416
+          }
+        },
+        {
+          "filename": "questlog/puffle/task",
+          "frame": {
+            "x": 1522,
+            "y": 1317,
+            "w": 388,
+            "h": 112
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 388,
+            "h": 112
+          },
+          "sourceSize": {
+            "w": 388,
+            "h": 112
+          }
+        },
+        {
+          "filename": "questlog/puffle/todo",
+          "frame": {
+            "x": 2016,
+            "y": 3339,
+            "w": 388,
+            "h": 80
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 388,
+            "h": 80
+          },
+          "sourceSize": {
+            "w": 388,
+            "h": 80
+          }
+        },
+        {
+          "filename": "questlog/shopping/arrow",
+          "frame": {
+            "x": 2903,
+            "y": 0,
+            "w": 84,
+            "h": 93
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 84,
+            "h": 93
+          },
+          "sourceSize": {
+            "w": 84,
+            "h": 93
+          }
+        },
+        {
+          "filename": "questlog/shopping/bg",
+          "frame": {
+            "x": 607,
+            "y": 1924,
+            "w": 410,
+            "h": 803
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 410,
+            "h": 803
+          },
+          "sourceSize": {
+            "w": 410,
+            "h": 803
+          }
+        },
+        {
+          "filename": "questlog/shopping/box",
+          "frame": {
+            "x": 1912,
+            "y": 1135,
+            "w": 61,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 61,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 61,
+            "h": 61
+          }
+        },
+        {
+          "filename": "questlog/shopping/boxDone",
+          "frame": {
+            "x": 2103,
+            "y": 1068,
+            "w": 69,
+            "h": 65
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 69,
+            "h": 65
+          },
+          "sourceSize": {
+            "w": 69,
+            "h": 65
+          }
+        },
+        {
+          "filename": "questlog/shopping/card",
+          "frame": {
+            "x": 2450,
+            "y": 894,
+            "w": 410,
+            "h": 190
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 410,
+            "h": 190
+          },
+          "sourceSize": {
+            "w": 410,
+            "h": 190
+          }
+        },
+        {
+          "filename": "questlog/shopping/cardDown",
+          "frame": {
+            "x": 2450,
+            "y": 1278,
+            "w": 410,
+            "h": 190
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 410,
+            "h": 190
+          },
+          "sourceSize": {
+            "w": 410,
+            "h": 190
+          }
+        },
+        {
+          "filename": "questlog/shopping/cardIcon",
+          "frame": {
+            "x": 1848,
+            "y": 1135,
+            "w": 50,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 50,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 50,
+            "h": 62
+          }
+        },
+        {
+          "filename": "questlog/shopping/cardOver",
+          "frame": {
+            "x": 2450,
+            "y": 1086,
+            "w": 410,
+            "h": 190
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 410,
+            "h": 190
+          },
+          "sourceSize": {
+            "w": 410,
+            "h": 190
+          }
+        },
+        {
+          "filename": "questlog/shopping/check",
+          "frame": {
+            "x": 2929,
+            "y": 568,
+            "w": 57,
+            "h": 53
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 53
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 53
+          }
+        },
+        {
+          "filename": "questlog/shopping/collect",
+          "frame": {
+            "x": 1722,
+            "y": 313,
+            "w": 363,
+            "h": 100
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 363,
+            "h": 100
+          },
+          "sourceSize": {
+            "w": 363,
+            "h": 100
+          }
+        },
+        {
+          "filename": "questlog/shopping/collectDown",
+          "frame": {
+            "x": 2450,
+            "y": 1676,
+            "w": 363,
+            "h": 100
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 363,
+            "h": 100
+          },
+          "sourceSize": {
+            "w": 363,
+            "h": 100
+          }
+        },
+        {
+          "filename": "questlog/shopping/collectOver",
+          "frame": {
+            "x": 1522,
+            "y": 1431,
+            "w": 363,
+            "h": 100
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 363,
+            "h": 100
+          },
+          "sourceSize": {
+            "w": 363,
+            "h": 100
+          }
+        },
+        {
+          "filename": "questlog/shopping/flying",
+          "frame": {
+            "x": 1722,
+            "y": 0,
+            "w": 287,
+            "h": 311
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 287,
+            "h": 311
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 311
+          }
+        },
+        {
+          "filename": "questlog/shopping/locked",
+          "frame": {
+            "x": 2450,
+            "y": 2186,
+            "w": 361,
+            "h": 99
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 361,
+            "h": 99
+          },
+          "sourceSize": {
+            "w": 361,
+            "h": 99
+          }
+        },
+        {
+          "filename": "questlog/shopping/prize",
+          "frame": {
+            "x": 2196,
+            "y": 1068,
+            "w": 236,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 236,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 236,
+            "h": 254
+          }
+        },
+        {
+          "filename": "questlog/shopping/prizeDone",
+          "frame": {
+            "x": 2196,
+            "y": 1324,
+            "w": 236,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 236,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 236,
+            "h": 254
+          }
+        },
+        {
+          "filename": "questlog/shopping/prizeReady",
+          "frame": {
+            "x": 1522,
+            "y": 1580,
+            "w": 236,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 236,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 236,
+            "h": 254
+          }
+        },
+        {
+          "filename": "questlog/shopping/ray",
+          "frame": {
+            "x": 944,
+            "y": 2729,
+            "w": 469,
+            "h": 470
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 469,
+            "h": 470
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 470
+          }
+        },
+        {
+          "filename": "questlog/shopping/rewardBg",
+          "frame": {
+            "x": 1806,
+            "y": 2729,
+            "w": 388,
+            "h": 416
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 388,
+            "h": 416
+          },
+          "sourceSize": {
+            "w": 388,
+            "h": 416
+          }
+        },
+        {
+          "filename": "questlog/shopping/task",
+          "frame": {
+            "x": 2586,
+            "y": 294,
+            "w": 388,
+            "h": 112
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 388,
+            "h": 112
+          },
+          "sourceSize": {
+            "w": 388,
+            "h": 112
+          }
+        },
+        {
+          "filename": "questlog/shopping/todo",
+          "frame": {
+            "x": 1522,
+            "y": 1840,
+            "w": 388,
+            "h": 80
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 388,
+            "h": 80
+          },
+          "sourceSize": {
+            "w": 388,
+            "h": 80
+          }
+        },
+        {
+          "filename": "questlog/star",
+          "frame": {
+            "x": 1722,
+            "y": 415,
+            "w": 92,
+            "h": 92
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 92,
+            "h": 92
+          },
+          "sourceSize": {
+            "w": 92,
+            "h": 92
+          }
+        },
+        {
+          "filename": "questlog/tab",
+          "frame": {
+            "x": 2903,
+            "y": 95,
+            "w": 80,
+            "h": 87
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 80,
+            "h": 87
+          },
+          "sourceSize": {
+            "w": 80,
+            "h": 87
+          }
+        },
+        {
+          "filename": "questlog/tabOver",
+          "frame": {
+            "x": 2087,
+            "y": 0,
+            "w": 88,
+            "h": 96
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 88,
+            "h": 96
+          },
+          "sourceSize": {
+            "w": 88,
+            "h": 96
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

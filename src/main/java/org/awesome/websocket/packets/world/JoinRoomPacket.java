@@ -18,6 +18,7 @@ import org.awesome.game.friends.FriendManager;
 import org.awesome.game.minigames.MinigameManager;
 import org.awesome.game.puffles.PuffleManager;
 import org.awesome.game.puffles.modern.ModernPuffleManager;
+import org.awesome.game.quests.IntroQuests;
 import org.awesome.game.waddles.WaddleManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.IglooSpawns;
@@ -70,6 +71,7 @@ public class JoinRoomPacket implements PacketHandler {
         packet.reply("join_room", Map.of("packet", "join_room", "success", true, "data", createRoomData(packet, room, player, penguin)));
         if(world == GameWorld.MODERN) {
             FriendManager.notifyFriends(world, packet.username());
+            IntroQuests.visitRoom(penguin, room.getRoomName());
         }
 
         world.getStampManager().onJoinRoom(world, packet.username());

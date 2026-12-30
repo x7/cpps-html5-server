@@ -46,6 +46,7 @@ export const PACKET_LIKE_IGLOO = "like_igloo";
 export const PACKET_PUFFLE = "puffle";
 export const PACKET_RAINBOW_PUFFLE_QUEST = "rainbow_puffle_quest";
 export const PACKET_GOLD_PUFFLE_QUEST = "gold_puffle_quest";
+export const PACKET_INTRO_QUESTS = "intro_quests";
 export const PACKET_SAFETY_QUIZ = "safety_quiz";
 export const PACKET_REDEEM_CODE = "redeem_code";
 export const PACKET_GET_BOOK_QUESTION = "get_book_question";

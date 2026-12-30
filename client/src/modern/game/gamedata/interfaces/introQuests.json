@@ -1,0 +1,62 @@
+{
+    "welcome": [
+        { "pose": "hello", "button": "next", "text": "Hey, {username} — Welcome to Club Penguin!\nI'm a tour guide and this is my pet puffle.\nLet's look around!" },
+        { "pose": "talk", "button": "next", "text": "There's always tons of stuff to do all over the island...\n\nLike games — play them to earn coins!" },
+        { "pose": "hello", "button": "next", "text": "Coins can buy stuff like clothes, furniture, pets, and more." },
+        { "pose": "map", "icon": "map", "text": "Here's a map for you to keep.\n\nClick it!" },
+        { "pose": "hello", "icon": "quest", "text": "There are a few places to check out right away.\nYou'll even collect rewards!\n\nClick the \"!\"" }
+    ],
+    "moreQuests": [
+        { "pose": "hello", "button": "ok", "text": "Pick what you want to do next!" }
+    ],
+    "allFound": [
+        { "pose": "talk", "button": "ok", "text": "Great! You found three important places.\n\nBut there's WAY more! Use your map to explore." }
+    ],
+    "goodbye": [
+        { "pose": "hello", "button": "ok", "text": "You can meet friends, dress up, play games, be a ninja,\na superstar, a secret agent or ANYTHING else!\n\nHave SO much fun! See ya later!" }
+    ],
+    "log": {
+        "todo": "To Do",
+        "back": "Back",
+        "collect": "Collect Reward",
+        "claimed": "Item added to your inventory"
+    },
+    "quests": {
+        "1": {
+            "name": "shopping",
+            "task": "Visit the Clothes Shop",
+            "outside": [
+                { "pose": "hello", "button": "ok", "low": true, "text": "Click the door to go into the Clothes Shop!" }
+            ],
+            "found": [
+                { "pose": "cheer", "button": "ok", "text": "Nice! You found the Clothes Shop!\n\nDon't forget to collect your reward - the \"Insta-Hero\" shirt!" }
+            ],
+            "tip": [
+                { "pose": "talk", "icon": "clothes", "text": "There's always a catalog here - with new styles every month." }
+            ]
+        },
+        "2": {
+            "name": "puffle",
+            "task": "Visit the Pet Shop",
+            "outside": [
+                { "pose": "hello", "button": "ok", "low": true, "text": "Click the door to go into the Pet Shop!" }
+            ],
+            "found": [
+                { "pose": "cheer", "button": "ok", "text": "Awesome! You found the Pet Shop!\n\nDon't forget to collect your reward - the \"Polka Puffle Hat\" for your pet to wear." }
+            ],
+            "tip": [
+                { "pose": "talk", "icon": "puffle", "text": "You can adopt pet puffles here - there are lots of different kinds!" }
+            ]
+        },
+        "3": {
+            "name": "igloo",
+            "task": "Visit your igloo",
+            "found": [
+                { "pose": "cheer", "button": "ok", "text": "SWEET! You found your igloo - it's your very own place.\n\nDon't forget to collect your reward - the \"Table for Two\" furniture for your igloo!" }
+            ],
+            "tip": [
+                { "pose": "talk", "icon": "igloo", "text": "You can decorate your igloo with furniture whenever you want!" }
+            ]
+        }
+    }
+}

@@ -112,6 +112,7 @@ public class PenguinModal {
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS field_op_week INTEGER NOT NULL DEFAULT 0;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS field_op_status SMALLINT NOT NULL DEFAULT 0;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS last_paycheck DATE NOT NULL DEFAULT CURRENT_DATE;
+            ALTER TABLE penguins ADD COLUMN IF NOT EXISTS completed_intro BOOLEAN NOT NULL DEFAULT TRUE;
         """;
 
         TableSetup.run(connection, sql);

@@ -13,6 +13,7 @@ import { sendGetInventoryPacket } from "../penguin/inventoryPacket";
 import { sendGetMailPacket } from "../penguin/mailPacket";
 import { sendPufflePacket } from "../puffle/pufflePacket";
 import { sendGoldPuffleQuestPacket } from "../quests/goldPuffleQuestPacket.js";
+import { sendIntroQuestsPacket } from "../quests/introQuestsPacket.js";
 import { sendSafetyQuizPacket } from "../quests/safetyQuizPacket";
 
 let joiningServer = false;
@@ -33,6 +34,7 @@ export function receiveJoinServerPacket(response) {
         sendGetMailPacket();
         sendPufflePacket("list");
         sendGoldPuffleQuestPacket("get");
+        sendIntroQuestsPacket("get");
         sendSafetyQuizPacket(false);
         sendJoinRoomPacket(SCENE_ROOM_TOWN);
         return;

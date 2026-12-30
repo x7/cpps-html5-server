@@ -1,0 +1,461 @@
+{
+  "textures": [
+    {
+      "image": "introguide0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1699,
+        "h": 1535
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "introguide/arrow",
+          "frame": {
+            "x": 1569,
+            "y": 1280,
+            "w": 65,
+            "h": 59
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 65,
+            "h": 59
+          },
+          "sourceSize": {
+            "w": 65,
+            "h": 59
+          }
+        },
+        {
+          "filename": "introguide/bubble",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1005,
+            "h": 244
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1005,
+            "h": 244
+          },
+          "sourceSize": {
+            "w": 1005,
+            "h": 244
+          }
+        },
+        {
+          "filename": "introguide/cheer",
+          "frame": {
+            "x": 494,
+            "y": 772,
+            "w": 559,
+            "h": 754
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 559,
+            "h": 754
+          },
+          "sourceSize": {
+            "w": 559,
+            "h": 754
+          }
+        },
+        {
+          "filename": "introguide/clothesIcon",
+          "frame": {
+            "x": 1569,
+            "y": 403,
+            "w": 112,
+            "h": 113
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 112,
+            "h": 113
+          },
+          "sourceSize": {
+            "w": 112,
+            "h": 113
+          }
+        },
+        {
+          "filename": "introguide/clothesIconOver",
+          "frame": {
+            "x": 1519,
+            "y": 0,
+            "w": 153,
+            "h": 117
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 153,
+            "h": 117
+          },
+          "sourceSize": {
+            "w": 153,
+            "h": 117
+          }
+        },
+        {
+          "filename": "introguide/hello",
+          "frame": {
+            "x": 1007,
+            "y": 0,
+            "w": 510,
+            "h": 770
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 510,
+            "h": 770
+          },
+          "sourceSize": {
+            "w": 510,
+            "h": 770
+          }
+        },
+        {
+          "filename": "introguide/iglooIcon",
+          "frame": {
+            "x": 1569,
+            "y": 931,
+            "w": 90,
+            "h": 90
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 90,
+            "h": 90
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 90
+          }
+        },
+        {
+          "filename": "introguide/iglooIconOver",
+          "frame": {
+            "x": 1569,
+            "y": 829,
+            "w": 99,
+            "h": 100
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 99,
+            "h": 100
+          },
+          "sourceSize": {
+            "w": 99,
+            "h": 100
+          }
+        },
+        {
+          "filename": "introguide/map",
+          "frame": {
+            "x": 1055,
+            "y": 772,
+            "w": 512,
+            "h": 752
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 512,
+            "h": 752
+          },
+          "sourceSize": {
+            "w": 512,
+            "h": 752
+          }
+        },
+        {
+          "filename": "introguide/mapIcon",
+          "frame": {
+            "x": 1569,
+            "y": 725,
+            "w": 86,
+            "h": 102
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 86,
+            "h": 102
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 102
+          }
+        },
+        {
+          "filename": "introguide/mapIconOver",
+          "frame": {
+            "x": 1569,
+            "y": 518,
+            "w": 112,
+            "h": 112
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 112,
+            "h": 112
+          },
+          "sourceSize": {
+            "w": 112,
+            "h": 112
+          }
+        },
+        {
+          "filename": "introguide/next",
+          "frame": {
+            "x": 1569,
+            "y": 1112,
+            "w": 81,
+            "h": 54
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 81,
+            "h": 54
+          },
+          "sourceSize": {
+            "w": 81,
+            "h": 54
+          }
+        },
+        {
+          "filename": "introguide/nextDown",
+          "frame": {
+            "x": 1569,
+            "y": 1224,
+            "w": 81,
+            "h": 54
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 81,
+            "h": 54
+          },
+          "sourceSize": {
+            "w": 81,
+            "h": 54
+          }
+        },
+        {
+          "filename": "introguide/nextOver",
+          "frame": {
+            "x": 1569,
+            "y": 1168,
+            "w": 81,
+            "h": 54
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 81,
+            "h": 54
+          },
+          "sourceSize": {
+            "w": 81,
+            "h": 54
+          }
+        },
+        {
+          "filename": "introguide/ok",
+          "frame": {
+            "x": 1569,
+            "y": 119,
+            "w": 130,
+            "h": 58
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 130,
+            "h": 58
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 58
+          }
+        },
+        {
+          "filename": "introguide/okDown",
+          "frame": {
+            "x": 1569,
+            "y": 239,
+            "w": 130,
+            "h": 58
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 130,
+            "h": 58
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 58
+          }
+        },
+        {
+          "filename": "introguide/okOver",
+          "frame": {
+            "x": 1569,
+            "y": 179,
+            "w": 130,
+            "h": 58
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 130,
+            "h": 58
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 58
+          }
+        },
+        {
+          "filename": "introguide/puffleIcon",
+          "frame": {
+            "x": 1569,
+            "y": 632,
+            "w": 106,
+            "h": 91
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 106,
+            "h": 91
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 91
+          }
+        },
+        {
+          "filename": "introguide/puffleIconOver",
+          "frame": {
+            "x": 1569,
+            "y": 299,
+            "w": 117,
+            "h": 102
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 117,
+            "h": 102
+          },
+          "sourceSize": {
+            "w": 117,
+            "h": 102
+          }
+        },
+        {
+          "filename": "introguide/questIcon",
+          "frame": {
+            "x": 1569,
+            "y": 1023,
+            "w": 80,
+            "h": 87
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 80,
+            "h": 87
+          },
+          "sourceSize": {
+            "w": 80,
+            "h": 87
+          }
+        },
+        {
+          "filename": "introguide/talk",
+          "frame": {
+            "x": 0,
+            "y": 772,
+            "w": 492,
+            "h": 763
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 492,
+            "h": 763
+          },
+          "sourceSize": {
+            "w": 492,
+            "h": 763
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}
