@@ -642,7 +642,7 @@ export class IceRinkScene extends RoomScene {
 		}]);
 
 		this.triggers.push([iceHockeySchoolTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SCHOOL, 110, 720);
+			onJoinRoomTrigger(SCENE_ROOM_SCHOOL, 160, 720);
 		}]);
 		// Setting triggers ends here
 
