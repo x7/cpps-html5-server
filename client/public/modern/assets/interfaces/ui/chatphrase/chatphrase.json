@@ -1,0 +1,62 @@
+{
+  "textures": [
+    {
+      "image": "chatphrase0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 321,
+        "h": 156
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "chatphrase/suggestion",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 321,
+            "h": 77
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 321,
+            "h": 77
+          },
+          "sourceSize": {
+            "w": 321,
+            "h": 77
+          }
+        },
+        {
+          "filename": "chatphrase/suggestionOver",
+          "frame": {
+            "x": 0,
+            "y": 79,
+            "w": 321,
+            "h": 77
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 321,
+            "h": 77
+          },
+          "sourceSize": {
+            "w": 321,
+            "h": 77
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

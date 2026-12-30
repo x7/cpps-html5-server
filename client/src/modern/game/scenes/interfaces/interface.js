@@ -14,6 +14,7 @@ import { getHasSafetyQuizReward } from "./safetyquiz/safetyquizHelper";
 import { SCENE_INTERFACE, SCENE_INTERFACE_CHAT_LOG, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_FRIENDS, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MAIL, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_SAFETY_QUIZ, SCENE_INTERFACE_SETTINGS, SCENE_MAP } from "../sceneNames";
 import { showScene } from "../sceneHelper";
 import { toggleFriends } from "./friends/friendsHelper";
+import { createChatSuggestions } from "./chatSuggestions";
 import { createTricksHud, destroyTricksHud, openTricksHud } from "./puffle/tricksHudHelper";
 import { sendGetNewspaperPacket, sendReadNewspaperPacket } from "../../../network/packets/penguin/newspaperPacket";
 
@@ -81,6 +82,13 @@ export class InterfaceScene extends BaseScene {
             type: ASSET_TYPES.MULTIATLAS,
             name: "newmail",
             paths: ["assets/interfaces/ui/newmail/newmail.json"]
+        });
+
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.MULTIATLAS,
+            name: "chatphrase",
+            paths: ["assets/interfaces/ui/chatphrase/chatphrase.json"]
         });
 
         this.assetManager.load({
@@ -304,6 +312,7 @@ export class InterfaceScene extends BaseScene {
 		};
 		document.addEventListener("pointerdown", this.blurChatInput);
 
+		createChatSuggestions(this, this.chatInput.node);
 		checkSafeChat([this.chatInput, interfaceBottomBarChatInput, interfaceBottomBarChatSendButton, interfaceBottomBarChatSendIcon]);
 		this.sys.game.domContainer.style.display = 'block';
 		// Dom elements end here

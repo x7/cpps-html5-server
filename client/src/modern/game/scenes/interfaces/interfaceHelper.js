@@ -13,13 +13,14 @@ import { getSceneManager } from "../../../main.js";
 import { SCENE_INTERFACE, SCENE_INTERFACE_EPF_PHONE } from "../sceneNames.js";
 
 export function sendChatMessage(chatInput) {
-    const message = chatInput.node.value;
-    if(message.trim() === "") {
+    const message = chatInput.node.value.trim();
+    if(message === "") {
         return;
     }
 
     say(message);
     chatInput.node.value = "";
+    chatInput.node.dispatchEvent(new Event("input"));
 }
 
 export function checkSafeChat(chatParts) {
