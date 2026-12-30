@@ -68,6 +68,7 @@ export const BUDDY_LIMIT = "buddy_limit";
 export const BUDDY_LIMIT_OTHER = "buddy_limit_other";
 export const PUFFLE_LIMIT_M = "puffle_limit_m";
 export const PUFFLE_LIMIT_NM = "puffle_limit_nm";
+export const IGLOO_PUFFLE_LIMIT = "igloo_puffle_limit";
 export const MAX_IGLOO_FURNITURE_ERROR = "max_igloo_furniture_error";
 export const MAX_STAMPBOOK_COVER_ITEMS = "max_stampbook_cover_items";
 // Buddies, puffles, igloo and stamps errors end here

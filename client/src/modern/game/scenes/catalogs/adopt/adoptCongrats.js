@@ -1,6 +1,7 @@
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { SCENE_CATALOG_ADOPT_CONGRATS } from "../../sceneNames";
+import { loadCertificate } from "./adoptCertificate.js";
 import { createAdoptCongrats } from "./adoptCongratsHelper";
 
 export class AdoptCongratsScene extends BaseScene {
@@ -18,6 +19,8 @@ export class AdoptCongratsScene extends BaseScene {
 	}
 
 	preloadContent() {
+		loadCertificate(this);
+
 		this.assetManager.load({
 			scene: this,
 			type: ASSET_TYPES.MULTIATLAS,

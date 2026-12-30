@@ -1,0 +1,167 @@
+{
+  "textures": [
+    {
+      "image": "wildcareprompt0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 832,
+        "h": 916
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "wildcareprompt/goButton",
+          "frame": {
+            "x": 0,
+            "y": 642,
+            "w": 372,
+            "h": 90
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 9,
+            "y": 9,
+            "w": 372,
+            "h": 90
+          },
+          "sourceSize": {
+            "w": 400,
+            "h": 110
+          }
+        },
+        {
+          "filename": "wildcareprompt/goButtonDown",
+          "frame": {
+            "x": 0,
+            "y": 734,
+            "w": 372,
+            "h": 90
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 9,
+            "y": 9,
+            "w": 372,
+            "h": 90
+          },
+          "sourceSize": {
+            "w": 400,
+            "h": 110
+          }
+        },
+        {
+          "filename": "wildcareprompt/goButtonOver",
+          "frame": {
+            "x": 374,
+            "y": 642,
+            "w": 372,
+            "h": 90
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 9,
+            "y": 9,
+            "w": 372,
+            "h": 90
+          },
+          "sourceSize": {
+            "w": 400,
+            "h": 110
+          }
+        },
+        {
+          "filename": "wildcareprompt/noButton",
+          "frame": {
+            "x": 0,
+            "y": 826,
+            "w": 293,
+            "h": 90
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 9,
+            "y": 9,
+            "w": 293,
+            "h": 90
+          },
+          "sourceSize": {
+            "w": 400,
+            "h": 110
+          }
+        },
+        {
+          "filename": "wildcareprompt/noButtonDown",
+          "frame": {
+            "x": 374,
+            "y": 734,
+            "w": 293,
+            "h": 90
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 9,
+            "y": 9,
+            "w": 293,
+            "h": 90
+          },
+          "sourceSize": {
+            "w": 400,
+            "h": 110
+          }
+        },
+        {
+          "filename": "wildcareprompt/noButtonOver",
+          "frame": {
+            "x": 295,
+            "y": 826,
+            "w": 293,
+            "h": 90
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 9,
+            "y": 9,
+            "w": 293,
+            "h": 90
+          },
+          "sourceSize": {
+            "w": 400,
+            "h": 110
+          }
+        },
+        {
+          "filename": "wildcareprompt/window",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 832,
+            "h": 640
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 832,
+            "h": 640
+          },
+          "sourceSize": {
+            "w": 832,
+            "h": 640
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

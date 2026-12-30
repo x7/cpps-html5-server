@@ -41,7 +41,7 @@ public class ModernPuffleManager {
     public static void setWalking(PenguinData penguin, ModernPuffleData puffle, boolean walking) {
         ModernPuffleData walkingPuffle = ModernPuffleOperations.getWalkingPuffle(penguin.getId());
         boolean alreadyWalking = walkingPuffle != null && walkingPuffle.id() == puffle.id();
-        if(walking == alreadyWalking || (walkingPuffle != null && !returnHome(penguin, walkingPuffle))) {
+        if(walking == alreadyWalking || (walkingPuffle != null && !returnHome(penguin, walkingPuffle, puffle))) {
             return;
         }
 
@@ -72,15 +72,17 @@ public class ModernPuffleManager {
         return PUFFLE_HAND_ITEMS.contains(itemId);
     }
 
-    private static boolean returnHome(PenguinData penguin, ModernPuffleData puffle) {
+    private static boolean returnHome(PenguinData penguin, ModernPuffleData puffle, ModernPuffleData nextPuffle) {
         Room room = WORLD.getServerManager().getPlayerRoom(penguin.getUsername());
         String roomName = room == null ? "" : room.getRoomName();
-        boolean toBackyard = RoomManager.isBackyard(roomName) || (!RoomManager.isIgloo(roomName) && puffle.backyard());
-        if(!toBackyard && isIglooFull(penguin, puffle)) {
+        boolean inIgloo = RoomManager.isIgloo(roomName);
+        boolean iglooFull = isIglooFull(penguin, nextPuffle);
+        if(inIgloo && iglooFull) {
             sendIglooFull(penguin);
             return false;
         }
 
+        boolean toBackyard = RoomManager.isBackyard(roomName) || (!inIgloo && (puffle.backyard() || iglooFull));
         ModernPuffleOperations.setBackyard(puffle.id(), toBackyard);
 
         return true;
@@ -245,8 +247,8 @@ public class ModernPuffleManager {
         }
     }
 
-    private static boolean isIglooFull(PenguinData penguin, ModernPuffleData newPuffle) {
-        return getIglooPuffles(penguin).stream().filter(puffle -> puffle.id() != newPuffle.id()).count() >= MAX_IGLOO_PUFFLES;
+    private static boolean isIglooFull(PenguinData penguin, ModernPuffleData movingPuffle) {
+        return getIglooPuffles(penguin).stream().filter(puffle -> puffle.id() != movingPuffle.id()).count() >= MAX_IGLOO_PUFFLES;
     }
 
     private static List<ModernPuffleData> getIglooPuffles(PenguinData penguin) {
@@ -265,11 +267,11 @@ public class ModernPuffleManager {
     }
 
     private static void sendIglooFull(PenguinData penguin) {
-        sendError(penguin, ErrorKey.PUFFLE_LIMIT_M);
+        sendError(penguin, ErrorKey.IGLOO_PUFFLE_LIMIT);
     }
 
     private static void sendError(PenguinData penguin, ErrorKey error) {
-        Messenger.sendToPlayer(WORLD, penguin.getUsername(), "puffle_update", Map.of("errorKey", error.getKey(), "max", MAX_PUFFLES));
+        Messenger.sendToPlayer(WORLD, penguin.getUsername(), "puffle_update", Map.of("errorKey", error.getKey(), "max", MAX_IGLOO_PUFFLES));
     }
 
     private static void sendUpdate(PenguinData penguin, ModernPuffleData puffle, String action, Map<String, Object> details) {

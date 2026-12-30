@@ -1,4 +1,3 @@
-import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { createCollisionMap } from "../roomSceneHelper.js";
@@ -7,6 +6,7 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { PUFFLE_WILD_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { walkToPoint } from "../../walkHelper";
+import { showSasquatch, showWildPuffles } from "./pufflewildHelper.js";
 
 const ROOM_SOUNDS = [
 	"pufflewild_sfx_bush_0.mp3",
@@ -31,6 +31,13 @@ export class PuffleWildScene extends RoomScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "pufflewild",
 			paths: ["assets/world/rooms/pufflewild/pufflewild.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "pufflewildpuffles",
+			paths: ["assets/world/rooms/pufflewild/pufflewildpuffles.json"]
 		});
 
 		this.assetManager.load({
@@ -235,58 +242,33 @@ export class PuffleWildScene extends RoomScene {
 		pufflewild230.setDepth(316060);
 
 		// pufflewildSasquatchWatching
-		const pufflewildSasquatchWatching = this.add.sprite(833.5, 196.2, "pufflewild", "DefineSprite_257/DefineSprite_257_0001");
+		const pufflewildSasquatchWatching = this.add.sprite(0, 0, "pufflewildpuffles", "pufflewildpuffles/watching/1");
 		pufflewildSasquatchWatching.setOrigin(0, 0);
-		pufflewildSasquatchWatching.visible = false;
 		pufflewildSasquatchWatching.setDepth(112428);
 
 		// pufflewildDeerPuffle
-		const pufflewildDeerPuffle = this.add.image(508.2, -226.6, "pufflewild", "pufflewild_deer_puffle_idle_0001");
+		const pufflewildDeerPuffle = this.add.sprite(0, 0, "pufflewildpuffles", "pufflewildpuffles/deer/appear/1");
 		pufflewildDeerPuffle.setOrigin(0, 0);
 		pufflewildDeerPuffle.visible = false;
 		pufflewildDeerPuffle.setDepth(248272);
 
-		// pufflewildDeerPuffle2
-		const pufflewildDeerPuffle2 = this.add.sprite(523.2, 319.8, "pufflewild", "pufflewild_deer_puffle_2_idle_0001");
-		pufflewildDeerPuffle2.setOrigin(0, 0);
-		pufflewildDeerPuffle2.visible = false;
-		pufflewildDeerPuffle2.setDepth(248272);
-
 		// pufflewildRaccoonPuffle
-		const pufflewildRaccoonPuffle = this.add.image(591.9301, -222.5, "pufflewild", "pufflewild_raccoon_puffle_idle_0001");
+		const pufflewildRaccoonPuffle = this.add.sprite(0, 0, "pufflewildpuffles", "pufflewildpuffles/raccoon/appear/1");
 		pufflewildRaccoonPuffle.setOrigin(0, 0);
 		pufflewildRaccoonPuffle.visible = false;
 		pufflewildRaccoonPuffle.setDepth(241329);
 
-		// pufflewildRaccoonPuffle2
-		const pufflewildRaccoonPuffle2 = this.add.sprite(596.9301, 261.2185, "pufflewild", "pufflewild_raccoon_puffle_2_idle_0001");
-		pufflewildRaccoonPuffle2.setOrigin(0, 0);
-		pufflewildRaccoonPuffle2.visible = false;
-		pufflewildRaccoonPuffle2.setDepth(241329);
-
 		// pufflewildBunnyPuffle
-		const pufflewildBunnyPuffle = this.add.image(813.3, -221.7, "pufflewild", "pufflewild_bunny_puffle_idle_0001");
+		const pufflewildBunnyPuffle = this.add.sprite(0, 0, "pufflewildpuffles", "pufflewildpuffles/rabbit/appear/1");
 		pufflewildBunnyPuffle.setOrigin(0, 0);
 		pufflewildBunnyPuffle.visible = false;
 		pufflewildBunnyPuffle.setDepth(250431);
 
-		// pufflewildBunnyPuffle2
-		const pufflewildBunnyPuffle2 = this.add.sprite(871.0301, 259.9208, "pufflewild", "pufflewild_bunny_puffle_2_idle_0001");
-		pufflewildBunnyPuffle2.setOrigin(0, 0);
-		pufflewildBunnyPuffle2.visible = false;
-		pufflewildBunnyPuffle2.setDepth(250431);
-
 		// pufflewildUnicornPuffle
-		const pufflewildUnicornPuffle = this.add.image(941.6301, -219.5, "pufflewild", "pufflewild_unicorn_puffle_idle_0001");
+		const pufflewildUnicornPuffle = this.add.sprite(0, 0, "pufflewildpuffles", "pufflewildpuffles/unicorn/appear/1");
 		pufflewildUnicornPuffle.setOrigin(0, 0);
 		pufflewildUnicornPuffle.visible = false;
 		pufflewildUnicornPuffle.setDepth(247494);
-
-		// pufflewildUnicornPuffle2
-		const pufflewildUnicornPuffle2 = this.add.sprite(947.6301, 320.9888, "pufflewild", "pufflewild_unicorn_puffle_2_idle_0001");
-		pufflewildUnicornPuffle2.setOrigin(0, 0);
-		pufflewildUnicornPuffle2.visible = false;
-		pufflewildUnicornPuffle2.setDepth(247494);
 
 		// pufflewildItems
 		const pufflewildItems = this.add.sprite(677.5, -321.9, "pufflewild", "DefineSprite_527/DefineSprite_527_0001");
@@ -381,7 +363,7 @@ export class PuffleWildScene extends RoomScene {
 		pufflewildItems400.setDepth(166427);
 
 		// pufflewildSasquatch
-		const pufflewildSasquatch = this.add.image(704.3, -219.8, "pufflewild", "pufflewild_sasquatch_idle_0001");
+		const pufflewildSasquatch = this.add.sprite(0, 0, "pufflewildpuffles", "pufflewildpuffles/sasquatch/appear/1");
 		pufflewildSasquatch.setOrigin(0, 0);
 		pufflewildSasquatch.visible = false;
 		pufflewildSasquatch.setDepth(179328);
@@ -413,54 +395,13 @@ export class PuffleWildScene extends RoomScene {
 		pufflewild587.setOrigin(0, 0);
 
 		// Creating animations starts here
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "pufflewild_deer_puffle_2_idle",
-			"phaserAnimationKey": "pufflewild_deer_puffle_2_idle_play",
-			"textureKey": "pufflewild",
-			"framePrefix": "pufflewild_deer_puffle_2_idle_",
-			"frames": Array.from({ length: 113 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
+		showWildPuffles(this, {
+			deer: pufflewildDeerPuffle,
+			raccoon: pufflewildRaccoonPuffle,
+			rabbit: pufflewildBunnyPuffle,
+			unicorn: pufflewildUnicornPuffle
 		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "pufflewild_raccoon_puffle_2_idle",
-			"phaserAnimationKey": "pufflewild_raccoon_puffle_2_idle_play",
-			"textureKey": "pufflewild",
-			"framePrefix": "pufflewild_raccoon_puffle_2_idle_",
-			"frames": Array.from({ length: 140 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "pufflewild_bunny_puffle_2_idle",
-			"phaserAnimationKey": "pufflewild_bunny_puffle_2_idle_play",
-			"textureKey": "pufflewild",
-			"framePrefix": "pufflewild_bunny_puffle_2_idle_",
-			"frames": Array.from({ length: 140 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "pufflewild_unicorn_puffle_2_idle",
-			"phaserAnimationKey": "pufflewild_unicorn_puffle_2_idle_play",
-			"textureKey": "pufflewild",
-			"framePrefix": "pufflewild_unicorn_puffle_2_idle_",
-			"frames": Array.from({ length: 140 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		pufflewildDeerPuffle2.play("pufflewild_deer_puffle_2_idle_play");
-		pufflewildRaccoonPuffle2.play("pufflewild_raccoon_puffle_2_idle_play");
-		pufflewildBunnyPuffle2.play("pufflewild_bunny_puffle_2_idle_play");
-		pufflewildUnicornPuffle2.play("pufflewild_unicorn_puffle_2_idle_play");
+		showSasquatch(this, pufflewildSasquatch, pufflewildSasquatchWatching);
 		pufflewildItems411.visible = false;
 		pufflewildItems418.visible = false;
 		pufflewildItems426.visible = false;

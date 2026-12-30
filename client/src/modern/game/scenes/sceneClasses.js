@@ -119,6 +119,9 @@ import { HotelElevatorScene } from "./closeups/hotelelevator/hotelelevator.js";
 import { RainbowCannonPromptScene } from "./closeups/rainbowcannonprompt/rainbowcannonprompt.js";
 import { RainbowPuffleQuestScene } from "./closeups/rainbowpufflequest/rainbowpufflequest.js";
 import { RainbowAdoptionScene } from "./closeups/rainbowadoption/rainbowadoption.js";
+import { WildPuffleChooserScene } from "./closeups/wildpuffles/wildPuffleChooser.js";
+import { WildAdoptionScene } from "./closeups/wildpuffles/wildAdoption.js";
+import { WildCarePromptScene } from "./closeups/wildcareprompt/wildcareprompt.js";
 import { GiveTourScene } from "../../../shared/game/scenes/closeups/givetour/givetour.js";
 import { AwardScene } from "./closeups/awards/awards.js";
 import { TourGuideScene } from "./closeups/tourguide/tourguide.js";
@@ -346,6 +349,9 @@ export const classScenes = {
     "rainbowcannonpromptscene": RainbowCannonPromptScene,
     "rainbowpufflequestscene": RainbowPuffleQuestScene,
     "rainbowadoptionscene": RainbowAdoptionScene,
+    "wildpufflechooserscene": WildPuffleChooserScene,
+    "wildadoptionscene": WildAdoptionScene,
+    "wildcarepromptscene": WildCarePromptScene,
     "tourguidescene": TourGuideScene,
     "givetourscene": GiveTourScene,
     "awardscene": AwardScene,

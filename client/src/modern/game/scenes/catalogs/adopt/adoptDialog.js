@@ -1,13 +1,12 @@
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { SCENE_CATALOG_ADOPT_DIALOG } from "../../sceneNames";
-import { closeAdoptDialog, createAdoptDialog } from "./adoptDialogHelper";
+import { createAdoptDialog } from "./adoptDialogHelper";
 
 export class AdoptDialogScene extends BaseScene {
 	constructor() {
 		super(SCENE_CATALOG_ADOPT_DIALOG);
 
-		this.nameDelay = 1000;
 		this.animationDelay = 4500;
 	}
 
@@ -16,8 +15,6 @@ export class AdoptDialogScene extends BaseScene {
 
 		this.puffle = data.puffle;
 		this.catalog = data.catalog;
-		this.checkedNames = {};
-		this.nameApproved = false;
 	}
 
 	preloadContent() {
@@ -46,7 +43,6 @@ export class AdoptDialogScene extends BaseScene {
 	createContent() {
 		createAdoptDialog(this);
 
-		this.events.once("shutdown", () => closeAdoptDialog(this));
 		this.sceneManager.sendToTop(SCENE_CATALOG_ADOPT_DIALOG);
 	}
 }

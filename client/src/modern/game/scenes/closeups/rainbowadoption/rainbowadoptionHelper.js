@@ -1,7 +1,7 @@
 import eventEmitter from "../../../../util/eventEmitter";
 import { sendPufflePacket } from "../../../../network/packets/puffle/pufflePacket";
 import { displayError } from "../../error/errorHelper";
-import { finishAdoption } from "../../catalogs/adopt/adoptDialogHelper";
+import { finishAdoption } from "../../catalogs/adopt/adoptForm.js";
 import { addCenteredText } from "../../catalogs/adopt/adoptText.js";
 import { addNameInput, addNameMirror, hideNameUntilErrorClosed } from "../../catalogs/adopt/nameInput.js";
 import { sendRainbowPuffleQuestPacket } from "../../../../network/packets/quests/rainbowPuffleQuestPacket";

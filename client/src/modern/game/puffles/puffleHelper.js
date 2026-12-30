@@ -15,8 +15,23 @@ const PUFFLE_COLOURS = {
     10: "rainbow",
     11: "gold",
     1006: "blue1006",
-    1007: "orange1007"
+    1007: "orange1007",
+    1008: "green1008",
+    1009: "orange1009",
+    1010: "pink1010",
+    1011: "blue1011",
+    1012: "green1012",
+    1013: "pink1013",
+    1014: "white1014",
+    1015: "red1015",
+    1016: "blue1016",
+    1017: "black1017",
+    1018: "red1018",
+    1019: "purple1019",
+    1020: "yellow1020"
 };
+
+const FIRST_WILD_PUFFLE = 1008;
 
 export const TREASURE_COINS = 0;
 export const TREASURE_FOOD = 1;
@@ -33,6 +48,10 @@ function getPuffleKind(puffle) {
     }
 
     return puffle.type;
+}
+
+export function isWildPuffle(puffle) {
+    return puffle.subtype >= FIRST_WILD_PUFFLE;
 }
 
 export function getPuffleColour(puffle) {
