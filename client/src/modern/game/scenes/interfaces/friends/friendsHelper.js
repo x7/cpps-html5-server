@@ -28,7 +28,7 @@ const requests = new Map();
 const players = new Map();
 let loginRequestsShown = false;
 
-function remember(player) {
+export function remember(player) {
     players.set(player.username.toLowerCase(), player);
     return player;
 }

@@ -1,0 +1,272 @@
+{
+  "textures": [
+    {
+      "image": "igloolikes0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 390,
+        "h": 360
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "igloolikes/avatar",
+          "frame": {
+            "x": 196,
+            "y": 300,
+            "w": 48,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 48,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 48,
+            "h": 48
+          }
+        },
+        {
+          "filename": "igloolikes/bar",
+          "frame": {
+            "x": 0,
+            "y": 122,
+            "w": 194,
+            "h": 60
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 194,
+            "h": 60
+          },
+          "sourceSize": {
+            "w": 194,
+            "h": 60
+          }
+        },
+        {
+          "filename": "igloolikes/barDown",
+          "frame": {
+            "x": 0,
+            "y": 184,
+            "w": 194,
+            "h": 60
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 194,
+            "h": 60
+          },
+          "sourceSize": {
+            "w": 194,
+            "h": 60
+          }
+        },
+        {
+          "filename": "igloolikes/barOver",
+          "frame": {
+            "x": 196,
+            "y": 122,
+            "w": 194,
+            "h": 60
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 194,
+            "h": 60
+          },
+          "sourceSize": {
+            "w": 194,
+            "h": 60
+          }
+        },
+        {
+          "filename": "igloolikes/bubble",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 246,
+            "h": 120
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 246,
+            "h": 120
+          },
+          "sourceSize": {
+            "w": 246,
+            "h": 120
+          }
+        },
+        {
+          "filename": "igloolikes/button",
+          "frame": {
+            "x": 196,
+            "y": 184,
+            "w": 194,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 194,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 194,
+            "h": 56
+          }
+        },
+        {
+          "filename": "igloolikes/buttonDown",
+          "frame": {
+            "x": 0,
+            "y": 246,
+            "w": 194,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 194,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 194,
+            "h": 56
+          }
+        },
+        {
+          "filename": "igloolikes/buttonLiked",
+          "frame": {
+            "x": 0,
+            "y": 304,
+            "w": 194,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 194,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 194,
+            "h": 56
+          }
+        },
+        {
+          "filename": "igloolikes/buttonOver",
+          "frame": {
+            "x": 196,
+            "y": 242,
+            "w": 194,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 194,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 194,
+            "h": 56
+          }
+        },
+        {
+          "filename": "igloolikes/close",
+          "frame": {
+            "x": 246,
+            "y": 300,
+            "w": 28,
+            "h": 27
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 1,
+            "w": 28,
+            "h": 27
+          },
+          "sourceSize": {
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "filename": "igloolikes/closeDown",
+          "frame": {
+            "x": 276,
+            "y": 300,
+            "w": 28,
+            "h": 27
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 1,
+            "w": 28,
+            "h": 27
+          },
+          "sourceSize": {
+            "w": 28,
+            "h": 28
+          }
+        },
+        {
+          "filename": "igloolikes/closeOver",
+          "frame": {
+            "x": 246,
+            "y": 329,
+            "w": 28,
+            "h": 27
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 1,
+            "w": 28,
+            "h": 27
+          },
+          "sourceSize": {
+            "w": 28,
+            "h": 28
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

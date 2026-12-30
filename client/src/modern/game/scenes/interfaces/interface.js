@@ -9,6 +9,7 @@ import { toggleMyPlayerCard } from "./playercard/playerCardHelper";
 import { ClientPenguin } from "../../penguin/clientPenguin";
 import { onJoinRoomTrigger } from "../world/triggers/joinRoomTrigger";
 import { getIglooRoom } from "../../../../shared/game/igloo/iglooHelper";
+import { createIglooLikes, isInIgloo, queueIglooLikes } from "./igloo/iglooLikes";
 import { getHasSafetyQuizReward } from "./safetyquiz/safetyquizHelper";
 import { SCENE_INTERFACE, SCENE_INTERFACE_CHAT_LOG, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_FRIENDS, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MAIL, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_SAFETY_QUIZ, SCENE_INTERFACE_SETTINGS, SCENE_MAP } from "../sceneNames";
 import { showScene } from "../sceneHelper";
@@ -88,6 +89,8 @@ export class InterfaceScene extends BaseScene {
             name: "cpBurbankSmallBold",
             paths: ["assets/fonts/cpBurbankSmallBold.ttf"]
         });
+
+        queueIglooLikes(this);
     }
 
     createContent() {
@@ -600,6 +603,8 @@ export class InterfaceScene extends BaseScene {
 		this.interface_epfPhone = interfaceEpfPhone;
 		refreshEpfPhoneIcon();
 		createTricksHud(this, interfaceBottomBarPuffleIcon);
+		interfaceModeratorNotHovered.visible = !isInIgloo();
+		createIglooLikes(this);
 		sendGetNewspaperPacket();
 
 		this.sceneManager.sendToTop(SCENE_INTERFACE);

@@ -45,9 +45,15 @@ public class IglooModal {
                 active BOOLEAN NOT NULL DEFAULT FALSE,
                 UNIQUE (user_id, slot)
             );
+            CREATE TABLE IF NOT EXISTS igloo_likes (
+                layout_id INTEGER NOT NULL REFERENCES igloo_layouts(id) ON DELETE CASCADE,
+                user_id INTEGER NOT NULL REFERENCES penguins(id) ON DELETE CASCADE,
+                liked_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+                PRIMARY KEY (layout_id, user_id)
+            );
         """;
 
         TableSetup.run(connection, sql);
-        Logger.log(LogType.DATABASE, "Table 'igloo_layouts' is ready.");
+        Logger.log(LogType.DATABASE, "Tables 'igloo_layouts' and 'igloo_likes' are ready.");
     }
 }

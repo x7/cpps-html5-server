@@ -1,14 +1,15 @@
 import { getSceneManager } from "../../../main";
 import { ClientPenguin } from "../../../game/penguin/clientPenguin";
-import { PACKET_ACTIVATE_IGLOO_LAYOUT, PACKET_ADD_IGLOO_LAYOUT, PACKET_BUY_IGLOO_ITEM, PACKET_GET_FURNITURE_LIST, PACKET_GET_IGLOO_LAYOUTS, PACKET_GET_IGLOO_LIST, PACKET_LOCK_IGLOO_LAYOUT, PACKET_UPDATE_IGLOO_LAYOUT } from "../../packetTypes";
+import { PACKET_ACTIVATE_IGLOO_LAYOUT, PACKET_ADD_IGLOO_LAYOUT, PACKET_BUY_IGLOO_ITEM, PACKET_GET_FURNITURE_LIST, PACKET_GET_IGLOO_LAYOUTS, PACKET_GET_IGLOO_LIKES, PACKET_GET_IGLOO_LIST, PACKET_LIKE_IGLOO, PACKET_LOCK_IGLOO_LAYOUT, PACKET_UPDATE_IGLOO_LAYOUT } from "../../packetTypes";
 import { parsePacket, sendGatewayPacket } from "../packetUtil";
-import { SCENE_IGLOO_EDITOR, SCENE_INTERFACE_IGLOO_MAP, SCENE_ROOM_IGLOO } from "../../../game/scenes/sceneNames";
+import { SCENE_IGLOO_EDITOR, SCENE_INTERFACE, SCENE_INTERFACE_IGLOO_MAP, SCENE_ROOM_IGLOO } from "../../../game/scenes/sceneNames";
 import { getIglooRoom } from "../../../../shared/game/igloo/iglooHelper";
 import { updateIgloo } from "../../../game/scenes/world/rooms/igloo/iglooRoomHelper";
 import { setIglooInventory } from "../../../game/scenes/interfaces/igloo/iglooInventory";
 import { setIglooLayouts } from "../../../game/scenes/interfaces/igloo/iglooViewerHelper";
 import { showBuyIglooItemResult } from "../../../game/scenes/prompt/buyItemHelper";
 import { showIglooMapList } from "../../../game/scenes/interfaces/igloo/iglooMapHelper";
+import { addIglooLike, showIglooLikes } from "../../../game/scenes/interfaces/igloo/iglooLikes";
 
 export function sendGetFurnitureListPacket() {
     sendGatewayPacket(PACKET_GET_FURNITURE_LIST);
@@ -47,6 +48,14 @@ export function sendLockIglooLayoutPacket(layoutId, locked) {
 
 export function sendGetIglooListPacket() {
     sendGatewayPacket(PACKET_GET_IGLOO_LIST);
+}
+
+export function sendGetIglooLikesPacket() {
+    sendGatewayPacket(PACKET_GET_IGLOO_LIKES);
+}
+
+export function sendLikeIglooPacket() {
+    sendGatewayPacket(PACKET_LIKE_IGLOO);
 }
 
 export function receiveBuyIglooItemPacket(response) {
@@ -94,6 +103,15 @@ export function receiveIglooUpdatePacket(response) {
     }
 
     updateIgloo(room, packet.igloo);
+    sendGetIglooLikesPacket();
+}
+
+function receiveIglooLikesPacket(response) {
+    showIglooLikes(getSceneManager().get(SCENE_INTERFACE), parsePacket(response.body));
+}
+
+function receiveIglooLikedPacket(response) {
+    addIglooLike(getSceneManager().get(SCENE_INTERFACE), parsePacket(response.body));
 }
 
 export const IGLOO_QUEUES = {
@@ -101,7 +119,9 @@ export const IGLOO_QUEUES = {
     "furniture_list": receiveFurnitureListPacket,
     "igloo_layouts": receiveIglooLayoutsPacket,
     "igloo_list": receiveIglooListPacket,
-    "igloo_update": receiveIglooUpdatePacket
+    "igloo_update": receiveIglooUpdatePacket,
+    "igloo_likes": receiveIglooLikesPacket,
+    "igloo_liked": receiveIglooLikedPacket
 };
 
 function getActiveScene(key) {

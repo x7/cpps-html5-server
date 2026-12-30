@@ -165,6 +165,10 @@ export function drawPostcard(scene, holder, id, from, options = {}) {
             addCardText(scene, holder, meta.details, options.details);
         }
 
+        if(meta.recipient) {
+            addCardText(scene, holder, meta.recipient, options.recipient);
+        }
+
         if(meta.button && options.joinRoom) {
             addRoomButton(scene, holder, id, meta.button, options.joinRoom);
         }

@@ -3,6 +3,7 @@ import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
 import { createAnimation } from '../../../../../shared/animations/animations.js';
 import { acceptPrompt, addMailHover, askIgnore, askTrash, closePrompt, getOpenMail, pageMail } from '../../../../../shared/game/scenes/mail/mailHelper.js';
+import { getDisplayName } from '../../../../../shared/game/penguin/displayNames.js';
 import { preloadPostcards } from '../../../../../shared/game/scenes/mail/postcardHelper.js';
 import { sendDeleteMailFromPacket, sendDeleteMailPacket, sendGetMailPacket, sendReadMailPacket, setUnreadMail } from '../../../../network/packets/penguin/mailPacket.js';
 import { onJoinRoomTrigger } from '../../world/triggers/joinRoomTrigger.js';
@@ -155,6 +156,7 @@ export class InterfaceMailScene extends BaseScene {
 		this.packets = { read: sendReadMailPacket, trash: sendDeleteMailPacket, ignore: sendDeleteMailFromPacket };
 		this.updateUnread = setUnreadMail;
 		this.joinRoom = (room) => onJoinRoomTrigger(this, room);
+		this.username = getDisplayName(ClientPenguin.getClient().getUsername());
 		this.isBuddy = (username) => ClientPenguin.getClient().isBuddy(username);
 
 		for(const part of this.mailParts) {

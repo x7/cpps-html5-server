@@ -48,6 +48,8 @@ public enum PacketTypes {
     REMOVE_IGLOO_LAYOUT("remove_igloo_layout"),
     ACTIVATE_IGLOO_LAYOUT("activate_igloo_layout"),
     LOCK_IGLOO_LAYOUT("lock_igloo_layout"),
+    GET_IGLOO_LIKES("get_igloo_likes"),
+    LIKE_IGLOO("like_igloo"),
     ADOPT_PUFFLE("adopt_puffle"),
     PUFFLE_CARE("puffle_care"),
     PUFFLE_INTERACT("puffle_interact"),

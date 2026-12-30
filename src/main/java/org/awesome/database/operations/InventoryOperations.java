@@ -3,6 +3,7 @@ package org.awesome.database.operations;
 import org.awesome.database.Query;
 import org.awesome.dto.ItemData;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
@@ -19,6 +20,12 @@ public class InventoryOperations {
 
     public static boolean hasItem(String schema, int userId, int itemId, int type) {
         return Query.getInt(schema, "SELECT COUNT(*) FROM inventory WHERE user_id = ? AND item_id = ? AND type = ?", 0, userId, itemId, type) > 0;
+    }
+
+    public static LocalDate getObtainedDate(String schema, int userId, int itemId) {
+        String sql = "SELECT obtained_at::date FROM inventory WHERE user_id = ? AND item_id = ?";
+
+        return Query.getFirst(schema, sql, row -> row.getObject(1, LocalDate.class), userId, itemId);
     }
 
     public static ItemData getItem(String schema, int itemId) {

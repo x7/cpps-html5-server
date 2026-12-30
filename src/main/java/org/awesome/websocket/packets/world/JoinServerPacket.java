@@ -7,6 +7,7 @@ import org.awesome.database.operations.IglooOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.friends.FriendManager;
+import org.awesome.game.mail.TourGuidePay;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Server;
 import org.awesome.game.world.ServerExit;
@@ -38,6 +39,8 @@ public class JoinServerPacket implements PacketHandler {
         world.getServerManager().addPlayer(server, username);
         world.getStampManager().forget(username);
         Logger.log(LogType.INFO, username + " joined " + server.getDisplayName());
+
+        TourGuidePay.payMissedMonths(packet);
 
         int age = PenguinOperations.getPenguinAge(packet.schema(), username);
         boolean iglooLocked = openSavedIgloo(packet, server);

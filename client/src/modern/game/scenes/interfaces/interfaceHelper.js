@@ -3,6 +3,7 @@ import { sendThrowSnowballPacket } from "../../../network/packets/penguin/throwS
 import { sendChatPacket } from "../../../network/packets/world/chatPacket";
 import { ClientPenguin } from "../../penguin/clientPenguin";
 import emojiShortcuts from "../../gamedata/chat/emojiShortcuts.json";
+import jokes from "../../gamedata/chat/jokes.json";
 import { showPlayerCard } from "./playercard/playerCardHelper";
 import { isTypingInText } from "../../../../shared/game/inputs/textFocus";
 import { isEmoteChord } from "../../../../shared/game/inputs/emoteChord.js";
@@ -33,6 +34,12 @@ export function checkSafeChat(chatParts) {
 
 export function say(message) {
     ClientPenguin.getClient().sendChat(message, (part) => sendChatPacket(part));
+}
+
+export function sendJoke() {
+    const index = Math.floor(Math.random() * jokes.length);
+
+    say(jokes[index]);
 }
 
 export function sendEmoji(emoji) {

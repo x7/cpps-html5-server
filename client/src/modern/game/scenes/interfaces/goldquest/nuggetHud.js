@@ -5,9 +5,11 @@ import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import eventEmitter from "../../../../util/eventEmitter";
 import { NUGGETS_NEEDED, getNuggets, openGoldQuest, refreshNuggetHud } from "../../../quests/goldPuffleQuest.js";
 import { SCENE_INTERFACE_NUGGET_HUD } from "../../sceneNames";
+import { isInIgloo } from "../igloo/iglooLikes";
 
 const APPEAR_SOUND = "nuggethud_sound_14";
 const APPEAR_END_FRAME = 99;
+const IGLOO_SHIFT = 200;
 
 export class InterfaceNuggetHudScene extends BaseScene {
 	constructor() {
@@ -62,6 +64,7 @@ export class InterfaceNuggetHudScene extends BaseScene {
 	}
 
 	update(time, delta) {
+		this.cameras.main.scrollX = isInIgloo() ? IGLOO_SHIFT : 0;
 		this.nuggetHud?.update(delta);
 	}
 }

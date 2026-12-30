@@ -1,8 +1,7 @@
-import { say } from "../interfaceHelper";
+import { say, sendJoke } from "../interfaceHelper";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { SCENE_GAME_PROMPT, SCENE_INTERFACE_QUICK_CHAT } from "../../sceneNames";
 import { TOUR_GUIDE_HAT, TOUR_HAT_REQUIRED } from "../../../../../shared/game/penguin/tourGuide.js";
-import jokes from "../../../gamedata/chat/jokes.json";
 import tourMessages from "../../../gamedata/chat/tourMessages.json";
 
 export function isOverQuickChat(scene, x, y) {
@@ -89,16 +88,17 @@ function sendMessage(scene, message) {
         return;
     }
 
-    let text = message.message;
     if(message.action === "joke") {
-        text = jokes[Math.floor(Math.random() * jokes.length)];
-    }
-
-    if(text == null) {
+        sendJoke();
+        scene.sceneManager.stop(SCENE_INTERFACE_QUICK_CHAT);
         return;
     }
 
-    say(text);
+    if(message.message == null) {
+        return;
+    }
+
+    say(message.message);
     scene.sceneManager.stop(SCENE_INTERFACE_QUICK_CHAT);
 }
 

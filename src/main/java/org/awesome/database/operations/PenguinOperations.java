@@ -6,7 +6,9 @@ import org.awesome.util.PasswordHelper;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 public class PenguinOperations {
@@ -15,13 +17,18 @@ public class PenguinOperations {
     private static final int RESET_MINUTES = 60;
 
     public static PenguinData getPenguinByUsername(String schema, String username) {
+        List<PenguinData> penguins = getPenguins(schema, "WHERE LOWER(username) = LOWER(?)", username);
+
+        return penguins.isEmpty() ? null : penguins.getFirst();
+    }
+
+    static List<PenguinData> getPenguins(String schema, String filter, Object... values) {
         String sql = """
             SELECT id, username, password, email_address, color, coins, head, face, neck, body, hand, feet, pin, background, membership, membership_badge_status, email_verified, username_verified, %s AS display_name
-            FROM penguins
-            WHERE LOWER(username) = LOWER(?)
-        """.formatted(DISPLAY_NAME);
+            FROM penguins %s
+        """.formatted(DISPLAY_NAME, filter);
 
-        return Query.getFirst(schema, sql, PenguinOperations::readPenguin, username);
+        return Query.getAll(schema, sql, PenguinOperations::readPenguin, values);
     }
 
     private static PenguinData readPenguin(ResultSet row) throws SQLException {
@@ -161,6 +168,16 @@ public class PenguinOperations {
 
     public static int spendCoins(String schema, int userId, int cost) {
         return Query.getInt(schema, "UPDATE penguins SET coins = coins - ? WHERE id = ? AND coins >= ? RETURNING coins", -1, cost, userId, cost);
+    }
+
+    public static LocalDate getLastPaycheck(String schema, int userId) {
+        return Query.getFirst(schema, "SELECT last_paycheck FROM penguins WHERE id = ?", row -> row.getObject(1, LocalDate.class), userId);
+    }
+
+    public static boolean payMonths(String schema, int userId, LocalDate lastPaid, LocalDate payday, int coins) {
+        String sql = "UPDATE penguins SET coins = coins + ?, last_paycheck = ? WHERE id = ? AND last_paycheck = ?";
+
+        return Query.update(schema, sql, coins, payday, userId, lastPaid) > 0;
     }
 
     public static int getEpfMedals(String schema, int userId) {

@@ -37,7 +37,7 @@ export function fitAvatar(image, scale) {
     image.setCrop(left, top, right - left, bottom - top);
 }
 
-function loadFriendAvatar(textures, player, size, photo) {
+export function loadFriendAvatar(textures, player, size, photo) {
     const items = Object.values(player.items ?? {}).join("_");
     const key = `friendavatar_${player.id}_${size}_${photo}_${player.color}_${items}`;
     if(avatars.has(key)) {

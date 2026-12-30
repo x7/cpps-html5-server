@@ -1,7 +1,22 @@
 import { SCENE_INTERFACE } from "../scenes/sceneNames";
-import { isEmojiKey, toggleSnowballCrosshair } from "../scenes/interfaces/interfaceHelper";
+import { isEmojiKey, say, sendJoke, toggleSnowballCrosshair } from "../scenes/interfaces/interfaceHelper";
 import { PENGUIN_DANCE_DEFAULT, PENGUIN_DANCE_WAVE } from "../../animations/animationKeys";
 import { isTypingInText } from "../../../shared/game/inputs/textFocus";
+
+const SIT_KEYS = {
+    "DOWN": "down",
+    "LEFT": "left",
+    "UP": "up",
+    "RIGHT": "right"
+};
+
+const MESSAGE_KEYS = {
+    "H": "Hello",
+    "B": "Goodbye",
+    "Y": "Yes",
+    "N": "No",
+    "O": "Ok"
+};
 
 export class RoomKeyPressed {
     constructor(scene, penguin) {
@@ -9,14 +24,26 @@ export class RoomKeyPressed {
         this.penguin = penguin;
 
         scene.input.keyboard.on('keydown-S', (event) => {
-            if(!this.canUseKey(event)) {
-                return;
-            }
-
             const pointer = scene.input.activePointer;
-            const penguinPose = penguin.getPose(pointer.worldX, pointer.worldY);
-            const isSitting = penguin.getCurrentAnimation()?.startsWith("penguin_sitting_look_") ?? false;
-            penguin.setPose(penguinPose, true, isSitting);
+            this.sitDown(event, penguin.getPose(pointer.worldX, pointer.worldY));
+        });
+
+        for(const [key, pose] of Object.entries(SIT_KEYS)) {
+            scene.input.keyboard.on(`keydown-${key}`, (event) => this.sitDown(event, pose));
+        }
+
+        for(const [key, message] of Object.entries(MESSAGE_KEYS)) {
+            scene.input.keyboard.on(`keydown-${key}`, (event) => {
+                if(this.canUseKey(event)) {
+                    say(message);
+                }
+            });
+        }
+
+        scene.input.keyboard.on('keydown-J', (event) => {
+            if(this.canUseKey(event)) {
+                sendJoke();
+            }
         });
 
         scene.input.keyboard.on('keydown-W', (event) => {
@@ -42,6 +69,14 @@ export class RoomKeyPressed {
         });
     }
 
+    sitDown(event, pose) {
+        if(!this.canUseKey(event) || this.scene.movementManager?.isMoving(this.penguin)) {
+            return;
+        }
+
+        this.penguin.setPose(pose, true, true);
+    }
+
     playAnimationKey(event, animationKey) {
         if(!this.canUseKey(event)) {
             return;
@@ -63,7 +98,7 @@ export class RoomKeyPressed {
             return false;
         }
 
-        if(this.penguin.movementLocked) {
+        if(this.scene.editing || this.penguin.movementLocked) {
             return false;
         }
 
