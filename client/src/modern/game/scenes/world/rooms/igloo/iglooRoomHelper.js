@@ -6,6 +6,7 @@ import { TrackMusic } from "../../../../../../shared/game/music/trackPlayer.js";
 import { readStudioSong } from "../../../games/soundstudio/studioSongs.js";
 import { createCollisionMap } from "../roomSceneHelper.js";
 import { getAreasKey, getBlockKey, getBuildingKey, getLocationKey, getMusicKey, queueIglooAssets } from "./iglooAssets.js";
+import { setupIglooCannons } from "./iglooCannons.js";
 import { setupIglooDoor } from "./iglooDoor.js";
 import { getFloorTexture, startFloorLights } from "./iglooFlooring.js";
 
@@ -42,6 +43,7 @@ export function createIglooRoom(scene) {
 
     scene.iglooLayers.trigger.alpha = 0.001;
     setupIglooDoor(scene);
+    setupIglooCannons(scene);
     showIglooBuilding(scene);
     showIglooMusic(scene);
     showIglooFurniture(scene, furniture);

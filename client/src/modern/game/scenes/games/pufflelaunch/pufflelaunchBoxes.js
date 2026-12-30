@@ -293,7 +293,7 @@ export class ShatterBox extends GameplayObstacle {
     updateGameplay(speedMod) {
         if(this.breakN === 4 && this.player.alive === false) {
             this.breakN = this.defaultBreakN;
-            this.art.gotoAndStop("reappear");
+            this.art?.gotoAndStop("reappear");
         }
 
         this.updateVisibility(this.isOnScreen());

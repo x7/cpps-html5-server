@@ -7,9 +7,9 @@ export function launchLoadingScene(sceneManager, text, options = {}) {
     sceneManager.sendToTop(loadingScene);
 }
 
-export function launchWithLoading(sceneManager, sceneKey, text) {
+export function launchWithLoading(sceneManager, sceneKey, text, data = {}) {
     launchLoadingScene(sceneManager, text);
-    sceneManager.launch(sceneKey);
+    sceneManager.launch(sceneKey, data);
     sceneManager.get(sceneKey).events.once("sceneReady", () => {
         sceneManager.stop(sceneManager.loadingScene);
     });

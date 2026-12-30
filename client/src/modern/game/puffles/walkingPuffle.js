@@ -6,6 +6,7 @@ import { PuffleShine } from "./puffleShine.js";
 import { showPuffleRadialMenu } from "../scenes/interfaces/puffle/radialMenuHelper";
 
 const MEAL_FOLDER = "eat";
+const HOTEL_FOLDER = "hotelcare";
 const FX = "pufflefx";
 const STILL_EMOTES = {
     digFail: () => Math.round(Math.random() * 2) + 2
@@ -198,7 +199,7 @@ export class WalkingPuffle {
     }
 
     sync() {
-        if(this.sprite == null) {
+        if(!this.sprite?.active) {
             return;
         }
 
@@ -229,6 +230,10 @@ export class WalkingPuffle {
 
     playTrick(trick, callback) {
         this.playClip("tricks", `${trick};`, null, null, callback);
+    }
+
+    playHotelClip(name, callback) {
+        this.playClip(HOTEL_FOLDER, `${name};`, null, null, callback);
     }
 
     playMeal(waitFrames, callback) {
@@ -314,8 +319,8 @@ export class WalkingPuffle {
 
             const clip = { stage, callback, done: false, endsAt: Date.now() + (waitFrames + length) * this.frameTime };
             stage.once("destroy", () => {
-                // meals don't follow you to the next room
-                if(folder === MEAL_FOLDER) {
+                // these don't follow you to the next room
+                if(folder === MEAL_FOLDER || folder === HOTEL_FOLDER) {
                     clip.endsAt = 0;
                     this.busyUntil = 0;
                 }

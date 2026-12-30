@@ -87,6 +87,19 @@ export function getRoomPlayer(username) {
     return roomManager.getRoom()?.getPlayerByUsername(username);
 }
 
+export function updateWalkingPuffle(owner, stats) {
+    const penguin = getRoomPlayer(owner);
+    const puffle = penguin?.walkingPuffle?.puffle;
+    if(puffle?.id !== stats.id) {
+        return null;
+    }
+
+    const before = { ...puffle };
+    Object.assign(puffle, stats);
+
+    return { penguin, before };
+}
+
 const myPuffles = { puffles: [], items: {}, digReadyAt: 0 };
 
 export function setMyPuffles(packet) {

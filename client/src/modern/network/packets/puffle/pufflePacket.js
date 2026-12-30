@@ -10,6 +10,7 @@ import { getRoomPlayer, removeMyPuffle, setCareItems, setMyPuffles, updateMyPuff
 import { handlePuffleDig } from "../../../game/puffles/puffleDigHelper.js";
 import { handlePuffleMeal } from "../../../game/puffles/puffleMealHelper.js";
 import { handleGoldBerry } from "../../../game/quests/goldBerryHelper.js";
+import { handlePuffleStation } from "../../../game/puffles/puffleStatsBar.js";
 import { handlePuffleTrick } from "../../../game/puffles/puffleTrickHelper";
 import { addRoomPuffle, getCareFrame, getOwnerPuffleScene, getPuffleRoomScene, removeRoomPuffle } from "../../../game/puffles/puffleRoomHelper";
 
@@ -99,6 +100,7 @@ const UPDATE_HANDLERS = {
     rest: handleCare,
     hat: handleHat,
     eat: handlePuffleMeal,
+    station: handlePuffleStation,
     gold_berry: handleGoldBerry,
     swap: handleSwap,
     return: handleReturn

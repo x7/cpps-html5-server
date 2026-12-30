@@ -28,6 +28,12 @@ public class ModernPuffleManager {
     private static final int SLEEP_ITEM = 37;
     private static final String FOOD_STATION_ROOM = "PizzaParlorScene";
     private static final Set<Integer> FOOD_STATION_ITEMS = Set.of(7, 117, 119);
+    private static final Map<String, Integer> STATION_ITEMS = Map.of("food", 129, "play", 130, "clean", 131, "rest", 132);
+    private static final Map<String, Set<String>> HOTEL_STATIONS = Map.of(
+        "PuffleHotelLobbyScene", Set.of("food", "rest"),
+        "PuffleHotelSpaScene", Set.of("play", "clean"),
+        "PuffleHotelRoofScene", Set.of("food", "rest", "play", "clean")
+    );
     private static final Set<Integer> PUFFLE_HAND_ITEMS = Set.of(750, 751, 752, 753, 754, 755, 756, 757, 758, 759, 1235, 5060, 5230);
     private static final GameWorld WORLD = GameWorld.MODERN;
 
@@ -75,8 +81,7 @@ public class ModernPuffleManager {
     }
 
     private static boolean returnHome(PenguinData penguin, ModernPuffleData puffle, ModernPuffleData nextPuffle) {
-        Room room = WORLD.getServerManager().getPlayerRoom(penguin.getUsername());
-        String roomName = room == null ? "" : room.getRoomName();
+        String roomName = getRoomName(penguin);
         boolean inIgloo = RoomManager.isIgloo(roomName);
         boolean iglooFull = isIglooFull(penguin, nextPuffle);
         if(inIgloo && iglooFull) {
@@ -96,7 +101,7 @@ public class ModernPuffleManager {
 
     public static void care(PenguinData penguin, ModernPuffleData puffle, int itemId, String action) {
         JsonNode item = PuffleCatalog.getItem(itemId);
-        if(item == null || !item.has("effect")) {
+        if(item == null || !item.has("effect") || STATION_ITEMS.containsValue(itemId)) {
             return;
         }
 
@@ -144,9 +149,8 @@ public class ModernPuffleManager {
     }
 
     public static void orderFood(PenguinData penguin, int itemId) {
-        Room room = WORLD.getServerManager().getPlayerRoom(penguin.getUsername());
         ModernPuffleData puffle = ModernPuffleOperations.getWalkingPuffle(penguin.getId());
-        if(room == null || !FOOD_STATION_ROOM.equals(room.getRoomName()) || puffle == null || !FOOD_STATION_ITEMS.contains(itemId)) {
+        if(!FOOD_STATION_ROOM.equals(getRoomName(penguin)) || puffle == null || !FOOD_STATION_ITEMS.contains(itemId)) {
             return;
         }
 
@@ -165,6 +169,25 @@ public class ModernPuffleManager {
         ModernPuffleData updatedPuffle = applyItem(puffle, item, itemId);
         ModernPuffleOperations.setStats(updatedPuffle);
         sendUpdate(penguin, updatedPuffle, "eat", Map.of("item", itemId, "coins", coins));
+    }
+
+    public static void useStation(PenguinData penguin, String stat) {
+        ModernPuffleData puffle = ModernPuffleOperations.getWalkingPuffle(penguin.getId());
+        Set<String> stations = HOTEL_STATIONS.getOrDefault(getRoomName(penguin), Set.of());
+        if(puffle == null || !stations.contains(stat)) {
+            return;
+        }
+
+        int itemId = STATION_ITEMS.get(stat);
+        ModernPuffleData updatedPuffle = applyItem(puffle, PuffleCatalog.getItem(itemId), itemId);
+        ModernPuffleOperations.setStats(updatedPuffle);
+        sendUpdate(penguin, updatedPuffle, "station", Map.of("stat", stat));
+    }
+
+    private static String getRoomName(PenguinData penguin) {
+        Room room = WORLD.getServerManager().getPlayerRoom(penguin.getUsername());
+
+        return room == null ? "" : room.getRoomName();
     }
 
     private static ModernPuffleData applyItem(ModernPuffleData puffle, JsonNode item, int itemId) {

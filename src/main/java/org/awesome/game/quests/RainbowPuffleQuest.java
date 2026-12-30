@@ -6,7 +6,6 @@ import org.awesome.database.operations.ModernPuffleOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.database.operations.RainbowPuffleQuestOperations;
 import org.awesome.dto.ItemData;
-import org.awesome.dto.ModernPuffleData;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.RainbowPuffleQuestData;
 import org.awesome.game.items.ItemWhitelist;
@@ -19,8 +18,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static org.awesome.game.puffles.PuffleHelper.clamp;
-
 public class RainbowPuffleQuest {
     private static final String SCHEMA = Database.MODERN;
     private static final int[] TASK_ITEMS = { 6158, 4809, 1560, 3159 };
@@ -30,7 +27,6 @@ public class RainbowPuffleQuest {
     private static final int BONUS_COINS = 500;
     private static final Duration MEMBER_WAIT = Duration.ofMinutes(20);
     private static final Duration NON_MEMBER_WAIT = Duration.ofMinutes(60);
-    private static final int CARE_POINTS = 5;
     private static final int RAINBOW_TYPE = 10;
 
     private static final int NOT_COLLECTABLE = 0;
@@ -43,8 +39,8 @@ public class RainbowPuffleQuest {
 
     public static void completeTask(PenguinData penguin, int task) {
         RainbowPuffleQuestData quest = loadQuest(penguin);
-        ModernPuffleData puffle = ModernPuffleOperations.getWalkingPuffle(penguin.getId());
-        if(task != quest.currentTask() || task >= TASK_COUNT || getWaitTime(penguin, quest) > 0 || puffle == null) {
+        boolean hasPuffle = ModernPuffleOperations.getWalkingPuffle(penguin.getId()) != null;
+        if(task != quest.currentTask() || task >= TASK_COUNT || getWaitTime(penguin, quest) > 0 || !hasPuffle) {
             sendQuest(penguin, quest, null);
             return;
         }
@@ -53,7 +49,6 @@ public class RainbowPuffleQuest {
         boolean adoptable = quest.adoptable() || (finished && !ownsRainbowPuffle(penguin));
         RainbowPuffleQuestData updatedQuest = quest.withNextTask(adoptable, finished ? quest.questsDone() + 1 : quest.questsDone());
         RainbowPuffleQuestOperations.saveQuest(updatedQuest);
-        addCarePoints(puffle, task);
         sendQuest(penguin, updatedQuest, Map.of("type", "task", "task", task));
     }
 
@@ -116,14 +111,6 @@ public class RainbowPuffleQuest {
         Duration wait = penguin.isMember() ? MEMBER_WAIT : NON_MEMBER_WAIT;
 
         return Math.max(0, quest.taskCompletedAt() + wait.toMillis() - System.currentTimeMillis());
-    }
-
-    private static void addCarePoints(ModernPuffleData puffle, int task) {
-        int play = task == 0 ? puffle.play() + CARE_POINTS : puffle.play();
-        int clean = task == 1 ? puffle.clean() + CARE_POINTS : puffle.clean();
-        int food = task == 2 ? puffle.food() + CARE_POINTS : puffle.food();
-        int rest = task == 3 ? puffle.rest() + CARE_POINTS : puffle.rest();
-        ModernPuffleOperations.setStats(puffle.withStats(clamp(food, 0), clamp(play, 0), clamp(rest, 0), clamp(clean, 0)));
     }
 
     private static Map<String, Object> giveCoins(PenguinData penguin, int amount) {

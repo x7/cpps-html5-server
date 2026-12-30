@@ -23,6 +23,11 @@ export class PuffleLaunchScene extends MovieGameScene {
         });
     }
 
+    init(data) {
+        super.init(data);
+        this.cannonId = data.cannonId ?? 0;
+    }
+
     getClient() {
         return this.sceneManager.getCurrentScene().client;
     }

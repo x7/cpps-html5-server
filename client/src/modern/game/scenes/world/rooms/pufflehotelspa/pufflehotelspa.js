@@ -3,6 +3,7 @@ import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { createCollisionMap } from "../roomSceneHelper.js";
 import { LONG_STATION_TIME, PUFFLE_HOP_NORTH, PUFFLE_HOP_SOUTH, PUFFLE_SIT_SOUTHEAST, PUFFLE_SIT_SOUTHWEST, STATION_TIME, setupHotelStations } from "../../../../quests/hotelStationHelper";
+import { preloadStatsBar } from "../../../../puffles/puffleStatsBar.js";
 import { SCENE_CLOSEUP_HOTEL_ELEVATOR, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST, SCENE_ROOM_PUFFLE_HOTEL_SPA } from "../../../sceneNames";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
@@ -38,6 +39,8 @@ export class PuffleHotelSpa extends RoomScene {
 	}
 
 	preloadContent() {
+		preloadStatsBar(this);
+
 		this.assetManager.load({
 			scene: this,
 			type: ASSET_TYPES.MULTIATLAS,

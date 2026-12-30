@@ -4,6 +4,7 @@ import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.GameSaveOperations;
 import org.awesome.game.minigames.MinigameManager;
+import org.awesome.game.minigames.PuffleLaunchRewards;
 import org.awesome.util.JsonUtil;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
@@ -24,8 +25,11 @@ public class SaveGamePacket implements PacketHandler {
         }
 
         String save = JsonUtil.toJson(progress);
-        if(save.length() <= MAX_SAVE_LENGTH) {
-            GameSaveOperations.saveProgress(packet.schema(), packet.userId(), gameId, save);
+        if(save.length() > MAX_SAVE_LENGTH) {
+            return;
         }
+
+        GameSaveOperations.saveProgress(packet.schema(), packet.userId(), gameId, save);
+        PuffleLaunchRewards.giveCannons(packet.schema(), packet.userId(), gameId, progress);
     }
 }

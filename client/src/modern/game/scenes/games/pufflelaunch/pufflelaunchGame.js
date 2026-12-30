@@ -18,8 +18,8 @@ class LaunchGame extends LaunchLevel {
         super();
         this.scene = scene;
         this.puffles = readPuffles(scene.puffles);
-        this.roomId = "petshop";
-        this.cannonId = 0;
+        this.cannonId = scene.cannonId;
+        this.roomId = this.cannonId > 0 ? "igloo" : "petshop";
         this.windowShown = false;
         this.musicTrack = "none";
     }

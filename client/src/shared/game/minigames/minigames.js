@@ -51,7 +51,7 @@ export function launchMinigame(sceneManager, sceneKey, data = {}) {
         return;
     }
 
-    launchWithLoading(sceneManager, sceneKey, `Loading ${minigame.name}`);
+    launchWithLoading(sceneManager, sceneKey, `Loading ${minigame.name}`, data);
 }
 
 export function getStampFrame(packet) {

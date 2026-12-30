@@ -1,1 +1,272 @@
-{"textures": [{"image": "684.webp", "format": "RGBA8888", "size": {"w": 512, "h": 194}, "scale": 1, "frames": [{"filename": "under/1", "rotated": false, "trimmed": true, "sourceSize": {"w": 1600, "h": 1600}, "spriteSourceSize": {"x": 748, "y": 1024, "w": 103, "h": 52}, "frame": {"x": 378, "y": 0, "w": 103, "h": 52}}, {"filename": "art/1/1", "rotated": false, "trimmed": true, "sourceSize": {"w": 1600, "h": 1600}, "spriteSourceSize": {"x": 739, "y": 938, "w": 122, "h": 140}, "frame": {"x": 0, "y": 0, "w": 122, "h": 140}}, {"filename": "under/2", "rotated": false, "trimmed": true, "sourceSize": {"w": 1600, "h": 1600}, "spriteSourceSize": {"x": 748, "y": 1024, "w": 103, "h": 52}, "frame": {"x": 0, "y": 142, "w": 103, "h": 52}}, {"filename": "art/2/1", "rotated": false, "trimmed": true, "sourceSize": {"w": 1600, "h": 1600}, "spriteSourceSize": {"x": 739, "y": 943, "w": 124, "h": 135}, "frame": {"x": 252, "y": 0, "w": 124, "h": 135}}, {"filename": "under/3", "rotated": false, "trimmed": true, "sourceSize": {"w": 1600, "h": 1600}, "spriteSourceSize": {"x": 748, "y": 1024, "w": 103, "h": 52}, "frame": {"x": 105, "y": 142, "w": 103, "h": 52}}, {"filename": "art/3/1", "rotated": false, "trimmed": true, "sourceSize": {"w": 1600, "h": 1600}, "spriteSourceSize": {"x": 735, "y": 942, "w": 126, "h": 136}, "frame": {"x": 124, "y": 0, "w": 126, "h": 136}}]}], "meta": {"app": "Atlas Packer", "version": "1.0.0", "url": "https://github.com/x7/Atlas-Packer"}}
+{
+  "textures": [
+    {
+      "image": "684.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 372,
+        "h": 306
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "art/1/1",
+          "frame": {
+            "x": 126,
+            "y": 0,
+            "w": 122,
+            "h": 130
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 739,
+            "y": 943,
+            "w": 122,
+            "h": 130
+          },
+          "sourceSize": {
+            "w": 1600,
+            "h": 1600
+          }
+        },
+        {
+          "filename": "art/2/1",
+          "frame": {
+            "x": 250,
+            "y": 127,
+            "w": 122,
+            "h": 124
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 739,
+            "y": 949,
+            "w": 122,
+            "h": 124
+          },
+          "sourceSize": {
+            "w": 1600,
+            "h": 1600
+          }
+        },
+        {
+          "filename": "art/3/1",
+          "frame": {
+            "x": 250,
+            "y": 0,
+            "w": 122,
+            "h": 125
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 739,
+            "y": 948,
+            "w": 122,
+            "h": 125
+          },
+          "sourceSize": {
+            "w": 1600,
+            "h": 1600
+          }
+        },
+        {
+          "filename": "outline/1",
+          "frame": {
+            "x": 0,
+            "y": 138,
+            "w": 120,
+            "h": 140
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 739,
+            "y": 938,
+            "w": 120,
+            "h": 140
+          },
+          "sourceSize": {
+            "w": 1600,
+            "h": 1600
+          }
+        },
+        {
+          "filename": "outline/2",
+          "frame": {
+            "x": 122,
+            "y": 138,
+            "w": 124,
+            "h": 135
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 739,
+            "y": 943,
+            "w": 124,
+            "h": 135
+          },
+          "sourceSize": {
+            "w": 1600,
+            "h": 1600
+          }
+        },
+        {
+          "filename": "outline/3",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 124,
+            "h": 136
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 735,
+            "y": 942,
+            "w": 124,
+            "h": 136
+          },
+          "sourceSize": {
+            "w": 1600,
+            "h": 1600
+          }
+        },
+        {
+          "filename": "trigger/1",
+          "frame": {
+            "x": 248,
+            "y": 253,
+            "w": 103,
+            "h": 50
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 748,
+            "y": 1024,
+            "w": 103,
+            "h": 50
+          },
+          "sourceSize": {
+            "w": 1600,
+            "h": 1600
+          }
+        },
+        {
+          "filename": "trigger/2",
+          "frame": {
+            "x": 248,
+            "y": 253,
+            "w": 103,
+            "h": 50
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 748,
+            "y": 1024,
+            "w": 103,
+            "h": 50
+          },
+          "sourceSize": {
+            "w": 1600,
+            "h": 1600
+          }
+        },
+        {
+          "filename": "trigger/3",
+          "frame": {
+            "x": 248,
+            "y": 253,
+            "w": 103,
+            "h": 50
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 748,
+            "y": 1024,
+            "w": 103,
+            "h": 50
+          },
+          "sourceSize": {
+            "w": 1600,
+            "h": 1600
+          }
+        },
+        {
+          "filename": "under/1",
+          "frame": {
+            "x": 0,
+            "y": 280,
+            "w": 103,
+            "h": 26
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 748,
+            "y": 1050,
+            "w": 103,
+            "h": 26
+          },
+          "sourceSize": {
+            "w": 1600,
+            "h": 1600
+          }
+        },
+        {
+          "filename": "under/2",
+          "frame": {
+            "x": 0,
+            "y": 280,
+            "w": 103,
+            "h": 26
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 748,
+            "y": 1050,
+            "w": 103,
+            "h": 26
+          },
+          "sourceSize": {
+            "w": 1600,
+            "h": 1600
+          }
+        },
+        {
+          "filename": "under/3",
+          "frame": {
+            "x": 0,
+            "y": 280,
+            "w": 103,
+            "h": 26
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 748,
+            "y": 1050,
+            "w": 103,
+            "h": 26
+          },
+          "sourceSize": {
+            "w": 1600,
+            "h": 1600
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/atlas-packer"
+  }
+}

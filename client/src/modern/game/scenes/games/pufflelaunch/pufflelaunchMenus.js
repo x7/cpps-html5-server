@@ -191,8 +191,6 @@ export class Menus {
         if(achievement != null) {
             this.game.achievementUnlocked(achievement);
         }
-
-        // TODO: furniture rewards 683 and 684 aren't sent anywhere
     }
 
     stepPopup() {

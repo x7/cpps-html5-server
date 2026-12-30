@@ -1,18 +1,17 @@
 import { FIRE_FRAME } from "../scenes/world/rooms/pizzaparlor/pizzaOven.js";
 import { setDigEnabled } from "./puffleDigHelper.js";
-import { getRoomPlayer } from "./puffleHelper";
+import { updateWalkingPuffle } from "./puffleHelper";
 
 // the owner's puffle waits until the oven is done, the others only see it eat
 
 export function handlePuffleMeal({ owner, puffle }) {
-    const penguin = getRoomPlayer(owner);
-    const walkingPuffle = penguin?.walkingPuffle;
-    if(walkingPuffle?.puffle?.id !== puffle.id) {
+    const update = updateWalkingPuffle(owner, puffle);
+    if(update == null) {
         return;
     }
 
-    const foodBefore = walkingPuffle.puffle.food;
-    Object.assign(walkingPuffle.puffle, puffle);
+    const { penguin, before } = update;
+    const { walkingPuffle } = penguin;
     if(!walkingPuffle.isShown()) {
         return;
     }
@@ -28,7 +27,7 @@ export function handlePuffleMeal({ owner, puffle }) {
     walkingPuffle.playMeal(FIRE_FRAME, () => {
         setDigEnabled(true);
         if(oven?.scene.pizzaOven === oven && oven.scene.sys.isActive()) {
-            oven.showStats(penguin.getX(), penguin.getY(), foodBefore, puffle.food);
+            oven.showStats("food", penguin, before, puffle);
         }
     });
 }

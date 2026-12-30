@@ -1,4 +1,6 @@
 import { getMyPenguin } from "../puffles/puffleTrickHelper";
+import { RoomStatsBar } from "../puffles/puffleStatsBar.js";
+import { sendPufflePacket } from "../../network/packets/puffle/pufflePacket";
 import { sendRainbowPuffleQuestPacket } from "../../network/packets/quests/rainbowPuffleQuestPacket";
 import { canStartTask } from "./rainbowPuffleQuest";
 import { playEffect, stopEffect } from "./stationEffects.js";
@@ -14,16 +16,24 @@ export const PUFFLE_SLEEP = 78;
 export const STATION_TIME = 5000;
 export const LONG_STATION_TIME = 7000;
 
+const TASK_STATS = ["play", "clean", "food", "rest"];
+
 export function setupHotelStations(scene, stations) {
     scene.hotelStations = stations.map((station) => ({ ...station, lastStep: null, visit: null, used: false }));
     for(const station of scene.hotelStations) {
         scene.triggers.push([station.trigger, () => onStationTrigger(scene, station)]);
     }
 
-    const leaveStations = () => leaveFinishedStations(scene);
-    scene.events.on("postupdate", leaveStations);
+    const statsBar = new RoomStatsBar(scene);
+    scene.statsBar = statsBar;
+    const updateStations = (time, delta) => {
+        leaveFinishedStations(scene);
+        statsBar.update(delta);
+    };
+    scene.events.on("postupdate", updateStations);
     scene.events.once("shutdown", () => {
-        scene.events.off("postupdate", leaveStations);
+        scene.events.off("postupdate", updateStations);
+        scene.statsBar = null;
         for(const station of scene.hotelStations) {
             endVisit(scene, station);
         }
@@ -80,8 +90,6 @@ function startVisit(scene, station, puffle) {
     if(station.duration != null) {
         visit.timer = scene.time.delayedCall(station.duration, finishTask);
     }
-
-    // TODO: show the puffle stats bar widget when a station finishes
 }
 
 function startSounds(scene, station) {
@@ -102,7 +110,7 @@ function startPuffle(station, puffle, finishTask) {
 
     if(station.clip != null) {
         const onClipDone = station.completeOnClip ? finishTask : () => {};
-        puffle.playClip("hotelcare", `${station.clip};`, null, null, onClipDone);
+        puffle.playHotelClip(station.clip, onClipDone);
     }
 }
 
@@ -140,6 +148,7 @@ function stopPuffle(station, puffle) {
 }
 
 function completeTask(task) {
+    sendPufflePacket("station", { stat: TASK_STATS[task - 1] });
     if(canStartTask(task)) {
         sendRainbowPuffleQuestPacket("task_complete", { task: task - 1 });
     }

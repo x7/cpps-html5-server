@@ -4,6 +4,7 @@ import { RoomScene } from "../RoomScene";
 import { createCollisionMap } from "../roomSceneHelper.js";
 import { LONG_STATION_TIME, PUFFLE_DANCE, PUFFLE_SLEEP, PUFFLE_STAND, STATION_TIME, setupHotelStations } from "../../../../quests/hotelStationHelper";
 import { onRainbowCannonTrigger, trackCannonStatus } from "../../../../quests/rainbowCannonHelper.js";
+import { preloadStatsBar } from "../../../../puffles/puffleStatsBar.js";
 import { SCENE_CLOSEUP_HOTEL_ELEVATOR, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST, SCENE_ROOM_PUFFLE_HOTEL_ROOF } from "../../../sceneNames";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
@@ -47,6 +48,8 @@ export class PuffleHotelRoof extends RoomScene {
 	}
 
 	preloadContent() {
+		preloadStatsBar(this);
+
 		this.assetManager.load({
 			scene: this,
 			type: ASSET_TYPES.MULTIATLAS,
