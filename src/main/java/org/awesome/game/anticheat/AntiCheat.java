@@ -3,6 +3,7 @@ package org.awesome.game.anticheat;
 import org.awesome.auth.PlayerPrincipal;
 import org.awesome.database.operations.LogOperations;
 import org.awesome.game.anticheat.checks.CheckpointCheck;
+import org.awesome.game.anticheat.checks.DigCheck;
 import org.awesome.game.anticheat.checks.MovementCheck;
 import org.awesome.game.anticheat.checks.SaveCheck;
 import org.awesome.game.anticheat.checks.ScoreCheck;
@@ -16,7 +17,7 @@ import org.awesome.websocket.packets.PacketTypes;
 import java.util.List;
 
 public class AntiCheat {
-    private final List<Check> checks = List.of(new CheckpointCheck(), new ScoreCheck(), new StampCheck(), new SaveCheck(), new MovementCheck());
+    private final List<Check> checks = List.of(new CheckpointCheck(), new ScoreCheck(), new StampCheck(), new SaveCheck(), new MovementCheck(), new DigCheck());
     private boolean banned;
 
     public synchronized boolean allows(PacketTypes type, Packet packet) {

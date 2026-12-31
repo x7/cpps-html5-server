@@ -6,6 +6,7 @@ import org.awesome.websocket.packets.PacketTypes;
 import java.util.concurrent.TimeUnit;
 
 public abstract class Check {
+    protected static final int NEVER_BAN = 0;
     private static final long FORGIVE_TIME = TimeUnit.MINUTES.toNanos(10);
 
     private final String name;
@@ -37,10 +38,14 @@ public abstract class Check {
     }
 
     public boolean isOverLimit() {
-        return flags >= maxFlags;
+        return maxFlags != NEVER_BAN && flags >= maxFlags;
     }
 
     public String describe(String reason) {
+        if(maxFlags == NEVER_BAN) {
+            return name + ", " + reason;
+        }
+
         return name + ", " + reason + " (" + flags + "/" + maxFlags + ")";
     }
 }
