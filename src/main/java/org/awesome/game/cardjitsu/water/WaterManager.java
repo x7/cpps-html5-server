@@ -5,7 +5,9 @@ import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
 import org.awesome.game.cardjitsu.CardJitsuManager;
 import org.awesome.game.world.GameWorld;
+import org.awesome.util.RateLimit;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -19,6 +21,8 @@ public class WaterManager {
     private static final int SENSEI_SEAT = 1;
     private static final int SENSEI_RANK = 5;
 
+    // loading, the countdown and walking back to a mat take longer than this
+    private static final RateLimit raceLimit = new RateLimit(10, Duration.ofMinutes(2));
     private static final Map<String, WaterGame> games = new HashMap<>();
     private static final ScheduledExecutorService timer = Executors.newSingleThreadScheduledExecutor();
 
@@ -87,6 +91,20 @@ public class WaterManager {
             case "throw" -> game.playCard(player, value);
             case "jump" -> game.move(player, value);
         }
+    }
+
+    static void countRace(GameWorld world, WaterPlayer player) {
+        raceLimit.tryUse(world.getUser(player.username()));
+    }
+
+    public static String findReadyProblem(GameWorld world, String username) {
+        return raceLimit.isUsedUp(world.getUser(username)) ? "finished 10 races in 2 minutes" : null;
+    }
+
+    public static synchronized String findMoveProblem(GameWorld world, String username, String choice, int value) {
+        WaterGame game = games.get(world.getUser(username));
+
+        return game != null && choice.equals("jump") ? game.findProblem(game.getPlayer(username), value) : null;
     }
 
     public static synchronized void leave(GameWorld world, String username) {

@@ -1,5 +1,6 @@
 package org.awesome.game.cardjitsu.fire;
 
+import org.awesome.game.cardjitsu.AnimationWatch;
 import org.awesome.game.cardjitsu.Card;
 import org.awesome.game.cardjitsu.CardPlayer;
 import org.awesome.game.cardjitsu.DealtCard;
@@ -13,6 +14,7 @@ public class FirePlayer extends CardPlayer {
     private static final int HAND_SIZE = 5;
     private static final int START_ENERGY = 6;
 
+    private final AnimationWatch animations = new AnimationWatch();
     private int energy = START_ENERGY;
     private int wonEnergy;
     private boolean lostEnergy;
@@ -23,6 +25,10 @@ public class FirePlayer extends CardPlayer {
     public FirePlayer(String username, String displayName, int userId, int seat, int color, int rank, List<Card> deck, int space) {
         super(username, displayName, userId, seat, color, rank, deck);
         this.space = space;
+    }
+
+    public AnimationWatch animations() {
+        return animations;
     }
 
     public int energy() {

@@ -1,5 +1,6 @@
 package org.awesome.game.cardjitsu.snow;
 
+import org.awesome.game.cardjitsu.AnimationWatch;
 import org.awesome.game.world.GameWorld;
 
 import java.util.ArrayList;
@@ -33,6 +34,8 @@ public abstract class SnowGame {
     private ScheduledFuture<?> timer;
     private boolean isStarted;
     private int secondsLeft;
+    private long playStartedAt;
+    private int shortestTime;
     protected int coins;
     protected int experience;
 
@@ -81,6 +84,7 @@ public abstract class SnowGame {
             "map", getMap(),
             "ninjas", board.ninjas().stream().map(SnowNinja::toMap).toList()
         ));
+        players.forEach(player -> player.animations().start(0));
         waitForPlayers(LOADING_TIME, this::start);
     }
 
@@ -109,8 +113,8 @@ public abstract class SnowGame {
         }
 
         player.setReady(true);
-        if(players.stream().allMatch(SnowPlayer::isReady)) {
-            continueGame();
+        if(isEveryoneReady()) {
+            continueWhenReady();
             return;
         }
 
@@ -120,13 +124,36 @@ public abstract class SnowGame {
     }
 
     private void continueWhenReady() {
-        if(players.stream().allMatch(SnowPlayer::isReady)) {
-            continueGame();
+        if(!isEveryoneReady()) {
+            return;
         }
+
+        long timeLeft = shortestTime - AnimationWatch.getMillisSince(playStartedAt);
+        if(timeLeft > 0) {
+            startTimer(this::continueGame, (int) timeLeft);
+            return;
+        }
+
+        continueGame();
+    }
+
+    private boolean isEveryoneReady() {
+        return players.stream().allMatch(SnowPlayer::isReady);
+    }
+
+    public String finishAnimation(String username) {
+        String problem = findPlayer(username).animations().finish();
+        if(problem != null) {
+            // still counts, or the others would have to wait for the cheater
+            ready(username);
+        }
+
+        return problem;
     }
 
     private void continueGame() {
         stopTimer();
+        players.stream().filter(player -> !player.isReady()).forEach(player -> player.animations().allowSkipping());
         Runnable next = nextStep;
         nextStep = null;
         if(step == Step.PLAYING && next != null) {
@@ -144,6 +171,14 @@ public abstract class SnowGame {
     }
 
     protected void play(Runnable next) {
+        playStartedAt = System.nanoTime();
+        shortestTime = 0;
+        for(SnowPlayer player : players) {
+            int time = steps.getShortestTime(player);
+            player.animations().start(time);
+            shortestTime = Math.max(shortestTime, time);
+        }
+
         waitForPlayers(PLAY_TIME, next);
         sendSteps("play");
     }

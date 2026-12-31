@@ -1,5 +1,6 @@
 package org.awesome.game.cardjitsu.water;
 
+import org.awesome.game.cardjitsu.AnimationWatch;
 import org.awesome.game.cardjitsu.Card;
 import org.awesome.game.cardjitsu.SuitProgress;
 import org.awesome.game.world.GameWorld;
@@ -22,6 +23,7 @@ public class WaterGame {
     private static final int CARD_DELAY = 2000;
     private static final int SENSEI_DELAY = 500;
     private static final int SLOW_SENSEI_DELAY = 3000;
+    private static final long SHORTEST_RACE = 2000;
 
     private enum Step { LOADING, RACING, OVER }
 
@@ -31,6 +33,7 @@ public class WaterGame {
     private final List<ScheduledFuture<?>> timers = new ArrayList<>();
     private Step step = Step.LOADING;
     private int secondsLeft = LOADING_SECONDS;
+    private long startedAt;
 
     public WaterGame(GameWorld world, List<WaterPlayer> players) {
         this.world = world;
@@ -104,6 +107,7 @@ public class WaterGame {
 
     private void start() {
         step = Step.RACING;
+        startedAt = System.nanoTime();
         stopTimers();
         sendToRacing(createStartMessage());
 
@@ -183,12 +187,36 @@ public class WaterGame {
 
     public void move(WaterPlayer player, int cellId) {
         WaterCell cell = findCell(player, cellId);
-        if(cell == null || !cell.isEmpty() || cell.isOccupied()) {
+        if(!canJumpTo(cell) || player.isInAir() || isTooSoonForGong(cell)) {
             fizzle(player, cellId);
             return;
         }
 
+        player.startJump();
         jump(player, cell);
+    }
+
+    private static boolean canJumpTo(WaterCell cell) {
+        return cell != null && cell.isEmpty() && !cell.isOccupied();
+    }
+
+    private boolean isTooSoonForGong(WaterCell cell) {
+        return board.isGongRow(cell) && AnimationWatch.getMillisSince(startedAt) < SHORTEST_RACE;
+    }
+
+    public String findProblem(WaterPlayer player, int cellId) {
+        WaterCell cell = findCell(player, cellId);
+        if(!canJumpTo(cell)) {
+            return null;
+        }
+
+        if(isTooSoonForGong(cell) && !player.wasTooFast()) {
+            player.setTooFast();
+
+            return "reached the gong in " + AnimationWatch.getMillisSince(startedAt) + " ms";
+        }
+
+        return player.couldReach(cell) ? null : "jumped again before landing";
     }
 
     void jump(WaterPlayer player, WaterCell cell) {
@@ -234,6 +262,7 @@ public class WaterGame {
 
         boolean againstSensei = getSensei() != null;
         if(!againstSensei) {
+            WaterManager.countRace(world, player);
             WaterProgress.addExperience(world, player, players.size(), fell);
         }
 

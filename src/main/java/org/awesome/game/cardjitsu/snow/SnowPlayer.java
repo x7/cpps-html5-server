@@ -1,5 +1,6 @@
 package org.awesome.game.cardjitsu.snow;
 
+import org.awesome.game.cardjitsu.AnimationWatch;
 import org.awesome.game.cardjitsu.Card;
 import org.awesome.game.cardjitsu.CardPlayer;
 
@@ -13,6 +14,7 @@ public class SnowPlayer extends CardPlayer {
     private static final int FULL_STAMINA = 10;
     private static final int STAMINA_PER_ACTION = 2;
 
+    private final AnimationWatch animations = new AnimationWatch();
     private final SnowElement element;
     private final List<Card> heldCards = new ArrayList<>();
     private final Set<Integer> earnedStamps = new HashSet<>();
@@ -28,6 +30,10 @@ public class SnowPlayer extends CardPlayer {
         this.element = element;
         this.hasReviveCard = member;
         this.cardsLeft = powerCards.size();
+    }
+
+    public AnimationWatch animations() {
+        return animations;
     }
 
     public SnowElement element() {

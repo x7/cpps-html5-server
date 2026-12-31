@@ -15,7 +15,6 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 public class FireManager {
-    private static final int STEP_SECONDS = 22;
     private static final int SENSEI_SEAT = 1;
     private static final int SENSEI_RANK = 5;
 
@@ -56,8 +55,8 @@ public class FireManager {
         CardJitsuManager.send(world, player, "card_fire", message);
     }
 
-    static void startTimer(FireGame game, int stepId) {
-        timer.schedule(() -> timeOut(game, stepId), STEP_SECONDS, TimeUnit.SECONDS);
+    static void startTimer(FireGame game, int stepId, long delay) {
+        timer.schedule(() -> timeOut(game, stepId), delay, TimeUnit.MILLISECONDS);
     }
 
     private static synchronized void timeOut(FireGame game, int stepId) {
@@ -73,6 +72,33 @@ public class FireManager {
         if(game != null) {
             game.ready(game.getPlayer(username));
         }
+    }
+
+    // a flagged move still counts, or the others would have to wait for the cheater
+    public static synchronized String findReadyProblem(GameWorld world, String username) {
+        FireGame game = games.get(world.getUser(username));
+
+        if(game == null) {
+            return null;
+        }
+
+        FirePlayer player = game.getPlayer(username);
+        String problem = player.animations().finish();
+        if(problem != null) {
+            game.ready(player);
+        }
+
+        return problem;
+    }
+
+    public static synchronized String findMoveProblem(GameWorld world, String username, String choice, int value) {
+        FireGame game = games.get(world.getUser(username));
+        String problem = game == null ? null : game.findProblem(game.getPlayer(username), choice);
+        if(problem != null) {
+            choose(world, username, choice, value);
+        }
+
+        return problem;
     }
 
     public static synchronized void chooseElement(GameWorld world, String username, String element) {

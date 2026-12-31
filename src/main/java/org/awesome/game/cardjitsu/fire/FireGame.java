@@ -1,5 +1,6 @@
 package org.awesome.game.cardjitsu.fire;
 
+import org.awesome.game.cardjitsu.AnimationWatch;
 import org.awesome.game.cardjitsu.Card;
 import org.awesome.game.cardjitsu.CardData;
 import org.awesome.game.cardjitsu.DealtCard;
@@ -11,7 +12,11 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class FireGame {
     private static final int TABLET_COUNT = 6;
+    private static final int STEP_MILLIS = 22000;
     private static final int FIRE_SUIT_RANK = 4;
+    private static final int SPIN_TIME = 2000;
+    private static final int RESULT_TIME = 2000;
+    private static final int TURN_TIME = SPIN_TIME + RESULT_TIME;
 
     private enum Step { LOADING, CHOOSE_SPACE, CHOOSE_ELEMENT, CHOOSE_OPPONENT, BATTLE, SYNC, OVER }
 
@@ -25,6 +30,7 @@ public class FireGame {
     private int tablet;
     private int placesLeft;
     private int stepId;
+    private long turnStartedAt;
 
     public FireGame(GameWorld world, List<FirePlayer> players) {
         this.world = world;
@@ -53,9 +59,17 @@ public class FireGame {
     }
 
     private void tryNextTurn() {
-        if(getPlayingPlayers().stream().allMatch(player -> player.isBot() || player.isSynced())) {
-            startTurn();
+        if(!getPlayingPlayers().stream().allMatch(player -> player.isBot() || player.isSynced())) {
+            return;
         }
+
+        long timeLeft = TURN_TIME - AnimationWatch.getMillisSince(turnStartedAt);
+        if(step == Step.SYNC && timeLeft > 0) {
+            FireManager.startTimer(this, stepId, timeLeft);
+            return;
+        }
+
+        startTurn();
     }
 
     private void startTurn() {
@@ -66,6 +80,7 @@ public class FireGame {
         activePlayer = getNextPlayer();
         spinAmount = ThreadLocalRandom.current().nextInt(TABLET_COUNT) + 1;
         tablet = 0;
+        turnStartedAt = System.nanoTime();
         startStep(Step.CHOOSE_SPACE);
 
         for(FirePlayer player : getPlayingPlayers()) {
@@ -88,7 +103,7 @@ public class FireGame {
     private void startStep(Step nextStep) {
         step = nextStep;
         stepId++;
-        FireManager.startTimer(this, stepId);
+        FireManager.startTimer(this, stepId, STEP_MILLIS);
     }
 
     private FirePlayer getNextPlayer() {
@@ -233,7 +248,7 @@ public class FireGame {
             "results", battle.results(),
             "places", getPlaces()
         );
-        watchers.forEach(player -> send(player, result));
+        watchers.forEach(player -> showResult(player, result));
         battle.players().forEach(player -> FireProgress.onBattle(world, player));
         finishedPlayers.forEach(this::finish);
 
@@ -243,6 +258,20 @@ public class FireGame {
         }
 
         startStep(Step.SYNC);
+    }
+
+    private void showResult(FirePlayer player, Map<String, Object> result) {
+        player.animations().start(battle.players().contains(player) ? RESULT_TIME : 0);
+        send(player, result);
+    }
+
+    public String findProblem(FirePlayer player, String choice) {
+        long turnTime = AnimationWatch.getMillisSince(turnStartedAt);
+        if(choice.equals("space") && step == Step.CHOOSE_SPACE && player == activePlayer && turnTime < SPIN_TIME / 2) {
+            return "moved " + turnTime + " ms after the turn started";
+        }
+
+        return null;
     }
 
     private List<FirePlayer> givePlaces() {

@@ -22,6 +22,7 @@ export class SnowGame {
         this.fighters = new Map();
         this.queue = [];
         this.isPlaying = false;
+        this.isAnimating = false;
         this.element = null;
         this.board = null;
         this.hud = null;
@@ -58,7 +59,7 @@ export class SnowGame {
     }
 
     hurryUp() {
-        const isBehind = this.isPlaying && this.board != null && this.queue.some(({ type }) => type === "turn" || type === "play");
+        const isBehind = this.isAnimating && this.queue.some(({ type }) => type === "turn" || type === "play");
         this.setSpeed(isBehind ? 50 : 1);
     }
 
@@ -111,6 +112,7 @@ export class SnowGame {
     }
 
     async playTurn({ steps }) {
+        this.isAnimating = true;
         if(this.loading != null) {
             this.loading.remove();
             this.loading = null;
@@ -119,6 +121,7 @@ export class SnowGame {
         }
 
         await this.steps.play(steps);
+        this.isAnimating = false;
         if(this.payout == null) {
             this.scene.sendReady();
         }

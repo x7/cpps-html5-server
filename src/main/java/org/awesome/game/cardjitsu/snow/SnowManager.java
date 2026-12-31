@@ -127,6 +127,12 @@ public class SnowManager {
         }
     }
 
+    public static synchronized String findReadyProblem(GameWorld world, String username) {
+        SnowGame game = games.get(world.getUser(username));
+
+        return game == null ? null : game.finishAnimation(username);
+    }
+
     public static synchronized void choose(GameWorld world, String username, String choice, int value, SnowTile tile) {
         SnowGame game = games.get(world.getUser(username));
         if(game != null) {

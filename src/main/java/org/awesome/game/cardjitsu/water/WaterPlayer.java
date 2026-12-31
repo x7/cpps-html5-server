@@ -9,14 +9,20 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 public class WaterPlayer extends CardPlayer {
     private static final int START_CARDS = 5;
     private static final int MAX_CARDS = 10;
+    private static final long JUMP_TIME = TimeUnit.MILLISECONDS.toNanos(500);
+    private static final long SPARE_TIME = TimeUnit.SECONDS.toNanos(1);
 
     private final List<Card> ownedCards;
     private final List<Card> pile = new ArrayList<>();
     private WaterCell cell;
+    private WaterCell lastCell;
+    private long landsAt = System.nanoTime();
+    private boolean tooFast;
     private DealtCard chosenCard;
     private int dealtCards;
     private int place;
@@ -82,8 +88,30 @@ public class WaterPlayer extends CardPlayer {
             cell.setOccupied(false);
         }
 
+        lastCell = cell;
         cell = newCell;
         cell.setOccupied(true);
+    }
+
+    public boolean isInAir() {
+        return System.nanoTime() < landsAt;
+    }
+
+    public void startJump() {
+        landsAt = Math.max(landsAt, System.nanoTime() - SPARE_TIME) + JUMP_TIME;
+    }
+
+    public boolean wasTooFast() {
+        return tooFast;
+    }
+
+    public void setTooFast() {
+        tooFast = true;
+    }
+
+    // they can click a second stone before the first jump shows up, but only next to where they stood
+    public boolean couldReach(WaterCell target) {
+        return !isInAir() || lastCell == null || lastCell.isNextTo(target);
     }
 
     public int place() {
