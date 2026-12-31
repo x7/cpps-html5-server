@@ -12,20 +12,19 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class DanceFloor {
     private static final int MAX_DANCERS = 15;
-    private static final int MAX_SCORE = 999999;
     private static final int EMPTY_FLOOR_WAIT = 30000;
     private static final int RESULT_WAIT = 1500;
-    private static final int[] SONG_LENGTHS = { 123000, 117000, 124000, 130000, 139000, 118000 };
+    private static final int SPARE_MILLIS = 500;
 
     private final GameWorld world;
     private final Map<String, String> queue = new LinkedHashMap<>();
     private final Map<String, Dancer> dancers = new LinkedHashMap<>();
     private ScheduledFuture<?> nextRound;
     private long nextSongTime;
-    private int nextSong = ThreadLocalRandom.current().nextInt(SONG_LENGTHS.length);
-
-    private record Dancer(String displayName, int score) {
-    }
+    private int nextSong = ThreadLocalRandom.current().nextInt(DanceSongs.count());
+    private int song;
+    private int seed;
+    private long startedAt;
 
     public DanceFloor(GameWorld world) {
         this.world = world;
@@ -55,13 +54,36 @@ public class DanceFloor {
         }
     }
 
-    public synchronized void setScore(String username, int score) {
+    public synchronized String findProblem(String username, DanceKeys keys) {
         Dancer dancer = dancers.get(username);
-        if(dancer == null || score <= dancer.score()) {
+        if(dancer == null || keys.seed() != seed) {
+            return null;
+        }
+
+        double songTime = (System.nanoTime() - startedAt) / 1e6;
+        double lastTime = dancer.getLastTime();
+        for(DanceKeys.Key key : keys.keys()) {
+            if(key.time() < lastTime) {
+                return "keys went back in time";
+            }
+
+            if(key.time() > songTime + SPARE_MILLIS) {
+                return "pressed a key %.1f seconds before that part of the song".formatted((key.time() - songTime) / 1000);
+            }
+
+            lastTime = key.time();
+        }
+
+        return null;
+    }
+
+    public synchronized void playKeys(String username, DanceKeys keys) {
+        Dancer dancer = dancers.get(username);
+        if(dancer == null || keys.seed() != seed) {
             return;
         }
 
-        dancers.put(username, new Dancer(dancer.displayName(), Math.min(score, MAX_SCORE)));
+        dancer.play(keys, song);
         sendScores("scores");
     }
 
@@ -86,21 +108,22 @@ public class DanceFloor {
     }
 
     private void startRound() {
-        queue.forEach((username, displayName) -> dancers.put(username, new Dancer(displayName, 0)));
+        queue.forEach((username, displayName) -> dancers.put(username, new Dancer(displayName)));
         queue.clear();
 
-        int song = nextSong;
-        nextSong = (nextSong + 1) % SONG_LENGTHS.length;
-        scheduleRound(SONG_LENGTHS[song] + RESULT_WAIT);
+        song = nextSong;
+        nextSong = (nextSong + 1) % DanceSongs.count();
+        scheduleRound(DanceSongs.getLength(song) + RESULT_WAIT);
 
-        int seed = ThreadLocalRandom.current().nextInt(Integer.MAX_VALUE);
+        seed = ThreadLocalRandom.current().nextInt(1, Integer.MAX_VALUE);
+        startedAt = System.nanoTime();
         dancers.keySet().forEach(username -> send(username, Map.of("action", "start", "song", song, "seed", seed)));
         sendScores("scores");
     }
 
     private void sendScores(String action) {
         List<Map<String, Object>> scores = new ArrayList<>();
-        dancers.forEach((username, dancer) -> scores.add(Map.of("username", username, "name", dancer.displayName(), "score", dancer.score())));
+        dancers.forEach((username, dancer) -> scores.add(Map.of("username", username, "name", dancer.getDisplayName(), "score", dancer.getScore())));
         dancers.keySet().forEach(username -> send(username, Map.of("action", action, "scores", scores)));
     }
 

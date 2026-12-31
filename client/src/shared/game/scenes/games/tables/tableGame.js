@@ -1,3 +1,4 @@
+import { receiveEarlyMessages } from '../../../tables/roomTables.js';
 import { BaseScene } from '../../baseScene.js';
 
 export class TableGameScene extends BaseScene {
@@ -18,5 +19,6 @@ export class TableGameScene extends BaseScene {
 		this.started = data.started ?? false;
 		this.over = false;
 		this.closed = false;
+		this.events.once("create", () => receiveEarlyMessages(this));
 	}
 }

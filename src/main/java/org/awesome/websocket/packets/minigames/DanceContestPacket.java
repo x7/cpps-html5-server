@@ -4,6 +4,7 @@ import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.dance.DanceFloor;
+import org.awesome.game.dance.DanceKeys;
 import org.awesome.game.dance.DanceManager;
 import org.awesome.game.minigames.MinigameManager;
 import org.awesome.websocket.packets.Packet;
@@ -19,7 +20,14 @@ public class DanceContestPacket implements PacketHandler {
         switch(packet.getText("action")) {
             case "join" -> join(packet, floor);
             case "leave" -> floor.leave(packet.username());
-            case "score" -> floor.setScore(packet.username(), packet.getNumber("score", 0));
+            case "keys" -> playKeys(packet, floor);
+        }
+    }
+
+    private void playKeys(Packet packet, DanceFloor floor) {
+        DanceKeys keys = DanceKeys.read(packet);
+        if(keys != null) {
+            floor.playKeys(packet.username(), keys);
         }
     }
 

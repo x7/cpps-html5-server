@@ -1,12 +1,12 @@
-import Phaser from "phaser";
 import { getClip } from "../timeline/player/missingClip.js";
 import { getText } from "../timeline/timelineGameHelper.js";
 import { getJudgesOpinion, getRandomTipText, startSong } from "./danceGame.js";
-import { getTimer } from "./danceHelper.js";
+import { createSeededRandom, getTimer } from "./danceHelper.js";
 import { loadMenu, updateSpeechBubble } from "./danceMenus.js";
 import { setMultiplayerScoreVisibility } from "./danceNotes.js";
 
-const SCORE_SEND_TIME = 3000;
+const KEY_SEND_TIME = 3000;
+const MAX_UNSENT_KEYS = 100;
 const MAX_DANCERS = 15;
 const MAX_NAME_LENGTH = 12;
 const NAME_HEIGHT = 31.25;
@@ -19,7 +19,7 @@ const DIFFICULTY_TEXTS = [
 ];
 
 export function createFloor(state = null) {
-    return { state: state, song: 0, songTime: 0, random: Math.random, scores: [], sendTime: 0, tip: null };
+    return { state: state, song: 0, songTime: 0, random: Math.random, seed: 0, keys: [], scores: [], sendTime: 0, tip: null };
 }
 
 export function isMultiplayer(engine) {
@@ -41,8 +41,21 @@ export function leaveFloor(engine) {
     engine.scene.sendDanceContest({ "action": "leave" });
 }
 
-export function sendScore(engine) {
-    engine.scene.sendDanceContest({ "action": "score", "score": engine.currentScore });
+// the server works out the score from these
+export function recordKey(engine, type, down) {
+    if(engine.floor.state === "dancing") {
+        engine.floor.keys.push([engine.elapsedTimeMillis, type, down]);
+    }
+}
+
+export function sendKeys(engine) {
+    const { seed, keys } = engine.floor;
+    if(keys.length === 0) {
+        return;
+    }
+
+    engine.floor.keys = [];
+    engine.scene.sendDanceContest({ "action": "keys", "seed": seed, "difficulty": engine.currentDifficulty, "keys": keys });
 }
 
 export function updateFloor(engine) {
@@ -52,9 +65,18 @@ export function updateFloor(engine) {
         return;
     }
 
-    if(floor.state === "dancing" && engine.isPlayingGame && engine.elapsedTimeMillis > floor.sendTime + SCORE_SEND_TIME) {
-        floor.sendTime += SCORE_SEND_TIME;
-        sendScore(engine);
+    if(floor.state !== "dancing" || !engine.isPlayingGame) {
+        return;
+    }
+
+    if(engine.elapsedTimeMillis > floor.sendTime + KEY_SEND_TIME) {
+        floor.sendTime += KEY_SEND_TIME;
+        sendKeys(engine);
+    }
+
+    // too many in one packet and the server closes the connection
+    if(floor.keys.length >= MAX_UNSENT_KEYS) {
+        sendKeys(engine);
     }
 }
 
@@ -70,9 +92,9 @@ const FLOOR_ACTIONS = {
         loadMenu(engine.menu, "waiting");
     },
     start: (engine, { song, seed }) => {
-        const generator = new Phaser.Math.RandomDataGenerator([String(seed)]);
         engine.floor = createFloor("dancing");
-        engine.floor.random = () => generator.frac();
+        engine.floor.seed = seed;
+        engine.floor.random = createSeededRandom(seed);
         engine.currentSong = song;
         loadMenu(engine.menu, "startSong");
         startSong(engine);

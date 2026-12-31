@@ -127,11 +127,11 @@ function setTileArt(tile, frame) {
     tile.setFrame(`sand/${tile.sandShape}:${frame - 1}`);
 }
 
-function playLoop(sprite, name) {
+function playLoop(sprite, name, startFrame = 0) {
     const key = `treasurehunt_${name}`;
     sprite.visible = true;
     sprite.off("animationcomplete");
-    sprite.play(key);
+    sprite.play({ key: key, startFrame: startFrame });
     sprite.on("animationcomplete", () => {
         sprite.play({ key: key, startFrame: randomInt(50) + 1 });
     });
@@ -144,13 +144,7 @@ function stopLoop(sprite) {
 }
 
 export function loadBoard(scene, board) {
-    scene.gemSpots = [];
-    scene.treasures = createGrid((row, column) => {
-        const treasure = board[row * GRID_SIZE + column];
-        placeTreasure(scene, row, column, treasure);
-
-        return treasure;
-    });
+    showTreasures(scene, board);
     scene.replay = board.slice(GRID_SIZE * GRID_SIZE);
     for(const move of scene.replay) {
         applyDig(scene, move);
@@ -159,13 +153,24 @@ export function loadBoard(scene, board) {
     playReplay(scene);
 }
 
+// the server only sends the treasures that can be seen
+function showTreasures(scene, visibleTreasures) {
+    scene.treasures.flat().forEach((oldTreasure, cell) => {
+        const treasure = visibleTreasures[cell];
+        if(treasure !== oldTreasure) {
+            placeTreasure(scene, Math.floor(cell / GRID_SIZE), cell % GRID_SIZE, treasure);
+        }
+    });
+}
+
 function placeTreasure(scene, row, column, treasure) {
+    scene.treasures[row][column] = treasure;
     if(treasure === GEM || treasure === RARE_GEM) {
         scene.gemSpots.push({ row: row, column: column });
     }
 
     if(treasure === COIN) {
-        playLoop(scene.squares[row][column], "coin");
+        playLoop(scene.squares[row][column], "coin", randomInt(50) + 1);
     }
 }
 
@@ -308,11 +313,12 @@ function startGame(scene, packet) {
     }
 }
 
-function playMove(scene, { seat, move }) {
+function playMove(scene, { seat, move, treasures }) {
     if(seat === scene.seat) {
         scene.sent = false;
     }
 
+    showTreasures(scene, treasures);
     applyDig(scene, move);
     setTurn(scene, 1 - seat);
     playDig(scene, move);

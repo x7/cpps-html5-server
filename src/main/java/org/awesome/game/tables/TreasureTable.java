@@ -22,6 +22,7 @@ public class TreasureTable extends Table {
     private static final int GEM = 2;
     private static final int GEM_PIECE = 3;
     private static final int RARE_GEM = 4;
+    private static final int SHINE = 5;
 
     private static final int STAMP_GROUP = 56;
     private static final int GEM_SKILLS = 414;
@@ -46,10 +47,41 @@ public class TreasureTable extends Table {
             return List.of();
         }
 
-        List<Integer> board = new ArrayList<>(flatten(treasures));
+        List<Integer> board = new ArrayList<>(getVisibleTreasures());
         board.addAll(moves);
 
         return board;
+    }
+
+    // players only get what they can see, the rest would show cheaters where to dig
+    private List<Integer> getVisibleTreasures() {
+        List<Integer> visible = new ArrayList<>();
+        for(int cell = 0; cell < SIZE * SIZE; cell++) {
+            visible.add(getVisibleTreasure(cell / SIZE, cell % SIZE));
+        }
+
+        return visible;
+    }
+
+    private int getVisibleTreasure(int row, int column) {
+        int treasure = treasures[row][column];
+        boolean rowDug = moves.contains(row);
+        boolean columnDug = moves.contains(SIZE + column);
+        if((rowDug && columnDug) || (isGem(treasure) && isGemTouched(row, column))) {
+            return treasure;
+        }
+
+        return treasure != EMPTY && (rowDug || columnDug) ? SHINE : EMPTY;
+    }
+
+    private boolean isGemTouched(int row, int column) {
+        boolean rowDug = moves.contains(row) || moves.contains(row + 1);
+
+        return rowDug && (moves.contains(SIZE + column) || moves.contains(SIZE + column + 1));
+    }
+
+    private static boolean isGem(int treasure) {
+        return treasure == GEM || treasure == RARE_GEM;
     }
 
     @Override
@@ -62,7 +94,7 @@ public class TreasureTable extends Table {
         moves.add(move);
         turn = 1 - turn;
 
-        return Map.of("seat", seat, "move", move);
+        return Map.of("seat", seat, "move", move, "treasures", getVisibleTreasures());
     }
 
     @Override
@@ -137,8 +169,7 @@ public class TreasureTable extends Table {
     }
 
     private boolean isFound(int row, int column, List<Integer> madeMoves) {
-        int treasure = treasures[row][column];
-        boolean gem = treasure == GEM || treasure == RARE_GEM;
+        boolean gem = isGem(treasures[row][column]);
 
         return isDug(row, column, madeMoves) && (!gem || isDug(row + 1, column + 1, madeMoves));
     }

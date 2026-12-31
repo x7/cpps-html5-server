@@ -4,8 +4,10 @@ import org.awesome.game.minigames.MinigameManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.Server;
+import org.awesome.util.RateLimit;
 import org.awesome.websocket.Messenger;
 
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -17,6 +19,8 @@ public class TableManager {
     private static final String BOOK_ROOM = "BookRoomScene";
     private static final String SHIP_QUARTERS = "ShipQuartersScene";
 
+    // the coins have to drop and the board closes after 1.5 seconds, so the game cant even go this fast
+    private static final RateLimit gameLimit = new RateLimit(15, Duration.ofSeconds(30));
     private static final Map<Server, Map<Integer, Table>> tables = new HashMap<>();
     private static final Map<String, Table> playerTables = new HashMap<>();
 
@@ -126,11 +130,16 @@ public class TableManager {
         int[] payouts = table.getPayouts();
         for(int seat = 0; seat < payouts.length; seat++) {
             String player = table.playerAt(seat);
+            gameLimit.tryUse(world.getUser(player));
             List<Integer> newStamps = table.getEarnedStamps().stream().filter(stamp -> world.getStampManager().giveStamp(world, player, stamp)).toList();
             MinigameManager.awardCoins(world, player, payouts[seat], table.getStampGroup(), newStamps, true);
         }
 
         closeTable(table);
+    }
+
+    public static boolean isPlayingTooFast(GameWorld world, String username) {
+        return gameLimit.isUsedUp(world.getUser(username));
     }
 
     private static void closeTable(Table table) {

@@ -3,13 +3,16 @@ package org.awesome.game.anticheat;
 import org.awesome.auth.PlayerPrincipal;
 import org.awesome.database.operations.LogOperations;
 import org.awesome.game.anticheat.checks.CheckpointCheck;
+import org.awesome.game.anticheat.checks.DanceCheck;
 import org.awesome.game.anticheat.checks.DigCheck;
 import org.awesome.game.anticheat.checks.HotelTaskCheck;
 import org.awesome.game.anticheat.checks.MovementCheck;
 import org.awesome.game.anticheat.checks.SaveCheck;
 import org.awesome.game.anticheat.checks.ScoreCheck;
+import org.awesome.game.anticheat.checks.SledCheck;
 import org.awesome.game.anticheat.checks.StageCrewCheck;
 import org.awesome.game.anticheat.checks.StampCheck;
+import org.awesome.game.anticheat.checks.TableCheck;
 import org.awesome.game.moderation.ModerationManager;
 import org.awesome.util.LogType;
 import org.awesome.util.Logger;
@@ -21,7 +24,8 @@ import java.util.List;
 public class AntiCheat {
     private final List<Check> checks = List.of(
         new CheckpointCheck(), new ScoreCheck(), new StampCheck(), new SaveCheck(), new MovementCheck(),
-        new DigCheck(), new HotelTaskCheck(), new StageCrewCheck()
+        new DigCheck(), new HotelTaskCheck(), new StageCrewCheck(), new SledCheck(), new DanceCheck(),
+        new TableCheck()
     );
     private boolean banned;
 

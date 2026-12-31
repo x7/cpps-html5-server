@@ -1,6 +1,7 @@
 import { DOWN, LEFT, RIGHT, UP } from "../keys.js";
 import { getClip } from "../timeline/player/missingClip.js";
 import { getText } from "../timeline/timelineGameHelper.js";
+import { recordKey } from "./danceFloor.js";
 import { handleHoldBonus, handleScoreUpdate } from "./danceGame.js";
 import { COLOURS, SONGS, getNoteHitPercentage, getTimer } from "./danceHelper.js";
 import { pressMenuKey } from "./danceMenus.js";
@@ -327,6 +328,7 @@ export function handleKeyDown(engine, code) {
     }
 
     engine.keysDown[code] = true;
+    recordKey(engine, type, true);
     const closest = getClosestValidNote(engine.notes, type, engine.elapsedTimeMillis);
     const result = handleNotePress(engine.notes, type, engine.elapsedTimeMillis, closest);
     if(result == null) {
@@ -344,6 +346,7 @@ export function handleKeyUp(engine, code) {
     }
 
     engine.keysDown[code] = false;
+    recordKey(engine, type, false);
 
     for(let index = engine.keyPresses.length - 1; index > 0; index--) {
         const note = engine.keyPresses[index];

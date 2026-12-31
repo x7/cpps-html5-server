@@ -9,6 +9,9 @@ const PROMPTS = {
     treasurehunt: "Would you like to \ndig for treasure?"
 };
 
+// moves that come in while the game is still loading
+let earlyMessages = null;
+
 export function preloadTables(scene) {
     scene.assetManager.load({
         scene: scene,
@@ -86,6 +89,7 @@ export function onJoinTable(scene, packet) {
     }
 
     api.lock(scene, true);
+    earlyMessages = [];
     scene.sceneManager.launch(api.gameScene, { room: scene, ...packet });
 }
 
@@ -119,14 +123,24 @@ function getLeaveSpot(scene, { x, y, walkAway }) {
     return { x: x * 2 - walkAway.x, y: y * 2 - walkAway.y };
 }
 
+export function receiveEarlyMessages(scene) {
+    const messages = earlyMessages ?? [];
+    earlyMessages = null;
+    messages.forEach((receive) => receive(scene));
+}
+
 export function createTableGameQueues(getScene, parse) {
     const queues = {};
     for(const [queue, receive] of Object.entries(TABLE_RECEIVERS)) {
         queues[queue] = (response) => {
+            const packet = parse(response.body);
             const scene = getScene();
-            if(scene != null) {
-                receive(scene, parse(response.body));
+            if(scene == null) {
+                earlyMessages?.push((openedScene) => receive(openedScene, packet));
+                return;
             }
+
+            receive(scene, packet);
         };
     }
 

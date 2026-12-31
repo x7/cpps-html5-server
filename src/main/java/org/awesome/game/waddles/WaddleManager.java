@@ -102,7 +102,7 @@ public class WaddleManager {
 
     public static synchronized void sendMove(GameWorld world, String username, Map<String, Object> data) {
         SledGame sledGame = sledGames.get(world.getUser(username));
-        if(sledGame == null) {
+        if(sledGame == null || sledGame.hasCheated(username)) {
             return;
         }
 
@@ -117,6 +117,18 @@ public class WaddleManager {
                 Messenger.sendToPlayer(world, player, "sled_move", move);
             }
         }
+    }
+
+    public static synchronized String playSledMove(GameWorld world, String username, Object code, Double y, Double time) {
+        SledGame sledGame = sledGames.get(world.getUser(username));
+
+        return sledGame == null ? null : sledGame.playMove(username, code, y, time);
+    }
+
+    public static synchronized String finishSled(GameWorld world, String username) {
+        SledGame sledGame = sledGames.get(world.getUser(username));
+
+        return sledGame == null ? null : sledGame.finish(username);
     }
 
     public static synchronized void setReady(GameWorld world, String username) {

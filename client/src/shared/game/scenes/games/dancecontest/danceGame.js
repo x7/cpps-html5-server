@@ -1,7 +1,7 @@
 import { getClip } from "../timeline/player/missingClip.js";
 import { getText, playSound, stopMusic } from "../timeline/timelineGameHelper.js";
 import { getTimer, startMusic, DIFFICULTY_EASY, DIFFICULTY_EXPERT, DIFFICULTY_HARD, DIFFICULTY_MEDIUM, getBeatLength, getCoinsWon, getSongNotes, SONGS, getNoteHitPercentage } from "./danceHelper.js";
-import { createFloor, isMultiplayer, leaveFloor, sendScore, updateFloor } from "./danceFloor.js";
+import { createFloor, isMultiplayer, leaveFloor, sendKeys, updateFloor } from "./danceFloor.js";
 import { createMenu, loadMenu } from "./danceMenus.js";
 import { applyQuality, createAnimation, endAnimation, showSong, startAnimation, updateHUD, removeDancer, TOTAL_DANCE_FRAMES, updateDancer } from "./danceMoves.js";
 import { createNoteManager, destroyNotes, hideNotes, initNotes, updateNotes, getMultiplier, updateNoteBonus, updateNoteCombo } from "./danceNotes.js";
@@ -146,10 +146,10 @@ export function startSong(engine) {
     engine.keyPresses = [];
     startAnimation(engine.animation, SONGS[engine.currentSong].millisPerBar / TOTAL_DANCE_FRAMES);
 
-    engine.startTimeMillis = getTimer();
-    engine.currentTimeMillis = engine.startTimeMillis;
-    engine.elapsedTimeMillis = 0;
-    engine.startTimeMillis += getStartDelay(engine.currentSong);
+    const startDelay = getStartDelay(engine.currentSong);
+    engine.currentTimeMillis = getTimer();
+    engine.startTimeMillis = engine.currentTimeMillis + startDelay;
+    engine.elapsedTimeMillis = -startDelay;
 
     engine.currentRating = MAX_RATING / 2;
     engine.consecutiveNotes = 0;
@@ -189,7 +189,7 @@ function endSong(engine) {
         return;
     }
 
-    sendScore(engine);
+    sendKeys(engine);
     engine.floor.state = "finished";
     loadMenu(engine.menu, "roundFinished");
 }
