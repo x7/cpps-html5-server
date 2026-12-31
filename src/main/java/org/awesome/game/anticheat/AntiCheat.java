@@ -4,9 +4,11 @@ import org.awesome.auth.PlayerPrincipal;
 import org.awesome.database.operations.LogOperations;
 import org.awesome.game.anticheat.checks.CheckpointCheck;
 import org.awesome.game.anticheat.checks.DigCheck;
+import org.awesome.game.anticheat.checks.HotelTaskCheck;
 import org.awesome.game.anticheat.checks.MovementCheck;
 import org.awesome.game.anticheat.checks.SaveCheck;
 import org.awesome.game.anticheat.checks.ScoreCheck;
+import org.awesome.game.anticheat.checks.StageCrewCheck;
 import org.awesome.game.anticheat.checks.StampCheck;
 import org.awesome.game.moderation.ModerationManager;
 import org.awesome.util.LogType;
@@ -17,7 +19,10 @@ import org.awesome.websocket.packets.PacketTypes;
 import java.util.List;
 
 public class AntiCheat {
-    private final List<Check> checks = List.of(new CheckpointCheck(), new ScoreCheck(), new StampCheck(), new SaveCheck(), new MovementCheck(), new DigCheck());
+    private final List<Check> checks = List.of(
+        new CheckpointCheck(), new ScoreCheck(), new StampCheck(), new SaveCheck(), new MovementCheck(),
+        new DigCheck(), new HotelTaskCheck(), new StageCrewCheck()
+    );
     private boolean banned;
 
     public synchronized boolean allows(PacketTypes type, Packet packet) {

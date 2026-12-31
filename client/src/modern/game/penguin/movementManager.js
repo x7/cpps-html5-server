@@ -51,10 +51,10 @@ export default class MovementManager {
         }
     }
 
-    endWalk(penguin) {
+    endWalk(penguin, stopped = false) {
         const walk = this.walks.get(penguin);
         this.walks.delete(penguin);
-        reportWalk(penguin, walk, sendWalkDonePacket);
+        reportWalk(penguin, walk, stopped, sendWalkDonePacket);
     }
 
     getClientWalks() {
@@ -75,7 +75,7 @@ export default class MovementManager {
             return;
         }
 
-        this.endWalk(penguin);
+        this.endWalk(penguin, true);
         penguin.stopAnimation();
         this.finishPose(penguin, walk);
 

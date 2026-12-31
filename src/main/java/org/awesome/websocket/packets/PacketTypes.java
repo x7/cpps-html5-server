@@ -100,6 +100,7 @@ public enum PacketTypes {
     GET_GEMS("get_gems"),
     BUY_CARDS("buy_cards"),
     DIG_COINS("dig_coins"),
+    STAGE_SWITCH("stage_switch"),
     JOIN_MATCH("join_match"),
     LEAVE_MATCH("leave_match"),
     VISIT_SENSEI("visit_sensei"),

@@ -1,3 +1,4 @@
+import { sendStageSwitchPacket } from "../../../../../network/packets/world/stageSwitchPacket.js";
 import { earnStamp } from "../../../../../../shared/game/minigames/gameStamps.js";
 
 const STAGE_CREW_STAMP = 9;
@@ -44,8 +45,13 @@ function showStagePuffle(clip, idle, shown) {
     }
 }
 
-export function pressStageSwitch(pressedSwitches, switchClip) {
-    pressedSwitches.add(switchClip);
+export function pressStageSwitch(pressedSwitches, number) {
+    if(pressedSwitches.has(number)) {
+        return;
+    }
+
+    pressedSwitches.add(number);
+    sendStageSwitchPacket(number);
     if(pressedSwitches.size === SWITCH_COUNT) {
         earnStamp(STAGE_CREW_STAMP);
     }

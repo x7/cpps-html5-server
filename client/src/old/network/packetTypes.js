@@ -90,6 +90,7 @@ export const PACKET_GET_GAME_SAVE = "old_get_game_save";
 export const PACKET_SAVE_GAME = "old_save_game";
 export const PACKET_MODERATOR_PLAYER = "old_moderator_player";
 export const PACKET_DIG_COINS = "old_dig_coins";
+export const PACKET_STAGE_SWITCH = "old_stage_switch";
 export const PACKET_DANCE_CONTEST = "old_dance_contest";
 export const PACKET_GET_TRACKS = "old_get_tracks";
 export const PACKET_GET_SONG = "old_get_song";

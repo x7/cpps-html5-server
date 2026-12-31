@@ -29,11 +29,6 @@ public class ModernPuffleManager {
     private static final String FOOD_STATION_ROOM = "PizzaParlorScene";
     private static final Set<Integer> FOOD_STATION_ITEMS = Set.of(7, 117, 119);
     private static final Map<String, Integer> STATION_ITEMS = Map.of("food", 129, "play", 130, "clean", 131, "rest", 132);
-    private static final Map<String, Set<String>> HOTEL_STATIONS = Map.of(
-        "PuffleHotelLobbyScene", Set.of("food", "rest"),
-        "PuffleHotelSpaScene", Set.of("play", "clean"),
-        "PuffleHotelRoofScene", Set.of("food", "rest", "play", "clean")
-    );
     private static final Set<Integer> PUFFLE_HAND_ITEMS = Set.of(750, 751, 752, 753, 754, 755, 756, 757, 758, 759, 1235, 5060, 5230);
     private static final GameWorld WORLD = GameWorld.MODERN;
 
@@ -173,8 +168,7 @@ public class ModernPuffleManager {
 
     public static void useStation(PenguinData penguin, String stat) {
         ModernPuffleData puffle = ModernPuffleOperations.getWalkingPuffle(penguin.getId());
-        Set<String> stations = HOTEL_STATIONS.getOrDefault(getRoomName(penguin), Set.of());
-        if(puffle == null || !stations.contains(stat)) {
+        if(puffle == null || !HotelStations.isAtStation(penguin.getUsername(), stat)) {
             return;
         }
 

@@ -1488,9 +1488,9 @@ export class StageScene extends RoomScene {
 		[
 			stageSwitchClip0477, stageSwitchClip1438, stageSwitchClip2448, stageSwitchClip3454,
 			stageSwitchClip4460, stageSwitchClip5473, stageSwitchClip6469, stageSwitchClip7441
-		].forEach((switchClip) => {
+		].forEach((switchClip, number) => {
 			switchClip.on("pointerup", () => {
-				pressStageSwitch(pressedSwitches, switchClip);
+				pressStageSwitch(pressedSwitches, number);
 			});
 		});
 

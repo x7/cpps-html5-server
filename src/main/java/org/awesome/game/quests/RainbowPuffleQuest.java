@@ -9,6 +9,7 @@ import org.awesome.dto.ItemData;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.RainbowPuffleQuestData;
 import org.awesome.game.items.ItemWhitelist;
+import org.awesome.game.puffles.modern.HotelStations;
 import org.awesome.game.world.GameWorld;
 import org.awesome.websocket.Messenger;
 
@@ -39,8 +40,7 @@ public class RainbowPuffleQuest {
 
     public static void completeTask(PenguinData penguin, int task) {
         RainbowPuffleQuestData quest = loadQuest(penguin);
-        boolean hasPuffle = ModernPuffleOperations.getWalkingPuffle(penguin.getId()) != null;
-        if(task != quest.currentTask() || task >= TASK_COUNT || getWaitTime(penguin, quest) > 0 || !hasPuffle) {
+        if(!canComplete(penguin, quest, task)) {
             sendQuest(penguin, quest, null);
             return;
         }
@@ -50,6 +50,14 @@ public class RainbowPuffleQuest {
         RainbowPuffleQuestData updatedQuest = quest.withNextTask(adoptable, finished ? quest.questsDone() + 1 : quest.questsDone());
         RainbowPuffleQuestOperations.saveQuest(updatedQuest);
         sendQuest(penguin, updatedQuest, Map.of("type", "task", "task", task));
+    }
+
+    private static boolean canComplete(PenguinData penguin, RainbowPuffleQuestData quest, int task) {
+        if(task != quest.currentTask() || task >= TASK_COUNT || getWaitTime(penguin, quest) > 0) {
+            return false;
+        }
+
+        return HotelStations.isAtTask(penguin.getUsername(), task) && ModernPuffleOperations.getWalkingPuffle(penguin.getId()) != null;
     }
 
     public static void collectCoins(PenguinData penguin, int task) {

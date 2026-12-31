@@ -1,6 +1,8 @@
 package org.awesome.dto;
 
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class Player {
     private final String username;
@@ -10,6 +12,7 @@ public class Player {
     // where they are right now, x and y are where they are walking to
     private double standingX;
     private double standingY;
+    private final Set<Integer> pressedSwitches = ConcurrentHashMap.newKeySet();
     private int color;
     private final boolean member;
     private final int membershipBadge;
@@ -116,6 +119,10 @@ public class Player {
         String animationKey = String.valueOf(animation.get("animationKey"));
 
         return animationKey.equals("dance") || animationKey.startsWith("penguin_dance");
+    }
+
+    public Set<Integer> getPressedSwitches() {
+        return pressedSwitches;
     }
 
     public String getEmote() {

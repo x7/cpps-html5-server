@@ -11,13 +11,13 @@ export function getWalkDelta(penguin, walk, delta) {
     return Math.min(delta, Math.max(0, timeLeft));
 }
 
-export function reportWalk(penguin, walk, sendReport) {
+export function reportWalk(penguin, walk, stopped, sendReport) {
     if(walk == null || !penguin.isLocalPlayer()) {
         return;
     }
 
-    const arrived = penguin.getX() === walk.x && penguin.getY() === walk.y;
-    if(!arrived && walk.time < MIN_WALK_TIME) {
+    // clicking around quickly would send too many
+    if(!stopped && walk.time < MIN_WALK_TIME) {
         return;
     }
 
