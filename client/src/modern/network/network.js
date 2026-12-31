@@ -6,12 +6,15 @@ import { registerPackets, subscribeConnectionPackets } from './packets/registerP
 import { registerAllNetworkListeners } from './connection/connectionListeners.js';
 import { createPacket } from './packets/packetUtil.js';
 import eventEmitter from '../util/eventEmitter';
+import { forgetMascots } from "../../shared/game/penguin/mascots.js";
 import { getServerHost, getWebSocketUrl } from "../../shared/network/serverUrl";
 
 let client = null;
 let clientManager = null;
 
 export function connect(token, username, address = getServerHost()) {
+    forgetMascots();
+
     return new Promise((resolve, reject) => {
         client = new Client({
             brokerURL: getWebSocketUrl(address),

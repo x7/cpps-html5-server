@@ -4,6 +4,7 @@ import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.InventoryOperations;
 import org.awesome.database.operations.PinOperations;
+import org.awesome.database.operations.StampOperations;
 import org.awesome.dto.ItemData;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.errors.ErrorKey;
@@ -45,11 +46,15 @@ public class BuyItemPacket implements PacketHandler {
     }
 
     private boolean isAvailable(Packet packet, ItemData item) {
-        if(packet.data().get("mascot") instanceof String) {
-            return ItemWhitelist.canEarn(packet.schema(), ItemWhitelist.ITEMS, item.id());
+        if(packet.data().get("mascot") instanceof String mascot) {
+            return hasMascotStamp(packet, mascot) && ItemWhitelist.canEarn(packet.schema(), ItemWhitelist.ITEMS, item.id());
         }
 
         return isHiddenPin(packet, item) || ItemWhitelist.canBuy(packet.schema(), ItemWhitelist.ITEMS, item.id());
+    }
+
+    private boolean hasMascotStamp(Packet packet, String mascot) {
+        return StampOperations.getStamps(packet.schema(), packet.userId()).contains(MascotManager.getStamp(packet.world(), mascot));
     }
 
     private boolean isHiddenPin(Packet packet, ItemData item) {

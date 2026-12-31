@@ -5,7 +5,7 @@ import { getMascotBackground } from "../../prompt/buyItemHelper";
 import { SCENE_INTERFACE_PLAYER_CARD } from "../../sceneNames";
 import { onJoinRoomTrigger } from "../../world/triggers/joinRoomTrigger";
 import { clickBuddyButton, clickIgnoreButton, getBuddyButton, getIgnoreHint, isFriend, isFriendOnline } from "../friends/friendsHelper";
-import { isMascot } from "../../../../../shared/game/penguin/mascots.js";
+import { hasMetMascot, isMascot } from "../../../../../shared/game/penguin/mascots.js";
 import { openPostcards, openStampBook } from "./playerCardHelper.js";
 import { SCENE_REPORT } from "../../../../../shared/game/scenes/interfaces/report/reportHelper.js";
 
@@ -53,7 +53,7 @@ const BUTTON_ACTIONS = {
 
 export function createOtherCardButtons(scene, container) {
     const mascot = isMascot(scene.username);
-    const buttons = mascot ? CARD_BUTTONS.with(1, GIFT_BUTTON) : CARD_BUTTONS;
+    const buttons = mascot && canGetGift(scene.username) ? CARD_BUTTONS.with(1, GIFT_BUTTON) : CARD_BUTTONS;
     scene.cardButtons = {};
     for(const button of buttons) {
         if(mascot && !MASCOT_BUTTONS.includes(button.name)) {
@@ -65,6 +65,11 @@ export function createOtherCardButtons(scene, container) {
     }
 
     refreshBuddyButton(scene);
+}
+
+// the server bans anyone asking for a gift without this
+function canGetGift(mascot) {
+    return hasMetMascot(mascot) || isFriend(mascot);
 }
 
 function addCardButton(scene, container, button) {

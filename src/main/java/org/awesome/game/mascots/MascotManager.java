@@ -39,6 +39,12 @@ public class MascotManager {
         return getMascot(world, username) != null;
     }
 
+    public static int getStamp(GameWorld world, String username) {
+        JsonNode mascot = getMascot(world, username);
+
+        return mascot == null ? 0 : mascot.get("stamp").asInt();
+    }
+
     public static int getBackground(GameWorld world, String username) {
         JsonNode mascot = getMascot(world, username);
 

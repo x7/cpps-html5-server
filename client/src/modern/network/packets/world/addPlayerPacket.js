@@ -1,6 +1,7 @@
 import { ClientPenguin } from "../../../game/penguin/clientPenguin";
 import { Penguin } from "../../../game/penguin/penguin";
 import { roomManager } from "../../../game/rooms/roomManager";
+import { rememberMascot } from "../../../../shared/game/penguin/mascots.js";
 import { isCurrentRoom, parsePacket } from "../packetUtil";
 
 export function receiveAddPlayerPacket(response) {
@@ -13,6 +14,7 @@ export function receiveAddPlayerPacket(response) {
 }
 
 export function addServerPlayer(room, data) {
+    rememberMascot(data.username);
     room.removeByUsername(data.username);
     if(!room.isSpawned()) {
         room.addWaiting(data);

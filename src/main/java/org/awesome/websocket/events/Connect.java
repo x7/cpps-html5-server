@@ -4,6 +4,7 @@ import org.awesome.database.operations.OnlineOperations;
 import org.awesome.dto.OnlinePlayer;
 import org.awesome.game.anticheat.AntiCheatManager;
 import org.awesome.game.errors.ErrorKey;
+import org.awesome.game.mascots.MascotMeetings;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.ServerExit;
 import org.awesome.util.LogType;
@@ -37,6 +38,7 @@ public class Connect {
         disconnectFromOtherServer(user, ErrorKey.MULTI_CONNECTIONS);
         OnlineOperations.addPlayer(GameWorld.fromUser(user).getSchema(), GameWorld.getUsername(user));
         AntiCheatManager.attach(user);
+        MascotMeetings.forget(user);
         sessionIds.put(user, StompHeaderAccessor.wrap(event.getMessage()).getSessionId());
         IdleTimer.addPlayer(user);
     }

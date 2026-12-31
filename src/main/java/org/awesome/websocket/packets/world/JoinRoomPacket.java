@@ -15,6 +15,7 @@ import org.awesome.game.epf.EpfAgents;
 import org.awesome.game.epf.FieldOps;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.friends.FriendManager;
+import org.awesome.game.mascots.MascotMeetings;
 import org.awesome.game.minigames.MinigameManager;
 import org.awesome.game.puffles.PuffleManager;
 import org.awesome.game.puffles.modern.ModernPuffleManager;
@@ -63,6 +64,7 @@ public class JoinRoomPacket implements PacketHandler {
         }
 
         room = server.getRoomManager().addPlayer(room, player);
+        MascotMeetings.onJoinRoom(world, room, packet.username());
         PlayerLocation.save(world, packet.username());
         if(!room.getVisiblePlayers(player).isEmpty()) {
             Messenger.sendToServer(server, "add_player", createNewPlayer(room, player));

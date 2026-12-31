@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper.js";
 import { getDisplayName } from "../../../../../shared/game/penguin/displayNames.js";
+import { rememberMascot } from "../../../../../shared/game/penguin/mascots.js";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { loadFriendAvatar } from "../friends/friendAvatar";
 import { isFriend, remember } from "../friends/friendsHelper";
@@ -78,6 +79,7 @@ export function setLikeList(list, players) {
     list.container.visible = players.length > 0;
     list.scroll = Math.min(list.scroll, getHiddenHeight(list));
     players.forEach(remember);
+    players.forEach(({ username }) => rememberMascot(username));
 
     showListScroll(list);
     drawList(list);
