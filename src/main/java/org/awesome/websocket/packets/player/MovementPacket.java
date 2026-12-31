@@ -24,10 +24,11 @@ public class MovementPacket implements PacketHandler {
         Double x = packet.getDecimal("x");
         Double y = packet.getDecimal("y");
         String pose = packet.getText("pose");
-        if(player == null || x == null || y == null || !POSES.contains(pose)) {
+        if(player == null || x == null || y == null || !POSES.contains(pose) || !hasStart(packet)) {
             return;
         }
 
+        player.standAt(packet.getDecimal("fromX"), packet.getDecimal("fromY"));
         player.setX(x);
         player.setY(y);
         player.setPose(pose);
@@ -39,5 +40,10 @@ public class MovementPacket implements PacketHandler {
             "pose", player.getPose(),
             "penguin", packet.playerInfo()
         ));
+    }
+
+    // MovementCheck can't follow a walk without these
+    private static boolean hasStart(Packet packet) {
+        return packet.getDecimal("fromX") != null && packet.getDecimal("fromY") != null && packet.getDecimal("clock") != null;
     }
 }

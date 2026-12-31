@@ -7,6 +7,9 @@ public class Player {
     private final String displayName;
     private double x;
     private double y;
+    // where they are right now, x and y are where they are walking to
+    private double standingX;
+    private double standingY;
     private int color;
     private final boolean member;
     private final int membershipBadge;
@@ -23,6 +26,8 @@ public class Player {
         this.displayName = displayName;
         this.x = x;
         this.y = y;
+        this.standingX = x;
+        this.standingY = y;
         this.color = color;
         this.member = member;
         this.membershipBadge = membershipBadge;
@@ -43,6 +48,15 @@ public class Player {
 
     public void setY(double y) {
         this.y = y;
+    }
+
+    public void standAt(double x, double y) {
+        standingX = x;
+        standingY = y;
+    }
+
+    public boolean isStandingIn(double left, double top, double right, double bottom) {
+        return standingX >= left && standingX <= right && standingY >= top && standingY <= bottom;
     }
 
     public String getUsername() {

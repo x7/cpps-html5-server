@@ -19,9 +19,9 @@ export function rideEscalator(scene, direction) {
 
     penguin.movementLocked = true;
     scene.movementManager.cancelMovement(penguin);
+    sendMovementPacket(to.x, to.y, penguin.pose);
     penguin.setX(from.x);
     penguin.setY(from.y);
-    sendMovementPacket(to.x, to.y, penguin.pose);
 
     scene.events.once("shutdown", () => {
         penguin.movementLocked = false;

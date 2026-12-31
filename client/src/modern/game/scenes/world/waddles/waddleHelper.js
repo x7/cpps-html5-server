@@ -77,8 +77,8 @@ function finishSeatWalk(scene, penguin) {
         return;
     }
 
+    scene.movementManager.cancelMovement(penguin);
     penguin.setX(walk.x);
     penguin.setY(walk.y);
-    scene.movementManager.cancelMovement(penguin);
     walk.onArrive?.();
 }

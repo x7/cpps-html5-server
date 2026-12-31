@@ -48,6 +48,6 @@ public class PlayItLoudStamp extends StampHandler {
     }
 
     private boolean isAtDrums(Player player) {
-        return player.getX() >= 67 && player.getX() <= 280 && player.getY() >= 422 && player.getY() <= 528;
+        return player.isStandingIn(67, 422, 280, 528);
     }
 }

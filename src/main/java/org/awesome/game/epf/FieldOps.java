@@ -82,10 +82,10 @@ public class FieldOps {
         }
 
         Player player = room.getPlayer(username);
+        int x = fieldOp.path("x").asInt();
+        int y = fieldOp.path("y").asInt();
 
-        return player != null
-            && Math.abs(player.getX() - fieldOp.path("x").asInt()) <= SPOT_SIZE
-            && Math.abs(player.getY() - fieldOp.path("y").asInt()) <= SPOT_SIZE;
+        return player != null && player.isStandingIn(x - SPOT_SIZE, y - SPOT_SIZE, x + SPOT_SIZE, y + SPOT_SIZE);
     }
 
     private static int getWeek() {

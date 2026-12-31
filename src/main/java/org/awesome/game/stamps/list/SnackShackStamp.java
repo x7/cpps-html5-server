@@ -32,6 +32,6 @@ public class SnackShackStamp extends StampHandler {
 
         int counter = old && !oldStadium ? 197 : 240;
 
-        return player.getX() >= 890 && player.getX() <= 1190 && player.getY() <= counter;
+        return player.isStandingIn(890, 0, 1190, counter);
     }
 }

@@ -1,4 +1,5 @@
-import { sendMovementPacket } from "../../network/packets/penguin/movementPacket.js";
+import { getGameClock, getWalkDelta, reportWalk } from "../../../shared/game/penguin/walkReport.js";
+import { sendMovementPacket, sendWalkDonePacket } from "../../network/packets/penguin/movementPacket.js";
 import { checkFieldOpSpot, setOnFieldOpSpot } from "../scenes/interfaces/epfphone/epfphoneFieldOps.js";
 import { checkTriggers } from "../scenes/world/rooms/roomSceneHelper.js";
 
@@ -16,22 +17,31 @@ export default class MovementManager {
         const pose = penguin.getPose(x, y);
         const startX = penguin.getX();
         const startY = penguin.getY();
+        const velocity = this.walks.get(penguin)?.velocity;
 
+        this.endWalk(penguin);
         this.walks.set(penguin, {
             pose: pose,
             startX: startX,
             startY: startY,
             x: x,
             y: y,
-            duration: Math.hypot(x - startX, y - startY) / this.speed,
+            duration: Math.hypot(x - startX, y - startY) * this.frameTime / this.speed,
             time: 0,
-            velocity: this.walks.get(penguin)?.velocity,
+            startClock: getGameClock(penguin),
+            velocity: velocity,
             onArrive: onArrive
         });
         penguin.playFrame(this.waddleFrames[pose]);
         if(penguin.isLocalPlayer()) {
             setOnFieldOpSpot(false);
         }
+    }
+
+    endWalk(penguin) {
+        const walk = this.walks.get(penguin);
+        this.walks.delete(penguin);
+        reportWalk(penguin, walk, sendWalkDonePacket);
     }
 
     isMoving(penguin) {
@@ -48,7 +58,7 @@ export default class MovementManager {
             return;
         }
 
-        this.walks.delete(penguin);
+        this.endWalk(penguin);
         penguin.setPose(walk.pose);
     }
 
@@ -77,7 +87,7 @@ export default class MovementManager {
 
     update(delta) {
         for(const [penguin, walk] of this.walks) {
-            this.walk(penguin, walk, delta);
+            this.walk(penguin, walk, getWalkDelta(penguin, walk, delta));
         }
     }
 
@@ -92,7 +102,7 @@ export default class MovementManager {
             return;
         }
 
-        walk.time += delta / this.frameTime;
+        walk.time = Math.min(walk.time + delta, walk.duration);
         if(walk.time >= walk.duration) {
             this.arrive(penguin, walk);
             return;
@@ -104,6 +114,7 @@ export default class MovementManager {
     }
 
     skate(penguin, walk, delta) {
+        walk.time += delta;
         const walkSpeed = this.speed * 1000 / this.frameTime;
         if(this.skating.move(penguin, walk, delta, walkSpeed)) {
             this.arrive(penguin, walk);

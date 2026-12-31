@@ -5,6 +5,7 @@ public enum PacketTypes {
     JOIN_ROOM("join_room"),
     LEAVE_ROOM("leave_room"),
     MOVEMENT("player_movement"),
+    WALK_DONE("walk_done"),
     PLAY_ANIMATION("play_animation"),
     STOP_ANIMATION("stop_animation"),
     PLAYER_CHAT("player_chat"),
