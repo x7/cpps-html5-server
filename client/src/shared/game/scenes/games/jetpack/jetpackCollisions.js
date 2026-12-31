@@ -3,6 +3,7 @@ import { getTimer, moveBy } from "./jetpackGame.js";
 import { FUEL_RANK_STAMPS, STAMPS } from "./jetpackEffects.js";
 import { canCollect, getCollectedTile, getWind, TILES } from "./jetpackMap.js";
 import { earnStamp } from "../../../minigames/gameStamps.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 export function cellAt(scene, row, column) {
     return scene.gameState.world.tiles[row]?.[column];
@@ -116,6 +117,7 @@ function sendFuelStamps(scene) {
 function collectCoins(scene, amount, earnsStamp) {
     const state = scene.gameState;
     state.coins += amount;
+    trackEarned("coin", amount);
     state.sounds.coin.start();
     state.coinsCollected += amount;
     if(earnsStamp) {

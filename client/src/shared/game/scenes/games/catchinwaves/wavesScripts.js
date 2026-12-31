@@ -2,7 +2,7 @@ import { getClip } from "../timeline/player/missingClip.js";
 import { playSound } from "../timeline/timelineGameHelper.js";
 import { finishGame, showEndScreen, showPrizeScreen, showTitle, showDrop, startGameplay, resetLevel } from "./wavesGame.js";
 import { endWaveJudges, JUDGE_SCRIPTS, judgeStops } from "./wavesJudges.js";
-import { puffleState } from "./wavesPuffle.js";
+import { countDistance, puffleState } from "./wavesPuffle.js";
 import { TRICK_SCRIPTS } from "./wavesTricks.js";
 import { checkMember } from "../../../membership/membership.js";
 
@@ -385,7 +385,7 @@ export function scoring(game) {
         return;
     }
 
-    game.survivalScoreCount = Math.round(game.distanceTravelled / 100) * 200;
+    countDistance(game);
     getClip(game.root, "screeninterface.displayscore.survivalScore_tf").text = String(Math.round(game.stylePointsCount) + Math.round(game.survivalScoreCount));
     game.coinsCountTotal = Math.round(game.stylePointsCount / 10) + Math.round(game.survivalScoreCount / 10);
 }

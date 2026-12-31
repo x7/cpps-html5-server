@@ -4,6 +4,7 @@ import { addTimer, attachClip, child, isMusicMuted, playEffect, setMuted, startM
 import { createMachines, pauseMachines, pullLever, resumeMachines, setBotType, updateEarl, updateOutfeed } from "./bitsandboltsMachine.js";
 import { updatePuffles } from "./bitsandboltsPuffle.js";
 import { checkMember } from "../../../../../shared/game/membership/membership.js";
+import { trackEarned } from "../../../../../shared/game/minigames/gameTracker.js";
 
 export const SPACE_KEY = 32;
 const GAME_OVER_DELAY = 1500;
@@ -66,6 +67,7 @@ export function updatePlay(game) {
     if(play.ptsSinceTally > 0) {
         play.ptsSinceTally--;
         board.playerScore++;
+        trackEarned("bolt", 1);
         getHud(game, "score").setText(board.playerScore);
     }
 

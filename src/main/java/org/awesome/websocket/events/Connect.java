@@ -2,6 +2,7 @@ package org.awesome.websocket.events;
 
 import org.awesome.database.operations.OnlineOperations;
 import org.awesome.dto.OnlinePlayer;
+import org.awesome.game.anticheat.AntiCheatManager;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.ServerExit;
@@ -35,6 +36,7 @@ public class Connect {
         Logger.log(LogType.WEBSOCKET, user + " has now connected to the server");
         disconnectFromOtherServer(user, ErrorKey.MULTI_CONNECTIONS);
         OnlineOperations.addPlayer(GameWorld.fromUser(user).getSchema(), GameWorld.getUsername(user));
+        AntiCheatManager.attach(user);
         sessionIds.put(user, StompHeaderAccessor.wrap(event.getMessage()).getSessionId());
         IdleTimer.addPlayer(user);
     }
@@ -83,6 +85,7 @@ public class Connect {
         }
 
         IdleTimer.removePlayer(user);
+        AntiCheatManager.detach(user);
         GameWorld world = GameWorld.fromUser(user);
         String username = GameWorld.getUsername(user);
         OnlineOperations.removePlayer(world.getSchema(), username);

@@ -4,6 +4,7 @@ import { isKeyDown } from "../movie/movieGameHelper.js";
 import { hitTestPoint, random } from "../movie/moviePlayer.js";
 import { STAMPS, SUB_TILT, addSFX, clawPoint, getDistance, letGo, spawnTinyBubble, stopSFX, updateFloodGraphics } from "./aquagrabberHelper.js";
 import { LEVELS } from "./aquagrabberLevels.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 function updateFloodRotation(sub) {
     const water = sub.child("cabin.water");
@@ -537,7 +538,9 @@ function closeArm(scene, game, world, sub, armArm, space) {
 function bankSmallItem(scene, game, world) {
     const art = world.child("smallItem.art");
     addSFX(scene, "sndCowbell", 1, 80);
-    game.coins += art?.vars.appraise ?? 0;
+    const coins = art?.vars.appraise ?? 0;
+    game.coins += coins;
+    trackEarned("smallItem", coins);
     game.pickupSmall = false;
     art?.gotoAndStop("collected");
     if(art?.vars.secret == true) {

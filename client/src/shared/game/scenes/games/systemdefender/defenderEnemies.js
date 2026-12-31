@@ -4,6 +4,7 @@ import { playSound } from "../movie/movieGameHelper.js";
 import { endLevel } from "./defenderGame.js";
 import { addEnergy } from "./defenderHud.js";
 import { dropEnergy, dropUpgrade } from "./defenderUpgrades.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 const CPU_HEALTH = 15;
 const STAMPS = {
@@ -93,6 +94,7 @@ function killEnemy(game, enemy) {
     const { clip } = enemy;
     game.enemies = game.enemies.filter((other) => other !== enemy);
     game.killed++;
+    trackEarned("enemy", 1);
     earnKillStamps(game);
     addEnergy(game, 10);
     if(enemy.dropsUpgrade) {

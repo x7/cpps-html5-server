@@ -2,87 +2,134 @@
   "games": {
     "900": {
       "scoreIsCoins": false,
+      "maxCoinsPerMinute": 500,
+      "earnings": {"target": {"points": 10, "perMinute": 240}, "slide": {"points": 25, "perMinute": 120}, "yellow": {"points": 25, "perMinute": 240}, "bonus": {"points": 500, "perMinute": 6}, "extraLife": {"points": 100, "perMinute": 60}, "orangeBlock": {"points": 5, "perMinute": 240}, "turret": {"points": 5, "perMinute": 60}, "ammo": {"points": 10, "perMinute": 240}, "life": {"points": 50, "perMinute": 60}},
       "stampGroup": 14
     },
     "901": {
-      "scoreIsCoins": false
+      "scoreIsCoins": false,
+      "maxCoinsPerMinute": 800,
+      "earnings": {"caught": {"points": 50, "perMinute": 240}, "stacked": {"points": 75, "perMinute": 240}, "returned": {"points": 25, "perMinute": 240}, "win": {"points": 600, "perMinute": 1}}
     },
     "902": {
-      "scoreIsCoins": false
+      "scoreIsCoins": false,
+      "maxCoinsPerMinute": 1000,
+      "earnings": {"round": {"points": 1200, "perMinute": 10}}
     },
     "903": {
-      "scoreIsCoins": false
+      "scoreIsCoins": false,
+      "maxCoinsPerMinute": 400,
+      "earnings": {"miss": {"points": 1, "perMinute": 600}, "jump": {"points": 20, "perMinute": 240}}
     },
     "904": {
       "scoreIsCoins": true,
+      "maxCoinsPerMinute": 600,
+      "earnings": {"fish": {"points": 4, "perMinute": 120}, "grayFish": {"points": 8, "perMinute": 120}, "mullet": {"points": 100, "perMinute": 1}},
       "stampGroup": 52
     },
     "905": {
       "scoreIsCoins": true,
+      "maxCoinsPerMinute": 1200,
+      "pointsPerScore": 10,
+      "earnings": {"trick": {"points": 110, "perMinute": 240}},
       "stampGroup": 28
     },
     "906": {
       "scoreIsCoins": true,
+      "maxCoinsPerMinute": 600,
+      "earnings": {"coin": {"points": 10, "perMinute": 1800}, "fuel": {"points": 1000, "perMinute": 6}, "superBonus": {"points": 1000, "perMinute": 1}, "crash": {"points": 1000, "perMinute": 1}},
       "savesProgress": true,
       "stampGroup": 11
     },
     "909": {
       "scoreIsCoins": false,
+      "maxCoinsPerMinute": 600,
+      "earnings": {"tile": {"points": 1, "perMinute": 900}, "bag": {"points": 100, "perMinute": 60}, "solved": {"points": 1000, "perMinute": 30}, "firstTry": {"points": 1000, "perMinute": 30}, "time": {"points": 6000, "perMinute": 1}},
       "stampGroup": 16
     },
     "910": {
       "scoreIsCoins": false,
+      "maxCoinsPerMinute": 1500,
+      "earnings": {"pizza": {"points": 100, "perMinute": 60}, "tip": {"points": 350, "perMinute": 60}},
       "stampGroup": 54
     },
     "912": {
       "scoreIsCoins": true,
+      "maxCoinsPerMinute": 2000,
+      "pointsPerScore": 10,
+      "earnings": {"trick": {"points": 20000, "perMinute": 120}, "smallTrick": {"points": 20, "perMinute": 240}, "tube": {"points": 30000, "perMinute": 60}, "puffle": {"points": 3, "perMinute": 240}, "distance": {"points": 200, "perMinute": 600}, "prize": {"points": 5000, "perMinute": 1}},
       "stampGroup": 15
     },
     "916": {
       "scoreIsCoins": true,
+      "maxCoinsPerMinute": 1500,
+      "earnings": {"treasure": {"points": 600, "perMinute": 120}, "fish": {"points": 1000, "perMinute": 60}, "smallItem": {"points": 500, "perMinute": 60}},
       "stampGroup": 13
     },
     "917": {
-      "scoreIsCoins": true
+      "scoreIsCoins": true,
+      "maxCoinsPerMinute": 1000,
+      "earnings": {"book": {"points": 1500, "perMinute": 1}}
     },
     "918": {
-      "scoreIsCoins": true
+      "scoreIsCoins": true,
+      "maxCoinsPerMinute": 1000,
+      "earnings": {"book": {"points": 1500, "perMinute": 1}}
     },
     "919": {
-      "scoreIsCoins": true
+      "scoreIsCoins": true,
+      "maxCoinsPerMinute": 1000,
+      "earnings": {"book": {"points": 1500, "perMinute": 1}}
     },
     "926": {
       "coinsPerMinute": 40
     },
     "949": {
       "scoreIsCoins": true,
+      "maxCoinsPerMinute": 60000,
+      "earnings": {"pickup": {"points": 200, "perMinute": 120}, "puffle": {"points": 100, "growth": 10, "perMinute": 40}, "home": {"points": 100, "growth": 10, "perMinute": 40}, "turret": {"points": 50, "perMinute": 60}},
       "stampGroup": 19
     },
     "950": {
       "scoreIsCoins": true,
+      "maxCoinsPerMinute": 400,
+      "earnings": {"enemy": {"points": 1, "perMinute": 400}},
       "stampGroup": 46
     },
     "952": {
-      "scoreIsCoins": true
+      "scoreIsCoins": true,
+      "maxCoinsPerMinute": 1500,
+      "pointsPerScore": 25,
+      "earnings": {"note": {"points": 200, "perMinute": 900}, "hold": {"points": 2000, "perMinute": 600}}
     },
     "955": {
+      "levelTotals": [34, 46, 99, 90, 115, 39, 84, 42, 120, 123, 183, 54, 59, 75, 243, 88, 203, 135, 113, 284, 122, 153, 172, 69, 44, 48, 103, 97, 86, 144, 318, 165, 219, 87, 277, 33],
       "scoreIsCoins": true,
+      "maxCoinsPerMinute": 900,
+      "earnings": {"puffleO": {"points": 1, "perMinute": 1200}},
       "savesProgress": true,
       "stampGroup": 48
     },
     "956": {
-      "scoreIsCoins": false
+      "scoreIsCoins": false,
+      "maxCoinsPerMinute": 800,
+      "earnings": {"bolt": {"points": 1, "perMinute": 3600}}
     },
     "963": {
-      "scoreIsCoins": false
+      "scoreIsCoins": false,
+      "maxCoinsPerMinute": 800
     },
     "957": {
       "scoreIsCoins": true,
+      "maxCoinsPerMinute": 3500,
+      "earnings": {"level": {"points": 1500, "perMinute": 20}},
       "savesProgress": true,
       "stampGroup": 57
     },
     "959": {
       "scoreIsCoins": false,
+      "maxCoinsPerMinute": 1500,
+      "earnings": {"survival": {"points": 10, "perMinute": 90}, "fruit": {"points": 50, "perMinute": 480}},
       "stampGroup": 58
     }
   },

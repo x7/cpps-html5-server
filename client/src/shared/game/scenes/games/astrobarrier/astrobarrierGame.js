@@ -5,6 +5,7 @@ import { recordMotion, restoreMotion, smoothMotion, getPathTicks, buildLevel, fi
 import { fireShot, moveShip, moveShot, moveTurretShot, setupWeapons, stopShot, updateTurret } from "./astrobarrierWeapons.js";
 import { checkMember } from "../../../membership/membership.js";
 import { earnStamp } from "../../../minigames/gameStamps.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 const MEMBER_LEVEL = 5;
 const EXPERT_LEVEL = "secret2-10";
@@ -151,6 +152,7 @@ function jumpToLevel(scene, level) {
 
 function winGame(scene) {
     scene.gameState.score += scene.gameState.lives * 50;
+    trackEarned("life", scene.gameState.lives * 50, scene.gameState.lives);
     playSound(scene, "win", 1);
     showEndScreen(scene, "You Win!");
 }
@@ -262,6 +264,7 @@ function clearLevel(scene) {
 
     if(gameState.ammo > 0) {
         gameState.score += gameState.ammo * 10;
+        trackEarned("ammo", gameState.ammo * 10, gameState.ammo);
         gameState.ammo = 0;
         playSound(scene, "levelDone", 0.6);
     }

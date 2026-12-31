@@ -1,0 +1,49 @@
+package org.awesome.game.anticheat;
+
+import org.awesome.auth.PlayerPrincipal;
+import org.awesome.database.operations.LogOperations;
+import org.awesome.game.anticheat.checks.CheckpointCheck;
+import org.awesome.game.anticheat.checks.SaveCheck;
+import org.awesome.game.anticheat.checks.ScoreCheck;
+import org.awesome.game.anticheat.checks.StampCheck;
+import org.awesome.game.moderation.ModerationManager;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
+import org.awesome.websocket.packets.Packet;
+import org.awesome.websocket.packets.PacketTypes;
+
+import java.util.List;
+
+public class AntiCheat {
+    private final List<Check> checks = List.of(new CheckpointCheck(), new ScoreCheck(), new StampCheck(), new SaveCheck());
+    private boolean banned;
+
+    public synchronized boolean allows(PacketTypes type, Packet packet) {
+        // the ban prompt shows for a few seconds before they get disconnected
+        if(banned) {
+            return false;
+        }
+
+        for(Check check : checks) {
+            String reason = check.watches(type) ? check.inspect(packet) : null;
+            if(reason != null) {
+                flag(packet.player(), check, reason);
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private void flag(PlayerPrincipal player, Check check, String reason) {
+        check.addFlag();
+        String details = check.describe(reason);
+        Logger.log(LogType.WARN, player.getName() + " was flagged for " + details);
+        LogOperations.addLog(player.world().getSchema(), "server", "flag", player.username(), details);
+
+        if(check.isOverLimit()) {
+            banned = true;
+            ModerationManager.autoBanCheater(player, details);
+        }
+    }
+}

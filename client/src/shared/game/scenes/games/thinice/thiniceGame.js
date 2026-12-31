@@ -3,6 +3,7 @@ import { DIRECTIONS, drawBlock, drawPlayer, drawTile, playSound, recordMotion, s
 import { buildLevel, HIDDEN_POSITION, openSecretArea, resetLevel, setBlock, setPlayer, setTile, TILES, UNDER_KEY } from "./thiniceLevel.js";
 import { isMember } from "../../../membership/membership.js";
 import { earnStamp } from "../../../minigames/gameStamps.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 const directionNames = Object.keys(DIRECTIONS);
 const FRAME_DURATION = 1000 / 23;
@@ -149,6 +150,7 @@ function takePickup(scene) {
     if(game.currentTile === TILES.coinBag) {
         setTile(scene, game.tileY, game.tileX, TILES.ice);
         game.bags++;
+        trackEarned("bag", 100);
         earnStamp(BAG_STAMPS[game.totalBags + game.bags]);
         playSound(scene, "coinBag", 1);
     }
@@ -168,10 +170,12 @@ function scoreLevel(scene) {
     }
 
     game.solvedPoints += game.melted;
+    trackEarned("solved", game.melted);
     game.solved++;
     playSound(scene, "complete", 1);
     if(game.tries === 1) {
         game.firstTryPoints += game.melted;
+        trackEarned("firstTry", game.melted);
         game.firstTries++;
     }
 }
@@ -197,6 +201,7 @@ function enterExit(scene) {
     const lastLevel = isMember() ? levelData.levels.length : NON_MEMBER_LAST_LEVEL;
     if(game.level === lastLevel) {
         game.timeBonus = game.solved === levelData.levels.length ? game.countdown * 6 : 0;
+        trackEarned("time", game.timeBonus);
         game.score = calculateScore(game);
         if(game.solved === levelData.levels.length) {
             earnStamp(71);
@@ -240,6 +245,7 @@ function meltCurrentTile(scene) {
         setTile(scene, game.tileY, game.tileX, TILES.water);
         game.melted++;
         game.iceMelted++;
+        trackEarned("tile", 1);
         if(game.totalIceMelted + game.iceMelted === ICE_FOR_STAMP) {
             earnStamp(68);
         }
@@ -250,6 +256,7 @@ function meltCurrentTile(scene) {
     if(game.currentTile === TILES.thickIce) {
         setTile(scene, game.tileY, game.tileX, TILES.ice);
         game.melted++;
+        trackEarned("tile", 1);
         playSound(scene, "thickIce", 0.6);
     }
 

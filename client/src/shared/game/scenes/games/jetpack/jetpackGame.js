@@ -6,6 +6,7 @@ import { buildHazards, buildTiles } from "./jetpackMap.js";
 import { bonusText, checkLoadFrame, coinStamp, crashSceneFrame, createSounds, gameCompleteFrame, gameOverFrame, instructionsFrame, levelCompleteFrame, loadedFrame, menuFrame, messageDone, preloadFrame, startMusic, superBonusFrame, tallyCoins, tallyContinue, tallyFuel, tallyTotal, titleFrame } from "./jetpackMenus.js";
 import { fuelGaugeEnterFrame, playerEnterFrame } from "./jetpackPlayer.js";
 import { setupPuffle } from "./jetpackPuffle.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 const CRASH_ROOMS = {
     1: [
@@ -297,6 +298,10 @@ function endGame(scene, isFinished, room) {
     if(state.levelNum > 1) {
         scene.sendGameOver(coins, room);
         return;
+    }
+
+    if(totalCoins > 0) {
+        trackEarned("crash", coins);
     }
 
     scene.sendGameOver(totalCoins + coins, room);

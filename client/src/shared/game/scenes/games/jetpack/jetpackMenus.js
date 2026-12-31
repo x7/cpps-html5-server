@@ -3,6 +3,7 @@ import { getLocaleText } from "../movie/moviePlayer.js";
 import { STAMPS } from "./jetpackEffects.js";
 import { checkMember } from "../../../membership/membership.js";
 import { earnStamp } from "../../../minigames/gameStamps.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 function prefetchLevel(scene) {
     const state = scene.gameState;
@@ -127,6 +128,7 @@ function clearLevel(scene, clip) {
     clip.child("interFace_mc").visible = false;
     state.fuelBonus = Math.floor(state.fuelTank / 2);
     state.totalCoins = state.fuelBonus + state.coins;
+    trackEarned("fuel", state.fuelBonus);
 }
 
 export function gameCompleteFrame(scene, clip) {
@@ -147,6 +149,7 @@ export function gameCompleteFrame(scene, clip) {
 export function superBonusFrame(scene, clip) {
     clip.stop();
     scene.gameState.totalCoins = 1000;
+    trackEarned("superBonus", 1000);
 }
 
 export function crashSceneFrame(clip) {

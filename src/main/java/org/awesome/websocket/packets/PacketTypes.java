@@ -105,6 +105,7 @@ public enum PacketTypes {
     JOIN_SENSEI("join_sensei"),
     JOIN_GAME("join_game"),
     GAME_OVER("game_over"),
+    GAME_CHECKPOINT("game_checkpoint"),
     EARN_STAMP("earn_stamp"),
     DANCE_CONTEST("dance_contest"),
     GET_GAME_SAVE("get_game_save"),

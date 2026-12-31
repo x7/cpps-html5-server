@@ -5,6 +5,7 @@ import io.github.classgraph.ScanResult;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.Query;
+import org.awesome.game.anticheat.AntiCheatManager;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.world.GameWorld;
 import org.awesome.util.LogType;
@@ -39,7 +40,7 @@ public class PacketRegistry {
         Query.forgetFailure();
 
         try {
-            handler.handle(packet);
+            checkAndHandle(handler, packet);
         } catch(RuntimeException error) {
             Logger.error("PACKET FAILED " + packetName + " from " + packet.username(), error);
             packet.replyError(ErrorKey.DEFAULT_ERROR);
@@ -49,6 +50,16 @@ public class PacketRegistry {
         if(Query.hasFailed()) {
             packet.replyError(ErrorKey.DEFAULT_ERROR);
         }
+    }
+
+    private static void checkAndHandle(PacketHandler handler, Packet packet) {
+        PacketTypes type = handler.getClass().getAnnotation(PacketInfo.class).packetType();
+        if(!AntiCheatManager.allows(type, packet)) {
+            handler.onBlocked(packet);
+            return;
+        }
+
+        handler.handle(packet);
     }
 
     public static List<String> registerPackets() {

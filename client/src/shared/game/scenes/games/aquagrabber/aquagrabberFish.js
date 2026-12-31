@@ -1,5 +1,6 @@
 import { random } from "../movie/moviePlayer.js";
 import { STAMPS, bumpSub, clawGap, getDistance, getGame, hasSub, letGo, onScreen, startPart, subGap } from "./aquagrabberHelper.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 function bumpWhenNear(game, x, y, reach, bumpDistance) {
     const gap = subGap(game, x, y, 2);
@@ -249,6 +250,7 @@ function collectFish(clip) {
     const vars = clip.vars;
     const game = getGame(clip);
     game.coins += vars.appraise;
+    trackEarned("fish", vars.appraise);
     game.addSFX("sndCowbell", 1, 80);
     vars.pauseMode = true;
     vars.activated = false;

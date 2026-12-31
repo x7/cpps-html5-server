@@ -7,6 +7,7 @@ import { getTime } from "./pufflescapeHud.js";
 import { CLIP_SETUPS } from "./pufflescapeLevel.js";
 import { showFinalScore, showWinScore } from "./pufflescapeWinScreen.js";
 import { earnStamp } from "../../../../../shared/game/minigames/gameStamps.js";
+import { trackEarned } from "../../../../../shared/game/minigames/gameTracker.js";
 
 const LEVELS_PER_SET = 8;
 const NORMAL_SETS = [0, 16, 32];
@@ -267,7 +268,10 @@ export function updateScore(game, name, score) {
     game.scene.saveLevel(name, levelIcons[name].score);
     showScore(game, score);
     earnLevelStamps(game, score);
-    levelSelect.coins = countCoins(Object.values(levelIcons));
+
+    const coins = countCoins(Object.values(levelIcons));
+    trackEarned("level", coins - (levelSelect.coins ?? 0));
+    levelSelect.coins = coins;
 }
 
 function earnLevelStamps({ currentLevel, ui }, { normalCollectables, totalNormalCollectables, hardCollectable }) {

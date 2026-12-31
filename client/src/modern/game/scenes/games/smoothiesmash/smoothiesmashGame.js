@@ -8,6 +8,7 @@ import { addFruit, slamGround } from "./smoothiesmashFruit.js";
 import { getArt, haltClip, setMain, setSub, startMusic, playEffect } from "./smoothiesmashHelper.js";
 import { createBackground, createHud, haltBackground, showHud, showKitchen, addCustomer, serveCustomer, setComboMeter, setDamageMeter, setScore, showCurrentCard, showFullCard, showRecipe } from "./smoothiesmashHud.js";
 import { addPlayer } from "./smoothiesmashPlayer.js";
+import { trackEarned } from "../../../../../shared/game/minigames/gameTracker.js";
 
 const KEYS = { [LEFT]: "left", [UP]: "up", [RIGHT]: "right", [DOWN]: "down" };
 const MINUTE = 60 * FPS;
@@ -307,7 +308,7 @@ function updateSurvival(game) {
     game.scoreTime--;
     if(game.scoreTime <= 0) {
         game.scoreTime = FPS;
-        addScore(game, 10);
+        addScore(game, "survival", 10);
     }
 
     game.difficultyTime--;
@@ -354,8 +355,9 @@ function speedUp(game, amount) {
     setSpeed(game, DEFAULT_SPEED + game.speedOffset);
 }
 
-function addScore(game, points) {
+function addScore(game, type, points) {
     game.score += points;
+    trackEarned(type, points);
     setScore(game);
 }
 
@@ -375,7 +377,7 @@ export function addCombo(game, fruit) {
     setComboMeter(game);
 
     const level = Math.min(game.combo, MAX_COMBO);
-    addScore(game, level * 10);
+    addScore(game, "fruit", level * 10);
     addPopup(game, fruit, `${level}x`);
     playEffect(game, "channel4", `com${level}`);
     speedUp(game, 0.05);

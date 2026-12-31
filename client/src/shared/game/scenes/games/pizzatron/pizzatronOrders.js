@@ -2,6 +2,7 @@ import { hitTestPoint, random } from "../movie/moviePlayer.js";
 import { named, PIZZA_DEPTH, vars } from "./pizzatronGame.js";
 import { SPLAT_FIRST } from "./pizzatronToppings.js";
 import { earnStamp } from "../../../minigames/gameStamps.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 const MAX_ORDERS = 40;
 export const CANDY_ORDERS = 24;
@@ -127,6 +128,7 @@ export function removePizza(scene) {
     if(combo != null) {
         popup?.gotoAndStop(combo.frame);
         game.tips += combo.tip;
+        trackEarned("tip", combo.tip * 10);
     }
 
     named(scene, "pizza").remove();
@@ -154,7 +156,9 @@ function servePizza(scene, game, popup) {
     }
 
     game.pizzasmade += 1;
-    game.score += game.candyMODE ? 10 : 5;
+    const coins = game.candyMODE ? 10 : 5;
+    game.score += coins;
+    trackEarned("pizza", coins * 10);
 }
 
 function countOrder(scene, game) {

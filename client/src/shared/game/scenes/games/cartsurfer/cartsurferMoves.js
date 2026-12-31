@@ -1,5 +1,6 @@
 import { setCartState } from "./cartsurferGame.js";
 import { countMove, countTrick, recoverFromWobble } from "./cartsurferStamps.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 const MOVES_ENDING_STANCE = ["grind", "spin", "lean"];
 
@@ -130,6 +131,7 @@ export function showPoints({ gameState }, points) {
     gameState.pointPlaying = true;
     gameState.ride.points = points;
     gameState.score += points;
+    trackEarned("trick", points);
 }
 
 export function finishTrick(scene) {

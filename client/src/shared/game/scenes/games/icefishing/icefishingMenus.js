@@ -1,5 +1,6 @@
 import { getLocaleText } from "../movie/moviePlayer.js";
 import { levelUp, fillText, find, hide, setText, yOffset } from "./icefishingGame.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 export function gameOver(scene) {
     const state = scene.gameState;
@@ -48,6 +49,7 @@ export function finishGame(scene, bonus = 0) {
     }
 
     state.finished = true;
+    trackEarned("mullet", bonus);
     scene.sendGameOver((state.orangeFishTotal ?? 0) * 4 + (state.grayFishTotal ?? 0) * 8 + bonus);
 }
 

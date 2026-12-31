@@ -3,6 +3,7 @@ import { playSound } from "../movie/movieGameHelper.js";
 import { getLocaleText, hitTest } from "../movie/moviePlayer.js";
 import { catchFish, fleeFromHook, hookMove, lineCut } from "./icefishingHook.js";
 import { STAMPS, distance, fillText, find, mouseY, setText } from "./icefishingGame.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 export function hazardHit(scene) {
     const level = scene.gameState.level;
@@ -218,11 +219,13 @@ function addFish(scene, color) {
     if(color === "gray") {
         block.child(`fish${state.currentFish}`)?.gotoAndStop(2);
         state.grayFishTotal++;
+        trackEarned("grayFish", 8);
 
         return;
     }
 
     state.orangeFishTotal++;
+    trackEarned("fish", 4);
 }
 
 function earnCatchStamps({ consecutiveFishCaught, greyFishCaught }) {

@@ -1,15 +1,17 @@
 package org.awesome.game.minigames;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.database.Database;
 import org.awesome.database.operations.IglooInventoryOperations;
 import org.awesome.dto.IglooItemData;
 import org.awesome.game.items.ItemWhitelist;
+import org.awesome.util.JsonUtil;
 
 import java.util.Map;
 
 public class PuffleLaunchRewards {
-    private static final int GAME_ID = 955;
-    private static final int LEVEL_COUNT = 36;
+    public static final int GAME_ID = 955;
+    private static final JsonNode levelTotals = JsonUtil.readGameData("minigames.json").at("/games/" + GAME_ID + "/levelTotals");
     private static final int PUFFLE_CANNON = 683;
     private static final int PUFFLE_CANNON_GOAL = 1029;
     private static final int SUPER_PUFFLE_CANNON = 684;
@@ -30,11 +32,11 @@ public class PuffleLaunchRewards {
         }
     }
 
-    private static int countPuffleOs(Map<?, ?> progress) {
+    public static int countPuffleOs(Map<?, ?> progress) {
         int total = 0;
-        for(int number = 1; number <= LEVEL_COUNT; number++) {
+        for(int number = 1; number <= levelTotals.size(); number++) {
             if(progress.get("level" + number) instanceof Map<?, ?> level && level.get("playerPuffleOs") instanceof Number puffleOs) {
-                total += puffleOs.intValue();
+                total += Math.clamp(puffleOs.intValue(), 0, levelTotals.get(number - 1).asInt());
             }
         }
 

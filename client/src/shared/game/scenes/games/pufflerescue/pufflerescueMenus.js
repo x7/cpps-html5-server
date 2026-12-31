@@ -4,6 +4,7 @@ import { rootClip } from "./pufflerescueGame.js";
 import { buildNextLevel } from "./pufflerescueLevel.js";
 import { state, cellCheckpoint, cullArt, onPlayer } from "./pufflerescueTileHelper.js";
 import { checkMember } from "../../../membership/membership.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 const INTROS = { snow: "iceIntro", temple: "caveIntro", volcanoe: "underwaterIntro" };
 export const STYLES = { snow: "skier", temple: "indy", volcanoe: "jet" };
@@ -368,6 +369,7 @@ export function depositPuffles(context, clip, rules) {
     game.pufflePoints += count;
     const points = (10 + game.pufflePoints) * rules.multiplier * count;
     game.scoreN += points;
+    trackEarned("home", points, count);
     game.pts = `+ ${points}`;
     context.engine.showPoints();
     game[`platformSpeed${game.levelN}`] += count;
@@ -426,10 +428,12 @@ export function pickupPuffle(context, clip, multiplier, checkX, checkY) {
     game.carryN++;
     player.child("art.carryon")?.gotoAndStop("puffle");
     player.child("art")?.vars.updatePuffle?.();
-    game.scoreN += (10 + game.pufflePoints) * multiplier;
+    const points = (10 + game.pufflePoints) * multiplier;
+    game.scoreN += points;
+    trackEarned("puffle", points);
     game.pufflesSaved++;
     context.engine.showSaved();
-    game.pts = `+ ${(10 + game.pufflePoints) * multiplier}`;
+    game.pts = `+ ${points}`;
     context.engine.showPoints();
     game.pufflePoints++;
 }

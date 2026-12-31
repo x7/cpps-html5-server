@@ -8,6 +8,7 @@ import { backAdvPage, nextAdvPage, showAdvPage, showMenu } from "./beancountersH
 import { newGameState, startGame, TRUCK_X, updateGame } from "./beancountersGame.js";
 import { EFFECTS } from "./beancountersItems.js";
 import { PENGUIN_START_X, PENGUIN_Y } from "./beancountersPenguin.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 const WIN_BONUS_POINTS = 600;
 
@@ -352,6 +353,7 @@ export class BeanCountersScene extends BaseScene {
         });
 
         youwinGetpaidButton.on("pointerup", () => {
+            trackEarned("win", WIN_BONUS_POINTS);
             this.sendGameOver((this.gameState?.score ?? 0) + WIN_BONUS_POINTS);
         });
 

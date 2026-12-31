@@ -1,5 +1,6 @@
 import { getClip } from "../timeline/player/missingClip.js";
 import { random } from "./wavesHelper.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 export function puffleTrick(game) {
     const puffle = getClip(game.root, "puffle");
@@ -9,6 +10,13 @@ export function puffleTrick(game) {
     }
 
     puffle.gotoAndStop("air");
+}
+
+export function countDistance(game) {
+    const points = Math.round(game.distanceTravelled / 100) * 200;
+    const added = points - (game.survivalScoreCount ?? 0);
+    game.survivalScoreCount = points;
+    trackEarned("distance", added, added / 200);
 }
 
 export function puffleState(game) {
@@ -26,6 +34,7 @@ export function puffleState(game) {
     popup.x = puffle.x - wake.x;
     popup.y = puffle.y - wake.y - 40;
     game.stylePointsCount += game.pufflePointCount;
+    trackEarned("puffle", game.pufflePointCount);
     getClip(game.root, "screeninterface.displayscore.stylePoints_tf").text = String(game.stylePointsCount);
 }
 

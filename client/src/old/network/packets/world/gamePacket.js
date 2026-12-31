@@ -1,4 +1,4 @@
-import { PACKET_GAME_OVER, PACKET_GET_GAME_SAVE, PACKET_JOIN_GAME, PACKET_SAVE_GAME } from "../../packetTypes.js";
+import { PACKET_GAME_CHECKPOINT, PACKET_GAME_OVER, PACKET_GET_GAME_SAVE, PACKET_JOIN_GAME, PACKET_SAVE_GAME } from "../../packetTypes.js";
 import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
 import { sendJoinRoomPacket } from "./joinRoomPacket.js";
 import { createMinigameFlow } from "../../../../shared/game/minigames/minigameFlow.js";
@@ -16,6 +16,10 @@ export function sendGameOverPacket(score) {
     sendGatewayPacket(PACKET_GAME_OVER, { "score": score });
 }
 
+export function sendGameCheckpointPacket(played, earned) {
+    sendGatewayPacket(PACKET_GAME_CHECKPOINT, { "played": played, "earned": earned });
+}
+
 export function sendGetGameSavePacket(game) {
     sendGatewayPacket(PACKET_GET_GAME_SAVE, { "game": game });
 }
@@ -27,6 +31,7 @@ export function sendSaveGamePacket(game, progress) {
 const minigames = createMinigameFlow({
     sendJoinGame: sendJoinGamePacket,
     sendGameOver: sendGameOverPacket,
+    sendCheckpoint: sendGameCheckpointPacket,
     sendGetGameSave: sendGetGameSavePacket,
     sendSaveGame: sendSaveGamePacket,
     joinRoom: (room) => sendJoinRoomPacket(room),

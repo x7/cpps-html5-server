@@ -7,6 +7,7 @@ import { Menus } from "./pufflelaunchMenus.js";
 import { BoxDragon, FireBox } from "./pufflelaunchCreatures.js";
 import { LEVELS_PER_AREA, SLOW_MOTION_REWARD, readPuffles } from "./pufflelaunchProgress.js";
 import { A } from "../../../../../shared/game/scenes/games/keys.js";
+import { trackEarned } from "../../../../../shared/game/minigames/gameTracker.js";
 
 const MUSIC = { gameplay: "music124", boss: "music123", win: "music122" };
 export const ROOM_IDS = { 310: "petshop", petshop: "petshop" };
@@ -279,6 +280,7 @@ class LaunchGame extends LaunchLevel {
 
     collectPuffleO() {
         this.scoreN++;
+        trackEarned("puffleO", 1);
         this.puffleOsFound++;
         this.hud.child("gameMenu.puffleOprogress")?.gotoAndStop(Math.floor(this.puffleOsFound / this.puffleOsAround * 100));
     }

@@ -3,6 +3,7 @@ import { getClip } from "../timeline/player/missingClip.js";
 import { isKeyDown, STAMPS } from "./wavesHelper.js";
 import { holdTick, showPopup } from "./wavesLanding.js";
 import { earnStamp } from "../../../minigames/gameStamps.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 const TRICK_KEYS = {
     wave: [W, UP],
@@ -150,6 +151,7 @@ function weakPopup(game, points) {
     popup.x = player.x - wake.x;
     popup.y = player.y - wake.y - 60;
     game.stylePointsCount += points;
+    trackEarned("smallTrick", points);
     getClip(game.root, "screeninterface.displayscore.stylePoints_tf").text = String(game.stylePointsCount);
     checkDoneTrick(game, game.trickType);
 }

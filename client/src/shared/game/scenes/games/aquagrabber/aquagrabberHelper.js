@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import * as sounds from "../movie/movieGameHelper.js";
 import { getLocaleText } from "../movie/moviePlayer.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 export const STAMPS = {
     squidSpotter: 72,
@@ -227,6 +228,7 @@ export function collectPart(clip, isMainTreasure) {
     const vars = clip.vars;
     const game = getGame(clip);
     game.coins += vars.appraise;
+    trackEarned("treasure", vars.appraise);
     vars.collected = true;
     vars.pauseMode = true;
     game.partsFound++;

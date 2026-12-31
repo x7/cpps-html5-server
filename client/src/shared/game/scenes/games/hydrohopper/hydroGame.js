@@ -3,6 +3,7 @@ import symbols from "../../../gamedata/games/hydrohopper/symbols.json";
 import { getClip } from "../timeline/player/missingClip.js";
 import { findButton } from "../timeline/player/timelinePlayer.js";
 import { playSound, runButton } from "../timeline/timelineGameHelper.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 const { openInstructions, play, ready } = symbols.buttons;
 const SPACE_BUTTONS = [openInstructions, play, ready].map(String);
@@ -201,6 +202,7 @@ function checkHazard(scene, hazard) {
 
     if(tileY > 8 && !hazard.vars.isScored) {
         hydro.myGame.currentScore += hydro.myGame.missPoint;
+        trackEarned("miss", hydro.myGame.missPoint);
         hazard.vars.isScored = true;
     }
 }
@@ -226,6 +228,7 @@ function hitHazard(scene, hazard) {
         playSound(scene, "score_sound");
         getClip(hydro.game, "boat").gotoAndPlay("Score");
         myGame.currentScore += myGame.jumpPoint;
+        trackEarned("jump", myGame.jumpPoint);
         hazard.vars.isScored = true;
 
         return;

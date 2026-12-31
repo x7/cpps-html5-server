@@ -262,15 +262,6 @@ export function readPuffles(puffles) {
     return result.filter((puffle) => puffle.typeID >= 0);
 }
 
-// progress used to be kept in the browser, the first penguin to play gets it
-export function takeBrowserSave() {
-    const key = "pufflelaunch.save.1";
-    const save = JSON.parse(localStorage.getItem(key));
-    localStorage.removeItem(key);
-
-    return save;
-}
-
 function isNumber(value) {
     return typeof value === "number" && Number.isFinite(value);
 }

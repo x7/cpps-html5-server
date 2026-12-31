@@ -1,7 +1,12 @@
+import { trackEarned } from "../../../minigames/gameTracker.js";
+
 export function createBookShell(scene) {
     return {
         myPlayer: { Colour: scene.getColor(), Hand: scene.getHandItem() ?? 0 },
-        showWindow: (name, result) => scene.sendGameOver(result.score),
+        showWindow: (name, result) => {
+            trackEarned("book", result.score);
+            scene.sendGameOver(result.score);
+        },
         hideLoading: () => {},
         startGameMusic: () => {}
     };

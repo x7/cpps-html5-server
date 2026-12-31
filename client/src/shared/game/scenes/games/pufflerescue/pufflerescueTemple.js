@@ -1,6 +1,7 @@
 import { bat, LEAPS } from "./pufflerescueFlyers.js";
 import { moveBy, resetTint, state, tileCol, up } from "./pufflerescueTileHelper.js";
 import { distanceTo, findSoundClip } from "./pufflerescueParts.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 export function addTempleArtScripts(add) {
     add(["waterPipe:17", "pipeSourceWater:46", "downBlast:105", "upBlast:105"], (context, clip) => {
@@ -51,6 +52,7 @@ export function addTempleArtScripts(add) {
     add(["turret:5"], (context, clip) => {
         const game = state(context);
         game.scoreN += 50;
+        trackEarned("turret", 50);
         game.pts = "+ 50";
         context.engine.showPoints(clip.parent?.x + 25, clip.parent?.y + 25);
     });

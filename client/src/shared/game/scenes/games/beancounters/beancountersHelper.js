@@ -1,5 +1,6 @@
 import { isRoundOver, updateHud } from "./beancountersHud.js";
 import { HOLD_FRAME_LIMIT, updatePenguin } from "./beancountersPenguin.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 export function addImage(scene, parent, frame, x, y) {
     const image = scene.add.image(x, y, "beancounters", `beancounters/${frame}`);
@@ -93,7 +94,9 @@ export function throwBag(scene) {
 }
 
 function addRightBag(game) {
-    game.score += Math.ceil(game.levelConfig.points.stacked);
+    const points = Math.ceil(game.levelConfig.points.stacked);
+    game.score += points;
+    trackEarned("stacked", points);
     game.rightStacked++;
     game.truckUnloaded ||= game.rightStacked === game.levelConfig.bagsToUnload;
 }
@@ -150,7 +153,9 @@ function fadeAway(scene, sprites, rise) {
 function returnBag(scene, color) {
     const game = scene.gameState;
     if(!game.targetColors.includes(color)) {
-        game.score += Math.ceil(game.levelConfig.points.wrongReturned);
+        const points = Math.ceil(game.levelConfig.points.wrongReturned);
+        game.score += points;
+        trackEarned("returned", points);
     }
 
     game.returnFrame = 1;

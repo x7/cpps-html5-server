@@ -3,6 +3,7 @@ import levelData from "../../../gamedata/games/beancounters/levels.json";
 import { playSound, setFrameAt } from "./beancountersHelper.js";
 import { isRoundOver, loseLife, updateHud } from "./beancountersHud.js";
 import { HOLD_FRAME_LIMIT, updatePenguin } from "./beancountersPenguin.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 export const EFFECTS = {
     poof: { art: "hazard_poof_", frames: 27, y: 620 },
@@ -226,7 +227,9 @@ function catchItem(scene, item) {
     if(item.type === "bag" && item.frame < item.flight.landFrame) {
         game.pengFrame++;
         game.heldColors.push(item.color);
-        game.score += Math.ceil(game.levelConfig.points.caught);
+        const points = Math.ceil(game.levelConfig.points.caught);
+        game.score += points;
+        trackEarned("caught", points);
         playSound(scene, "sound_beanbagLand", 0.3);
         updateHud(scene);
         updatePenguin(scene);

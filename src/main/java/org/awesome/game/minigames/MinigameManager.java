@@ -20,7 +20,8 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class MinigameManager {
-    private static final int MAX_GAME_SCORE = 999999999;
+    public static final int NO_SCORE = -1;
+    private static final int SPARE_COINS = 20;
     private static final JsonNode minigames = JsonUtil.readGameData("minigames.json");
     private static final Map<String, GameSession> sessions = new ConcurrentHashMap<>();
 
@@ -32,12 +33,12 @@ public class MinigameManager {
         }
 
         Player player = room.getPlayer(username);
-        sessions.put(world.getUser(username), new GameSession(gameId, room.getRoomName(), (int) player.getX(), (int) player.getY()));
+        sessions.put(world.getUser(username), new GameSession(gameId, room.getRoomName(), (int) player.getX(), (int) player.getY(), new GameTrack(getGame(gameId))));
         LeaveRoomPacket.leaveRoom(server, room, username);
     }
 
     public static void gameOver(GameWorld world, String username, int score) {
-        GameSession session = sessions.get(world.getUser(username));
+        GameSession session = getSession(world, username);
         if(session == null) {
             awardCoins(world, username, Math.max(WaddleManager.takePayout(world, username), 0), 0, List.of(), false);
             return;
@@ -45,16 +46,17 @@ public class MinigameManager {
 
         JsonNode game = getGame(session.game());
         int stampGroup = game.path("stampGroup").asInt();
-        if(session.paid() || score < 0 || score >= MAX_GAME_SCORE) {
+        if(session.paid() || score < 0) {
             awardCoins(world, username, 0, stampGroup, session.earnedStamps(), false);
             return;
         }
 
         sessions.put(world.getUser(username), session.payOut());
-        awardCoins(world, username, getCoins(game, session, score), stampGroup, session.earnedStamps(), false);
+        awardCoins(world, username, getCoins(session, score), stampGroup, session.earnedStamps(), false);
     }
 
-    private static int getCoins(JsonNode game, GameSession session, int score) {
+    public static int getCoins(GameSession session, int score) {
+        JsonNode game = getGame(session.game());
         int coinsPerMinute = game.path("coinsPerMinute").asInt();
         if(coinsPerMinute > 0) {
             return session.getSeconds() * coinsPerMinute / 60;
@@ -63,8 +65,21 @@ public class MinigameManager {
         return game.path("scoreIsCoins").asBoolean() ? score : score / 10;
     }
 
+    public static boolean paysByTime(GameSession session) {
+        return getGame(session.game()).has("coinsPerMinute");
+    }
+
+    public static int getMaxCoins(GameSession session) {
+        int coinsPerMinute = getGame(session.game()).path("maxCoinsPerMinute").asInt();
+        if(coinsPerMinute == 0) {
+            return Integer.MAX_VALUE;
+        }
+
+        return SPARE_COINS + session.getSeconds() * coinsPerMinute / 60;
+    }
+
     public static void earnStamp(GameWorld world, String username, int stampId) {
-        GameSession session = sessions.get(world.getUser(username));
+        GameSession session = getSession(world, username);
         if(session == null || !getGameStamps(world, getGame(session.game()).path("stampGroup").asInt()).contains(stampId)) {
             return;
         }
@@ -108,8 +123,12 @@ public class MinigameManager {
         return new int[] { session.x(), session.y() };
     }
 
+    public static GameSession getSession(GameWorld world, String username) {
+        return sessions.get(world.getUser(username));
+    }
+
     public static int getGameId(GameWorld world, String username) {
-        GameSession session = sessions.get(world.getUser(username));
+        GameSession session = getSession(world, username);
 
         return session == null ? 0 : session.game();
     }

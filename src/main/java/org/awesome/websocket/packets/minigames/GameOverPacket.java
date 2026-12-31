@@ -17,4 +17,9 @@ public class GameOverPacket implements PacketHandler {
             MinigameManager.gameOver(packet.world(), packet.username(), score);
         }
     }
+
+    @Override
+    public void onBlocked(Packet packet) {
+        MinigameManager.gameOver(packet.world(), packet.username(), MinigameManager.NO_SCORE);
+    }
 }

@@ -4,6 +4,7 @@ import { earnStampsFor, STAMPS } from "./wavesHelper.js";
 import { steerTowardMouse, easeDefault, leanTowardAngle, lowestCount, mouseAngle } from "./wavesPlayer.js";
 import { addFlipPoints, flipLabel, slowFlip, stabilizeBackflip, stabilizeFrontflip, detectBackflip, detectFrontflip, checkDoneTrick } from "./wavesTricks.js";
 import { placeRipples } from "./wavesWater.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 const FLIP_STAMPS = {
     1: STAMPS.easyFlip,
@@ -96,6 +97,7 @@ function landingPopup(game, view) {
 
     game.pointsPopupCount = game.flipPoints + game.grindPoints + game.holdPoints;
     game.stylePointsCount += game.pointsPopupCount;
+    trackEarned("trick", game.pointsPopupCount);
     game.totalHoldPoints += game.holdPoints;
     game.totalGrindPoints += game.grindPoints;
     showScore(game);
@@ -388,6 +390,7 @@ function tubeSound(game) {
 function cashTube(game) {
     tubeSound(game);
     game.stylePointsCount += game.tubePoints;
+    trackEarned("tube", game.tubePoints);
     showScore(game);
     game.totalTubePoints += game.tubePoints;
     if(game.mostTubePoints < game.tubePoints) {

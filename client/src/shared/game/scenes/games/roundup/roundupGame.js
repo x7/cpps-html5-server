@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import levelData from '../../../gamedata/games/roundup/levels.json';
 import { hitMask, showScreen, toBoard, toScreen } from './roundupHelper.js';
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 const FRAME_DURATION = 1000 / 24;
 
@@ -157,6 +158,7 @@ function updateScore(scene) {
 function endRound(scene, captured, seconds) {
     const coins = Math.floor(seconds * captured / 10);
     scene.totalCoins += coins;
+    trackEarned("round", coins * 10);
     scene.playing = false;
 
     scene.endSeconds.setText(`TIMER: ${seconds}`);

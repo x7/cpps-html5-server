@@ -10,6 +10,8 @@ import { resetTips, showTips } from "./wavesTips.js";
 import { checkTricks, countHeldCombo } from "./wavesTricks.js";
 import { placeDebris } from "./wavesWater.js";
 import { earnStamp } from "../../../minigames/gameStamps.js";
+import { countDistance } from "./wavesPuffle.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 const NORMAL_BOARD = { speedBoost: 0, frame: 0 };
 const SURFBOARDS = {
@@ -434,13 +436,13 @@ function endFreestyle(game) {
 }
 
 function endSurvival(game) {
-    game.prizeBonusCount = Math.round(game.distanceTravelled / 100);
-    game.prizeBonusCount *= 200;
-    game.prizeBonusCount = Math.round(game.prizeBonusCount / 10);
+    countDistance(game);
+    game.prizeBonusCount = Math.round(game.survivalScoreCount / 10);
     game.coinsCountEarned = Math.round(game.stylePointsCount / 10);
     game.coinsCountTotal = game.coinsCountEarned + game.prizeBonusCount;
     if(game.wave4Complete == true) {
         game.coinsCountTotal += 500;
+        trackEarned("prize", 5000);
         earnStamp(STAMPS.survivor);
         game.root.gotoAndStop("endsurvivalgood");
     }
@@ -456,6 +458,7 @@ function endSurvival(game) {
 
 function awardPlace(game, place) {
     game.prizeBonusCount = place.prize;
+    trackEarned("prize", place.prize * 10);
     if(place === PODIUM[0]) {
         earnStamp(STAMPS.firstPlace);
     }

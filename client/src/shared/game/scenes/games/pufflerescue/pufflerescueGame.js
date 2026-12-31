@@ -8,6 +8,7 @@ import { chooseMemberTheme, chooseTheme, climateSelectionFrame, countScore, fitL
 import { forceSide, readInput, waterCheck } from "./pufflerescueMovement.js";
 import { createPartScripts } from "./pufflerescueParts.js";
 import { earnStamp } from "../../../minigames/gameStamps.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 export function startGame(scene, movieHolder) {
     const engine = createEngine(scene);
@@ -437,6 +438,7 @@ export function achievementUnlocked(scene, name, posX, posY) {
 
     if(info.points > 0) {
         game.scoreN += info.points;
+        trackEarned("pickup", info.points);
         game.pts = `+ ${info.points}`;
         showPoints(scene);
     }

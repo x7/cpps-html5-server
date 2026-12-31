@@ -6,6 +6,7 @@ import { createMenu, loadMenu } from "./danceMenus.js";
 import { applyQuality, createAnimation, endAnimation, showSong, startAnimation, updateHUD, removeDancer, TOTAL_DANCE_FRAMES, updateDancer } from "./danceMoves.js";
 import { createNoteManager, destroyNotes, hideNotes, initNotes, updateNotes, getMultiplier, updateNoteBonus, updateNoteCombo } from "./danceNotes.js";
 import { updateBackground, updateDancefloor } from "./danceScripts.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 const NOTE_TIME_ON_SCREEN = {
     [DIFFICULTY_EASY]: 4000,
@@ -350,7 +351,9 @@ export function handleScoreUpdate(engine, result) {
 
     engine.currentRating = Math.max(0, Math.min(engine.currentRating, MAX_RATING - 1));
     engine.currentMultiplier = getMultiplier(engine.consecutiveNotes);
-    engine.currentScore += points * engine.currentMultiplier * getDifficultyBonus(engine);
+    const score = points * engine.currentMultiplier * getDifficultyBonus(engine);
+    engine.currentScore += score;
+    trackEarned("note", score);
     updateNoteCombo(engine.animation, result, engine.consecutiveNotes, comboLost, engine.currentScore, normalisedRating(engine));
 }
 
@@ -362,5 +365,6 @@ export function handleHoldBonus(engine, type, result, length) {
     }
 
     engine.currentScore += points;
+    trackEarned("hold", points);
     updateNoteBonus(engine.animation, type, points, engine.currentScore);
 }

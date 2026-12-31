@@ -24,6 +24,10 @@ public class SaveGamePacket implements PacketHandler {
             return;
         }
 
+        if(MinigameManager.getGameId(packet.world(), packet.username()) != gameId) {
+            return;
+        }
+
         String save = JsonUtil.toJson(progress);
         if(save.length() > MAX_SAVE_LENGTH) {
             return;

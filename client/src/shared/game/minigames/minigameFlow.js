@@ -1,5 +1,6 @@
 import { TABLE_GAMES, getMinigame } from "./minigames.js";
 import { resetGameStamps } from "./gameStamps.js";
+import { sendCheckpoint, startTracking, stopTracking } from "./gameTracker.js";
 
 export function createMinigameFlow(deps) {
     let lastRoom = null;
@@ -11,6 +12,7 @@ export function createMinigameFlow(deps) {
         deps.setCurrentRoom(null);
         resetGameStamps();
         deps.sendJoinGame(getMinigame(scene.sys.settings.key).room);
+        startTracking(scene, deps.sendCheckpoint);
     }
 
     function end(scene, score, exitRoom = null) {
@@ -22,6 +24,8 @@ export function createMinigameFlow(deps) {
         lastRoom = null;
         ending = { scene: scene, onClose: (room) => returnToRoom(scene, room ?? back) };
         scene.scene.pause();
+        sendCheckpoint();
+        stopTracking();
         deps.sendGameOver(Math.max(0, Math.floor(score || 0)));
     }
 
@@ -44,6 +48,7 @@ export function createMinigameFlow(deps) {
     }
 
     function saveProgress(scene, progress) {
+        sendCheckpoint();
         deps.sendSaveGame(getMinigame(scene.sys.settings.key).room, progress);
     }
 

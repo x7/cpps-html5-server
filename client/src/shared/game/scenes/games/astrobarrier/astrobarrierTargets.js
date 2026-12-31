@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { moveSprite, playSound } from "./astrobarrierHelper.js";
 import { earnStamp } from "../../../minigames/gameStamps.js";
+import { trackEarned } from "../../../minigames/gameTracker.js";
 
 const NEVER_HIT = ["secret", "train"];
 
@@ -124,6 +125,7 @@ function scoreHit(scene, target, { frame, score, sound, volume }) {
     target.stopped = true;
     scene.gameState.hits++;
     scene.gameState.score += score;
+    trackEarned(target.data.type, score);
     playSound(scene, sound, volume);
 }
 
@@ -146,6 +148,7 @@ const HIT_HANDLERS = {
         target.frame = 2;
         scene.gameState.hits++;
         scene.gameState.score += 25;
+        trackEarned("yellow", 25);
         playSound(scene, "yellowHit", 0.6);
     },
     extraLife: (scene, target, byTurret) => {
@@ -178,6 +181,7 @@ const HIT_HANDLERS = {
         for(const block of scene.targets.filter(({ data }) => data.type === "orangeBlock")) {
             block.opening = true;
             scene.gameState.score += 5;
+            trackEarned("orangeBlock", 5);
         }
 
         target.frame = 2;
@@ -187,6 +191,7 @@ const HIT_HANDLERS = {
         target.destroyed = true;
         target.frame = 5;
         scene.gameState.score += 5;
+        trackEarned("turret", 5);
         playSound(scene, "turretSplode", 0.5);
     }
 };

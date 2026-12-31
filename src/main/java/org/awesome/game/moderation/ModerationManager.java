@@ -1,5 +1,6 @@
 package org.awesome.game.moderation;
 
+import org.awesome.auth.PlayerPrincipal;
 import org.awesome.database.operations.BanOperations;
 import org.awesome.database.operations.LogOperations;
 import org.awesome.database.operations.MuteOperations;
@@ -45,6 +46,11 @@ public class ModerationManager {
         }
 
         showPromptAndDisconnect(world, penguin.getUsername(), "inappropriate_words", ChatFilter.AUTO_BAN_HOURS);
+    }
+
+    public static void autoBanCheater(PlayerPrincipal player, String details) {
+        Logger.log(LogType.WARN, player.getName() + " was auto banned for cheating");
+        banPlayer(player.world(), "server", player.id(), player.username(), null, "cheating", details);
     }
 
     private static void saveBan(GameWorld world, String moderator, int penguinId, String username, Integer hours, String reason, String note) {

@@ -150,19 +150,20 @@ function lockedCamera(player, target) {
 }
 
 function easingCamera(game, player) {
+    // flash rounded positions, without this it never gets there
+    if(Math.abs(player.x - game.playercamera) < 0.05) {
+        player.x = game.playercamera;
+        game.playercamera = "freeroam";
+
+        return;
+    }
+
     if(player.x > game.playercamera) {
         player.x -= (player.x - game.playercamera) / 20;
         return;
     }
 
-    if(player.x < game.playercamera) {
-        player.x += 1;
-        return;
-    }
-
-    if(player.x == game.playercamera) {
-        game.playercamera = "freeroam";
-    }
+    player.x += 1;
 }
 
 function freeCamera(game, player) {
