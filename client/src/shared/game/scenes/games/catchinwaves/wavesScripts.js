@@ -484,6 +484,18 @@ function judgeTexts(game, cutscene, slots) {
     });
 }
 
+function getFinishedWaveJudges(game) {
+    if(game.wave3Complete == true) {
+        return ["judge7", "judge8", "judge9"];
+    }
+
+    if(game.wave2Complete == true) {
+        return ["judge4", "judge5", "judge6"];
+    }
+
+    return game.wave1Complete == true ? ["judge1", "judge2", "judge3"] : null;
+}
+
 export function showWaveCutscene(game) {
     game.gameplay = false;
     getClip(game.root, "player").remove();
@@ -499,8 +511,9 @@ export function showWaveCutscene(game) {
         getClip(cutscene, "pufflejumpin").gotoAndStop("gone");
     }
 
-    if(game.wave1Complete == true) {
-        judgeTexts(game, cutscene, ["judge1", "judge2", "judge3"]);
+    const slots = getFinishedWaveJudges(game);
+    if(slots != null) {
+        judgeTexts(game, cutscene, slots);
     }
 }
 

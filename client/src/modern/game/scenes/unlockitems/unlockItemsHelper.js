@@ -10,7 +10,7 @@ import { addButtonStates } from "../../../../shared/game/scenes/buttonHelper.js"
 const ATLAS = "unlockitems";
 const SPINNER_ANIMATION = "unlock-items-spinner";
 const REDEEM_AFTER_LOGIN = "redeemAfterLogin";
-const WAITING_SCENES = [SCENE_UNLOCK_ITEMS_ENTER_CODE, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_BOOK_QUESTION];
+const WAITING_SCENES = [SCENE_UNLOCK_ITEMS_ENTER_CODE, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_BOOK_QUESTION, SCENE_UNLOCK_ITEMS_EARNED];
 
 export function frameName(name) {
 	return `unlock-items/${name}`;
@@ -136,12 +136,12 @@ export function showWait(scene) {
 	setInputsVisible(scene, false);
 }
 
-function hideWait(scene) {
+export function hideWait(scene) {
 	scene.wait.view.visible = false;
 	scene.wait.spinner.stop();
 }
 
-function setInputsVisible(scene, visible) {
+export function setInputsVisible(scene, visible) {
 	scene.game.domContainer.style.display = visible ? "block" : "none";
 }
 
@@ -204,7 +204,7 @@ export function handleRedeemResponse(scene, packet) {
 		return;
 	}
 
-	goToUnlockScene(scene, SCENE_UNLOCK_ITEMS_EARNED, { awards: packet.awards, coins: packet.coins });
+	goToUnlockScene(scene, SCENE_UNLOCK_ITEMS_EARNED, { awards: packet.awards, hasPuffleRoom: packet.puffleRoom });
 }
 
 export function createTextInput(scene, x, y, { maxLength = 16, pattern = null, onSubmit = null } = {}) {

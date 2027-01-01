@@ -1,14 +1,16 @@
 import { getSceneManager } from "../../../main.js";
 import { ClientPenguin } from "../../../game/penguin/clientPenguin.js";
-import { handleBookQuestion, handleRedeemResponse } from "../../../game/scenes/redemption/redemptionHelper.js";
+import { handleBookQuestion } from "../../../game/scenes/redemption/redemptionHelper.js";
+import { handlePuffleResponse, handleRedeemResponse } from "../../../game/scenes/redemption/redemptionRewards.js";
 import { SCENE_REDEMPTION } from "../../../game/scenes/sceneNames.js";
 import { getManager, OLD_USER } from "../../network.js";
-import { PACKET_GET_BOOK_QUESTION, PACKET_REDEEM_CODE, PACKET_SEND_BOOK_ANSWER } from "../../packetTypes.js";
+import { PACKET_GET_BOOK_QUESTION, PACKET_NAME_REDEMPTION_PUFFLE, PACKET_REDEEM_CODE, PACKET_SEND_BOOK_ANSWER } from "../../packetTypes.js";
 import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
 
 export function subscribeRedemptionPackets() {
     const user = OLD_USER + ClientPenguin.getClient().getUsername();
     getManager().subscribeUserQueue(user, "redemption", receiveRedeemPacket);
+    getManager().subscribeUserQueue(user, "redemption_puffle", receiveRedemptionPufflePacket);
     getManager().subscribeUserQueue(user, "book_question", receiveBookQuestionPacket);
 }
 
@@ -22,12 +24,20 @@ export function receiveRedeemPacket(response) {
     receiveRedemptionPacket(response, handleRedeemResponse);
 }
 
+export function receiveRedemptionPufflePacket(response) {
+    receiveRedemptionPacket(response, handlePuffleResponse);
+}
+
 export function receiveBookQuestionPacket(response) {
     receiveRedemptionPacket(response, handleBookQuestion);
 }
 
 export function sendRedeemCodePacket(code) {
     sendGatewayPacket(PACKET_REDEEM_CODE, { "code": code });
+}
+
+export function sendRedemptionPufflePacket(kind, name) {
+    sendGatewayPacket(PACKET_NAME_REDEMPTION_PUFFLE, { "kind": kind, "name": name });
 }
 
 export function sendBookQuestionPacket(bookId) {

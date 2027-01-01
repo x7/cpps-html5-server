@@ -469,8 +469,7 @@ function awardPlace(game, place) {
 }
 
 function endCompetition(game) {
-    const averageScore = game.judgeScoreCount / 9;
-    const place = PODIUM.find(({ scoreAbove }) => averageScore > scoreAbove);
+    const place = PODIUM.find(({ scoreAbove }) => game.judgeAverage > scoreAbove);
     if(place != null) {
         awardPlace(game, place);
         return;

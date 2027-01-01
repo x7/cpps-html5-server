@@ -18,9 +18,10 @@ import java.util.Set;
 public class PuffleShop {
     private static final GameWorld WORLD = GameWorld.OLD;
     private static final String SCHEMA = Database.OLD;
-    private static final int MAX_PUFFLES = 18;
+    public static final int MAX_PUFFLES = 18;
     private static final int MAX_FREE_PUFFLES = 2;
     private static final int ADOPT_COST = 800;
+    private static final int LAST_TYPE = 9;
     private static final Set<Integer> FREE_TYPES = Set.of(0, 5);
     private static final int ADOPT_POSTCARD = 111;
 
@@ -38,15 +39,27 @@ public class PuffleShop {
         }
 
         String puffleName = PuffleHelper.formatName(name);
-        int[] adopted = PuffleOperations.adoptPuffle(SCHEMA, penguin.getId(), puffleName, type, ADOPT_COST, MAX_PUFFLES);
+        int[] adopted = addPuffle(penguin, type, puffleName, ADOPT_COST);
         if(adopted == null) {
             sendAdoptResponse(packet, ErrorKey.NOT_ENOUGH_COINS, type, penguin.getCoins(), null);
             return;
         }
 
         PuffleData puffle = new PuffleData(adopted[0], penguin.getId(), puffleName, type, 100, 100, 100, false, false);
-        MailManager.sendSystemPostcard(WORLD, penguin.getId(), penguin.getUsername(), ADOPT_POSTCARD, puffleName);
         sendAdoptResponse(packet, null, type, adopted[1], puffle.toMap());
+    }
+
+    public static boolean isType(int type) {
+        return type >= 0 && type <= LAST_TYPE;
+    }
+
+    public static int[] addPuffle(PenguinData penguin, int type, String name, int cost) {
+        int[] adopted = PuffleOperations.adoptPuffle(SCHEMA, penguin.getId(), name, type, cost, MAX_PUFFLES);
+        if(adopted != null) {
+            MailManager.sendSystemPostcard(WORLD, penguin.getId(), penguin.getUsername(), ADOPT_POSTCARD, name);
+        }
+
+        return adopted;
     }
 
     private static ErrorKey checkAdopt(PenguinData penguin, int type) {

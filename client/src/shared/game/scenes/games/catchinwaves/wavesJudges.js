@@ -13,7 +13,7 @@ const JUDGE_RATINGS = {
     8: { total: "totalTrickGrindPoints", amountPerPoint: 30 },
     9: { total: "totalWaveStand", amountPerPoint: 110 },
     10: { total: "totalSitStand", amountPerPoint: 110 },
-    11: { total: "totalHandDance", amountPerPoint: 110, hasNoLimit: true },
+    11: { total: "totalHandDance", amountPerPoint: 110 },
     12: { total: "totalWaveDance", amountPerPoint: 110 },
     13: { total: "totalBreakdance", amountPerPoint: 110 },
     14: { total: "totalSitWave", amountPerPoint: 110 }
@@ -58,7 +58,7 @@ function rateJudge(game, judge) {
     }
 
     const score = Math.round(game[rating.total] / rating.amountPerPoint);
-    game[`judgerating${judge}score`] = rating.hasNoLimit ? score : Math.min(score, 10);
+    game[`judgerating${judge}score`] = Math.min(score, 10);
 }
 
 function scoreOf(game, judge) {

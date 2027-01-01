@@ -27,6 +27,8 @@ public class RedemptionModal {
                 expires_at TIMESTAMPTZ,
                 created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
             );
+            ALTER TABLE redemption_codes ADD COLUMN IF NOT EXISTS cards INTEGER[] NOT NULL DEFAULT '{}';
+            ALTER TABLE redemption_codes ADD COLUMN IF NOT EXISTS puffles INTEGER[] NOT NULL DEFAULT '{}';
             CREATE UNIQUE INDEX IF NOT EXISTS redemption_codes_code ON redemption_codes (UPPER(code));
             CREATE TABLE IF NOT EXISTS redemption_redeemed (
                 code_id INTEGER NOT NULL REFERENCES redemption_codes(id) ON DELETE CASCADE,
@@ -34,6 +36,13 @@ public class RedemptionModal {
                 redeemed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
                 PRIMARY KEY (code_id, user_id)
             );
+            CREATE TABLE IF NOT EXISTS redemption_puffles (
+                id SERIAL PRIMARY KEY,
+                code_id INTEGER NOT NULL REFERENCES redemption_codes(id) ON DELETE CASCADE,
+                user_id INTEGER NOT NULL REFERENCES penguins(id) ON DELETE CASCADE,
+                kind INTEGER NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS redemption_puffles_user ON redemption_puffles (user_id);
             CREATE TABLE IF NOT EXISTS redemption_books (
                 id INTEGER PRIMARY KEY,
                 name TEXT NOT NULL

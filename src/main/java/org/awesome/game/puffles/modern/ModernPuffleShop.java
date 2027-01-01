@@ -55,7 +55,7 @@ public class ModernPuffleShop {
         }
 
         String puffleName = PuffleHelper.formatName(name.trim());
-        int[] adopted = ModernPuffleOperations.adoptPuffle(penguin.getId(), puffleName, type, subtype, puffle.path("cost").asInt(), ModernPuffleManager.MAX_PUFFLES);
+        int[] adopted = addPuffle(penguin, type, subtype, puffleName, puffle.path("cost").asInt());
         if(adopted == null) {
             if(type == GOLD_TYPE) {
                 GoldPuffleQuest.refundAdoption(penguin);
@@ -63,12 +63,6 @@ public class ModernPuffleShop {
 
             sendAdoptResponse(penguin, ErrorKey.NOT_ENOUGH_COINS, penguin.getCoins(), null);
             return;
-        }
-
-        if(subtype == 0) {
-            giveItem(penguin.getId(), STARTER_FOOD, STARTER_FOOD_COUNT);
-            giveItem(penguin.getId(), STARTER_SNACK, 1);
-            giveItem(penguin.getId(), PuffleCatalog.getFavouriteToy(kind), 1);
         }
 
         if(type == RAINBOW_TYPE) {
@@ -79,9 +73,25 @@ public class ModernPuffleShop {
             GoldPuffleQuest.sendQuest(penguin);
         }
 
-        ModernPuffleManager.moveExtraPuffleToBackyard(penguin);
-        MailManager.sendSystemPostcard(WORLD, penguin.getId(), penguin.getUsername(), ADOPT_POSTCARD, puffleName);
         sendAdoptResponse(penguin, null, adopted[1], ModernPuffleOperations.getPuffle(penguin.getId(), adopted[0]));
+    }
+
+    public static int[] addPuffle(PenguinData penguin, int type, int subtype, String name, int cost) {
+        int[] adopted = ModernPuffleOperations.adoptPuffle(penguin.getId(), name, type, subtype, cost, ModernPuffleManager.MAX_PUFFLES);
+        if(adopted == null) {
+            return null;
+        }
+
+        if(subtype == 0) {
+            giveItem(penguin.getId(), STARTER_FOOD, STARTER_FOOD_COUNT);
+            giveItem(penguin.getId(), STARTER_SNACK, 1);
+            giveItem(penguin.getId(), PuffleCatalog.getFavouriteToy(type), 1);
+        }
+
+        ModernPuffleManager.moveExtraPuffleToBackyard(penguin);
+        MailManager.sendSystemPostcard(WORLD, penguin.getId(), penguin.getUsername(), ADOPT_POSTCARD, name);
+
+        return adopted;
     }
 
     private static ErrorKey checkAdopt(PenguinData penguin, int type, int subtype, JsonNode puffle) {

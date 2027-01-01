@@ -3395,6 +3395,689 @@
           }
         }
       ]
+    },
+    {
+      "image": "unlockitems-9.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1024,
+        "h": 734
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "unlock-items/puffleBox",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 558,
+            "h": 187
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 558,
+            "h": 187
+          },
+          "sourceSize": {
+            "w": 558,
+            "h": 187
+          }
+        },
+        {
+          "filename": "unlock-items/puffleNameBox",
+          "frame": {
+            "x": 340,
+            "y": 672,
+            "w": 315,
+            "h": 60
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 315,
+            "h": 60
+          },
+          "sourceSize": {
+            "w": 315,
+            "h": 60
+          }
+        },
+        {
+          "filename": "unlock-items/puffleNext",
+          "frame": {
+            "x": 132,
+            "y": 565,
+            "w": 338,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 338,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 338,
+            "h": 62
+          }
+        },
+        {
+          "filename": "unlock-items/puffleNextOver",
+          "frame": {
+            "x": 472,
+            "y": 565,
+            "w": 338,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 338,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 338,
+            "h": 62
+          }
+        },
+        {
+          "filename": "unlock-items/puffleNextDown",
+          "frame": {
+            "x": 0,
+            "y": 672,
+            "w": 338,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 338,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 338,
+            "h": 62
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/0",
+          "frame": {
+            "x": 402,
+            "y": 446,
+            "w": 132,
+            "h": 113
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 132,
+            "h": 113
+          },
+          "sourceSize": {
+            "w": 132,
+            "h": 113
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/1",
+          "frame": {
+            "x": 268,
+            "y": 323,
+            "w": 132,
+            "h": 119
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 132,
+            "h": 119
+          },
+          "sourceSize": {
+            "w": 132,
+            "h": 119
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/2",
+          "frame": {
+            "x": 536,
+            "y": 323,
+            "w": 132,
+            "h": 117
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 132,
+            "h": 117
+          },
+          "sourceSize": {
+            "w": 132,
+            "h": 117
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/3",
+          "frame": {
+            "x": 670,
+            "y": 323,
+            "w": 132,
+            "h": 117
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 132,
+            "h": 117
+          },
+          "sourceSize": {
+            "w": 132,
+            "h": 117
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/4",
+          "frame": {
+            "x": 402,
+            "y": 323,
+            "w": 132,
+            "h": 118
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 132,
+            "h": 118
+          },
+          "sourceSize": {
+            "w": 132,
+            "h": 118
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/5",
+          "frame": {
+            "x": 804,
+            "y": 323,
+            "w": 132,
+            "h": 117
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 132,
+            "h": 117
+          },
+          "sourceSize": {
+            "w": 132,
+            "h": 117
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/6",
+          "frame": {
+            "x": 0,
+            "y": 446,
+            "w": 132,
+            "h": 117
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 132,
+            "h": 117
+          },
+          "sourceSize": {
+            "w": 132,
+            "h": 117
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/7",
+          "frame": {
+            "x": 134,
+            "y": 323,
+            "w": 132,
+            "h": 120
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 132,
+            "h": 120
+          },
+          "sourceSize": {
+            "w": 132,
+            "h": 120
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/8",
+          "frame": {
+            "x": 205,
+            "y": 189,
+            "w": 132,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 132,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 132,
+            "h": 131
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/9",
+          "frame": {
+            "x": 268,
+            "y": 446,
+            "w": 132,
+            "h": 114
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 132,
+            "h": 114
+          },
+          "sourceSize": {
+            "w": 132,
+            "h": 114
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/10",
+          "frame": {
+            "x": 560,
+            "y": 0,
+            "w": 127,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 127,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 127,
+            "h": 132
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/11",
+          "frame": {
+            "x": 339,
+            "y": 189,
+            "w": 132,
+            "h": 126
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 132,
+            "h": 126
+          },
+          "sourceSize": {
+            "w": 132,
+            "h": 126
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/1006",
+          "frame": {
+            "x": 0,
+            "y": 323,
+            "w": 132,
+            "h": 121
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 132,
+            "h": 121
+          },
+          "sourceSize": {
+            "w": 132,
+            "h": 121
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/1007",
+          "frame": {
+            "x": 134,
+            "y": 446,
+            "w": 132,
+            "h": 115
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 132,
+            "h": 115
+          },
+          "sourceSize": {
+            "w": 132,
+            "h": 115
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/1008",
+          "frame": {
+            "x": 536,
+            "y": 446,
+            "w": 130,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 130,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 105
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/1009",
+          "frame": {
+            "x": 668,
+            "y": 446,
+            "w": 129,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 129,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 129,
+            "h": 105
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/1010",
+          "frame": {
+            "x": 799,
+            "y": 446,
+            "w": 129,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 129,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 129,
+            "h": 105
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/1011",
+          "frame": {
+            "x": 0,
+            "y": 565,
+            "w": 130,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 130,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 105
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/1012",
+          "frame": {
+            "x": 689,
+            "y": 0,
+            "w": 103,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 103,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 103,
+            "h": 132
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/1013",
+          "frame": {
+            "x": 794,
+            "y": 0,
+            "w": 103,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 103,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 103,
+            "h": 132
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/1014",
+          "frame": {
+            "x": 899,
+            "y": 0,
+            "w": 103,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 103,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 103,
+            "h": 132
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/1015",
+          "frame": {
+            "x": 0,
+            "y": 189,
+            "w": 103,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 103,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 103,
+            "h": 132
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/1016",
+          "frame": {
+            "x": 473,
+            "y": 189,
+            "w": 127,
+            "h": 123
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 127,
+            "h": 123
+          },
+          "sourceSize": {
+            "w": 127,
+            "h": 123
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/1017",
+          "frame": {
+            "x": 602,
+            "y": 189,
+            "w": 127,
+            "h": 123
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 127,
+            "h": 123
+          },
+          "sourceSize": {
+            "w": 127,
+            "h": 123
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/1018",
+          "frame": {
+            "x": 731,
+            "y": 189,
+            "w": 126,
+            "h": 123
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 126,
+            "h": 123
+          },
+          "sourceSize": {
+            "w": 126,
+            "h": 123
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/1019",
+          "frame": {
+            "x": 859,
+            "y": 189,
+            "w": 127,
+            "h": 123
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 127,
+            "h": 123
+          },
+          "sourceSize": {
+            "w": 127,
+            "h": 123
+          }
+        },
+        {
+          "filename": "unlock-items/puffle/1020",
+          "frame": {
+            "x": 105,
+            "y": 189,
+            "w": 98,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 98,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 98,
+            "h": 132
+          }
+        }
+      ]
     }
   ],
   "meta": {

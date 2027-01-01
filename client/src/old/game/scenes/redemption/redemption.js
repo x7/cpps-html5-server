@@ -5,6 +5,7 @@ import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js'
 import { restrictInput } from '../inputHelper.js';
 import { subscribeRedemptionPackets } from '../../../network/packets/penguin/redemptionPacket.js';
 import { BLOCKED_CODE_CHARACTERS, STYLES, closeError, closeRedemption, scrollBooks, selectBook, showBookPage, showCodeEntry, showView, submitAnswer, submitCode } from './redemptionHelper.js';
+import { BLOCKED_NAME_CHARACTERS, showNextReward, skipPuffles, submitPuffleName } from './redemptionRewards.js';
 import { SCENE_REDEMPTION } from '../sceneNames.js';
 
 export class RedemptionScene extends BaseScene {
@@ -133,6 +134,59 @@ export class RedemptionScene extends BaseScene {
 		// redemptionEarnedView
 		const redemptionEarnedView = this.add.container(0, 0, [redemptionEarnedStatic, redemptionEarnedGrid, redemptionAwardGroup, redemptionAnotherButton, redemptionPlayButton]);
 
+		// redemptionNameStatic
+		const redemptionNameStatic = this.add.image(312, 463, "redemption", "redemption/puffle/nameStatic");
+		redemptionNameStatic.setOrigin(0, 0);
+
+		// redemptionNamePuffle
+		const redemptionNamePuffle = this.add.image(600, 191, "redemption", "redemption/puffle/0");
+		redemptionNamePuffle.setOrigin(0, 0);
+
+		// redemptionNameError
+		const redemptionNameError = this.add.image(434, 496, "redemption", "redemption/puffle/nameError");
+		redemptionNameError.setOrigin(0, 0);
+
+		// redemptionNameCancel
+		const redemptionNameCancel = this.add.image(571, 719, "redemption", "redemption/puffle/cancel");
+		redemptionNameCancel.setOrigin(0, 0);
+
+		// redemptionNameDone
+		const redemptionNameDone = this.add.image(796, 719, "redemption", "redemption/puffle/done");
+		redemptionNameDone.setOrigin(0, 0);
+
+		// redemptionPuffleNameView
+		const redemptionPuffleNameView = this.add.container(0, 0, [redemptionNameStatic, redemptionNamePuffle, redemptionNameError, redemptionNameCancel, redemptionNameDone]);
+
+		// redemptionAddedStatic
+		const redemptionAddedStatic = this.add.image(312, 463, "redemption", "redemption/puffle/addedStatic");
+		redemptionAddedStatic.setOrigin(0, 0);
+
+		// redemptionAddedPuffle
+		const redemptionAddedPuffle = this.add.image(600, 191, "redemption", "redemption/puffle/0");
+		redemptionAddedPuffle.setOrigin(0, 0);
+
+		// redemptionAddedDone
+		const redemptionAddedDone = this.add.image(686, 663, "redemption", "redemption/puffle/addedDone");
+		redemptionAddedDone.setOrigin(0, 0);
+
+		// redemptionPuffleAddedView
+		const redemptionPuffleAddedView = this.add.container(0, 0, [redemptionAddedStatic, redemptionAddedPuffle, redemptionAddedDone]);
+
+		// redemptionMaxStatic
+		const redemptionMaxStatic = this.add.image(312, 463, "redemption", "redemption/puffle/maxStatic");
+		redemptionMaxStatic.setOrigin(0, 0);
+
+		// redemptionMaxPuffle
+		const redemptionMaxPuffle = this.add.image(600, 191, "redemption", "redemption/puffle/0");
+		redemptionMaxPuffle.setOrigin(0, 0);
+
+		// redemptionMaxDone
+		const redemptionMaxDone = this.add.image(686, 665, "redemption", "redemption/puffle/addedDone");
+		redemptionMaxDone.setOrigin(0, 0);
+
+		// redemptionPuffleMaxView
+		const redemptionPuffleMaxView = this.add.container(0, 0, [redemptionMaxStatic, redemptionMaxPuffle, redemptionMaxDone]);
+
 		// redemptionBookTab
 		const redemptionBookTab = this.add.image(240, 318, "redemption", "redemption/tabBook");
 		redemptionBookTab.setOrigin(0, 0);
@@ -236,6 +290,29 @@ export class RedemptionScene extends BaseScene {
 		redemptionAnswerInput.node.autocomplete = "off";
 		redemptionAnswerInput.node.spellcheck = false;
 		redemptionAnswerInput.node.maxLength = 20;
+
+		const puffleNameStyle = `
+			width: 642px;
+			height: 92px;
+			line-height: 92px;
+			font-family: Arial, sans-serif;
+			font-size: 64.5px;
+			text-align: center;
+			color: #000000;
+			background: transparent;
+			border: none;
+			outline: none;
+			padding: 0;
+			margin: 0;
+			caret-color: #000000;
+		`;
+
+		const redemptionPuffleNameInput = this.add.dom(470, 602, "input", puffleNameStyle);
+		redemptionPuffleNameInput.setOrigin(0, 0);
+		redemptionPuffleNameInput.node.type = "text";
+		redemptionPuffleNameInput.node.autocomplete = "off";
+		redemptionPuffleNameInput.node.spellcheck = false;
+		redemptionPuffleNameInput.node.maxLength = 12;
 		// Dom elements end here
 
 		// Creating animations starts here
@@ -257,7 +334,10 @@ export class RedemptionScene extends BaseScene {
 			enter: redemptionEnterView,
 			choose: redemptionChooseView,
 			question: redemptionQuestionView,
-			earned: redemptionEarnedView
+			earned: redemptionEarnedView,
+			puffleName: redemptionPuffleNameView,
+			puffleAdded: redemptionPuffleAddedView,
+			puffleMax: redemptionPuffleMaxView
 		};
 		this.tabs = redemptionTabs;
 		this.bookTab = redemptionBookTab;
@@ -279,6 +359,9 @@ export class RedemptionScene extends BaseScene {
 		this.errorText = redemptionErrorText;
 		this.codeInput = redemptionCodeInput;
 		this.answerInput = redemptionAnswerInput;
+		this.puffleNameInput = redemptionPuffleNameInput;
+		this.nameError = redemptionNameError;
+		this.rewardPuffles = [redemptionNamePuffle, redemptionAddedPuffle, redemptionMaxPuffle];
 		// Setting global instances ends here
 
 		// Setting all interactives sprites starts here
@@ -293,6 +376,10 @@ export class RedemptionScene extends BaseScene {
 		redemptionQuestionSubmit.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		redemptionAnotherButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		redemptionPlayButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		redemptionNameCancel.setInteractive({ useHandCursor: true });
+		redemptionNameDone.setInteractive({ useHandCursor: true });
+		redemptionAddedDone.setInteractive({ useHandCursor: true });
+		redemptionMaxDone.setInteractive({ useHandCursor: true });
 		redemptionBack.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		redemptionClose.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		redemptionWaitBlock.setInteractive();
@@ -304,6 +391,10 @@ export class RedemptionScene extends BaseScene {
 		addButtonStates(redemptionBookHolder0, "redemption/bookHolder");
 		addButtonStates(redemptionBookHolder1, "redemption/bookHolder");
 		addButtonStates(redemptionBookHolder2, "redemption/bookHolder");
+		addButtonStates(redemptionNameCancel, "redemption/puffle/cancel");
+		addButtonStates(redemptionNameDone, "redemption/puffle/done");
+		addButtonStates(redemptionAddedDone, "redemption/puffle/addedDone");
+		addButtonStates(redemptionMaxDone, "redemption/puffle/addedDone");
 		addButtonStates(redemptionBack, "redemption/back");
 		addButtonStates(redemptionClose, "redemption/close");
 
@@ -345,6 +436,22 @@ export class RedemptionScene extends BaseScene {
 			closeRedemption(this);
 		});
 
+		redemptionNameCancel.on("pointerup", () => {
+			skipPuffles(this);
+		});
+
+		redemptionNameDone.on("pointerup", () => {
+			submitPuffleName(this);
+		});
+
+		redemptionAddedDone.on("pointerup", () => {
+			showNextReward(this);
+		});
+
+		redemptionMaxDone.on("pointerup", () => {
+			skipPuffles(this);
+		});
+
 		redemptionBack.on("pointerup", () => {
 			showView(this, "start");
 		});
@@ -372,6 +479,15 @@ export class RedemptionScene extends BaseScene {
 		redemptionAnswerInput.node.addEventListener("keydown", (event) => {
 			if(event.key == "Enter") {
 				submitAnswer(this);
+			}
+		});
+		redemptionPuffleNameInput.node.addEventListener("input", () => {
+			restrictInput(redemptionPuffleNameInput.node, BLOCKED_NAME_CHARACTERS);
+		});
+
+		redemptionPuffleNameInput.node.addEventListener("keydown", (event) => {
+			if(event.key == "Enter") {
+				submitPuffleName(this);
 			}
 		});
 		// Dom elements events end here

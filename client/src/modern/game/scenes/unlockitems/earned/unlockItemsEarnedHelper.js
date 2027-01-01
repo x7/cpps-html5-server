@@ -1,8 +1,8 @@
+import { loadCardArt } from "../../../../../shared/game/scenes/games/cardjitsu/ninjaCards.js";
 import { CLOTHING_ICONS, loadIcon } from "../../../penguin/penguinClothing.js";
-import { addImage } from "../unlockItemsHelper.js";
+import { addImage, frameName } from "../unlockItemsHelper.js";
 import { getItemSpots } from "./earnedItemSpots.js";
 
-const COINS = "coins";
 const ICON_SIZE = 88;
 const COIN_BAG_SIZE = 126;
 
@@ -19,15 +19,23 @@ const COIN_STYLE = {
 	align: "center"
 };
 
+const AWARD_IMAGES = {
+	item: loadItemIcon,
+	card: loadCardIcon,
+	puffle: getPuffleIcon,
+	coins: (scene, coins) => ({ coins })
+};
+
 export async function showAwards(scene) {
-	const earned = [...scene.awards];
-	if(scene.coins > 0) {
-		earned.push(COINS);
+	const puffles = scene.hasPuffleRoom ? scene.unnamedPuffles.map((kind) => ({ type: "puffle", value: kind })) : [];
+	const earned = [...puffles, ...scene.awards];
+	if(earned.length === 0) {
+		return;
 	}
 
 	const spots = getItemSpots(scene, earned.length);
 	const awards = earned.slice(0, spots.length);
-	const icons = await Promise.all(awards.map((award) => award === COINS ? COINS : loadItemIcon(scene, award)));
+	const icons = await Promise.all(awards.map(({ type, value }) => AWARD_IMAGES[type](scene, value)));
 	if(!scene.sys.isActive()) {
 		return;
 	}
@@ -46,6 +54,16 @@ function loadItemIcon(scene, itemId) {
 			}
 		});
 	});
+}
+
+function loadCardIcon(scene, cardId) {
+	return new Promise((resolve) => {
+		loadCardArt(scene, cardId, (key) => resolve({ key }));
+	});
+}
+
+function getPuffleIcon(scene, kind) {
+	return { key: "unlockitems", frame: frameName(`puffle/${kind}`) };
 }
 
 function addAward(scene, icon, spot) {
@@ -68,8 +86,8 @@ function addAward(scene, icon, spot) {
 }
 
 function createAwardImage(scene, icon) {
-	if(icon === COINS) {
-		return createCoin(scene);
+	if(icon.coins != null) {
+		return createCoin(scene, icon.coins);
 	}
 
 	const image = scene.add.image(0, 0, icon.key, icon.frame);
@@ -78,11 +96,11 @@ function createAwardImage(scene, icon) {
 	return image;
 }
 
-function createCoin(scene) {
+function createCoin(scene, coins) {
 	const bag = addImage(scene, 0, 0, "coin");
 	bag.setOrigin(0.5, 0.5);
 
-	const label = scene.add.text(0, 7.7, String(scene.coins), COIN_STYLE);
+	const label = scene.add.text(0, 7.7, String(coins), COIN_STYLE);
 	label.setOrigin(0.5, 0);
 
 	const coin = scene.add.container(0, 0, [bag, label]);

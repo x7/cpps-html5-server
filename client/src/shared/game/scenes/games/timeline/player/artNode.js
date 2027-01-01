@@ -24,6 +24,21 @@ function needsOverlay([red, green, blue, , addRed, addGreen, addBlue]) {
     return (addRed !== 0 || addGreen !== 0 || addBlue !== 0) && red + green + blue > 0;
 }
 
+// stops thin lines between the tiles of a big picture
+function hideTileEdges(frame) {
+    if(frame.customData.edgesHidden) {
+        return;
+    }
+
+    const halfWidth = 0.5 / frame.source.width;
+    const halfHeight = 0.5 / frame.source.height;
+    frame.u0 += halfWidth;
+    frame.u1 -= halfWidth;
+    frame.v0 -= halfHeight;
+    frame.v1 += halfHeight;
+    frame.customData.edgesHidden = true;
+}
+
 export class ArtNode extends TimelineNode {
     constructor(scene, parent, key) {
         super(scene, parent);
@@ -41,6 +56,10 @@ export class ArtNode extends TimelineNode {
         this.inner.removeAll(true);
         this.overlays = [];
         this.images = this.tiles.map(([frame, x, y, , , resolution]) => this.addImage(x, y, frame, 1 / resolution));
+        if(this.images.length > 1) {
+            this.images.forEach((image) => hideTileEdges(image.frame));
+        }
+
         this.refreshColor();
     }
 
@@ -52,6 +71,7 @@ export class ArtNode extends TimelineNode {
         const image = this.scene.make.image({ x: x, y: y, key: this.data.atlasKey, frame: frame, add: false });
         image.setOrigin(0, 0);
         image.setScale(scale);
+        image.vertexRoundMode = "off"; // rounding leaves gaps between tiles
         this.inner.add(image);
 
         return image;

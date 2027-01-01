@@ -44,6 +44,7 @@ export const PACKET_PUFFLE_FRAME = "old_puffle_frame";
 export const PACKET_PUFFLE_WALK = "old_puffle_walk";
 export const PACKET_BUY_PUFFLE_CARE_ITEM = "old_buy_puffle_care_item";
 export const PACKET_REDEEM_CODE = "old_redeem_code";
+export const PACKET_NAME_REDEMPTION_PUFFLE = "old_name_redemption_puffle";
 export const PACKET_GET_BOOK_QUESTION = "old_get_book_question";
 export const PACKET_SEND_BOOK_ANSWER = "old_send_book_answer";
 export const PACKET_GET_NEWSPAPER = "old_get_newspaper";

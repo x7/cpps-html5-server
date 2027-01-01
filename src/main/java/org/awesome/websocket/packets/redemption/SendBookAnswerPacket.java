@@ -3,6 +3,7 @@ package org.awesome.websocket.packets.redemption;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.RedemptionOperations;
+import org.awesome.dto.RedemptionAwards;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.items.ItemWhitelist;
 import org.awesome.websocket.packets.Packet;
@@ -34,14 +35,14 @@ public class SendBookAnswerPacket implements PacketHandler {
         List<Integer> bookItems = List.of(BOOK_ITEM);
         boolean available = ItemWhitelist.canEarn(packet.schema(), ItemWhitelist.ITEMS, BOOK_ITEM);
         boolean missing = RedemptionOperations.countMissingItems(packet.schema(), packet.userId(), bookItems) > 0;
-        List<Integer> awards = available && missing ? bookItems : List.of();
-        if(!RedemptionOperations.redeemBook(packet.schema(), packet.userId(), bookId, awards, BOOK_COINS)) {
+        RedemptionAwards awards = new RedemptionAwards(available && missing ? bookItems : List.of(), List.of(), List.of(), BOOK_COINS);
+        if(!RedemptionOperations.redeemBook(packet.schema(), packet.userId(), bookId, awards)) {
             RedemptionHelper.sendError(packet, RedemptionHelper.REDEMPTION, ErrorKey.REDEMPTION_BOOK_ALREADY_REDEEMED);
             return;
         }
 
         RedemptionHelper.BOOK_ATTEMPTS.clear(RedemptionHelper.getUser(packet));
-        RedemptionHelper.sendAwards(packet, awards, BOOK_COINS);
+        RedemptionHelper.sendAwards(packet, awards);
     }
 
     private ErrorKey checkAnswer(Packet packet, int bookId, int questionId, String answer) {

@@ -1,12 +1,14 @@
 import { ClientPenguin } from "../../../game/penguin/clientPenguin";
 import { getWaitingScene, handleBookQuestion, handleRedeemResponse } from "../../../game/scenes/unlockitems/unlockItemsHelper";
+import { handlePuffleResponse } from "../../../game/scenes/unlockitems/earned/pufflePanel";
 import { getManager } from "../../network";
-import { PACKET_GET_BOOK_QUESTION, PACKET_REDEEM_CODE, PACKET_SEND_BOOK_ANSWER } from "../../packetTypes";
+import { PACKET_GET_BOOK_QUESTION, PACKET_NAME_REDEMPTION_PUFFLE, PACKET_REDEEM_CODE, PACKET_SEND_BOOK_ANSWER } from "../../packetTypes";
 import { parsePacket, sendGatewayPacket } from "../packetUtil";
 
 export function subscribeRedemptionPackets() {
     const username = ClientPenguin.getClient().getUsername();
     getManager().subscribeUserQueue(username, "redemption", receiveRedeemPacket);
+    getManager().subscribeUserQueue(username, "redemption_puffle", receiveRedemptionPufflePacket);
     getManager().subscribeUserQueue(username, "book_question", receiveBookQuestionPacket);
 }
 
@@ -18,12 +20,20 @@ export function receiveRedeemPacket(response) {
     receiveRedemptionPacket(response, handleRedeemResponse);
 }
 
+export function receiveRedemptionPufflePacket(response) {
+    receiveRedemptionPacket(response, handlePuffleResponse);
+}
+
 export function receiveBookQuestionPacket(response) {
     receiveRedemptionPacket(response, handleBookQuestion);
 }
 
 export function sendRedeemCodePacket(code) {
     sendGatewayPacket(PACKET_REDEEM_CODE, { "code": code });
+}
+
+export function sendRedemptionPufflePacket(kind, name) {
+    sendGatewayPacket(PACKET_NAME_REDEMPTION_PUFFLE, { "kind": kind, "name": name });
 }
 
 export function sendBookQuestionPacket(bookId) {
