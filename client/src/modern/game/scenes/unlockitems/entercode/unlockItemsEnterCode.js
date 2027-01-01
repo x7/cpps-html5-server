@@ -1,13 +1,18 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_ENTER_CODE } from '../../sceneNames.js';
 import { addImage, createChestBackground, createTextInput, goToUnlockScene, loadUnlockItemsAssets, setupButton } from "../unlockItemsHelper.js";
-import { submitCode } from "./unlockItemsEnterCodeHelper.js";
+import { submitCode, submitPicks } from "./unlockItemsEnterCodeHelper.js";
 
 const CODE_MAX_LENGTH = 16;
 
 export class UnlockItemsEnterCodeScene extends BaseScene {
 	constructor() {
 		super(SCENE_UNLOCK_ITEMS_ENTER_CODE);
+	}
+
+	init(data) {
+		super.init(data);
+		this.picks = data.picks ?? null;
 	}
 
 	preloadContent() {
@@ -33,5 +38,8 @@ export class UnlockItemsEnterCodeScene extends BaseScene {
 		});
 
 		codeInput.node.focus();
+		if(this.picks != null) {
+			submitPicks(this, this.picks);
+		}
 	}
 }

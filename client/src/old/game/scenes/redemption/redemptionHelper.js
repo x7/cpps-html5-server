@@ -2,8 +2,9 @@ import books from "../../gamedata/redemption/books.json";
 import { getErrorText } from "../error/errorHelper.js";
 import { hideInputs, showInputs } from "../inputHelper.js";
 import { loadScene } from "../loading/loadingHelper.js";
-import { SCENE_SERVER_SELECTION } from "../sceneNames.js";
-import { sendBookAnswerPacket, sendBookQuestionPacket, sendRedeemCodePacket } from "../../../network/packets/penguin/redemptionPacket.js";
+import { showScene } from "../sceneHelper.js";
+import { SCENE_CATALOG_TREASURE_BOOK, SCENE_SERVER_SELECTION } from "../sceneNames.js";
+import { sendBookAnswerPacket, sendBookQuestionPacket, sendPickBookItemsPacket, sendRedeemCodePacket } from "../../../network/packets/penguin/redemptionPacket.js";
 
 export const BLOCKED_CODE_CHARACTERS = /[^A-Za-z0-9]/g;
 
@@ -13,7 +14,7 @@ const MIN_ANSWER_LENGTH = 2;
 const BOOKS_PER_PAGE = 3;
 
 const VIEWS_WITH_TABS = ["start", "enter", "choose"];
-const VIEWS_WITHOUT_CLOSE = ["earned", "puffleName", "puffleAdded", "puffleMax"];
+const VIEWS_WITHOUT_CLOSE = ["book", "earned", "puffleName", "puffleAdded", "puffleMax"];
 const BACK_BUTTON_HEIGHTS = { enter: 895, choose: 887, question: 853 };
 
 export const STYLES = {
@@ -69,8 +70,29 @@ export function submitCode(scene) {
         return;
     }
 
+    scene.code = code.toUpperCase();
     showWait(scene);
-    sendRedeemCodePacket(code.toUpperCase());
+    sendRedeemCodePacket(scene.code);
+}
+
+export function openTreasureBook(scene, book) {
+    showView(scene, "book");
+    showScene(SCENE_CATALOG_TREASURE_BOOK, {
+        book: book,
+        onPicked: (cart) => sendPicks(scene, cart),
+        onQuit: () => closeTreasureBook(scene)
+    });
+}
+
+function closeTreasureBook(scene) {
+    scene.sceneManager.stop(SCENE_CATALOG_TREASURE_BOOK);
+    showView(scene, "start");
+}
+
+function sendPicks(scene, cart) {
+    closeTreasureBook(scene);
+    showWait(scene);
+    sendPickBookItemsPacket(scene.code, cart);
 }
 
 export function selectBook(scene, slot) {

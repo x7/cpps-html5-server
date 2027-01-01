@@ -9,6 +9,7 @@ import java.util.Map;
 
 public class IglooOperations {
     public static final String TYPE = "type";
+    private static final String BUILDING = "building";
     public static final String MUSIC = "music";
     public static final String FURNITURE = "furniture";
     public static final String LOCKED = "locked";
@@ -38,6 +39,10 @@ public class IglooOperations {
         }
 
         return igloo;
+    }
+
+    public static int getBuilding(Map<String, Object> igloo) {
+        return (int) (igloo.containsKey(BUILDING) ? igloo.get(BUILDING) : igloo.get(TYPE));
     }
 
     public static void setType(String schema, int userId, int type) {

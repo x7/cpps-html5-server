@@ -1,7 +1,7 @@
 import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { getSceneManager } from '../../../main.js';
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
-import { SCENE_ERROR, SCENE_SERVER_SELECTION, SCENE_UNLOCK_ITEMS, SCENE_UNLOCK_ITEMS_BOOK_QUESTION, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_EARNED, SCENE_UNLOCK_ITEMS_ENTER_CODE } from '../sceneNames.js';
+import { SCENE_ERROR, SCENE_SERVER_SELECTION, SCENE_UNLOCK_ITEMS, SCENE_UNLOCK_ITEMS_BOOK_QUESTION, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_EARNED, SCENE_UNLOCK_ITEMS_ENTER_CODE, SCENE_UNLOCK_ITEMS_TREASURE_BOOK } from '../sceneNames.js';
 import { displayError } from '../error/errorHelper.js';
 import { sendBookQuestionPacket } from '../../../network/packets/penguin/redemptionPacket.js';
 import { reloadToLogin } from "../../../../shared/game/login/loginRedirect.js";
@@ -201,6 +201,11 @@ export function handleRedeemResponse(scene, packet) {
 
 	if(!packet.success) {
 		showUnlockItemsError(scene, packet.errorKey);
+		return;
+	}
+
+	if(packet.book != null) {
+		goToUnlockScene(scene, SCENE_UNLOCK_ITEMS_TREASURE_BOOK, { code: scene.code, book: packet.book });
 		return;
 	}
 

@@ -187,7 +187,7 @@ npm run dev</code></pre>
                     <tr><td>Database schema</td><td><code>modern</code></td><td><code>old</code></td></tr>
                 </table>
                 <p>What both use is in <code>client/src/shared</code> and <code>client/public/shared</code>. Code in <code>modern</code> and <code>old</code> can import from <code>shared</code>, never from each other.</p>
-                <p>On the server, <code>items.json</code>, <code>puffles.json</code>, <code>cards.json</code>, <code>emojis.json</code>, <code>minigames.json</code> and <code>redemption_books.json</code> are used by both islands. The other files in <code>game/data</code> have a second copy in <code>game/data/old</code>.</p>
+                <p>On the server, <code>items.json</code>, <code>puffles.json</code>, <code>cards.json</code>, <code>emojis.json</code>, <code>minigames.json</code>, <code>redemption_books.json</code> and <code>treasure_book.json</code> are used by both islands. The other files in <code>game/data</code> have a second copy in <code>game/data/old</code>.</p>
                 <p class="note">The server reads the game data when it starts, so restart it after you change a file. New items are added to the database and changed ones are updated. Taking one out of the file doesn't remove it from the database.</p>
 
                 <h3>Making art</h3>
@@ -985,7 +985,20 @@ VALUES ('FREECOINS', 1000);</code></pre>
                 <pre><code data-example="code-item">-- one item, for one player
 INSERT INTO modern.redemption_codes (code, items, max_uses)
 VALUES ('ONEHATONLY', '{1004}', 1);</code></pre>
-                <p class="note">Check your item IDs. One that isn't in <code>items.json</code> is skipped without an error. Codes only give clothing items, not furniture, igloos or puffles.</p>
+                <p class="note">Check your item IDs. One that isn't in <code>items.json</code> is skipped without an error. Codes can't give furniture or igloos.</p>
+
+                <h3>Puffles and Card-Jitsu cards</h3>
+                <p>Put puffle IDs in <code>puffles</code> and card IDs from <code>cards.json</code> in <code>cards</code>. The player names the puffle on the same page:</p>
+                <pre><code data-example="code-puffle">-- a pink puffle and two cards
+INSERT INTO modern.redemption_codes (code, puffles, cards)
+VALUES ('PINKPUFFLE', '{1}', '{71, 80}');</code></pre>
+
+                <h3>Treasure Book codes</h3>
+                <p>Toy codes let players pick their own items from the Treasure Book. Put how many they can pick in <code>picks</code>:</p>
+                <pre><code data-example="code-book">-- pick any 2 things from the book
+INSERT INTO modern.redemption_codes (code, picks, max_uses)
+VALUES ('TOYCODE123', 2, 1);</code></pre>
+                <p>They can choose items, one puffle per code, or 500 coins. Closing the book early keeps the code. The Super Exclusives page opens once they've used 4 of these codes, and the 5th gives 2 extra picks. What's in the book is in <code>treasure_book.json</code>.</p>
 
                 <h3>Seeing, changing and removing codes</h3>
                 <pre><code data-example="code-manage">-- every code

@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from "../../assets/assetTypes.js";
 import { BaseScene } from "../../scenes/baseScene.js";
 import { addButtonStates } from "../../scenes/buttonHelper.js";
+import { askToLeave, createCodeMode, loadCodeAssets, showExclusivesUnlocked } from "./treasurebookCode.js";
 import { addHeaderButton, showPage, unlockCode, viewToys } from "./treasurebookHelper.js";
 
 export const SCENE_CATALOG_TREASURE_BOOK = "TreasureBookScene";
@@ -22,6 +23,13 @@ export class TreasureBookScene extends BaseScene {
 		super(SCENE_CATALOG_TREASURE_BOOK);
 	}
 
+	init(data = {}) {
+		super.init(data);
+		this.book = data.book ?? null;
+		this.onPicked = data.onPicked;
+		this.onQuit = data.onQuit;
+	}
+
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
@@ -29,6 +37,10 @@ export class TreasureBookScene extends BaseScene {
 			name: "treasurebook",
 			paths: ["/shared/assets/catalogs/treasurebook/treasurebook.json"]
 		});
+
+		if(this.book != null) {
+			loadCodeAssets(this);
+		}
 	}
 
 	createContent() {
@@ -101,11 +113,11 @@ export class TreasureBookScene extends BaseScene {
 		});
 
 		treasureBookCoverClose.on("pointerup", () => {
-			this.sceneManager.stop(SCENE_CATALOG_TREASURE_BOOK);
+			this.closeBook();
 		});
 
 		treasureBookBgClose.on("pointerup", () => {
-			this.sceneManager.stop(SCENE_CATALOG_TREASURE_BOOK);
+			this.closeBook();
 		});
 
 		addHeaderButton(treasureBookViewToys, () => {
@@ -121,9 +133,29 @@ export class TreasureBookScene extends BaseScene {
 		this.bookObjects = [treasureBookBg, treasureBookPrevZone, treasureBookBgClose];
 		this.headerButtons = [treasureBookViewToys, treasureBookGotCode];
 		this.spreads = treasureBookSpreads;
+		this.prevZone = treasureBookPrevZone;
 		this.nextZone = treasureBookNextZone;
 
+		if(this.book != null) {
+			treasureBookViewToys.destroy();
+			treasureBookGotCode.destroy();
+			createCodeMode(this);
+		}
+
 		showPage(this, 0);
+		if(this.book?.unlockedExclusives) {
+			showExclusivesUnlocked(this);
+		}
+
 		this.sceneManager.sendToTop(SCENE_CATALOG_TREASURE_BOOK);
+	}
+
+	closeBook() {
+		if(this.book != null) {
+			askToLeave(this);
+			return;
+		}
+
+		this.sceneManager.stop(SCENE_CATALOG_TREASURE_BOOK);
 	}
 }

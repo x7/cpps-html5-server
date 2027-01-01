@@ -51,6 +51,14 @@ export function pickSpawnSpot(scene) {
     return pickSpot(nearby, (spot) => isWalkable(scene, spot)) ?? pickFloorSpot(scene);
 }
 
+export function respawnPlayer(scene, penguin, sendMovement) {
+    const spot = pickSpawnSpot(scene);
+    scene.movementManager.cancelMovement(penguin);
+    penguin.setX(spot.x);
+    penguin.setY(spot.y);
+    sendMovement(spot.x, spot.y, penguin.pose ?? "down");
+}
+
 function pickSpot(spots, isAllowed) {
     for(let tries = 0; tries < MAX_TRIES && spots.length > 0; tries++) {
         const spot = Phaser.Utils.Array.GetRandom(spots);

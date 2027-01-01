@@ -15,13 +15,13 @@ public class RedemptionOperations {
 
     public static RedemptionCode getCode(String schema, String code) {
         String sql = """
-            SELECT c.id, c.items, c.cards, c.puffles, c.coins, COALESCE(c.expires_at < NOW(), FALSE),
+            SELECT c.id, c.items, c.cards, c.puffles, c.coins, c.picks, COALESCE(c.expires_at < NOW(), FALSE),
                 c.max_uses IS NOT NULL AND (SELECT COUNT(*) FROM redemption_redeemed r WHERE r.code_id = c.id) >= c.max_uses
             FROM redemption_codes c
             WHERE UPPER(c.code) = UPPER(?)
         """;
 
-        return Query.getFirst(schema, sql, row -> new RedemptionCode(row.getInt(1), readAwards(row), row.getBoolean(6), row.getBoolean(7)), code);
+        return Query.getFirst(schema, sql, row -> new RedemptionCode(row.getInt(1), readAwards(row), row.getInt("picks"), row.getBoolean(7), row.getBoolean(8)), code);
     }
 
     private static RedemptionAwards readAwards(ResultSet row) throws SQLException {
@@ -44,6 +44,16 @@ public class RedemptionOperations {
 
     public static boolean hasRedeemedCode(String schema, int codeId, int userId) {
         return Query.getInt(schema, "SELECT COUNT(*) FROM redemption_redeemed WHERE code_id = ? AND user_id = ?", 1, codeId, userId) > 0;
+    }
+
+    public static int countBookCodes(String schema, int userId) {
+        String sql = "SELECT COUNT(*) FROM redemption_redeemed r JOIN redemption_codes c ON c.id = r.code_id WHERE r.user_id = ? AND c.picks > 0";
+
+        return Query.getInt(schema, sql, 0, userId);
+    }
+
+    public static List<Integer> getOwnedItems(String schema, int userId, Integer[] items) {
+        return Query.getAll(schema, "SELECT item_id FROM inventory WHERE user_id = ? AND item_id = ANY(?)", row -> row.getInt(1), userId, items);
     }
 
     public static boolean hasRedeemedBook(String schema, int bookId, int userId) {

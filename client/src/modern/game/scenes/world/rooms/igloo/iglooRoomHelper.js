@@ -1,5 +1,6 @@
 import { PLACEMENT, getLayout, isSameLayout, loadThen, showFurniture } from "../../../../../../shared/game/igloo/iglooFurniture.js";
-import { getFloorSpots } from "../../../../../../shared/game/igloo/iglooFloor.js";
+import { getFloorSpots, respawnPlayer } from "../../../../../../shared/game/igloo/iglooFloor.js";
+import { sendMovementPacket } from "../../../../../network/packets/penguin/movementPacket.js";
 import { addIglooImage, showIglooLayers } from "../../../../../../shared/game/igloo/iglooLayers.js";
 import { roomManager } from "../../../../rooms/roomManager.js";
 import { TrackMusic } from "../../../../../../shared/game/music/trackPlayer.js";
@@ -73,6 +74,7 @@ function applyIgloo(scene, igloo) {
     scene.igloo = igloo;
     if(["building", "location", "flooring"].some((part) => previous[part] !== igloo[part])) {
         showIglooBuilding(scene);
+        leaveWall(scene);
     }
 
     if(previous.music !== igloo.music) {
@@ -82,6 +84,16 @@ function applyIgloo(scene, igloo) {
     if(!scene.editing && !isSameLayout(getLayout(scene), igloo.furniture)) {
         showIglooFurniture(scene, igloo.furniture);
     }
+}
+
+// the new building can have a wall right where they stand
+function leaveWall(scene) {
+    const { client, collisionMap } = scene;
+    if(client?.getPenguinContainer() == null || collisionMap.isWalkable(client.getX(), client.getY())) {
+        return;
+    }
+
+    respawnPlayer(scene, client, sendMovementPacket);
 }
 
 function showIglooBuilding(scene) {

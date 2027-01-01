@@ -1,5 +1,6 @@
 import { ASSET_TYPES } from "../../../../shared/game/assets/assetTypes";
 import { BaseScene } from "../../../../shared/game/scenes/baseScene";
+import { fitTextHeight } from "../../../../shared/game/scenes/textHelper.js";
 import { SCENE_GAME_PROMPT } from "../sceneNames";
 import { addPromptCover, addQuestionButtons } from "./promptHelper.js";
 
@@ -7,6 +8,8 @@ const PROMPT_FONTS = [
     "cpBurbankSmall",
     "cpBurbankSmallBold"
 ];
+
+const MESSAGE_HEIGHT = 125;
 
 export class GamePromptScene extends BaseScene {
     constructor(key = SCENE_GAME_PROMPT) {
@@ -57,6 +60,7 @@ export class GamePromptScene extends BaseScene {
             wordWrap: { width: 560 }
         });
         promptMessage.setOrigin(0.5, 0.5);
+        fitTextHeight(promptMessage, MESSAGE_HEIGHT);
 
         addQuestionButtons(this);
         this.sceneManager.sendToTop(SCENE_GAME_PROMPT);

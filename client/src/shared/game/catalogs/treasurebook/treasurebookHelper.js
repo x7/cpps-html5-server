@@ -1,3 +1,5 @@
+import { showCodePage } from "./treasurebookCode.js";
+
 const TOYS_WARNING = "To look at toys, you will be logged out of the game.\nDo you want to continue?";
 const CODE_WARNING = "To unlock your toy code, you will be logged out of the game.\nDo you want to continue?";
 
@@ -26,6 +28,9 @@ export function showPage(scene, page) {
     }
 
     scene.nextZone.visible = isOpen && page < scene.spreads.length;
+    if(scene.book != null) {
+        showCodePage(scene, page);
+    }
 }
 
 export function addHeaderButton(button, onClick) {
@@ -44,9 +49,9 @@ export function addHeaderButton(button, onClick) {
 }
 
 export function viewToys(scene) {
-    scene.askLogout(TOYS_WARNING, () => window.location.reload());
+    scene.askQuestion(TOYS_WARNING, () => window.location.reload());
 }
 
 export function unlockCode(scene) {
-    scene.askLogout(CODE_WARNING, () => scene.logOutToRedeem());
+    scene.askQuestion(CODE_WARNING, () => scene.logOutToRedeem());
 }

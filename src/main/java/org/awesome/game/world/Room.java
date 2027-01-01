@@ -16,6 +16,7 @@ public class Room {
     private final boolean construction;
     private final int[] spawn;
     private final List<int[]> doorSpawns;
+    private final Set<String> wallMaps = ConcurrentHashMap.newKeySet();
     private volatile Puck puck;
 
     public Room(String roomName, String displayName, boolean available, boolean solo, boolean memberOnly, boolean construction, int[] spawn, List<int[]> doorSpawns) {
@@ -27,6 +28,9 @@ public class Room {
         this.construction = construction;
         this.spawn = spawn;
         this.doorSpawns = doorSpawns;
+        if(!RoomManager.isIgloo(roomName)) {
+            wallMaps.add(RoomManager.getConfigName(roomName));
+        }
     }
 
     public String getRoomName() {
@@ -61,6 +65,15 @@ public class Room {
         }
 
         return spawn;
+    }
+
+    public Set<String> getWallMaps() {
+        return wallMaps;
+    }
+
+    // the last building stays, some players are still loading the new one
+    public void addIglooWalls(int building) {
+        wallMaps.add("igloo_" + building);
     }
 
     public Puck getPuck() {

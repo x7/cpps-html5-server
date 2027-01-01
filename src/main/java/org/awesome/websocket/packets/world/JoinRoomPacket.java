@@ -149,13 +149,13 @@ public class JoinRoomPacket implements PacketHandler {
         }
 
         int[] spawn = room.getSpawn(packet.getNumber("x"), packet.getNumber("y"));
-        if(world == GameWorld.MODERN || !RoomManager.isIgloo(room.getRoomName()) || packet.data().get("x") != null) {
+        if(!RoomManager.isIgloo(room.getRoomName()) || packet.data().get("x") != null) {
             return spawn;
         }
 
         Map<String, Object> igloo = IglooOperations.getIgloo(world.getSchema(), RoomManager.getRoomOwner(room.getRoomName()));
 
-        return IglooSpawns.getSpawn((int) igloo.get(IglooOperations.TYPE), spawn);
+        return IglooSpawns.getSpawn(world, IglooOperations.getBuilding(igloo), spawn);
     }
 
     private Map<String, Object> createPlayerData(Room room, Player player) {
@@ -198,7 +198,7 @@ public class JoinRoomPacket implements PacketHandler {
         }
 
         if(RoomManager.isPlayerRoom(room.getRoomName())) {
-            addPlayerRoomData(packet.world(), room.getRoomName(), roomData);
+            addPlayerRoomData(packet.world(), room, roomData);
         }
 
         return roomData;
@@ -213,10 +213,13 @@ public class JoinRoomPacket implements PacketHandler {
         );
     }
 
-    private void addPlayerRoomData(GameWorld world, String roomName, Map<String, Object> roomData) {
+    private void addPlayerRoomData(GameWorld world, Room room, Map<String, Object> roomData) {
+        String roomName = room.getRoomName();
         String owner = RoomManager.getRoomOwner(roomName);
         if(RoomManager.isIgloo(roomName)) {
-            roomData.put("igloo", IglooOperations.getIgloo(world.getSchema(), owner));
+            Map<String, Object> igloo = IglooOperations.getIgloo(world.getSchema(), owner);
+            room.addIglooWalls(IglooOperations.getBuilding(igloo));
+            roomData.put("igloo", igloo);
         }
 
         boolean old = world == GameWorld.OLD;

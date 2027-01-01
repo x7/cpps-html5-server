@@ -34,7 +34,9 @@ public abstract class IglooUpdatePacket implements PacketHandler {
             return;
         }
 
-        Map<String, Object> message = Map.of("owner", owner, "igloo", IglooOperations.getIgloo(world.getSchema(), owner));
+        Map<String, Object> igloo = IglooOperations.getIgloo(world.getSchema(), owner);
+        room.addIglooWalls(IglooOperations.getBuilding(igloo));
+        Map<String, Object> message = Map.of("owner", owner, "igloo", igloo);
         for(Player player : room.getPlayers()) {
             Messenger.sendToPlayer(world, player.getUsername(), "igloo_update", message);
         }

@@ -1,6 +1,6 @@
 import { showUnlockItemsError, showWait } from "../unlockItemsHelper.js";
 import { REDEMPTION_CODE_TOO_SHORT } from "../../error/errorTypes.js";
-import { sendRedeemCodePacket } from "../../../../network/packets/penguin/redemptionPacket.js";
+import { sendPickBookItemsPacket, sendRedeemCodePacket } from "../../../../network/packets/penguin/redemptionPacket.js";
 
 const CODE_MIN_LENGTH = 8;
 
@@ -14,6 +14,12 @@ export function submitCode(scene, code) {
 		return;
 	}
 
+	scene.code = code.toUpperCase();
 	showWait(scene);
-	sendRedeemCodePacket(code.toUpperCase());
+	sendRedeemCodePacket(scene.code);
+}
+
+export function submitPicks(scene, { code, cart }) {
+	showWait(scene);
+	sendPickBookItemsPacket(code, cart);
 }

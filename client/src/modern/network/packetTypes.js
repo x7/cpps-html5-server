@@ -50,6 +50,7 @@ export const PACKET_GOLD_PUFFLE_QUEST = "gold_puffle_quest";
 export const PACKET_INTRO_QUESTS = "intro_quests";
 export const PACKET_SAFETY_QUIZ = "safety_quiz";
 export const PACKET_REDEEM_CODE = "redeem_code";
+export const PACKET_PICK_BOOK_ITEMS = "pick_book_items";
 export const PACKET_NAME_REDEMPTION_PUFFLE = "name_redemption_puffle";
 export const PACKET_GET_BOOK_QUESTION = "get_book_question";
 export const PACKET_SEND_BOOK_ANSWER = "send_book_answer";

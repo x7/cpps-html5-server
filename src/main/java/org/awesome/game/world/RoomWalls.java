@@ -12,8 +12,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-// the walking triggers of every room, black is where nobody can walk
-// igloos have none, every building has its own walls
+// the walking triggers of every room and igloo building, black is where nobody can walk
 public class RoomWalls {
     private static final int PIXELS_PER_DOT = 2;
     private static final int WHITE = 0xFFFFFF;
@@ -41,13 +40,13 @@ public class RoomWalls {
         return loaded;
     }
 
-    public static boolean hasWalls(GameWorld world, String roomName) {
-        return walls.get(world.getSchema()).containsKey(RoomManager.getConfigName(roomName));
+    public static boolean hasWalls(GameWorld world, String mapName) {
+        return walls.get(world.getSchema()).containsKey(mapName);
     }
 
     // true when there's nothing but wall for that many pixels around the spot
-    public static boolean isInsideWall(GameWorld world, String roomName, double x, double y, int depth) {
-        BufferedImage map = walls.get(world.getSchema()).get(RoomManager.getConfigName(roomName));
+    public static boolean isInsideWall(GameWorld world, String mapName, double x, double y, int depth) {
+        BufferedImage map = walls.get(world.getSchema()).get(mapName);
         for(int side = -1; side <= 1; side++) {
             double spotX = x + side * depth;
             if(!isWall(map, spotX, y - depth) || !isWall(map, spotX, y) || !isWall(map, spotX, y + depth)) {

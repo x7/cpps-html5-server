@@ -1,5 +1,5 @@
 import { getLayout, isSameLayout, loadThen, showFurniture } from '../../../../../../shared/game/igloo/iglooFurniture.js';
-import { getFloorSpots, pickSpawnSpot } from '../../../../../../shared/game/igloo/iglooFloor.js';
+import { getFloorSpots, respawnPlayer } from '../../../../../../shared/game/igloo/iglooFloor.js';
 import { addIglooImage, showIglooLayers } from '../../../../../../shared/game/igloo/iglooLayers.js';
 import { keepPufflesInIgloo } from '../../../../puffles/puffleRoomHelper.js';
 import { sendMovementPacket } from '../../../../../network/packets/penguin/movementPacket.js';
@@ -96,9 +96,5 @@ function respawnClient(scene) {
         return;
     }
 
-    const spot = pickSpawnSpot(scene);
-    scene.movementManager.cancelMovement(client);
-    client.setX(spot.x);
-    client.setY(spot.y);
-    sendMovementPacket(spot.x, spot.y, client.pose);
+    respawnPlayer(scene, client, sendMovementPacket);
 }

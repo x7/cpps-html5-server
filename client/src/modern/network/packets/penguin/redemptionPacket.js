@@ -2,7 +2,7 @@ import { ClientPenguin } from "../../../game/penguin/clientPenguin";
 import { getWaitingScene, handleBookQuestion, handleRedeemResponse } from "../../../game/scenes/unlockitems/unlockItemsHelper";
 import { handlePuffleResponse } from "../../../game/scenes/unlockitems/earned/pufflePanel";
 import { getManager } from "../../network";
-import { PACKET_GET_BOOK_QUESTION, PACKET_NAME_REDEMPTION_PUFFLE, PACKET_REDEEM_CODE, PACKET_SEND_BOOK_ANSWER } from "../../packetTypes";
+import { PACKET_GET_BOOK_QUESTION, PACKET_NAME_REDEMPTION_PUFFLE, PACKET_PICK_BOOK_ITEMS, PACKET_REDEEM_CODE, PACKET_SEND_BOOK_ANSWER } from "../../packetTypes";
 import { parsePacket, sendGatewayPacket } from "../packetUtil";
 
 export function subscribeRedemptionPackets() {
@@ -30,6 +30,10 @@ export function receiveBookQuestionPacket(response) {
 
 export function sendRedeemCodePacket(code) {
     sendGatewayPacket(PACKET_REDEEM_CODE, { "code": code });
+}
+
+export function sendPickBookItemsPacket(code, { items, puffles, coinBags }) {
+    sendGatewayPacket(PACKET_PICK_BOOK_ITEMS, { "code": code, "items": items, "puffles": puffles, "coin_bags": coinBags });
 }
 
 export function sendRedemptionPufflePacket(kind, name) {

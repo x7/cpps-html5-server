@@ -33,26 +33,40 @@ public class WallCheck extends WalkCheck {
 
     @Override
     protected String checkStep(Packet packet, Room room, Point2D claimed) {
-        String roomName = room.getRoomName();
-        Point2D wall = RoomWalls.hasWalls(packet.world(), roomName) ? findWall(packet.world(), roomName, position, claimed) : null;
-
-        return wall == null ? null : String.format(Locale.ROOT, "walked through a wall in %s at %.0f, %.0f", roomName, wall.getX(), wall.getY());
-    }
-
-    private static Point2D findWall(GameWorld world, String roomName, Point2D start, Point2D end) {
-        if(RINK.equals(roomName)) {
-            // they slide in curves, so only where they stopped counts
-            return RoomWalls.isInsideWall(world, roomName, end.getX(), end.getY(), SLIDE_DEPTH) ? end : null;
-        }
-
-        if(RIDE_ENDS.getOrDefault(roomName, List.of()).stream().anyMatch(ride -> ride.distance(end) < RIDE_LEEWAY)) {
+        if(isIglooRespawn(packet, room, claimed)) {
             return null;
         }
 
-        return findWallBetween(world, roomName, start, end);
+        Point2D wall = null;
+        for(String mapName : room.getWallMaps()) {
+            wall = RoomWalls.hasWalls(packet.world(), mapName) ? findWall(packet.world(), mapName, position, claimed) : null;
+            if(wall == null) {
+                return null;
+            }
+        }
+
+        return wall == null ? null : String.format(Locale.ROOT, "walked through a wall in %s at %.0f, %.0f", room.getRoomName(), wall.getX(), wall.getY());
     }
 
-    private static Point2D findWallBetween(GameWorld world, String roomName, Point2D start, Point2D end) {
+    // the old game puts everyone on a new spot when the igloo changes
+    private static boolean isIglooRespawn(Packet packet, Room room, Point2D claimed) {
+        return room.getWallMaps().size() > 1 && claimed.equals(readPoint(packet, "x", "y")) && !isWalkDone(packet);
+    }
+
+    private static Point2D findWall(GameWorld world, String mapName, Point2D start, Point2D end) {
+        if(RINK.equals(mapName)) {
+            // they slide in curves, so only where they stopped counts
+            return RoomWalls.isInsideWall(world, mapName, end.getX(), end.getY(), SLIDE_DEPTH) ? end : null;
+        }
+
+        if(RIDE_ENDS.getOrDefault(mapName, List.of()).stream().anyMatch(ride -> ride.distance(end) < RIDE_LEEWAY)) {
+            return null;
+        }
+
+        return findWallBetween(world, mapName, start, end);
+    }
+
+    private static Point2D findWallBetween(GameWorld world, String mapName, Point2D start, Point2D end) {
         int steps = (int) Math.ceil(start.distance(end) / STEP);
         // some doors drop players off inside a wall
         boolean leftWall = false;
@@ -60,7 +74,7 @@ public class WallCheck extends WalkCheck {
             double progress = steps == 0 ? 1 : (double) i / steps;
             double x = start.getX() + (end.getX() - start.getX()) * progress;
             double y = start.getY() + (end.getY() - start.getY()) * progress;
-            boolean inWall = RoomWalls.isInsideWall(world, roomName, x, y, WALL_DEPTH);
+            boolean inWall = RoomWalls.isInsideWall(world, mapName, x, y, WALL_DEPTH);
             if(inWall && leftWall) {
                 return new Point2D.Double(x, y);
             }

@@ -1,10 +1,13 @@
 import { BaseScene } from '../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js';
+import { fitTextHeight } from '../../../../shared/game/scenes/textHelper.js';
 import { createAnimation } from '../../../../shared/animations/animations.js';
 import { addPromptIcon, closePrompt, showPromptInput, showPromptStyle } from './promptHelper.js';
 import { restrictInput } from '../inputHelper.js';
 import { SCENE_PROMPT } from '../sceneNames.js';
+
+const MESSAGE_HEIGHT = 105;
 
 export class PromptScene extends BaseScene {
 	constructor() {
@@ -100,6 +103,7 @@ export class PromptScene extends BaseScene {
 		// promptMessage
 		const promptMessage = this.add.text(760, 279.3, this.promptMessage, messageStyle);
 		promptMessage.setOrigin(0.5, 0);
+		fitTextHeight(promptMessage, MESSAGE_HEIGHT);
 
 		// promptYesText
 		const promptYesText = this.add.text(651, 588, "Yes", buttonStyle);
