@@ -1,18 +1,15 @@
 package org.awesome.game.anticheat.checks;
 
-import org.awesome.dto.Player;
-import org.awesome.game.anticheat.Check;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.RoomManager;
 import org.awesome.websocket.packets.Packet;
-import org.awesome.websocket.packets.PacketTypes;
 
 import java.awt.geom.Line2D;
 import java.awt.geom.Point2D;
 import java.util.Locale;
 
-public class MovementCheck extends Check {
+public class MovementCheck extends WalkCheck {
     // pixels per second
     private static final double MODERN_SPEED = 180;
     private static final double OLD_SPEED = 192;
@@ -27,64 +24,37 @@ public class MovementCheck extends Check {
 
     private final long startedAt = System.nanoTime();
     private Double clockStart;
-    private Player player;
-    private Point2D position;
     private Point2D target;
     private double lastClock;
 
     public MovementCheck() {
-        super("Movement", PacketTypes.WALK_DONE, 5);
+        super("Movement", 5);
     }
 
     @Override
-    public boolean watches(PacketTypes type) {
-        return type == PacketTypes.MOVEMENT || super.watches(type);
+    protected void onSpawn(Packet packet) {
+        target = position;
+        lastClock = readClock(packet);
     }
 
     @Override
-    protected String inspect(Packet packet) {
-        Room room = packet.world().getServerManager().getPlayerRoom(packet.username());
-        Double clock = packet.getDecimal("clock");
-        boolean walkDone = packet.data().containsKey("time");
-        Point2D claimed = walkDone ? readPoint(packet, "x", "y") : readPoint(packet, "fromX", "fromY");
-        if(room == null || clock == null || claimed == null || !room.getRoomName().equals(packet.getText("currentRoom"))) {
-            return null;
-        }
-
-        double seconds = clock / 1000;
-        followPlayer(room.getPlayer(packet.username()), seconds);
-
+    protected String checkStep(Packet packet, Room room, Point2D claimed) {
+        double seconds = readClock(packet);
         String problem = checkClock(seconds);
         if(problem == null && !RoomManager.isIgloo(room.getRoomName())) {
             problem = checkWalk(packet, room, claimed, seconds);
         }
 
-        position = claimed;
         lastClock = seconds;
-        if(!walkDone) {
+        if(!isWalkDone(packet)) {
             target = readPoint(packet, "x", "y");
         }
 
         return problem;
     }
 
-    private static Point2D readPoint(Packet packet, String keyX, String keyY) {
-        Double x = packet.getDecimal(keyX);
-        Double y = packet.getDecimal(keyY);
-
-        return x == null || y == null ? null : new Point2D.Double(x, y);
-    }
-
-    // every room join makes a new player at the room's spawn
-    private void followPlayer(Player current, double seconds) {
-        if(current == player) {
-            return;
-        }
-
-        player = current;
-        position = new Point2D.Double(current.getX(), current.getY());
-        target = position;
-        lastClock = seconds;
+    private static double readClock(Packet packet) {
+        return packet.getDecimal("clock") / 1000;
     }
 
     private String checkWalk(Packet packet, Room room, Point2D claimed, double seconds) {

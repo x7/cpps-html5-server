@@ -54,7 +54,7 @@ public class RoomManager {
         return new Room(roomName, roomConfig.get("display_name").asText(), roomConfig.get("available").asBoolean(), solo, memberOnly, construction, spawn, readPoints(roomConfig.path("door_spawns")));
     }
 
-    private static String getConfigName(String roomName) {
+    static String getConfigName(String roomName) {
         if(isIgloo(roomName)) {
             return "IglooScene";
         }

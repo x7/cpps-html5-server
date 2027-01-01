@@ -27,9 +27,13 @@ public abstract class Check {
         return packetType == type;
     }
 
+    protected boolean forgivesFlags() {
+        return true;
+    }
+
     public void addFlag() {
         long now = System.nanoTime();
-        if(now - lastFlag >= FORGIVE_TIME) {
+        if(forgivesFlags() && now - lastFlag >= FORGIVE_TIME) {
             flags = 0;
         }
 
