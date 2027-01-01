@@ -45,6 +45,7 @@ export const PACKET_PUFFLE_WALK = "old_puffle_walk";
 export const PACKET_BUY_PUFFLE_CARE_ITEM = "old_buy_puffle_care_item";
 export const PACKET_REDEEM_CODE = "old_redeem_code";
 export const PACKET_PICK_BOOK_ITEMS = "old_pick_book_items";
+export const PACKET_PICK_GOLDEN_REWARD = "old_pick_golden_reward";
 export const PACKET_NAME_REDEMPTION_PUFFLE = "old_name_redemption_puffle";
 export const PACKET_GET_BOOK_QUESTION = "old_get_book_question";
 export const PACKET_SEND_BOOK_ANSWER = "old_send_book_answer";

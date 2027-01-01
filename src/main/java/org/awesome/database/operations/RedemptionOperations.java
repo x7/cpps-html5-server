@@ -15,13 +15,13 @@ public class RedemptionOperations {
 
     public static RedemptionCode getCode(String schema, String code) {
         String sql = """
-            SELECT c.id, c.items, c.cards, c.puffles, c.coins, c.picks, COALESCE(c.expires_at < NOW(), FALSE),
+            SELECT c.id, c.items, c.cards, c.puffles, c.coins, c.picks, c.golden, COALESCE(c.expires_at < NOW(), FALSE),
                 c.max_uses IS NOT NULL AND (SELECT COUNT(*) FROM redemption_redeemed r WHERE r.code_id = c.id) >= c.max_uses
             FROM redemption_codes c
             WHERE UPPER(c.code) = UPPER(?)
         """;
 
-        return Query.getFirst(schema, sql, row -> new RedemptionCode(row.getInt(1), readAwards(row), row.getInt("picks"), row.getBoolean(7), row.getBoolean(8)), code);
+        return Query.getFirst(schema, sql, row -> new RedemptionCode(row.getInt(1), readAwards(row), row.getInt("picks"), row.getBoolean("golden"), row.getBoolean(8), row.getBoolean(9)), code);
     }
 
     private static RedemptionAwards readAwards(ResultSet row) throws SQLException {

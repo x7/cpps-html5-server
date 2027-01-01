@@ -5,6 +5,9 @@ import { WORLD_SLOTS } from "../../modern/game/penguin/penguinClothing.js";
 
 const CLOTHING = "/modern/assets/clothing";
 
+const PUFFLES = "/modern/assets/puffles/paper";
+const CARDS = "/shared/assets/ninjaprogress/cards";
+
 const SHEETS = {
     playercard: "/modern/assets/interfaces/playercard/playercard-0.webp"
 };
@@ -178,10 +181,13 @@ async function renderIcon(id) {
         return renderMissingIcon();
     }
 
-    const { frame } = item.frame;
+    return cropSquare(item.image, item.frame.frame);
+}
+
+function cropSquare(image, frame) {
     const side = Math.max(frame.w, frame.h);
     const canvas = makeCanvas(side, side);
-    canvas.getContext("2d").drawImage(item.image, frame.x, frame.y, frame.w, frame.h, (side - frame.w) / 2, (side - frame.h) / 2, frame.w, frame.h);
+    canvas.getContext("2d").drawImage(image, frame.x, frame.y, frame.w, frame.h, (side - frame.w) / 2, (side - frame.h) / 2, frame.w, frame.h);
 
     return canvas;
 }
@@ -219,6 +225,30 @@ function ArtCanvas({ artKey, render, size, fill }) {
 
 export function ItemIcon({ id, size }) {
     return <ArtCanvas artKey={"icon:" + id} render={() => renderIcon(id)} size={size} />;
+}
+
+async function renderPuffle(id, name) {
+    const color = name.split(" ")[0].toLowerCase();
+    const atlas = (await (await fetch(`${PUFFLES}/pufflepaper.json`)).json()).textures[0];
+    const findFrame = (frameName) => atlas.frames.find(({ filename }) => filename === `paper/${frameName}`);
+    const puffle = findFrame(color + id) ?? findFrame(color);
+    if(puffle == null) {
+        return renderMissingIcon();
+    }
+
+    return cropSquare(await loadImage(`${PUFFLES}/${atlas.image}`), puffle.frame);
+}
+
+export function RewardIcon({ reward, size }) {
+    if(reward.kind === "items") {
+        return <ItemIcon id={reward.id} size={size} />;
+    }
+
+    if(reward.kind === "puffles") {
+        return <ArtCanvas artKey={"puffle:" + reward.id} render={() => renderPuffle(reward.id, reward.name)} size={size} />;
+    }
+
+    return <img className="art" src={`${CARDS}/${reward.id}.webp`} alt="" width={size} height={size} />;
 }
 
 async function renderRoomPin(id) {

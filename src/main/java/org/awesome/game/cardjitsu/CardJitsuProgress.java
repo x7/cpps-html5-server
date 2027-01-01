@@ -1,6 +1,7 @@
 package org.awesome.game.cardjitsu;
 
 import org.awesome.database.operations.CardOperations;
+import org.awesome.game.redemption.GoldenPath;
 import org.awesome.game.world.GameWorld;
 
 import java.util.Map;
@@ -12,6 +13,28 @@ public class CardJitsuProgress {
     private static final int EXPERIENCE_PER_RANK = 5;
     private static final int FIRST_BELT = 4024;
     private static final int NINJA_RANK = 10;
+
+    public static final GoldenPath PATH = new GoldenPath() {
+        @Override
+        public int getRank(String schema, int userId) {
+            return CardOperations.getNinja(schema, userId)[0];
+        }
+
+        @Override
+        public boolean canRankUp(String schema, int userId) {
+            return getRank(schema, userId) < MAX_RANK;
+        }
+
+        @Override
+        public int getRankItem(int rank) {
+            return FIRST_BELT + rank;
+        }
+
+        @Override
+        public void reachRank(String schema, int userId, int rank) {
+            CardOperations.setNinja(schema, userId, rank, 0);
+        }
+    };
 
     public static void onGameOver(GameWorld world, CardPlayer[] players, int winner) {
         boolean beatSensei = players[0].isBot() && winner == players[1].seat();
@@ -62,7 +85,7 @@ public class CardJitsuProgress {
         }
 
         int newRank = rank + 1;
-        award(world, player, newRank, newRank >= MAX_RANK ? 0 : experience - neededExperience, FIRST_BELT + newRank);
+        award(world, player, newRank, newRank >= MAX_RANK ? 0 : experience - neededExperience, PATH.getRankItem(newRank));
     }
 
     private static void award(GameWorld world, CardPlayer player, int rank, int experience, int itemId) {

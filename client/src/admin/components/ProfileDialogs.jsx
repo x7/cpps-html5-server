@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
-import { request, send } from "../api.js";
+import { useState } from "react";
+import { send } from "../api.js";
+import { useSearch } from "../hooks/useSearch.js";
 import { ItemIcon } from "./Art.jsx";
 import Dialog, { DialogButtons } from "./Dialog.jsx";
 import Icon from "./Icon.jsx";
@@ -58,23 +59,8 @@ export function MembershipDialog({ player, onClose }) {
 
 export function ItemDialog({ player, onClose }) {
     const [search, setSearch] = useState("");
-    const [results, setResults] = useState([]);
+    const results = useSearch(`/players/${player.id}/items`, search);
     const [given, setGiven] = useState([]);
-
-    useEffect(() => {
-        let stopped = false;
-        const timer = setTimeout(async () => {
-            const items = await request("GET", `/players/${player.id}/items?search=${encodeURIComponent(search)}`).catch(() => []);
-            if(!stopped) {
-                setResults(items);
-            }
-        }, 220);
-
-        return () => {
-            stopped = true;
-            clearTimeout(timer);
-        };
-    }, [player.id, search]);
 
     const give = async (item) => {
         if(await send(`/players/${player.id}/inventory/add`, { itemId: item.id }, `Gave ${player.username} ${item.name}`)) {

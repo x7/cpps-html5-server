@@ -30,6 +30,7 @@ public class RedemptionModal {
             ALTER TABLE redemption_codes ADD COLUMN IF NOT EXISTS cards INTEGER[] NOT NULL DEFAULT '{}';
             ALTER TABLE redemption_codes ADD COLUMN IF NOT EXISTS puffles INTEGER[] NOT NULL DEFAULT '{}';
             ALTER TABLE redemption_codes ADD COLUMN IF NOT EXISTS picks INTEGER NOT NULL DEFAULT 0;
+            ALTER TABLE redemption_codes ADD COLUMN IF NOT EXISTS golden BOOLEAN NOT NULL DEFAULT FALSE;
             CREATE UNIQUE INDEX IF NOT EXISTS redemption_codes_code ON redemption_codes (UPPER(code));
             CREATE TABLE IF NOT EXISTS redemption_redeemed (
                 code_id INTEGER NOT NULL REFERENCES redemption_codes(id) ON DELETE CASCADE,

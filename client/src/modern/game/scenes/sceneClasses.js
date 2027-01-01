@@ -46,6 +46,7 @@ import { UnlockItemsEnterCodeScene } from "./unlockitems/entercode/unlockItemsEn
 import { UnlockItemsChooseBookScene } from "./unlockitems/choosebook/unlockItemsChooseBook.js";
 import { UnlockItemsBookQuestionScene } from "./unlockitems/bookquestion/unlockItemsBookQuestion.js";
 import { UnlockItemsTreasureBookScene } from "./unlockitems/treasurebook/unlockItemsTreasureBook.js";
+import { GoldenCodeScene } from "./unlockitems/goldencode/goldenCode.js";
 import { UnlockItemsEarnedScene } from "./unlockitems/earned/unlockItemsEarned.js";
 import { MapScene } from "./interfaces/map/map.js";
 import { InterfaceScene } from "./interfaces/interface";
@@ -280,6 +281,7 @@ export const classScenes = {
     "unlockitemschoosebookscene": UnlockItemsChooseBookScene,
     "unlockitemsbookquestionscene": UnlockItemsBookQuestionScene,
     "unlockitemstreasurebookscene": UnlockItemsTreasureBookScene,
+    "goldencodescene": GoldenCodeScene,
     "unlockitemsearnedscene": UnlockItemsEarnedScene,
     "townscene": TownScene,
     "interfacescene": InterfaceScene,

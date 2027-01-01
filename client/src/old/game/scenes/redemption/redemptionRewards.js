@@ -1,7 +1,7 @@
 import { getAwardList } from "../../../../shared/game/redemption/awardList.js";
 import { sendRedemptionPufflePacket } from "../../../network/packets/penguin/redemptionPacket.js";
 import { showEarned } from "./earnedAwards.js";
-import { clearInput, hideWait, openTreasureBook, showError, showView, showWait } from "./redemptionHelper.js";
+import { clearInput, hideWait, openGoldenCode, openTreasureBook, showError, showView, showWait } from "./redemptionHelper.js";
 
 export const BLOCKED_NAME_CHARACTERS = /[^A-Za-z]/g;
 
@@ -15,6 +15,16 @@ export function handleRedeemResponse(scene, packet) {
 
     if(packet.book != null) {
         openTreasureBook(scene, packet.book);
+        return;
+    }
+
+    if(packet.golden != null) {
+        openGoldenCode(scene, { ranks: packet.golden.ranks });
+        return;
+    }
+
+    if(packet.goldenReward != null) {
+        openGoldenCode(scene, { reward: packet.goldenReward });
         return;
     }
 

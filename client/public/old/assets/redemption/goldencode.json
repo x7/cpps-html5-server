@@ -1,0 +1,1217 @@
+{
+    "textures": [
+        {
+            "image": "goldencode0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 3940,
+                "h": 3949
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "goldencodeparts/back",
+                    "frame": {
+                        "x": 1207,
+                        "y": 3865,
+                        "w": 284,
+                        "h": 84
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 617,
+                        "y": 852,
+                        "w": 284,
+                        "h": 84
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/backDown",
+                    "frame": {
+                        "x": 2933,
+                        "y": 2922,
+                        "w": 284,
+                        "h": 84
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 617,
+                        "y": 852,
+                        "w": 284,
+                        "h": 84
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/backOver",
+                    "frame": {
+                        "x": 2933,
+                        "y": 2922,
+                        "w": 284,
+                        "h": 84
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 617,
+                        "y": 852,
+                        "w": 284,
+                        "h": 84
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/badge",
+                    "frame": {
+                        "x": 2156,
+                        "y": 637,
+                        "w": 208,
+                        "h": 209
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 7,
+                        "w": 208,
+                        "h": 209
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/bonus",
+                    "frame": {
+                        "x": 0,
+                        "y": 3865,
+                        "w": 1205,
+                        "h": 75
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 151,
+                        "y": 488,
+                        "w": 1205,
+                        "h": 75
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/bubble",
+                    "frame": {
+                        "x": 2695,
+                        "y": 2044,
+                        "w": 674,
+                        "h": 437
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 698,
+                        "y": 141,
+                        "w": 674,
+                        "h": 437
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/cardsHeader",
+                    "frame": {
+                        "x": 1617,
+                        "y": 3801,
+                        "w": 966,
+                        "h": 90
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 276,
+                        "y": 71,
+                        "w": 966,
+                        "h": 90
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/cardsNext",
+                    "frame": {
+                        "x": 3371,
+                        "y": 2804,
+                        "w": 311,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 604,
+                        "y": 837,
+                        "w": 311,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/cardsNextDown",
+                    "frame": {
+                        "x": 3371,
+                        "y": 2898,
+                        "w": 311,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 604,
+                        "y": 837,
+                        "w": 311,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/cardsNextOver",
+                    "frame": {
+                        "x": 3371,
+                        "y": 2898,
+                        "w": 311,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 604,
+                        "y": 837,
+                        "w": 311,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/cards",
+                    "frame": {
+                        "x": 539,
+                        "y": 1995,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 815,
+                        "y": 215,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/fire1",
+                    "frame": {
+                        "x": 2695,
+                        "y": 1370,
+                        "w": 537,
+                        "h": 672
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 170,
+                        "y": 145,
+                        "w": 537,
+                        "h": 672
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/fire2",
+                    "frame": {
+                        "x": 3234,
+                        "y": 1370,
+                        "w": 537,
+                        "h": 672
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 170,
+                        "y": 145,
+                        "w": 537,
+                        "h": 672
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/fire3",
+                    "frame": {
+                        "x": 539,
+                        "y": 1321,
+                        "w": 537,
+                        "h": 672
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 170,
+                        "y": 145,
+                        "w": 537,
+                        "h": 672
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/fire4",
+                    "frame": {
+                        "x": 0,
+                        "y": 1322,
+                        "w": 537,
+                        "h": 672
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 170,
+                        "y": 145,
+                        "w": 537,
+                        "h": 672
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/ninja1",
+                    "frame": {
+                        "x": 539,
+                        "y": 2599,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 170,
+                        "y": 215,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/ninja2",
+                    "frame": {
+                        "x": 0,
+                        "y": 2600,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 170,
+                        "y": 215,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/ninja3",
+                    "frame": {
+                        "x": 1617,
+                        "y": 1989,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 170,
+                        "y": 215,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/ninja4",
+                    "frame": {
+                        "x": 1617,
+                        "y": 2593,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 170,
+                        "y": 215,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/ninja5",
+                    "frame": {
+                        "x": 1078,
+                        "y": 2657,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 170,
+                        "y": 215,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/ninja6",
+                    "frame": {
+                        "x": 539,
+                        "y": 3203,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 170,
+                        "y": 215,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/ninja7",
+                    "frame": {
+                        "x": 0,
+                        "y": 3204,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 170,
+                        "y": 215,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/ninja8",
+                    "frame": {
+                        "x": 1078,
+                        "y": 3261,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 170,
+                        "y": 215,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/ninja9",
+                    "frame": {
+                        "x": 1617,
+                        "y": 3197,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 170,
+                        "y": 215,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/paths",
+                    "frame": {
+                        "x": 0,
+                        "y": 1996,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 170,
+                        "y": 215,
+                        "w": 537,
+                        "h": 602
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/sparkle1",
+                    "frame": {
+                        "x": 2156,
+                        "y": 2612,
+                        "w": 405,
+                        "h": 284
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 839,
+                        "y": 311,
+                        "w": 405,
+                        "h": 284
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/sparkle2",
+                    "frame": {
+                        "x": 3510,
+                        "y": 685,
+                        "w": 405,
+                        "h": 284
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 839,
+                        "y": 311,
+                        "w": 405,
+                        "h": 284
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/sparkle3",
+                    "frame": {
+                        "x": 3510,
+                        "y": 971,
+                        "w": 405,
+                        "h": 284
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 839,
+                        "y": 311,
+                        "w": 405,
+                        "h": 284
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/sparkle4",
+                    "frame": {
+                        "x": 3371,
+                        "y": 2044,
+                        "w": 405,
+                        "h": 284
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 839,
+                        "y": 311,
+                        "w": 405,
+                        "h": 284
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/sparkle5",
+                    "frame": {
+                        "x": 3371,
+                        "y": 2330,
+                        "w": 405,
+                        "h": 284
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 839,
+                        "y": 311,
+                        "w": 405,
+                        "h": 284
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/water1",
+                    "frame": {
+                        "x": 1078,
+                        "y": 1321,
+                        "w": 537,
+                        "h": 666
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 170,
+                        "y": 151,
+                        "w": 537,
+                        "h": 666
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/water2",
+                    "frame": {
+                        "x": 1617,
+                        "y": 1321,
+                        "w": 537,
+                        "h": 666
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 170,
+                        "y": 151,
+                        "w": 537,
+                        "h": 666
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/water3",
+                    "frame": {
+                        "x": 2156,
+                        "y": 1944,
+                        "w": 537,
+                        "h": 666
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 170,
+                        "y": 151,
+                        "w": 537,
+                        "h": 666
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/choose/water4",
+                    "frame": {
+                        "x": 1078,
+                        "y": 1989,
+                        "w": 537,
+                        "h": 666
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 170,
+                        "y": 151,
+                        "w": 537,
+                        "h": 666
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/chooseHeader",
+                    "frame": {
+                        "x": 3510,
+                        "y": 1257,
+                        "w": 389,
+                        "h": 102
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 563,
+                        "y": 39,
+                        "w": 389,
+                        "h": 102
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/endBubble/fire",
+                    "frame": {
+                        "x": 2156,
+                        "y": 2922,
+                        "w": 674,
+                        "h": 437
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 756,
+                        "y": 135,
+                        "w": 674,
+                        "h": 437
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/endBubble/ninja",
+                    "frame": {
+                        "x": 2695,
+                        "y": 2483,
+                        "w": 674,
+                        "h": 437
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 754,
+                        "y": 138,
+                        "w": 674,
+                        "h": 437
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/endBubble/water",
+                    "frame": {
+                        "x": 2156,
+                        "y": 3361,
+                        "w": 674,
+                        "h": 437
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 756,
+                        "y": 135,
+                        "w": 674,
+                        "h": 437
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/panel/belt",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1214,
+                        "h": 635
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 151,
+                        "y": 181,
+                        "w": 1214,
+                        "h": 635
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/panel/cards",
+                    "frame": {
+                        "x": 2432,
+                        "y": 0,
+                        "w": 897,
+                        "h": 573
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 310,
+                        "y": 199,
+                        "w": 897,
+                        "h": 573
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/panel/fire",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1214,
+                        "h": 635
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 151,
+                        "y": 181,
+                        "w": 1214,
+                        "h": 635
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/panel/water",
+                    "frame": {
+                        "x": 1216,
+                        "y": 0,
+                        "w": 1214,
+                        "h": 635
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 148,
+                        "y": 174,
+                        "w": 1214,
+                        "h": 635
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/path/fire1",
+                    "frame": {
+                        "x": 3331,
+                        "y": 0,
+                        "w": 537,
+                        "h": 683
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 179,
+                        "y": 150,
+                        "w": 537,
+                        "h": 683
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/path/fire2",
+                    "frame": {
+                        "x": 2432,
+                        "y": 575,
+                        "w": 537,
+                        "h": 683
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 179,
+                        "y": 150,
+                        "w": 537,
+                        "h": 683
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/path/fire3",
+                    "frame": {
+                        "x": 2971,
+                        "y": 685,
+                        "w": 537,
+                        "h": 683
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 179,
+                        "y": 150,
+                        "w": 537,
+                        "h": 683
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/path/fire4",
+                    "frame": {
+                        "x": 0,
+                        "y": 637,
+                        "w": 537,
+                        "h": 683
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 179,
+                        "y": 150,
+                        "w": 537,
+                        "h": 683
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/path/or",
+                    "frame": {
+                        "x": 3870,
+                        "y": 0,
+                        "w": 70,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 725,
+                        "y": 501,
+                        "w": 70,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/path/water1",
+                    "frame": {
+                        "x": 539,
+                        "y": 637,
+                        "w": 537,
+                        "h": 682
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 806,
+                        "y": 151,
+                        "w": 537,
+                        "h": 682
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/path/water2",
+                    "frame": {
+                        "x": 1078,
+                        "y": 637,
+                        "w": 537,
+                        "h": 682
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 806,
+                        "y": 151,
+                        "w": 537,
+                        "h": 682
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/path/water3",
+                    "frame": {
+                        "x": 1617,
+                        "y": 637,
+                        "w": 537,
+                        "h": 682
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 806,
+                        "y": 151,
+                        "w": 537,
+                        "h": 682
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/path/water4",
+                    "frame": {
+                        "x": 2156,
+                        "y": 1260,
+                        "w": 537,
+                        "h": 682
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 806,
+                        "y": 151,
+                        "w": 537,
+                        "h": 682
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/rewardNext",
+                    "frame": {
+                        "x": 3371,
+                        "y": 2616,
+                        "w": 311,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 604,
+                        "y": 843,
+                        "w": 311,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/rewardNextDown",
+                    "frame": {
+                        "x": 3371,
+                        "y": 2710,
+                        "w": 311,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 604,
+                        "y": 843,
+                        "w": 311,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/rewardNextOver",
+                    "frame": {
+                        "x": 3371,
+                        "y": 2710,
+                        "w": 311,
+                        "h": 92
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 604,
+                        "y": 843,
+                        "w": 311,
+                        "h": 92
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/welcomeNext",
+                    "frame": {
+                        "x": 2971,
+                        "y": 575,
+                        "w": 346,
+                        "h": 102
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 909,
+                        "y": 766,
+                        "w": 346,
+                        "h": 102
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/welcomeNextDown",
+                    "frame": {
+                        "x": 2585,
+                        "y": 3800,
+                        "w": 346,
+                        "h": 102
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 909,
+                        "y": 766,
+                        "w": 346,
+                        "h": 102
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "goldencodeparts/welcomeNextOver",
+                    "frame": {
+                        "x": 2585,
+                        "y": 3800,
+                        "w": 346,
+                        "h": 102
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 909,
+                        "y": 766,
+                        "w": 346,
+                        "h": 102
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

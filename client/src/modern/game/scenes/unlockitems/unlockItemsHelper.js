@@ -1,16 +1,17 @@
 import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { getSceneManager } from '../../../main.js';
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
-import { SCENE_ERROR, SCENE_SERVER_SELECTION, SCENE_UNLOCK_ITEMS, SCENE_UNLOCK_ITEMS_BOOK_QUESTION, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_EARNED, SCENE_UNLOCK_ITEMS_ENTER_CODE, SCENE_UNLOCK_ITEMS_TREASURE_BOOK } from '../sceneNames.js';
+import { SCENE_ERROR, SCENE_GOLDEN_CODE, SCENE_SERVER_SELECTION, SCENE_UNLOCK_ITEMS, SCENE_UNLOCK_ITEMS_BOOK_QUESTION, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_EARNED, SCENE_UNLOCK_ITEMS_ENTER_CODE, SCENE_UNLOCK_ITEMS_TREASURE_BOOK } from '../sceneNames.js';
 import { displayError } from '../error/errorHelper.js';
 import { sendBookQuestionPacket } from '../../../network/packets/penguin/redemptionPacket.js';
 import { reloadToLogin } from "../../../../shared/game/login/loginRedirect.js";
+import { showReward } from "../../../../shared/game/redemption/goldencode/goldenCodeReward.js";
 import { addButtonStates } from "../../../../shared/game/scenes/buttonHelper.js";
 
 const ATLAS = "unlockitems";
 const SPINNER_ANIMATION = "unlock-items-spinner";
 const REDEEM_AFTER_LOGIN = "redeemAfterLogin";
-const WAITING_SCENES = [SCENE_UNLOCK_ITEMS_ENTER_CODE, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_BOOK_QUESTION, SCENE_UNLOCK_ITEMS_EARNED];
+const WAITING_SCENES = [SCENE_UNLOCK_ITEMS_ENTER_CODE, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_BOOK_QUESTION, SCENE_UNLOCK_ITEMS_EARNED, SCENE_GOLDEN_CODE];
 
 export function frameName(name) {
 	return `unlock-items/${name}`;
@@ -206,6 +207,16 @@ export function handleRedeemResponse(scene, packet) {
 
 	if(packet.book != null) {
 		goToUnlockScene(scene, SCENE_UNLOCK_ITEMS_TREASURE_BOOK, { code: scene.code, book: packet.book });
+		return;
+	}
+
+	if(packet.golden != null) {
+		goToUnlockScene(scene, SCENE_GOLDEN_CODE, { code: scene.code, ranks: packet.golden.ranks });
+		return;
+	}
+
+	if(packet.goldenReward != null) {
+		showReward(scene, packet.goldenReward);
 		return;
 	}
 

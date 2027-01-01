@@ -4,7 +4,7 @@ import { handleBookQuestion } from "../../../game/scenes/redemption/redemptionHe
 import { handlePuffleResponse, handleRedeemResponse } from "../../../game/scenes/redemption/redemptionRewards.js";
 import { SCENE_REDEMPTION } from "../../../game/scenes/sceneNames.js";
 import { getManager, OLD_USER } from "../../network.js";
-import { PACKET_GET_BOOK_QUESTION, PACKET_NAME_REDEMPTION_PUFFLE, PACKET_PICK_BOOK_ITEMS, PACKET_REDEEM_CODE, PACKET_SEND_BOOK_ANSWER } from "../../packetTypes.js";
+import { PACKET_GET_BOOK_QUESTION, PACKET_NAME_REDEMPTION_PUFFLE, PACKET_PICK_BOOK_ITEMS, PACKET_PICK_GOLDEN_REWARD, PACKET_REDEEM_CODE, PACKET_SEND_BOOK_ANSWER } from "../../packetTypes.js";
 import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
 
 export function subscribeRedemptionPackets() {
@@ -38,6 +38,10 @@ export function sendRedeemCodePacket(code) {
 
 export function sendPickBookItemsPacket(code, { items, puffles, coinBags }) {
     sendGatewayPacket(PACKET_PICK_BOOK_ITEMS, { "code": code, "items": items, "puffles": puffles, "coin_bags": coinBags });
+}
+
+export function sendPickGoldenRewardPacket(code, choice) {
+    sendGatewayPacket(PACKET_PICK_GOLDEN_REWARD, { "code": code, "choice": choice });
 }
 
 export function sendRedemptionPufflePacket(kind, name) {

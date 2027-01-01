@@ -214,6 +214,7 @@ export const SCENE_CLOSEUP_MANCALA_HELP = "MancalaHelpScene";
 export { SCENE_MEMBERSHIP } from "../../../shared/game/membership/membership.js";
 export { SCENE_REPORT } from "../../../shared/game/scenes/interfaces/report/reportHelper.js";
 export { SCENE_CATALOG_TREASURE_BOOK } from "../../../shared/game/catalogs/treasurebook/treasurebook.js";
+export { SCENE_GOLDEN_CODE } from "../../../shared/game/redemption/goldencode/goldenCode.js";
 export { SCENE_CLOSEUP_GIVE_TOUR } from "../../../shared/game/scenes/closeups/givetour/givetour.js";
 export { SCENE_MANAGE_ACCOUNT } from "../../../shared/game/scenes/interfaces/account/manageAccountHelper.js";
 export { SCENE_NEWS_FORM } from "../../../shared/game/scenes/interfaces/newspaper/newsFormHelper.js";

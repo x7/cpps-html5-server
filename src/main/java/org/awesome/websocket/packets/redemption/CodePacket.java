@@ -14,8 +14,6 @@ import org.awesome.websocket.packets.PacketHandler;
 import java.util.List;
 
 public abstract class CodePacket implements PacketHandler {
-    private static final int MIN_LENGTH = 8;
-    private static final int MAX_LENGTH = 16;
     private static final RedemptionAttempts attempts = new RedemptionAttempts();
 
     protected abstract ErrorKey useCode(Packet packet, RedemptionCode code);
@@ -64,11 +62,11 @@ public abstract class CodePacket implements PacketHandler {
     }
 
     private static ErrorKey checkAttempt(String user, String code) {
-        if(code.length() < MIN_LENGTH) {
+        if(code.length() < RedemptionCode.MIN_LENGTH) {
             return ErrorKey.REDEMPTION_CODE_TOO_SHORT;
         }
 
-        if(code.length() > MAX_LENGTH) {
+        if(code.length() > RedemptionCode.MAX_LENGTH) {
             return ErrorKey.REDEMPTION_CODE_TOO_LONG;
         }
 
@@ -86,16 +84,21 @@ public abstract class CodePacket implements PacketHandler {
     }
 
     protected static ErrorKey giveAwards(Packet packet, RedemptionCode code) {
+        ErrorKey error = claimAwards(packet, code);
+        if(error == null) {
+            RedemptionHelper.sendAwards(packet, code.awards());
+        }
+
+        return error;
+    }
+
+    protected static ErrorKey claimAwards(Packet packet, RedemptionCode code) {
         if(!code.awards().cards().isEmpty()) {
             CardJitsuManager.getOrGiveCards(packet.schema(), packet.userId());
         }
 
-        if(!RedemptionOperations.redeemCode(packet.schema(), packet.userId(), code)) {
-            return ErrorKey.REDEMPTION_CODE_ALREADY_REDEEMED;
-        }
+        boolean claimed = RedemptionOperations.redeemCode(packet.schema(), packet.userId(), code);
 
-        RedemptionHelper.sendAwards(packet, code.awards());
-
-        return null;
+        return claimed ? null : ErrorKey.REDEMPTION_CODE_ALREADY_REDEEMED;
     }
 }

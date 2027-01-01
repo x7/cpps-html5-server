@@ -6,6 +6,7 @@ import org.awesome.database.operations.RedemptionOperations;
 import org.awesome.dto.RedemptionAwards;
 import org.awesome.dto.RedemptionCode;
 import org.awesome.game.errors.ErrorKey;
+import org.awesome.game.redemption.GoldenCode;
 import org.awesome.game.redemption.TreasureBook;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketTypes;
@@ -30,6 +31,11 @@ public class RedeemCodePacket extends CodePacket {
         }
 
         // the code is only used up once they picked everything
+        if(code.golden()) {
+            packet.reply(RedemptionHelper.REDEMPTION, Map.of("success", true, "golden", GoldenCode.open(packet.world(), packet.userId())));
+            return null;
+        }
+
         if(code.picks() > 0) {
             packet.reply(RedemptionHelper.REDEMPTION, Map.of("success", true, "book", TreasureBook.open(packet.world(), packet.userId(), code)));
             return null;

@@ -41,6 +41,7 @@ import { PsaMission1Scene, PsaMission2Scene, PsaMission3Scene, PsaMission4Scene,
 import { PuffleRoundupScene } from "./games/roundup/roundup.js";
 import { ServerSelectionScene } from "./servers/servers.js";
 import { RedemptionScene } from "./redemption/redemption.js";
+import { GoldenCodeScene } from "./redemption/goldenCode.js";
 import { InterfaceScene } from "./interfaces/interface.js";
 import { InterfaceEmojiScene } from "./interfaces/emoji/emoji.js";
 import { InterfaceDanceScene } from "./interfaces/dance/dance.js";
@@ -171,6 +172,7 @@ export const classScenes = {
     "endgamescene": EndGameScene,
     "serverselectionscene": ServerSelectionScene,
     "redemptionscene": RedemptionScene,
+    "goldencodescene": GoldenCodeScene,
     "interfacescene": InterfaceScene,
     "interfaceemojiscene": InterfaceEmojiScene,
     "interfacedancescene": InterfaceDanceScene,

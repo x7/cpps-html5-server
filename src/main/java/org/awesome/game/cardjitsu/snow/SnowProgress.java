@@ -4,6 +4,7 @@ import org.awesome.database.operations.CardOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.database.operations.StampOperations;
 import org.awesome.game.cardjitsu.CardJitsuManager;
+import org.awesome.game.redemption.GoldenPath;
 import org.awesome.game.world.GameWorld;
 
 import java.util.List;
@@ -34,6 +35,31 @@ public class SnowProgress {
     private static final int WATER_HAMMER = 5227;
     private static final int TUSKS_CLOAK = 3160;
 
+    public static final GoldenPath PATH = new GoldenPath() {
+        @Override
+        public int getRank(String schema, int userId) {
+            return CardOperations.getSuitNinja(schema, userId, SUIT)[0];
+        }
+
+        @Override
+        public boolean canRankUp(String schema, int userId) {
+            int[] progress = CardOperations.getSuitNinja(schema, userId, SUIT);
+            boolean started = progress[0] + progress[1] > 0;
+
+            return started && progress[0] < MAX_RANK;
+        }
+
+        @Override
+        public int getRankItem(int rank) {
+            return findRankItem(rank);
+        }
+
+        @Override
+        public void reachRank(String schema, int userId, int rank) {
+            CardOperations.setSuitNinja(schema, userId, SUIT, rank, 0);
+        }
+    };
+
     public static boolean canFightTusk(int rank) {
         return rank >= PRO_RANK;
     }
@@ -46,7 +72,7 @@ public class SnowProgress {
         CardJitsuManager.giveItem(world.getSchema(), player.userId(), TUSKS_CLOAK);
     }
 
-    private static int getRankItem(int rank) {
+    private static int findRankItem(int rank) {
         return switch(rank) {
             case 2 -> GLACIAL_SANDALS;
             case 5 -> COAT_OF_FROST;
@@ -132,7 +158,7 @@ public class SnowProgress {
 
     private static void giveRankItems(String schema, int userId, int rank, int newRank) {
         for(int reached = rank + 1; reached <= newRank; reached++) {
-            int itemId = getRankItem(reached);
+            int itemId = findRankItem(reached);
             if(itemId != 0) {
                 CardJitsuManager.giveItem(schema, userId, itemId);
             }

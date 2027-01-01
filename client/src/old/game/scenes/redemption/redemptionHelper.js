@@ -3,8 +3,8 @@ import { getErrorText } from "../error/errorHelper.js";
 import { hideInputs, showInputs } from "../inputHelper.js";
 import { loadScene } from "../loading/loadingHelper.js";
 import { showScene } from "../sceneHelper.js";
-import { SCENE_CATALOG_TREASURE_BOOK, SCENE_SERVER_SELECTION } from "../sceneNames.js";
-import { sendBookAnswerPacket, sendBookQuestionPacket, sendPickBookItemsPacket, sendRedeemCodePacket } from "../../../network/packets/penguin/redemptionPacket.js";
+import { SCENE_CATALOG_TREASURE_BOOK, SCENE_GOLDEN_CODE, SCENE_SERVER_SELECTION } from "../sceneNames.js";
+import { sendBookAnswerPacket, sendBookQuestionPacket, sendPickBookItemsPacket, sendPickGoldenRewardPacket, sendRedeemCodePacket } from "../../../network/packets/penguin/redemptionPacket.js";
 
 export const BLOCKED_CODE_CHARACTERS = /[^A-Za-z0-9]/g;
 
@@ -14,7 +14,7 @@ const MIN_ANSWER_LENGTH = 2;
 const BOOKS_PER_PAGE = 3;
 
 const VIEWS_WITH_TABS = ["start", "enter", "choose"];
-const VIEWS_WITHOUT_CLOSE = ["book", "earned", "puffleName", "puffleAdded", "puffleMax"];
+const VIEWS_WITHOUT_CLOSE = ["book", "golden", "earned", "puffleName", "puffleAdded", "puffleMax"];
 const BACK_BUTTON_HEIGHTS = { enter: 895, choose: 887, question: 853 };
 
 export const STYLES = {
@@ -93,6 +93,23 @@ function sendPicks(scene, cart) {
     closeTreasureBook(scene);
     showWait(scene);
     sendPickBookItemsPacket(scene.code, cart);
+}
+
+export function openGoldenCode(scene, data) {
+    showView(scene, "golden");
+    scene.goldenRanks = data.ranks ?? scene.goldenRanks;
+    showScene(SCENE_GOLDEN_CODE, { ranks: scene.goldenRanks, reward: data.reward });
+}
+
+export function closeGoldenCode(scene) {
+    scene.sceneManager.stop(SCENE_GOLDEN_CODE);
+    showView(scene, "start");
+}
+
+export function pickGoldenReward(scene, choice) {
+    closeGoldenCode(scene);
+    showWait(scene);
+    sendPickGoldenRewardPacket(scene.code, choice);
 }
 
 export function selectBook(scene, slot) {

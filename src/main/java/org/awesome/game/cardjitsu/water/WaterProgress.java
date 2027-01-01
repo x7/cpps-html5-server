@@ -26,6 +26,7 @@ public class WaterProgress {
 
     public static final SuitProgress PROGRESS = new SuitProgress(
         "water",
+        CardData.WATER_DECK,
         List.of(0, 128, 512, 1536, 3584),
         List.of(WAVE_SANDALS, WATERFALL_COAT, TORRENT_MASK, HELMET_OF_OCEANS, CardData.AMULET),
         Map.of(2, 278, 4, 282, 5, 284),

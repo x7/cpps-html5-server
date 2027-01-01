@@ -15,7 +15,7 @@ const LABEL_FADE_TIME = 500;
 const LABEL_HIDE_DISTANCE = 20;
 const WHITEOUT_ALPHA = 0.4;
 
-const LEAVE_WARNING = "You have more items to unlock.\nYou can use your code later, but will need to choose new items.\nStill want to quit?";
+export const LEAVE_WARNING = "You have more items to unlock.\nYou can use your code later, but will need to choose new items.\nStill want to quit?";
 
 export function loadCodeAssets(scene) {
     scene.assetManager.load({

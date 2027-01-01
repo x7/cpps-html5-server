@@ -32,7 +32,7 @@ export class InterfaceNinjaProgressScene extends BaseScene {
             scene: this,
             type: ASSET_TYPES.FONT,
             name: "CandombeCyr",
-            paths: ["assets/fonts/CandombeCyr.ttf"]
+            paths: ["/shared/assets/fonts/CandombeCyr.ttf"]
         });
 
         this.assetManager.load({

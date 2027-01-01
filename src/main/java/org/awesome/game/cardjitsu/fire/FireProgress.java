@@ -19,6 +19,7 @@ public class FireProgress {
 
     public static final SuitProgress PROGRESS = new SuitProgress(
         "fire",
+        CardData.FIRE_DECK,
         List.of(0, 25, 75, 175, 325),
         List.of(FLAME_SANDALS, MAGMA_COAT, LAVA_MASK, FIERY_HELMET, CardData.AMULET),
         Map.of(2, 256, 4, 262, 5, 264),

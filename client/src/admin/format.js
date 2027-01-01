@@ -129,6 +129,7 @@ export const LOG_ACTIONS = [
     { key: "remove item", label: "Items removed" },
     { key: "add post", label: "Blog posts" },
     { key: "hide pin", label: "Pins hidden" },
+    { key: "add code", label: "Codes added" },
     { key: "login", label: "Sign ins" },
     { key: "staff", label: "Staff" }
 ];
@@ -157,6 +158,9 @@ const ACTIONS = {
     "hide pin": { icon: "gift", tone: "good", text: "hid the", isStaff: true },
     "edit pin": { icon: "pencil-simple", text: "edited the", isStaff: true },
     "delete pin": { icon: "x", tone: "bad", text: "removed the", isStaff: true },
+    "add code": { icon: "key", tone: "good", text: "added the code", isStaff: true },
+    "edit code": { icon: "pencil-simple", text: "edited the code", isStaff: true },
+    "delete code": { icon: "x", tone: "bad", text: "deleted the code", isStaff: true },
     "delete post": { icon: "x", tone: "bad", text: "deleted the post", isStaff: true },
     "login": { icon: "sign-in", text: "signed in" },
     "staff": { icon: "user-plus" },

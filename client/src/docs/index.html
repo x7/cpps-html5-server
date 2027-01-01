@@ -963,7 +963,8 @@ export class SnowTossScene extends BaseScene {
 
             <section id="codes">
                 <h2>Unlock codes</h2>
-                <p>Players type these in Unlock Items Online to get items and coins. Each code is one row in the <code>redemption_codes</code> table, and you add it by running SQL on your database, with <code>psql</code> or any database app. You don't need to restart.</p>
+                <p>Players type these in Unlock Items Online to get items and coins. The easy way is the <strong>Codes</strong> page in the moderation panel. An admin can make, edit and delete codes there, for the island picked at the top. They work right away.</p>
+                <p>You can also add them with SQL. Each code is one row in the <code>redemption_codes</code> table, and you run it on your database with <code>psql</code> or any database app. You don't need to restart.</p>
                 <pre><code data-example="code">INSERT INTO modern.redemption_codes (code, items, coins, max_uses, expires_at)
 VALUES ('WADDLEON', '{1004, 152}', 500, 100, '2027-01-01');</code></pre>
                 <p>The values are in the same order as the names above them. This one gives items 1004 and 152 and 500 coins to the first 100 players who use it before 1 January 2027:</p>
@@ -999,6 +1000,13 @@ VALUES ('PINKPUFFLE', '{1}', '{71, 80}');</code></pre>
 INSERT INTO modern.redemption_codes (code, picks, max_uses)
 VALUES ('TOYCODE123', 2, 1);</code></pre>
                 <p>They can choose items, one puffle per code, or 500 coins. Closing the book early keeps the code. The Super Exclusives page opens once they've used 4 of these codes, and the 5th gives 2 extra picks. What's in the book is in <code>treasure_book.json</code>.</p>
+
+                <h3>Golden codes</h3>
+                <p>A golden code lets the player pick their reward. They can go up one level (the next ninja belt, or the next Fire, Water or Snow item once they've started that one) and get 4 cards, or take 6 cards with 3 power cards. Set <code>golden</code>, and leave the rewards out:</p>
+                <pre><code data-example="code-golden">-- a golden code for one player
+INSERT INTO modern.redemption_codes (code, golden, max_uses)
+VALUES ('GOLDENONE1', true, 1);</code></pre>
+                <p>Closing it before picking keeps the code. The old island has no Card-Jitsu Snow, so it only offers belts, Fire and Water there.</p>
 
                 <h3>Seeing, changing and removing codes</h3>
                 <pre><code data-example="code-manage">-- every code

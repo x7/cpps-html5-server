@@ -65,6 +65,7 @@ public enum PacketTypes {
     SAFETY_QUIZ("safety_quiz"),
     REDEEM_CODE("redeem_code"),
     PICK_BOOK_ITEMS("pick_book_items"),
+    PICK_GOLDEN_REWARD("pick_golden_reward"),
     NAME_REDEMPTION_PUFFLE("name_redemption_puffle"),
     GET_BOOK_QUESTION("get_book_question"),
     SEND_BOOK_ANSWER("send_book_answer"),

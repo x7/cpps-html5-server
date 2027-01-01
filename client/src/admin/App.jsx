@@ -7,6 +7,7 @@ import Notices from "./components/Notices.jsx";
 import { Empty } from "./components/States.jsx";
 import Blog from "./pages/Blog.jsx";
 import Chat from "./pages/Chat.jsx";
+import Codes from "./pages/Codes.jsx";
 import Home from "./pages/Home.jsx";
 import Log from "./pages/Log.jsx";
 import Login from "./pages/Login.jsx";
@@ -27,6 +28,7 @@ const PAGES = [
     { key: "log", label: "Log", component: Log },
     { key: "blog", label: "Blog", component: Blog, adminOnly: true },
     { key: "pins", label: "Pins", component: Pins, adminOnly: true },
+    { key: "codes", label: "Codes", component: Codes, adminOnly: true },
     { key: "staff", label: "Staff", component: Staff, adminOnly: true }
 ];
 

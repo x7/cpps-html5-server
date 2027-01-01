@@ -149,6 +149,16 @@ h2 .count { margin-left: 5px; font-family: "Burbank", sans-serif; font-size: 21p
 .pin-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px; }
 .pin-list button { display: flex; align-items: center; gap: 10px; padding: 6px; font-weight: 400; border-radius: 10px; }
 .pin-list button:hover { background: var(--hover); }
+.codes li { display: grid; grid-template-columns: 190px minmax(0, 1fr) 130px 150px auto; align-items: center; gap: 16px; padding: 10px; border-top: 1px solid var(--line); }
+.codes li:first-child { border-top: 0; }
+.codes li.over { opacity: .6; }
+.codes b { overflow-wrap: anywhere; }
+.codes b small { display: block; font-weight: 400; color: var(--soft); }
+.codes .golden small { font-weight: 700; color: light-dark(#8a6100, #ffcf4d); }
+.code-gives { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.post-form .search { width: min(100%, 360px); }
+.code-field { display: flex; gap: 8px; }
+.code-field input { text-transform: uppercase; }
 .post-form footer { display: flex; justify-content: flex-end; gap: 8px; }
 
 .names { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--gap); }
