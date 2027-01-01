@@ -13,6 +13,10 @@ public class FieldOpOperations {
         return Query.getInt(schema, sql, STANDING_BY, userId, week);
     }
 
+    public static boolean isInProgress(String schema, int userId, int week) {
+        return getStatus(schema, userId, week) == IN_PROGRESS;
+    }
+
     public static void accept(String schema, int userId, int week) {
         String sql = "UPDATE penguins SET field_op_week = ?, field_op_status = ? WHERE id = ? AND field_op_week <> ?";
 

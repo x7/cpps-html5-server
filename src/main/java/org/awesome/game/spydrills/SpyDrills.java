@@ -59,7 +59,11 @@ public class SpyDrills {
 
     // no drill can be won faster than this, even with perfect play
     static int getShortestTime(String drill) {
-        return data.path("countdown").asInt() + data.path("seconds").path(drill).asInt();
+        return data.path("countdown").asInt() + getSeconds(drill);
+    }
+
+    public static int getSeconds(String drill) {
+        return data.path("seconds").path(drill).asInt();
     }
 
     private static int getDifficulty(String drill) {

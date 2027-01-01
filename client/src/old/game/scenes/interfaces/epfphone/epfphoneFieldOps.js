@@ -95,13 +95,20 @@ export function onFieldOpChanged() {
         return;
     }
 
+    const game = sceneManager.get(SCENE_GAME_FIELD_OP);
+    const { status } = ClientPenguin.getClient().getFieldOp();
+    if(status === FIELD_OP_IN_PROGRESS && game.starting) {
+        game.startDrill();
+        return;
+    }
+
     const phone = sceneManager.get(SCENE_INTERFACE_EPF_PHONE);
-    if(ClientPenguin.getClient().getFieldOp().status !== FIELD_OP_DONE) {
+    if(status !== FIELD_OP_DONE) {
         closePhone(phone);
         return;
     }
 
-    sceneManager.get(SCENE_GAME_FIELD_OP).closeGame();
+    game.closeGame();
     sceneManager.launch(SCENE_FIELD_OP_COMPLETE);
 }
 

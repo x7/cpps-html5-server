@@ -1,5 +1,5 @@
 import { MovieScene } from '../../../../../shared/game/scenes/games/movie/movieScene.js';
-import { sendFieldOpAcceptPacket } from '../../../../network/packets/world/epfPacket.js';
+import { sendFieldOpPacket } from '../../../../network/packets/world/epfPacket.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { SCENE_CLOSEUP_FIELD_OPS } from '../../sceneNames.js';
 
@@ -32,7 +32,7 @@ export class FieldOpsScene extends MovieScene {
             getFieldOp: () => ({ description: fieldOp.orders }),
             getEPFService: () => ({
                 fieldOpStatusReceived: { add: () => {} },
-                setFieldOpStatus: () => sendFieldOpAcceptPacket()
+                setFieldOpStatus: () => sendFieldOpPacket("accept")
             })
         };
 

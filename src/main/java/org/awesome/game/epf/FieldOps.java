@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.database.operations.FieldOpOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.Player;
+import org.awesome.game.cardjitsu.AnimationWatch;
+import org.awesome.game.spydrills.SpyDrills;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.util.JsonUtil;
@@ -13,6 +15,7 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class FieldOps {
     public static final String COMMAND_ROOM = "EpfCommandRoomScene";
@@ -20,6 +23,7 @@ public class FieldOps {
     private static final int SPOT_SIZE = 70;
     private static final LocalDate FIRST_WEEK = LocalDate.of(2026, 12, 27);
     private static final JsonNode data = JsonUtil.readGameData("old/field_ops.json");
+    private static final Map<String, Long> startTimes = new ConcurrentHashMap<>();
 
     public static Map<String, Object> getFieldOp(GameWorld world, int userId) {
         int week = getWeek();
@@ -64,11 +68,38 @@ public class FieldOps {
         FieldOpOperations.accept(world.getSchema(), userId, getWeek());
     }
 
-    public static void complete(GameWorld world, String username, int userId) {
+    public static boolean isInProgress(GameWorld world, int userId) {
+        return FieldOpOperations.isInProgress(world.getSchema(), userId, getWeek());
+    }
+
+    public static void start(GameWorld world, String username) {
+        startTimes.putIfAbsent(world.getUser(username), System.nanoTime());
+    }
+
+    public static String findProblem(GameWorld world, String username) {
+        Long startedAt = startTimes.get(world.getUser(username));
+        if(startedAt == null) {
+            return "finished the field op without playing it";
+        }
+
+        String game = getFieldOp(getWeek()).path("game").asText();
+        long seconds = AnimationWatch.getMillisSince(startedAt) / 1000;
+        int shortestTime = SpyDrills.getSeconds(game);
+
+        return seconds >= shortestTime ? null : "finished " + game + " in " + seconds + " of at least " + shortestTime + " seconds";
+    }
+
+    public static void forget(GameWorld world, String username) {
+        startTimes.remove(world.getUser(username));
+    }
+
+    public static void finish(GameWorld world, String username, int userId) {
         int week = getWeek();
-        if(!isOnSpot(world, username, getFieldOp(week))) {
+        if(!isOnSpot(world, username, getFieldOp(week)) || findProblem(world, username) != null) {
             return;
         }
+
+        forget(world, username);
 
         if(FieldOpOperations.complete(world.getSchema(), userId, week)) {
             EpfAgents.addMedals(world, username, userId, MEDALS);

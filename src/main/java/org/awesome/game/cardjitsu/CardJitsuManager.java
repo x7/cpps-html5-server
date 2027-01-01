@@ -116,9 +116,15 @@ public class CardJitsuManager {
         }
     }
 
+    public static synchronized String findProblem(GameWorld world, String username, String instruction) {
+        CardGame game = games.get(world.getUser(username));
+
+        return game == null ? null : game.findProblem(game.getPlayer(username), instruction);
+    }
+
     public static synchronized void move(GameWorld world, String username, String instruction, int value) {
         CardGame game = games.get(world.getUser(username));
-        if(game == null) {
+        if(game == null || findProblem(world, username, instruction) != null) {
             return;
         }
 

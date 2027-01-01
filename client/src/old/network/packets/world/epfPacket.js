@@ -26,12 +26,8 @@ export function receiveBuyEpfItemPacket(response) {
     receiveGearBought(getSceneManager().get(SCENE_INTERFACE_EPF_PHONE), parsePacket(response.body));
 }
 
-export function sendFieldOpAcceptPacket() {
-    sendGatewayPacket(PACKET_SET_FIELD_OP_STATUS, { "done": false });
-}
-
-export function sendFieldOpDonePacket() {
-    sendGatewayPacket(PACKET_SET_FIELD_OP_STATUS, { "done": true });
+export function sendFieldOpPacket(action) {
+    sendGatewayPacket(PACKET_SET_FIELD_OP_STATUS, { "action": action });
 }
 
 export function receiveFieldOpPacket(response) {

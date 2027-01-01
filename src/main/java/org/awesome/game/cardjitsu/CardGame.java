@@ -15,6 +15,8 @@ public class CardGame {
     private static final int LOWEST_WINS = 1;
     private static final int RAISE_OWN_VALUE = 2;
     private static final int LOWER_OTHER_VALUE = 3;
+    // the animations between two rounds take longer than this
+    private static final long SHORTEST_ROUND = 3000;
     private static final Map<Integer, String> BLOCKED_ELEMENTS = Map.of(13, "s", 14, "f", 15, "w");
 
     private final GameWorld world;
@@ -26,6 +28,7 @@ public class CardGame {
     private int lowestWinsSeat = -1;
     private int nextLowestWinsSeat = -1;
     private int nextCardId = 1;
+    private long roundStartedAt;
     private boolean started;
     private boolean over;
 
@@ -51,6 +54,7 @@ public class CardGame {
         send(player, Map.of("type", "join", "seat", player.seat(), "players", List.of(players[0].toMap(), players[1].toMap())));
         if(!started && players[0].isReady() && players[1].isReady()) {
             started = true;
+            roundStartedAt = System.nanoTime();
             sendToBoth(Map.of("type", "start"));
         }
     }
@@ -104,6 +108,29 @@ public class CardGame {
 
     private boolean canPlay(CardPlayer player, Card card) {
         return !card.element().equals(blockedElements[player.seat()]);
+    }
+
+    public String findProblem(CardPlayer player, String instruction) {
+        if(!started || over) {
+            return null;
+        }
+
+        if(instruction.equals("death") && !isStuck(player)) {
+            return "gave up with cards left to play";
+        }
+
+        long millis = AnimationWatch.getMillisSince(roundStartedAt);
+        if(instruction.equals("pick") && millis < SHORTEST_ROUND) {
+            return "picked a card " + millis + " ms into the round";
+        }
+
+        return null;
+    }
+
+    private boolean isStuck(CardPlayer player) {
+        boolean hasCards = player.pickedCard() == null && !player.hand().isEmpty();
+
+        return hasCards && player.hand().values().stream().noneMatch(card -> canPlay(player, card.card()));
     }
 
     public void suddenDeath(CardPlayer player) {
@@ -196,6 +223,7 @@ public class CardGame {
     }
 
     private void startNextRound() {
+        roundStartedAt = System.nanoTime();
         valueBonus = nextValueBonus;
         blockedElements = nextBlockedElements;
         lowestWinsSeat = nextLowestWinsSeat;

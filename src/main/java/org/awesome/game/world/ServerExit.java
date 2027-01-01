@@ -7,6 +7,7 @@ import org.awesome.game.cardjitsu.fire.FireManager;
 import org.awesome.game.cardjitsu.snow.SnowManager;
 import org.awesome.game.cardjitsu.water.WaterManager;
 import org.awesome.game.dance.DanceManager;
+import org.awesome.game.epf.FieldOps;
 import org.awesome.game.minigames.MinigameManager;
 import org.awesome.game.missions.PsaMissions;
 import org.awesome.game.quests.GoldPuffleQuest;
@@ -42,6 +43,7 @@ public class ServerExit {
         DanceManager.getFloor(server).leave(username);
         SpyDrills.forget(world, username);
         PsaMissions.forget(world, username);
+        FieldOps.forget(world, username);
         CardMatchmaking.leave(server, username);
         SenseiVisits.end(world, username);
 

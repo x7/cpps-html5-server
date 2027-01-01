@@ -107,7 +107,8 @@ export class GameEngine {
         }
 
         if(packet.instr === "pick" && !mine) {
-            this.handleOpponentPick(packet.seat, packet.data[0]);
+            // the last round can still be playing
+            this.sequence.addFunction(() => this.handleOpponentPick(packet.seat, packet.data[0]));
             return;
         }
 
