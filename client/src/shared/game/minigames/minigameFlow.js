@@ -1,4 +1,4 @@
-import { TABLE_GAMES, getMinigame } from "./minigames.js";
+import { TABLE_GAMES, getCardGame, getMinigame } from "./minigames.js";
 import { resetGameStamps } from "./gameStamps.js";
 import { sendCheckpoint, startTracking, stopTracking } from "./gameTracker.js";
 
@@ -15,14 +15,14 @@ export function createMinigameFlow(deps) {
         startTracking(scene, deps.sendCheckpoint);
     }
 
-    function end(scene, score, exitRoom = null) {
+    function end(scene, score, exitRoom = null, exitSpot = []) {
         if(ending != null) {
             return;
         }
 
         const back = exitRoom ?? lastRoom;
         lastRoom = null;
-        ending = { scene: scene, onClose: (room) => returnToRoom(scene, room ?? back) };
+        ending = { scene: scene, onClose: (room) => returnToRoom(scene, room ?? back, room == null ? exitSpot : []) };
         scene.scene.pause();
         sendCheckpoint();
         stopTracking();
@@ -52,14 +52,14 @@ export function createMinigameFlow(deps) {
         deps.sendSaveGame(getMinigame(scene.sys.settings.key).room, progress);
     }
 
-    function returnToRoom(scene, room) {
+    function returnToRoom(scene, room, spot = []) {
         scene.closeGame();
-        goToRoom(room);
+        goToRoom(room, spot);
     }
 
-    function goToRoom(room) {
+    function goToRoom(room, spot = []) {
         if(room != null) {
-            deps.joinRoom(room);
+            deps.joinRoom(room, ...spot);
         }
     }
 
@@ -88,7 +88,7 @@ export function createMinigameFlow(deps) {
         }
 
         const minigame = getMinigame(current.scene.sys.settings.key);
-        if(deps.afterRoomJoin == null) {
+        if(deps.endsInGame) {
             deps.showEndScreen(packet, minigame, current.onClose);
             return;
         }
@@ -97,11 +97,16 @@ export function createMinigameFlow(deps) {
         current.onClose(null);
     }
 
+    function receiveCardStamps(packet) {
+        deps.afterRoomJoin(() => deps.showEndScreen(packet, getCardGame(packet.stampGroup), goToRoom));
+    }
+
     return {
         start: start,
         end: end,
         leave: leave,
         receive: receive,
+        receiveCardStamps: receiveCardStamps,
         loadProgress: loadProgress,
         receiveProgress: receiveProgress,
         saveProgress: saveProgress

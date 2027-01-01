@@ -10,6 +10,9 @@ import { createPartScripts } from "./pufflerescueParts.js";
 import { earnStamp } from "../../../minigames/gameStamps.js";
 import { trackEarned } from "../../../minigames/gameTracker.js";
 
+const UNDERWATER_ROOM = "UnderwaterScene";
+const UNDERWATER_SPOT = [540, 474];
+
 export function startGame(scene, movieHolder) {
     const engine = createEngine(scene);
     const parts = createPartScripts(scene, engine);
@@ -265,7 +268,7 @@ function createButtonActions(scene, engine) {
             release: () => showWindow(scene, scene.gameState.scoreD)
         },
         collectSecretCoins: {
-            release: () => showWindow(scene, scene.gameState.coinsEarned)
+            release: () => showWindow(scene, Math.round(scene.gameState.scoreN), UNDERWATER_ROOM, UNDERWATER_SPOT)
         },
         closeMenu: {
             enabled: (clip) => clip.parent?.vars.instructionsUp !== true,

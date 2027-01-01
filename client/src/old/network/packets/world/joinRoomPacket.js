@@ -11,6 +11,7 @@ import { getRoomScene } from "../../../../shared/game/igloo/iglooHelper.js";
 import { clearChatLog } from "../../../game/scenes/interfaces/chatlog/chatLogHelper.js";
 import { closeEpfPhone, refreshEpfPhoneIcon } from "../../../game/scenes/interfaces/epfphone/epfphoneHelper.js";
 
+let afterRoomJoin = null;
 let joiningRoom = null;
 
 export function receiveJoinRoomPacket(response) {
@@ -47,6 +48,7 @@ export function receiveJoinRoomPacket(response) {
 
     const scene = getRoomScene(roomData.room);
     getSceneManager().get(scene).waitingPlayers = roomData.users;
+    getSceneManager().get(scene).events.once("sceneReady", runRoomJoinCallback);
 
     switchScene(current, scene, `Joining ${roomData.roomDisplayName}`, { x: roomData.x, y: roomData.y, igloo: roomData.igloo, puffles: roomData.puffles, pins: roomData.pins });
 }
@@ -58,6 +60,16 @@ function showJoinError(scene, errorKey) {
     }
 
     displayError({ key: errorKey });
+}
+
+export function runAfterRoomJoin(callback) {
+    afterRoomJoin = callback;
+}
+
+function runRoomJoinCallback() {
+    const callback = afterRoomJoin;
+    afterRoomJoin = null;
+    callback?.();
 }
 
 export function isJoiningRoom() {

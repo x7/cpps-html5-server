@@ -139,7 +139,9 @@ public class CardJitsuManager {
     public static synchronized void leave(GameWorld world, String username) {
         CardGame game = games.remove(world.getUser(username));
         if(game != null) {
-            game.leave(game.getPlayer(username));
+            CardPlayer player = game.getPlayer(username);
+            game.leave(player);
+            CardStamps.showNewStamps(world, player, CardStamps.CARD_GROUP);
         }
     }
 }

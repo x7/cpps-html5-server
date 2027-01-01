@@ -34,7 +34,7 @@ const minigames = createMinigameFlow({
     sendCheckpoint: sendGameCheckpointPacket,
     sendGetGameSave: sendGetGameSavePacket,
     sendSaveGame: sendSaveGamePacket,
-    joinRoom: (room) => sendJoinRoomPacket(room),
+    joinRoom: (room, x, y) => sendJoinRoomPacket(room, x, y),
     getCurrentRoom: () => ClientPenguin.getClient().getCurrentRoom(),
     setCurrentRoom: (room) => ClientPenguin.getClient().setCurrentRoom(room),
     setCoins: (coins) => ClientPenguin.getClient().setCoins(coins),
@@ -50,11 +50,16 @@ export function receiveGameOverPacket(response) {
     minigames.receive(parsePacket(response.body));
 }
 
+export function receiveCardStampsPacket(response) {
+    minigames.receiveCardStamps(parsePacket(response.body));
+}
+
 export function receiveGameSavePacket(response) {
     minigames.receiveProgress(parsePacket(response.body));
 }
 
 export const GAME_QUEUES = {
     "game_over": receiveGameOverPacket,
-    "game_save": receiveGameSavePacket
+    "game_save": receiveGameSavePacket,
+    "card_stamps": receiveCardStampsPacket
 };

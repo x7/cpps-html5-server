@@ -4,6 +4,7 @@ import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
 import org.awesome.game.cardjitsu.CardJitsuManager;
+import org.awesome.game.cardjitsu.CardStamps;
 import org.awesome.game.world.GameWorld;
 import org.awesome.util.RateLimit;
 
@@ -110,7 +111,9 @@ public class WaterManager {
     public static synchronized void leave(GameWorld world, String username) {
         WaterGame game = games.remove(world.getUser(username));
         if(game != null) {
-            game.leave(game.getPlayer(username));
+            WaterPlayer player = game.getPlayer(username);
+            game.leave(player);
+            CardStamps.showNewStamps(world, player, CardStamps.WATER_GROUP);
         }
     }
 }

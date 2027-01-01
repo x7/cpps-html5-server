@@ -1,6 +1,6 @@
 import { PACKET_GAME_CHECKPOINT, PACKET_GAME_OVER, PACKET_GET_GAME_SAVE, PACKET_JOIN_GAME, PACKET_SAVE_GAME } from "../../packetTypes.js";
 import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
-import { sendJoinRoomPacket } from "./joinRoomPacket.js";
+import { runAfterRoomJoin, sendJoinRoomPacket } from "./joinRoomPacket.js";
 import { createMinigameFlow } from "../../../../shared/game/minigames/minigameFlow.js";
 import { setMinigameFlow } from "../../../game/scenes/games/gameHelper.js";
 import { ClientPenguin } from "../../../game/penguin/clientPenguin.js";
@@ -34,13 +34,15 @@ const minigames = createMinigameFlow({
     sendCheckpoint: sendGameCheckpointPacket,
     sendGetGameSave: sendGetGameSavePacket,
     sendSaveGame: sendSaveGamePacket,
-    joinRoom: (room) => sendJoinRoomPacket(room),
+    joinRoom: (room, x, y) => sendJoinRoomPacket(room, x, y),
     getCurrentRoom: () => ClientPenguin.getClient().getCurrentRoom(),
     setCurrentRoom: (room) => ClientPenguin.getClient().setCurrentRoom(room),
     setCoins: (coins) => ClientPenguin.getClient().setCoins(coins),
     isActive: (key) => getSceneManager().isActive(key),
     getScene: (key) => getSceneManager().get(key),
-    showEndScreen: (packet, game, onClose) => showScene(SCENE_END_GAME, { packet: packet, game: game, onClose: onClose })
+    showEndScreen: (packet, game, onClose) => showScene(SCENE_END_GAME, { packet: packet, game: game, onClose: onClose }),
+    afterRoomJoin: runAfterRoomJoin,
+    endsInGame: true
 });
 
 setMinigameFlow(minigames);
@@ -49,11 +51,16 @@ export function receiveGameOverPacket(response) {
     minigames.receive(parsePacket(response.body));
 }
 
+export function receiveCardStampsPacket(response) {
+    minigames.receiveCardStamps(parsePacket(response.body));
+}
+
 export function receiveGameSavePacket(response) {
     minigames.receiveProgress(parsePacket(response.body));
 }
 
 export const GAME_QUEUES = {
     "game_over": receiveGameOverPacket,
-    "game_save": receiveGameSavePacket
+    "game_save": receiveGameSavePacket,
+    "card_stamps": receiveCardStampsPacket
 };

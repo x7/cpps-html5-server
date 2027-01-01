@@ -19,8 +19,8 @@ export class PuffleRescueScene extends SharedPuffleRescueScene {
 		startMinigame(this);
 	}
 
-	sendGameOver(score, exitRoom = null) {
-		endMinigame(this, score, exitRoom);
+	sendGameOver(score, exitRoom = null, exitSpot = []) {
+		endMinigame(this, score, exitRoom, exitSpot);
 	}
 
 	showWorld() {

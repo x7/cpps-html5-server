@@ -95,23 +95,31 @@ public class MinigameManager {
             return;
         }
 
-        List<Integer> stamps = StampOperations.getStamps(world.getSchema(), penguin.getId());
-        List<Integer> gameStamps = getGameStamps(world, stampGroup);
-        List<Integer> ownedGameStamps = gameStamps.stream().filter(stamps::contains).toList();
-        boolean hasEveryStamp = !gameStamps.isEmpty() && ownedGameStamps.size() == gameStamps.size();
+        Map<String, Object> response = createStampData(world, penguin.getId(), stampGroup, earnedStamps);
+        int totalGameStamps = (int) response.get("totalGameStamps");
+        boolean hasEveryStamp = totalGameStamps > 0 && response.get("gameStamps").equals(totalGameStamps);
         int earned = hasEveryStamp ? coins * 2 : coins;
 
-        Map<String, Object> response = new HashMap<>();
         response.put("coins", PenguinOperations.addCoins(world.getSchema(), penguin.getId(), earned));
         response.put("earned", earned);
-        response.put("stamps", earnedStamps);
-        response.put("gameStamps", ownedGameStamps.size());
-        response.put("totalGameStamps", gameStamps.size());
-        response.put("gameStampList", gameStamps);
-        response.put("ownedStamps", ownedGameStamps);
-        response.put("totalStamps", stamps.size());
         response.put("table", table);
         Messenger.sendToPlayer(world, username, "game_over", response);
+    }
+
+    public static Map<String, Object> createStampData(GameWorld world, int userId, int stampGroup, List<Integer> earnedStamps) {
+        List<Integer> stamps = StampOperations.getStamps(world.getSchema(), userId);
+        List<Integer> gameStamps = getGameStamps(world, stampGroup);
+        List<Integer> ownedGameStamps = gameStamps.stream().filter(stamps::contains).toList();
+
+        Map<String, Object> stampData = new HashMap<>();
+        stampData.put("stamps", earnedStamps);
+        stampData.put("gameStamps", ownedGameStamps.size());
+        stampData.put("totalGameStamps", gameStamps.size());
+        stampData.put("gameStampList", gameStamps);
+        stampData.put("ownedStamps", ownedGameStamps);
+        stampData.put("totalStamps", stamps.size());
+
+        return stampData;
     }
 
     public static int[] takeSpawn(GameWorld world, String username, String roomName) {

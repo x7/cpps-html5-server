@@ -2,8 +2,8 @@ import Phaser from "phaser";
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
-import { fitTitle, getStampFrame } from '../../../../../shared/game/minigames/minigames.js';
-import { closeEndGame, getCoinsText, getInfoText, setGauge, showEndFrame } from "./endGameHelper.js";
+import { fitTitle, getStampFrame, hasCoins } from '../../../../../shared/game/minigames/minigames.js';
+import { closeEndGame, getCoinsText, getInfoText, setGauge, showCardFrame, showEndFrame } from "./endGameHelper.js";
 import { setupStampList, showStampPage } from "./endGameStamps.js";
 import { SCENE_END_GAME } from '../../sceneNames.js';
 
@@ -217,6 +217,7 @@ export class EndGameScene extends BaseScene {
 		this.endView = {
 			frame: endFrame,
 			gaugeBar: endGaugeBar,
+			gaugeMask: endGaugeMask,
 			gaugeText: endGaugeText,
 			title: endTitle,
 			coins: endCoins,
@@ -278,8 +279,9 @@ export class EndGameScene extends BaseScene {
 			setGauge(this, packet);
 		}
 
+		const showFrame = hasCoins(packet) ? showEndFrame : showCardFrame;
 		setupStampList(this, packet.stamps);
-		showEndFrame(this, this.endFrame);
+		showFrame(this, this.endFrame);
 		this.sceneManager.sendToTop(this.sys.settings.key);
 	}
 }

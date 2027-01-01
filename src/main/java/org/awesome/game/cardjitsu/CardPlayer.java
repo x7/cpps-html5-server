@@ -16,6 +16,7 @@ public class CardPlayer {
     private final List<Card> deck;
     private final Map<Integer, DealtCard> hand = new LinkedHashMap<>();
     private final List<DealtCard> wonCards = new ArrayList<>();
+    private final List<Integer> newStamps = new ArrayList<>();
     private DealtCard pickedCard;
     private int scoredCards;
     private boolean ready;
@@ -70,6 +71,10 @@ public class CardPlayer {
 
     public int scoredCards() {
         return scoredCards;
+    }
+
+    public List<Integer> newStamps() {
+        return newStamps;
     }
 
     public DealtCard pickedCard() {

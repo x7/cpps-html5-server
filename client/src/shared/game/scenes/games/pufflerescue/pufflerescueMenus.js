@@ -52,14 +52,14 @@ function loadTheme(scene, theme, done) {
     });
 }
 
-export function showWindow(scene, coins) {
+export function showWindow(scene, coins, exitRoom = null, exitSpot = []) {
     const game = scene.gameState;
     if(game.windowShown) {
         return;
     }
 
     game.windowShown = true;
-    scene.sendGameOver(coins);
+    scene.sendGameOver(coins, exitRoom, exitSpot);
 }
 
 export function handleEndGame(scene) {

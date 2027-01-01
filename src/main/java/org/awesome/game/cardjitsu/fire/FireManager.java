@@ -4,6 +4,7 @@ import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
 import org.awesome.game.cardjitsu.CardJitsuManager;
+import org.awesome.game.cardjitsu.CardStamps;
 import org.awesome.game.world.GameWorld;
 
 import java.util.ArrayList;
@@ -126,7 +127,9 @@ public class FireManager {
     public static synchronized void leave(GameWorld world, String username) {
         FireGame game = games.remove(world.getUser(username));
         if(game != null) {
-            game.leave(game.getPlayer(username));
+            FirePlayer player = game.getPlayer(username);
+            game.leave(player);
+            CardStamps.showNewStamps(world, player, CardStamps.FIRE_GROUP);
         }
     }
 }

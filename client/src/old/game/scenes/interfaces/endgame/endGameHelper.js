@@ -1,4 +1,4 @@
-import { hasDoubleCoins, isJustCompleted } from '../../../../../shared/game/minigames/minigames.js';
+import { hasCoins, hasDoubleCoins, isJustCompleted } from '../../../../../shared/game/minigames/minigames.js';
 
 const GAUGE_X = 760;
 const GAUGE_WIDTH = 477;
@@ -8,6 +8,11 @@ const LABEL_PADDING = 13;
 const LEFT_COLUMN = 440;
 const WINDOW_TOP = { completed: 212, noStamps: 378 };
 const FULL_WINDOW_TOP = 130;
+
+const CARD_LAYOUTS = {
+	progress: { frame: "frame/cardProgress", top: 226, stampList: 626 },
+	congrats: { frame: "frame/cardCongrats", top: 228, stampList: 544 }
+};
 
 export function showEndFrame(scene, frame) {
 	const view = scene.endView;
@@ -31,6 +36,26 @@ export function showEndFrame(scene, frame) {
 	placePieces(view, WINDOW_TOP[frame] ?? FULL_WINDOW_TOP);
 	view.stampList.y = frame === "congrats" ? 581 : 666;
 	placeInfo(view.info, frame);
+}
+
+export function showCardFrame(scene, frame) {
+	const view = scene.endView;
+	const layout = CARD_LAYOUTS[frame];
+	const hasGauge = frame === "progress";
+
+	view.frame.setFrame(layout.frame);
+	setPiecesVisible([view.coins, view.howtoButton, view.howtoText, view.howtoPage], false);
+	setPiecesVisible([view.gaugeBar, view.gaugeText], hasGauge);
+	setPiecesVisible([view.info], !hasGauge);
+
+	view.title.setPosition(432, layout.top);
+	view.close.setPosition(1077, layout.top + 2);
+	view.stamps.setPosition(LEFT_COLUMN, layout.top + 105);
+	view.stampList.y = layout.stampList;
+	view.gaugeBar.y = 474;
+	view.gaugeMask.y = 474;
+	view.gaugeText.y = 459.8;
+	view.info.setPosition(762, 647);
 }
 
 function setPiecesVisible(pieces, visible) {
@@ -68,6 +93,10 @@ export function getCoinsText(packet) {
 }
 
 export function getInfoText(packet, gameName) {
+	if(!hasCoins(packet)) {
+		return `Congratulations, all ${gameName} stamps earned.`;
+	}
+
 	if(!hasDoubleCoins(packet)) {
 		return "";
 	}

@@ -367,6 +367,59 @@
           }
         }
       ]
+    },
+    {
+      "image": "endgame1.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 734,
+        "h": 1240
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "frame/cardCongrats",
+          "frame": {
+            "x": 0,
+            "y": 621,
+            "w": 734,
+            "h": 619
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 402,
+            "y": 172,
+            "w": 734,
+            "h": 619
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "frame/cardProgress",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 734,
+            "h": 619
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 402,
+            "y": 170,
+            "w": 734,
+            "h": 619
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        }
+      ]
     }
   ],
   "meta": {

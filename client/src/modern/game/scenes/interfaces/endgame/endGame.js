@@ -2,11 +2,11 @@ import Phaser from "phaser";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene.js";
 import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes.js";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper.js";
-import { fitTitle, hasDoubleCoins } from "../../../../../shared/game/minigames/minigames.js";
+import { fitTitle, hasCoins, hasDoubleCoins } from "../../../../../shared/game/minigames/minigames.js";
 import { getIglooRoom } from "../../../../../shared/game/igloo/iglooHelper.js";
 import { ClientPenguin } from "../../../penguin/clientPenguin.js";
 import { SCENE_END_GAME, SCENE_ROOM_CLOTHES_SHOP, SCENE_ROOM_PET_SHOP } from "../../sceneNames.js";
-import { addLabel, closeEndGame, getAmountShift, setupCoins, shrinkWindow } from "./endGameHelper.js";
+import { addLabel, closeEndGame, getAmountShift, getWindowName, hideCoins, setupCoins, shrinkWindow } from "./endGameHelper.js";
 import { PANE_WIDTH, PANE_X, scrollStamps, setupStamps } from "./endGameStamps.js";
 
 const SHADOW_TITLE = "#003567";
@@ -64,16 +64,17 @@ export class EndGameScene extends BaseScene {
     createContent() {
         const packet = this.packet;
         const hasStamps = packet.totalGameStamps > 0;
+        const windowName = getWindowName(packet);
 
         // endBlock
         const endBlock = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.001);
         endBlock.setOrigin(0, 0);
 
         // endFrame
-        this.add.image(0, 0, "endgame", hasStamps ? "frame/both" : "frame/coins");
+        this.add.image(0, 0, "endgame", `frame/${windowName}`);
 
         // endStampsFrame
-        const endStampsFrame = this.add.image(0, 0, "endgame", "stamps/both");
+        const endStampsFrame = this.add.image(0, 0, "endgame", hasCoins(packet) ? "stamps/both" : "stamps/stamps");
         endStampsFrame.visible = hasStamps;
 
         // endStarburst
@@ -83,7 +84,7 @@ export class EndGameScene extends BaseScene {
         const endLogo = this.add.image(760, 121.7, "endgame", `logo/${this.minigame.logo}`);
 
         // endTitle
-        const endTitle = addLabel(this, 760, 153.5, this.minigame.name, 52, { shadow: SHADOW_TITLE, blur: 5 });
+        const endTitle = addLabel(this, 760, 153.5, this.minigame.title ?? this.minigame.name, 52, { shadow: SHADOW_TITLE, blur: 5 });
         fitTitle(endTitle, TITLE_WIDTH);
 
         // endClose
@@ -175,6 +176,7 @@ export class EndGameScene extends BaseScene {
             coinsTotal: endCoinsTotal,
             ratio: endRatio,
             pane: endPane,
+            paneMask: endPaneMask,
             scrollLeft: endScrollLeft,
             scrollRight: endScrollRight,
             spend: endSpend,
@@ -230,10 +232,17 @@ export class EndGameScene extends BaseScene {
         }
 
         endStarburst.play("endgame_starburst");
-        setupCoins(this);
         setupStamps(this, hasStamps);
-        if(!hasStamps) {
+        if(hasCoins(packet)) {
+            setupCoins(this);
+        }
+
+        if(windowName === "coins") {
             shrinkWindow(this);
+        }
+
+        if(windowName === "stamps") {
+            hideCoins(this);
         }
 
         this.sceneManager.sendToTop(this.sys.settings.key);

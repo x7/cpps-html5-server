@@ -1,12 +1,18 @@
 package org.awesome.game.cardjitsu;
 
 import org.awesome.database.operations.CardOperations;
+import org.awesome.game.minigames.MinigameManager;
 import org.awesome.game.world.GameWorld;
+import org.awesome.websocket.Messenger;
 
 import java.util.List;
 import java.util.Map;
 
 public class CardStamps {
+    public static final int CARD_GROUP = 38;
+    public static final int FIRE_GROUP = 32;
+    public static final int WATER_GROUP = 34;
+
     private static final int FLAWLESS_VICTORY = 238;
     private static final int ELEMENTAL_WIN = 242;
     private static final int ONE_ELEMENT = 244;
@@ -18,9 +24,19 @@ public class CardStamps {
     private static final Map<Integer, Integer> WIN_STAMPS = Map.of(25, 240);
 
     public static void give(GameWorld world, CardPlayer player, int stampId) {
-        if(!player.isBot()) {
-            world.getStampManager().giveStamp(world, player.username(), stampId);
+        if(!player.isBot() && world.getStampManager().giveStamp(world, player.username(), stampId)) {
+            player.newStamps().add(stampId);
         }
+    }
+
+    public static void showNewStamps(GameWorld world, CardPlayer player, int stampGroup) {
+        if(player.newStamps().isEmpty()) {
+            return;
+        }
+
+        Map<String, Object> stampData = MinigameManager.createStampData(world, player.userId(), stampGroup, player.newStamps());
+        stampData.put("stampGroup", stampGroup);
+        Messenger.sendToPlayer(world, player.username(), "card_stamps", stampData);
     }
 
     public static void giveReached(GameWorld world, CardPlayer player, int amount, Map<Integer, Integer> stamps) {

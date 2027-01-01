@@ -1,4 +1,4 @@
-import { hasDoubleCoins } from "../../../../../shared/game/minigames/minigames.js";
+import { hasCoins, hasDoubleCoins } from "../../../../../shared/game/minigames/minigames.js";
 
 const ASCENT = 0.95;
 const DESCENT = 0.25;
@@ -11,6 +11,10 @@ const TOP_SHRINK = 98;
 const BOTTOM_SHRINK = 62;
 const SHOP_SHRINK = 68;
 
+const STAMPS_TOP_SHIFT = 152;
+const STAMPS_ROW_SHIFT = 50.4;
+const STAMPS_DONE_SHIFT = -135.9;
+
 export function shrinkWindow(scene) {
     const view = scene.endView;
     const topPieces = [view.logo, view.starburst, view.title, view.close, view.coinArt, ...view.multipliers, view.coinsEarned, view.coinsAmount, view.coinsTotal];
@@ -20,6 +24,26 @@ export function shrinkWindow(scene) {
     movePieces(topPieces, TOP_SHRINK);
     movePieces(shopPieces, -SHOP_SHRINK);
     movePieces(bottomPieces, -BOTTOM_SHRINK);
+}
+
+export function getWindowName(packet) {
+    if(!hasCoins(packet)) {
+        return "stamps";
+    }
+
+    return packet.totalGameStamps > 0 ? "both" : "coins";
+}
+
+export function hideCoins(scene) {
+    const view = scene.endView;
+    const coinPieces = [view.coinArt, ...view.multipliers, view.coinsEarned, view.coinsAmount, view.coinsTotal];
+    for(const piece of [...coinPieces, view.spend, ...view.shopButtons, ...view.shopTexts]) {
+        piece.visible = false;
+    }
+
+    movePieces([view.logo, view.starburst, view.title, view.close], STAMPS_TOP_SHIFT);
+    movePieces([view.ratio, view.pane, view.paneMask, view.scrollLeft, view.scrollRight], STAMPS_ROW_SHIFT);
+    movePieces([view.done, view.doneText], STAMPS_DONE_SHIFT);
 }
 
 function movePieces(pieces, distance) {

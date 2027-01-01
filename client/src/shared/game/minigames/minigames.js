@@ -34,10 +34,20 @@ const MINIGAMES = {
     WaterSenseiScene: { name: "Card-Jitsu Water" }
 };
 
+const CARD_GAMES = {
+    38: { name: "Card-Jitsu", logo: "card" },
+    32: { name: "Card-Jitsu Fire", title: "Card-Jitsu : Fire", logo: "fire" },
+    34: { name: "Card-Jitsu Water", title: "Card-Jitsu : Water", logo: "water" }
+};
+
 export const TABLE_GAMES = ["FindFourScene", "MancalaScene", "TreasureHuntScene"];
 
 export function getMinigame(sceneKey) {
     return MINIGAMES[sceneKey];
+}
+
+export function getCardGame(stampGroup) {
+    return CARD_GAMES[stampGroup];
 }
 
 export function getMinigameByRoom(room) {
@@ -70,8 +80,12 @@ export function isJustCompleted(packet) {
     return packet.stamps.length > 0 && packet.gameStamps - packet.stamps.length < packet.totalGameStamps;
 }
 
+export function hasCoins(packet) {
+    return packet.earned != null;
+}
+
 export function hasDoubleCoins(packet) {
-    return packet.totalGameStamps > 0 && packet.gameStamps === packet.totalGameStamps;
+    return hasCoins(packet) && packet.totalGameStamps > 0 && packet.gameStamps === packet.totalGameStamps;
 }
 
 export function fitTitle(title, maxWidth) {
