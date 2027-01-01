@@ -3,6 +3,7 @@ package org.awesome.websocket.packets.player;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.dto.Player;
+import org.awesome.game.world.PenguinAnimations;
 import org.awesome.game.world.Room;
 import org.awesome.websocket.Messenger;
 import org.awesome.websocket.packets.Packet;
@@ -10,13 +11,10 @@ import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 
 import java.util.Map;
-import java.util.Set;
 
 @RegisterPacket
 @PacketInfo(packetType = PacketTypes.MOVEMENT, old = true, inServer = true)
 public class MovementPacket implements PacketHandler {
-    private static final Set<String> POSES = Set.of("down", "bottom_left", "left", "top_left", "up", "top_right", "right", "bottom_right");
-
     @Override
     public void handle(Packet packet) {
         Room room = packet.server().getRoomManager().getRoom(packet.getText("currentRoom"));
@@ -24,7 +22,7 @@ public class MovementPacket implements PacketHandler {
         Double x = packet.getDecimal("x");
         Double y = packet.getDecimal("y");
         String pose = packet.getText("pose");
-        if(player == null || x == null || y == null || !POSES.contains(pose) || !hasStart(packet)) {
+        if(player == null || x == null || y == null || !PenguinAnimations.POSES.contains(pose) || !hasStart(packet)) {
             return;
         }
 

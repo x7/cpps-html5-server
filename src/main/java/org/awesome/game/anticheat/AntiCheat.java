@@ -2,6 +2,7 @@ package org.awesome.game.anticheat;
 
 import org.awesome.auth.PlayerPrincipal;
 import org.awesome.database.operations.LogOperations;
+import org.awesome.game.anticheat.checks.AnimationCheck;
 import org.awesome.game.anticheat.checks.CardJitsuCheck;
 import org.awesome.game.anticheat.checks.CheckpointCheck;
 import org.awesome.game.anticheat.checks.DanceCheck;
@@ -18,6 +19,7 @@ import org.awesome.game.anticheat.checks.SaveCheck;
 import org.awesome.game.anticheat.checks.ScoreCheck;
 import org.awesome.game.anticheat.checks.SledCheck;
 import org.awesome.game.anticheat.checks.SnowCheck;
+import org.awesome.game.anticheat.checks.SnowballCheck;
 import org.awesome.game.anticheat.checks.StageCrewCheck;
 import org.awesome.game.anticheat.checks.StampCheck;
 import org.awesome.game.anticheat.checks.TableCheck;
@@ -37,7 +39,7 @@ public class AntiCheat {
         new DigCheck(), new HotelTaskCheck(), new StageCrewCheck(), new SledCheck(), new DanceCheck(),
         new TableCheck(), new FireCheck(), new WaterCheck(), new SnowCheck(), new MascotCheck(),
         new MissionCheck(), new MissionItemCheck(), new DrillCheck(), new CardJitsuCheck(), new FieldOpCheck(),
-        new WallCheck()
+        new WallCheck(), new SnowballCheck(), new AnimationCheck()
     );
     private boolean banned;
 
