@@ -162,6 +162,7 @@ public class TableManager {
     }
 
     private static void sendPlayerCount(Table table) {
-        Messenger.sendToServer(table.server(), "update_table", Map.of("room", table.room(), "table", table.id(), "count", table.getPlayerCount()));
+        Server server = table.server();
+        Messenger.sendToRoom(server.getWorld(), server.getRoomManager().getRoom(table.room()), "update_table", Map.of("room", table.room(), "table", table.id(), "count", table.getPlayerCount()));
     }
 }

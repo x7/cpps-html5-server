@@ -3,7 +3,6 @@ package org.awesome.websocket.packets.player;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.game.world.GameWorld;
-import org.awesome.websocket.Messenger;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
@@ -21,7 +20,7 @@ public class ThrowSnowballPacket implements PacketHandler {
             return;
         }
 
-        Messenger.sendToServer(packet.server(), "throw_snowball", Map.of("x", x, "y", y, "penguin", packet.playerInfo()));
+        packet.sendToRoom("throw_snowball", Map.of("x", x, "y", y, "penguin", packet.playerInfo()));
 
         GameWorld world = packet.world();
         world.getStampManager().onSnowball(world, packet.username(), x, y);

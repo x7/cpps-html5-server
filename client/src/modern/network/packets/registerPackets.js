@@ -1,5 +1,4 @@
 import packetRegistry from "./packetRegistry.js";
-import * as packets from '../topics.js'
 
 // Packets below this
 import { receiveLeaveRoomPacket } from "./world/leaveRoomPacket.js";
@@ -41,19 +40,20 @@ import { GAME_QUEUES } from "./world/gamePacket.js";
 import { MUSIC_QUEUES } from "./world/musicPacket.js";
 import { receiveBuyEpfItemPacket, receiveDrillsRolledPacket } from "./world/drillsPacket.js";
 
-const TOPIC_PACKETS = [
-    [packets.CLIENT_CHAT, receiveChatPacket],
-    [packets.CLIENT_ADD_PLAYER, receiveAddPlayerPacket],
-    [packets.CLIENT_PLAY_ANIMATION, receivePlayAnimationPacket],
-    [packets.CLIENT_STOP_ANIMATION, receiveStopAnimationPacket],
-    [packets.CLIENT_THROW_SNOWBALL, receiveThrowSnowballPacket],
-    [packets.CLIENT_DISCONNECT, receiveDisconnectPacket],
-    [packets.CLIENT_LEAVE_ROOM, receiveLeaveRoomPacket],
-    [packets.CLIENT_UPDATE_CLOTHING, receiveUpdateClothingPacket],
-    [packets.CLIENT_UPDATE_WADDLE, receiveUpdateWaddlePacket],
-    [packets.CLIENT_UPDATE_TABLE, receiveUpdateTablePacket],
-    [packets.CLIENT_PUCK_MOVE, receivePuckPacket]
-];
+const ROOM_PACKETS = {
+    "player_chat": receiveChatPacket,
+    "player_movement": receiveMovementPacket,
+    "add_player": receiveAddPlayerPacket,
+    "play_animation": receivePlayAnimationPacket,
+    "stop_animation": receiveStopAnimationPacket,
+    "throw_snowball": receiveThrowSnowballPacket,
+    "disconnect": receiveDisconnectPacket,
+    "leave_room": receiveLeaveRoomPacket,
+    "update_clothing": receiveUpdateClothingPacket,
+    "update_waddle": receiveUpdateWaddlePacket,
+    "update_table": receiveUpdateTablePacket,
+    "puck_move": receivePuckPacket
+};
 
 const CONNECTION_PACKETS = {
     "moderation": receiveModerationPacket,
@@ -106,20 +106,8 @@ const USER_PACKETS = {
     ...MUSIC_QUEUES
 };
 
-export function registerPackets() {
-    for(const [packetName, callback] of TOPIC_PACKETS) {
-        packetRegistry.addPacket(packetName, callback);
-    }
-
-    packetRegistry.addPacket(packets.CLIENT_MOVE_TOPIC, receiveMovementPacket);
-}
-
-export function subscribePackets(manager, username, serverId) {
-    manager.joinServer(serverId);
-    for(const [packetName] of TOPIC_PACKETS) {
-        manager.subscribeToServer(packetName);
-    }
-
+export function subscribePackets(manager, username) {
+    subscribeQueues(manager, username, ROOM_PACKETS);
     subscribeQueues(manager, username, USER_PACKETS);
 }
 

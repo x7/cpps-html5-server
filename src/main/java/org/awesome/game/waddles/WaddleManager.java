@@ -245,6 +245,7 @@ public class WaddleManager {
     }
 
     private static void sendWaddleUpdate(Waddle waddle) {
-        Messenger.sendToServer(waddle.server(), "update_waddle", Map.of("room", waddle.room(), "waddle", waddle.id(), "seats", waddle.getSeats()));
+        Server server = waddle.server();
+        Messenger.sendToRoom(server.getWorld(), server.getRoomManager().getRoom(waddle.room()), "update_waddle", Map.of("room", waddle.room(), "waddle", waddle.id(), "seats", waddle.getSeats()));
     }
 }

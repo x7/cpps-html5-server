@@ -1,6 +1,4 @@
 import { getSceneManager } from "../../main";
-import { getManager } from "../../network/network";
-import { CLIENT_MOVE_TOPIC } from "../../network/topics";
 import { getRoomScene } from "../../../shared/game/igloo/iglooHelper";
 
 export class Room {
@@ -33,7 +31,6 @@ export class Room {
 
     addClient(client) {
         this.players.push(client);
-        getManager().subscribeToServer(CLIENT_MOVE_TOPIC);
     }
 
     addPlayer(player, x, y) {

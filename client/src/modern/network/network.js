@@ -1,8 +1,7 @@
 import { Client } from '@stomp/stompjs';
 import { NetworkManager } from '../../shared/network/networkManager.js';
-import { CLIENT_TOPIC } from './topics.js';
 import packetRegistry from './packets/packetRegistry.js';
-import { registerPackets, subscribeConnectionPackets } from './packets/registerPackets.js';
+import { subscribeConnectionPackets } from './packets/registerPackets.js';
 import { registerAllNetworkListeners } from './connection/connectionListeners.js';
 import { createPacket } from './packets/packetUtil.js';
 import eventEmitter from '../util/eventEmitter';
@@ -24,9 +23,7 @@ export function connect(token, username, address = getServerHost()) {
 
         clientManager = new NetworkManager(client, {
             address: address,
-            clientTopic: CLIENT_TOPIC,
             packetRegistry: packetRegistry,
-            registerPackets: registerPackets,
             registerListeners: registerAllNetworkListeners,
             createPacket: createPacket
         });

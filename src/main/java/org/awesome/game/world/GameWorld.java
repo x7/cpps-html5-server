@@ -43,10 +43,6 @@ public enum GameWorld {
         return safeChat;
     }
 
-    public String getTopic(String name) {
-        return this == OLD ? "/client/old/" + name : "/client/" + name;
-    }
-
     public String getPacketName(String name) {
         return this == OLD ? "old_" + name : name;
     }

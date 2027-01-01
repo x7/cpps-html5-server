@@ -34,7 +34,7 @@ public class MovementPacket implements PacketHandler {
         player.setPose(pose);
         player.setAnimation(null);
 
-        Messenger.sendToServer(packet.server(), "player_movement", Map.of(
+        Messenger.sendToRoom(packet.world(), room, "player_movement", Map.of(
             "x", player.getX(),
             "y", player.getY(),
             "pose", player.getPose(),

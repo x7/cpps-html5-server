@@ -15,8 +15,4 @@ export class PacketRegistry {
     getPacket(name) {
         return this.packets.get(name);
     }
-
-    getAllPackets() {
-        return this.packets;
-    }
 }

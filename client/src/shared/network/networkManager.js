@@ -1,14 +1,10 @@
 export class NetworkManager {
     subscribedListeners = new Map();
 
-    serverTopics = [];
-
-    constructor(client, { address, clientTopic, packetRegistry, registerPackets, registerListeners, createPacket }) {
+    constructor(client, { address, packetRegistry, registerListeners, createPacket }) {
         this.client = client;
         this.address = address;
-        this.clientTopic = clientTopic;
         this.packetRegistry = packetRegistry;
-        this.registerPackets = registerPackets;
         this.registerListeners = registerListeners;
         this.createPacket = createPacket;
     }
@@ -40,28 +36,6 @@ export class NetworkManager {
         this.subscribe(topic);
     }
 
-    joinServer(serverId) {
-        this.serverTopics.forEach((topic) => this.unsubscribe(topic));
-        this.serverTopics = [];
-        this.serverId = serverId;
-    }
-
-    // only the players on our server get these packets
-    subscribeToServer(packetName) {
-        const topic = `${this.clientTopic}/${this.serverId}/${packetName}`;
-        if(this.packetRegistry.getPacket(topic) == null) {
-            this.packetRegistry.addPacket(topic, this.packetRegistry.getPacket(packetName));
-        }
-
-        this.subscribe(topic);
-        this.serverTopics.push(topic);
-    }
-
-    unsubscribe(topic) {
-        this.subscribedListeners.get(topic)?.unsubscribe();
-        this.subscribedListeners.delete(topic);
-    }
-
     // TODO: topic constants for every packet so we stop typing them out
     send(topic, data) {
         if(!this.isConnected()) {
@@ -85,11 +59,6 @@ export class NetworkManager {
         }
 
         this.registerListeners(this.client);
-
-        if(this.packetRegistry.getAllPackets().size === 0) {
-            this.registerPackets();
-        }
-
         this.client.activate();
     }
 

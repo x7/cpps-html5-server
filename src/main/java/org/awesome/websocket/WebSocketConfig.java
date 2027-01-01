@@ -40,7 +40,6 @@ import java.util.concurrent.ConcurrentHashMap;
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     public static final Map<String, WebSocketSession> WS_SESSIONS = new ConcurrentHashMap<>();
     private static final String USER_PREFIX = "/user/";
-    private static final String CLIENT_PREFIX = "/client/";
     private static final String SERVER_PREFIX = "/server/";
     private static final AntPathMatcher pathMatcher = new AntPathMatcher();
     private static final long HEARTBEAT_MS = 10000;
@@ -58,7 +57,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         scheduler.setThreadNamePrefix("ws-heartbeat-");
         scheduler.initialize();
 
-        registry.enableSimpleBroker("/client", "/user", "/queue")
+        registry.enableSimpleBroker("/user", "/queue")
             .setHeartbeatValue(new long[] { HEARTBEAT_MS, HEARTBEAT_MS })
             .setTaskScheduler(scheduler);
         registry.setApplicationDestinationPrefixes("/server");
@@ -158,7 +157,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
             return false;
         }
 
-        return destination.startsWith(CLIENT_PREFIX) || destination.startsWith(USER_PREFIX + user.getName() + "/");
+        return destination.startsWith(USER_PREFIX + user.getName() + "/");
     }
 
     private static void rejectConnection(String sessionId, String reason) {

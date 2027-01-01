@@ -56,10 +56,6 @@ public class Server {
         return roomManager;
     }
 
-    public String getTopic(String name) {
-        return world.getTopic(id + "/" + name);
-    }
-
     public boolean isHostedOn(int runningPort) {
         if(port == runningPort) {
             return true;

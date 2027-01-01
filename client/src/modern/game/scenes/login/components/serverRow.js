@@ -85,6 +85,6 @@ async function joinServer(server) {
 		return;
 	}
 
-	subscribePackets(getManager(), client.username, server.id);
+	subscribePackets(getManager(), client.username);
 	sendJoinServerPacket(server.id);
 }

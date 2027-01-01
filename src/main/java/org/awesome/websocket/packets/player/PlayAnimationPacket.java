@@ -4,7 +4,6 @@ import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.dto.Player;
 import org.awesome.game.world.GameWorld;
-import org.awesome.websocket.Messenger;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
@@ -31,7 +30,7 @@ public class PlayAnimationPacket implements PacketHandler {
 
         Map<String, Object> message = new HashMap<>(animation);
         message.put("penguin", packet.playerInfo());
-        Messenger.sendToServer(packet.server(), "play_animation", message);
+        packet.sendToRoom("play_animation", message);
         if(player != null) {
             world.getStampManager().onDance(world, packet.username());
         }

@@ -67,7 +67,7 @@ public class JoinRoomPacket implements PacketHandler {
         MascotMeetings.onJoinRoom(world, room, packet.username());
         PlayerLocation.save(world, packet.username());
         if(!room.getVisiblePlayers(player).isEmpty()) {
-            Messenger.sendToServer(server, "add_player", createNewPlayer(room, player));
+            Messenger.sendToRoom(world, room, "add_player", createNewPlayer(room, player));
         }
 
         packet.reply("join_room", Map.of("packet", "join_room", "success", true, "data", createRoomData(packet, room, player, penguin)));

@@ -129,6 +129,6 @@ async function joinWorld(scene, world) {
         return;
     }
 
-    subscribePackets(getManager(), client.getUsername(), world.id);
+    subscribePackets(getManager(), client.getUsername());
     sendJoinServerPacket(world.id);
 }

@@ -10,6 +10,8 @@ import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.Server;
 import org.awesome.util.JsonUtil;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
 import org.awesome.websocket.Messenger;
 import org.awesome.websocket.packets.world.LeaveRoomPacket;
 
@@ -60,6 +62,11 @@ public class MinigameManager {
         int coinsPerMinute = game.path("coinsPerMinute").asInt();
         if(coinsPerMinute > 0) {
             return session.getSeconds() * coinsPerMinute / 60;
+        }
+
+        if(!session.track().isTracked()) {
+            Logger.log(LogType.WARN, "Game " + session.game() + " has no earnings in minigames.json so it can't pay coins");
+            return 0;
         }
 
         return game.path("scoreIsCoins").asBoolean() ? score : score / 10;

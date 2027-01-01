@@ -1,7 +1,6 @@
 package org.awesome.websocket.packets.igloo;
 
 import org.awesome.database.operations.IglooOperations;
-import org.awesome.dto.Player;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
@@ -37,10 +36,7 @@ public abstract class IglooUpdatePacket implements PacketHandler {
         Map<String, Object> igloo = IglooOperations.getIgloo(world.getSchema(), owner);
         room.addIglooWalls(IglooOperations.getBuilding(igloo));
         Map<String, Object> message = Map.of("owner", owner, "igloo", igloo);
-        for(Player player : room.getPlayers()) {
-            Messenger.sendToPlayer(world, player.getUsername(), "igloo_update", message);
-        }
-
+        Messenger.sendToRoom(world, room, "igloo_update", message);
         world.getStampManager().onIgloo(world, owner);
     }
 }

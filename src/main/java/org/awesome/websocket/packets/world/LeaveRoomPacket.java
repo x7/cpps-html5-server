@@ -34,7 +34,7 @@ public class LeaveRoomPacket implements PacketHandler {
         server.getRoomManager().removePlayer(room, player);
         WaddleManager.leaveWaddle(world, username);
         TableManager.leaveTable(world, username);
-        Messenger.sendToServer(server, "leave_room", Map.of("penguin", Map.of("username", username), "room", room.getRoomName()));
+        Messenger.sendToRoom(world, room, "leave_room", Map.of("penguin", Map.of("username", username), "room", room.getRoomName()));
         PlayerLocation.save(world, username);
     }
 }

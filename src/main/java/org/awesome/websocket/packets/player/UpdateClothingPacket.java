@@ -12,7 +12,7 @@ import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.puffles.PuffleManager;
 import org.awesome.game.puffles.modern.ModernPuffleManager;
 import org.awesome.game.world.GameWorld;
-import org.awesome.game.world.Server;
+import org.awesome.game.world.Room;
 import org.awesome.websocket.Messenger;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
@@ -78,12 +78,21 @@ public class UpdateClothingPacket implements PacketHandler {
             player.setItem(slot, itemId);
         }
 
-        Server server = world.getServerManager().getPlayerServer(username);
-        if(server != null) {
-            Messenger.sendToServer(server, "update_clothing", Map.of("penguin", Map.of("username", username), "slot", slot, "item_id", itemId));
+        if(world.getServerManager().getPlayerServer(username) != null) {
+            sendItem(world, username, Map.of("penguin", Map.of("username", username), "slot", slot, "item_id", itemId));
             world.getStampManager().onClothing(world, username);
         }
 
         return true;
+    }
+
+    private static void sendItem(GameWorld world, String username, Map<String, Object> message) {
+        Room room = world.getServerManager().getPlayerRoom(username);
+        if(room == null) {
+            Messenger.sendToPlayer(world, username, "update_clothing", message);
+            return;
+        }
+
+        Messenger.sendToRoom(world, room, "update_clothing", message);
     }
 }

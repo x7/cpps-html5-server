@@ -3,7 +3,6 @@ package org.awesome.websocket.packets.igloo;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.IglooLikeOperations;
-import org.awesome.dto.Player;
 import org.awesome.game.friends.FriendManager;
 import org.awesome.game.world.Room;
 import org.awesome.websocket.Messenger;
@@ -28,8 +27,6 @@ public class LikeIglooPacket extends IglooLikePacket {
             "player", FriendManager.createPlayer(packet.findPenguin())
         );
 
-        for(Player player : igloo.getPlayers()) {
-            Messenger.sendToPlayer(packet.world(), player.getUsername(), "igloo_liked", message);
-        }
+        Messenger.sendToRoom(packet.world(), igloo, "igloo_liked", message);
     }
 }

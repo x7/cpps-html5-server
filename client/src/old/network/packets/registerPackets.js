@@ -1,5 +1,4 @@
 import packetRegistry from "./packetRegistry.js";
-import * as packets from '../topics.js';
 import { OLD_USER } from "../network.js";
 
 // Packets below this
@@ -35,19 +34,19 @@ import { GAME_QUEUES } from "./world/gamePacket.js";
 import { MUSIC_QUEUES } from "./world/musicPacket.js";
 import { receiveFindBuddyPacket, receiveModeratorPlayerPacket, receiveIgnoreUpdatePacket, receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from "./friends/friendPacket.js";
 
-const TOPIC_PACKETS = [
-    [packets.CLIENT_LEAVE_ROOM, receiveLeaveRoomPacket],
-    [packets.CLIENT_MOVE_TOPIC, receiveMovementPacket],
-    [packets.CLIENT_ADD_PLAYER, receiveAddPlayerPacket],
-    [packets.CLIENT_CHAT, receiveChatPacket],
-    [packets.CLIENT_PLAY_ANIMATION, receivePlayAnimationPacket],
-    [packets.CLIENT_THROW_SNOWBALL, receiveThrowSnowballPacket],
-    [packets.CLIENT_DISCONNECT, receiveDisconnectPacket],
-    [packets.CLIENT_UPDATE_CLOTHING, receiveUpdateClothingPacket],
-    [packets.CLIENT_UPDATE_WADDLE, receiveUpdateWaddlePacket],
-    [packets.CLIENT_UPDATE_TABLE, receiveUpdateTablePacket],
-    [packets.CLIENT_PUCK_MOVE, receivePuckPacket]
-];
+const ROOM_PACKETS = {
+    "leave_room": receiveLeaveRoomPacket,
+    "player_movement": receiveMovementPacket,
+    "add_player": receiveAddPlayerPacket,
+    "player_chat": receiveChatPacket,
+    "play_animation": receivePlayAnimationPacket,
+    "throw_snowball": receiveThrowSnowballPacket,
+    "disconnect": receiveDisconnectPacket,
+    "update_clothing": receiveUpdateClothingPacket,
+    "update_waddle": receiveUpdateWaddlePacket,
+    "update_table": receiveUpdateTablePacket,
+    "puck_move": receivePuckPacket
+};
 
 const CONNECTION_PACKETS = {
     "moderation": receiveModerationPacket,
@@ -110,18 +109,8 @@ const USER_PACKETS = {
     ...MUSIC_QUEUES
 };
 
-export function registerPackets() {
-    for(const [packetName, callback] of TOPIC_PACKETS) {
-        packetRegistry.addPacket(packetName, callback);
-    }
-}
-
-export function subscribePackets(manager, username, serverId) {
-    manager.joinServer(serverId);
-    for(const [packetName] of TOPIC_PACKETS) {
-        manager.subscribeToServer(packetName);
-    }
-
+export function subscribePackets(manager, username) {
+    subscribeQueues(manager, username, ROOM_PACKETS);
     subscribeQueues(manager, username, USER_PACKETS);
 }
 

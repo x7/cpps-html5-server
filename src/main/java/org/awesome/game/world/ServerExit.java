@@ -52,6 +52,6 @@ public class ServerExit {
             GoldPuffleQuest.stopGoldenState(username);
         }
 
-        Messenger.sendToServer(server, "disconnect", Map.of("username", username));
+        Messenger.sendToRoom(world, room, "disconnect", Map.of("username", username));
     }
 }

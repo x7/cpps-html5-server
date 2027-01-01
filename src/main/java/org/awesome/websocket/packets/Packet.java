@@ -76,6 +76,10 @@ public record Packet(PlayerPrincipal player, Map<String, Object> data) {
         Messenger.sendToPlayer(world(), username(), queue, message);
     }
 
+    public void sendToRoom(String queue, Object message) {
+        Messenger.sendToRoom(world(), world().getServerManager().getPlayerRoom(username()), queue, message);
+    }
+
     public void replyError(ErrorKey error) {
         reply("packet_error", Map.of("packet_type", getText("packet_type"), "success", false, "errorKey", error.getKey()));
     }

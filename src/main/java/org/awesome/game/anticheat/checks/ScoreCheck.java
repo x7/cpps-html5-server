@@ -14,7 +14,7 @@ public class ScoreCheck extends Check {
     @Override
     protected String inspect(Packet packet) {
         GameSession session = MinigameManager.getSession(packet.world(), packet.username());
-        if(session == null || session.paid() || MinigameManager.paysByTime(session)) {
+        if(session == null || session.paid() || MinigameManager.paysByTime(session) || !session.track().isTracked()) {
             return null;
         }
 

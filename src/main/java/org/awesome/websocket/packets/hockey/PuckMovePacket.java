@@ -33,6 +33,6 @@ public class PuckMovePacket implements PacketHandler {
 
         Puck puck = new Puck(room.getRoomName(), x, y, speedX, speedY, System.currentTimeMillis(), packet.playerInfo());
         room.setPuck(puck);
-        Messenger.sendToServer(packet.server(), "puck_move", puck.toMap());
+        Messenger.sendToRoom(packet.world(), room, "puck_move", puck.toMap());
     }
 }

@@ -585,7 +585,6 @@ git stash pop</code></pre>
 
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
-import org.awesome.websocket.Messenger;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
@@ -601,7 +600,7 @@ public class RollDicePacket implements PacketHandler {
         int number = ThreadLocalRandom.current().nextInt(1, 7);
 
         packet.reply("roll_dice", Map.of("number", number));
-        Messenger.sendToServer(packet.server(), "dice_rolled", Map.of("penguin", packet.playerInfo(), "number", number));
+        packet.sendToRoom("dice_rolled", Map.of("penguin", packet.playerInfo(), "number", number));
     }
 }</code></pre>
                 <table>
@@ -616,7 +615,7 @@ public class RollDicePacket implements PacketHandler {
                     <tr><td>Get the player's account</td><td><code>packet.findPenguin()</code></td></tr>
                     <tr><td>Answer the player</td><td><code>packet.reply(queue, message)</code></td></tr>
                     <tr><td>Send to one other player</td><td><code>Messenger.sendToPlayer(packet.world(), username, queue, message)</code></td></tr>
-                    <tr><td>Send to everyone on the server</td><td><code>Messenger.sendToServer(packet.server(), topic, message)</code></td></tr>
+                    <tr><td>Send to everyone in the room, the player included</td><td><code>packet.sendToRoom(queue, message)</code></td></tr>
                 </table>
                 <p class="note">Players can send anything they want. Check prices, items and scores on the server and don't trust the numbers you get.</p>
 
@@ -625,8 +624,6 @@ public class RollDicePacket implements PacketHandler {
                 <pre><code data-example="modern packetTypes">export const PACKET_ROLL_DICE = "roll_dice";</code></pre>
                 <p>In <code>client/src/old/network/packetTypes.js</code>, where every name starts with <code>old_</code>:</p>
                 <pre><code data-example="old packetTypes">export const PACKET_ROLL_DICE = "old_roll_dice";</code></pre>
-                <p>Anything sent to the whole server also needs a line in <code>network/topics.js</code>. It's the same for both islands:</p>
-                <pre><code data-example="topics">export const CLIENT_DICE_ROLLED = 'dice_rolled';</code></pre>
 
                 <h3>4. Send and receive it</h3>
                 <p>Make <code>network/packets/penguin/rollDicePacket.js</code>:</p>
@@ -647,13 +644,13 @@ export function receiveDiceRolledPacket(response) {
     const packet = parsePacket(response.body);
     getOtherPlayer(packet)?.sendChat(`I rolled a ${packet.number}`);
 }</code></pre>
-                <p><code>getOtherPlayer</code> gives nothing back for yourself or for players in another room, so only the right people see it. On old, use <code>showChat</code> in place of <code>sendChat</code>.</p>
+                <p><code>getOtherPlayer</code> gives nothing back for yourself, so you don't say it twice. On old, use <code>showChat</code> in place of <code>sendChat</code>.</p>
 
                 <h3>5. Listen for it</h3>
                 <p>In <code>network/packets/registerPackets.js</code>, import both receive functions. Replies go in <code>USER_PACKETS</code>:</p>
                 <pre><code>"roll_dice": receiveRollDicePacket,</code></pre>
-                <p>Packets for the whole server go in <code>TOPIC_PACKETS</code>:</p>
-                <pre><code>[packets.CLIENT_DICE_ROLLED, receiveDiceRolledPacket],</code></pre>
+                <p>Packets for the whole room go in <code>ROOM_PACKETS</code>:</p>
+                <pre><code>"dice_rolled": receiveDiceRolledPacket,</code></pre>
                 <p>Now call <code>sendRollDicePacket()</code> from a button. Turn on <code>packets_in</code> and <code>packets_out</code> in <code>config.json</code> to see it in the server log.</p>
             </section>
 
@@ -815,6 +812,7 @@ public class FirstDanceStamp extends StampHandler {
                     <li>A walking trigger, an image the size of the room. Penguins can't walk where it's drawn and can walk where it's see-through.</li>
                     <li>A trigger image for each door, which you don't see in the game.</li>
                 </ul>
+                <p class="note">If you move the walls of a room that's already in the game, delete its picture in <code>game/data/walls</code> (or <code>old/walls</code>). The anticheat uses it to catch players who walk through walls, and it would flag people for the old ones.</p>
 
                 <h3>3. Register it</h3>
                 <p>In <code>game/scenes/sceneNames.js</code>:</p>
@@ -838,18 +836,26 @@ public class FirstDanceStamp extends StampHandler {
                 <h3>1. Add it to the server</h3>
                 <p>In <code>game/data/minigames.json</code>, under <code>games</code>. The key is the game's ID. Pick one nobody uses yet.</p>
                 <pre><code data-example="minigame">"990": {
-    "scoreIsCoins": false
+    "scoreIsCoins": false,
+    "maxCoinsPerMinute": 100,
+    "earnings": {
+        "click": { "points": 1, "perMinute": 900 }
+    }
 }</code></pre>
                 <table>
                     <tr><th>Setting</th><th>What it does</th></tr>
                     <tr><td><code>scoreIsCoins</code></td><td><code>true</code> pays the score as coins. <code>false</code> pays a tenth of it, so 500 points is 50 coins.</td></tr>
+                    <tr><td><code>earnings</code></td><td>Everything in the game that gives points. <code>points</code> is the most one of them can give, and <code>perMinute</code> is how many a really fast player could get in a minute. Without this the game pays no coins.</td></tr>
+                    <tr><td><code>maxCoinsPerMinute</code></td><td>The most coins the game can pay for each minute played.</td></tr>
+                    <tr><td><code>pointsPerScore</code></td><td>Optional. Use it if the score you send is smaller than the points you track. With <code>10</code>, 500 tracked points allow a score of 50.</td></tr>
                     <tr><td><code>stampGroup</code></td><td>Optional. The game's list of stamps, from <code>groups</code> at the bottom of the same file. Players with all of them get double coins.</td></tr>
                     <tr><td><code>savesProgress</code></td><td>Optional. <code>true</code> lets the game keep progress for each penguin. Read it with <code>await loadProgress(this)</code> and save it with <code>saveProgress(this, { level: 2 })</code>, both from <code>gameHelper.js</code>.</td></tr>
                 </table>
 
                 <h3>2. Make the game</h3>
                 <p>Save this as <code>client/src/modern/game/scenes/games/snowtoss/snowtoss.js</code>:</p>
-                <pre><code data-example="snowtoss.js">import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
+                <pre><code data-example="snowtoss.js">import { trackEarned } from "../../../../../shared/game/minigames/gameTracker";
+import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { endMinigame, showRoom, startMinigame } from "../gameHelper";
 import { SCENE_GAME_SNOW_TOSS } from "../../sceneNames";
 
@@ -871,6 +877,7 @@ export class SnowTossScene extends BaseScene {
 
         background.on("pointerdown", () =&gt; {
             this.score++;
+            trackEarned("click", 1);
             scoreText.setText(this.score);
         });
 
@@ -879,6 +886,7 @@ export class SnowTossScene extends BaseScene {
         });
 
         startMinigame(this);
+        this.sceneManager.sendToTop(SCENE_GAME_SNOW_TOSS);
     }
 
     closeGame() {
@@ -886,12 +894,16 @@ export class SnowTossScene extends BaseScene {
         this.sceneManager.stop(SCENE_GAME_SNOW_TOSS);
     }
 }</code></pre>
-                <p>These three are what every game needs:</p>
+                <p>These five are what every game needs:</p>
                 <ul>
                     <li><code>startMinigame</code> hides the room and tells the server you're playing.</li>
+                    <li><code>sendToTop</code> puts the game above the room. Without it, clicks go through to the hidden room.</li>
+                    <li><code>trackEarned</code> tells the anticheat what the points are for. Call it everywhere the score goes up, with a name from <code>earnings</code> and the points.</li>
                     <li><code>endMinigame</code> sends the score. The server adds the coins and the player goes back to the room.</li>
                     <li><code>closeGame</code> is called for you after that. Stop your music in here too.</li>
                 </ul>
+
+                <p class="note">The anticheat compares the score with what was tracked. If the score is higher, or points came in faster than <code>earnings</code> allows, the player gets no coins and a flag, and 3 flags is a permanent ban. Set the limits for the best player you can imagine, and check the server log for "was flagged for" while you test.</p>
 
                 <h3>3. Register it</h3>
                 <p>In <code>game/scenes/sceneNames.js</code>:</p>
@@ -1047,6 +1059,7 @@ DELETE FROM modern.redemption_codes WHERE code = 'WADDLEON';</code></pre>
                     <tr><td>You can see a server but not join it</td><td>Its port isn't open, or you use HTTPS and it has no <code>address</code>.</td></tr>
                     <tr><td>"PACKET FAILED ... is not a ... packet" in the log</td><td>That packet is off for that island. Check <code>old</code> and <code>modern</code> in <code>@PacketInfo</code>, and the <code>old_</code> in old's <code>packetTypes.js</code>.</td></tr>
                     <tr><td>A door says the room isn't added</td><td>The scene is missing from <code>sceneClasses.js</code>.</td></tr>
+                    <tr><td>Your minigame pays no coins</td><td>It has no <code>earnings</code> in <code>minigames.json</code>, or the score is higher than what you tracked. The log says which.</td></tr>
                     <tr><td>The panel logs you out straight away</td><td>It needs HTTPS, or <code>localhost</code>.</td></tr>
                     <tr><td>Your change to a JSON file does nothing</td><td>Restart the server.</td></tr>
                 </table>

@@ -2,8 +2,9 @@ package org.awesome.websocket;
 
 import org.awesome.database.operations.OnlineOperations;
 import org.awesome.dto.OnlinePlayer;
+import org.awesome.dto.Player;
 import org.awesome.game.world.GameWorld;
-import org.awesome.game.world.Server;
+import org.awesome.game.world.Room;
 import org.awesome.util.Logger;
 import org.awesome.websocket.events.Connect;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -34,8 +35,15 @@ public class Messenger {
         messagingTemplate.convertAndSendToUser(world.getUser(username), "/queue/" + queue, message);
     }
 
-    public static void sendToServer(Server server, String topic, Object message) {
-        Logger.packetOut("everyone on " + server.getDisplayName(), topic, message);
-        messagingTemplate.convertAndSend(server.getTopic(topic), message);
+    public static void sendToRoom(GameWorld world, Room room, String queue, Object message) {
+        if(room == null) {
+            return;
+        }
+
+        for(Player player : room.getPlayers()) {
+            if(Connect.getSessionId(world.getUser(player.getUsername())) != null) {
+                sendToConnectedPlayer(world, player.getUsername(), queue, message);
+            }
+        }
     }
 }

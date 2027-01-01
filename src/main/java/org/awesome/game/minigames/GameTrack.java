@@ -27,7 +27,15 @@ public class GameTrack {
         pointsPerScore = game.path("pointsPerScore").asInt(1);
     }
 
+    public boolean isTracked() {
+        return !earnings.isMissingNode();
+    }
+
     public synchronized String addCheckpoint(int played, Map<?, ?> data) {
+        if(!isTracked()) {
+            return null;
+        }
+
         // the join can arrive late, so the server clock starts behind
         long lag = Math.max(SPARE_SECONDS, played - getSeconds(startedAt));
         if(lag > MAX_LAG) {
