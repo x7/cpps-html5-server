@@ -39,6 +39,8 @@ export class PsaMissionScene extends BaseScene {
 
     buyItem() {}
 
+    sendRoom() {}
+
     finish() {}
 
     openCatalog() {}
@@ -132,6 +134,7 @@ export class PsaMissionScene extends BaseScene {
 
     enterRoom(name) {
         this.nextRoom = name;
+        this.sendRoom(name);
     }
 
     changeRoom() {

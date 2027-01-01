@@ -10,7 +10,7 @@ import { MISSION_9 } from "../../../../../shared/game/scenes/games/psamission/mi
 import { MISSION_10 } from "../../../../../shared/game/scenes/games/psamission/mission10/mission";
 import { MISSION_11 } from "../../../../../shared/game/scenes/games/psamission/mission11/mission";
 import { PsaMissionScene } from "../../../../../shared/game/scenes/games/psamission/psaMission";
-import { sendPsaRewardPacket } from "../../../../network/packets/world/drillsPacket";
+import { sendMissionRoomPacket, sendPsaRewardPacket } from "../../../../network/packets/world/drillsPacket";
 import { getColorTint } from "../../../penguin/penguinClothing";
 import { buyItem } from "../../prompt/buyItemHelper";
 import { hideRoom, showRoom } from "../gameHelper";
@@ -44,6 +44,10 @@ class ModernPsaMissionScene extends PsaMissionScene {
 
     getPlayerColor() {
         return getColorTint(this.getClient().getColor());
+    }
+
+    sendRoom(room) {
+        sendMissionRoomPacket(this.mission.number, room);
     }
 
     finish(medals) {

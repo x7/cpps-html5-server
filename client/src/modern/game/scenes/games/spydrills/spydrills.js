@@ -1,5 +1,5 @@
 import { SpyDrillsScene as SharedSpyDrillsScene } from "../../../../../shared/game/scenes/games/spydrills/spydrills";
-import { sendCompleteDrillsPacket, sendRollDrillsPacket } from "../../../../network/packets/world/drillsPacket";
+import { sendFinishDrillPacket, sendRollDrillsPacket } from "../../../../network/packets/world/drillsPacket";
 import { leaveMinigame, showRoom, startMinigame } from "../gameHelper";
 import { SCENE_GAME_PROMPT, SCENE_GAME_SPY_DRILLS } from "../../sceneNames";
 
@@ -24,8 +24,8 @@ export class SpyDrillsScene extends SharedSpyDrillsScene {
         sendRollDrillsPacket();
     }
 
-    sendComplete() {
-        sendCompleteDrillsPacket();
+    sendDrillWon(drill) {
+        sendFinishDrillPacket(drill);
     }
 
     leaveGame() {

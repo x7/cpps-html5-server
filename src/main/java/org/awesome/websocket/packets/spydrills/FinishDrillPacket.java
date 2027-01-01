@@ -8,12 +8,12 @@ import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.COMPLETE_DRILLS, old = true, inServer = true)
-public class CompleteDrillsPacket implements PacketHandler {
+@PacketInfo(packetType = PacketTypes.FINISH_DRILL, old = true, inServer = true)
+public class FinishDrillPacket implements PacketHandler {
     @Override
     public void handle(Packet packet) {
         if(SpyDrills.isPlaying(packet.world(), packet.username())) {
-            SpyDrills.completeChallenge(packet.world(), packet.username(), packet.userId());
+            SpyDrills.payChallenge(packet.world(), packet.username(), packet.userId());
         }
     }
 }

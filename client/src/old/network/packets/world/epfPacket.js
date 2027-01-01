@@ -1,4 +1,4 @@
-import { PACKET_BUY_EPF_ITEM, PACKET_COMPLETE_DRILLS, PACKET_GET_EPF_PHONE, PACKET_PSA_REWARD, PACKET_ROLL_DRILLS, PACKET_SET_FIELD_OP_STATUS } from "../../packetTypes.js";
+import { PACKET_BUY_EPF_ITEM, PACKET_FINISH_DRILL, PACKET_GET_EPF_PHONE, PACKET_MISSION_ROOM, PACKET_PSA_REWARD, PACKET_ROLL_DRILLS, PACKET_SET_FIELD_OP_STATUS } from "../../packetTypes.js";
 import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
 import { getSceneManager } from "../../../main.js";
 import { SCENE_GAME_SPY_DRILLS, SCENE_INTERFACE_EPF_PHONE } from "../../../game/scenes/sceneNames.js";
@@ -8,6 +8,10 @@ import { receiveGearBought } from "../../../game/scenes/interfaces/epfphone/epfp
 
 export function sendGetPhonePacket() {
     sendGatewayPacket(PACKET_GET_EPF_PHONE);
+}
+
+export function sendMissionRoomPacket(mission, room) {
+    sendGatewayPacket(PACKET_MISSION_ROOM, { "mission": mission, "room": room });
 }
 
 export function sendPsaRewardPacket(mission, extraTask) {
@@ -42,8 +46,8 @@ export function sendRollDrillsPacket() {
     sendGatewayPacket(PACKET_ROLL_DRILLS);
 }
 
-export function sendCompleteDrillsPacket() {
-    sendGatewayPacket(PACKET_COMPLETE_DRILLS);
+export function sendFinishDrillPacket(drill) {
+    sendGatewayPacket(PACKET_FINISH_DRILL, { "drill": drill });
 }
 
 export function receiveDrillsRolledPacket(response) {

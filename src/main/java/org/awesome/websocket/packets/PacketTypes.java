@@ -121,10 +121,11 @@ public enum PacketTypes {
     GET_SHARED_TRACKS("get_shared_tracks"),
     GET_DANCE_CLUB_PLAYLIST("get_dance_club_playlist"),
     ROLL_DRILLS("roll_drills"),
-    COMPLETE_DRILLS("complete_drills"),
+    FINISH_DRILL("finish_drill"),
     GET_EPF_PHONE("get_epf_phone"),
     BUY_EPF_ITEM("buy_epf_item"),
     SET_FIELD_OP_STATUS("set_field_op_status"),
+    MISSION_ROOM("mission_room"),
     PSA_REWARD("psa_reward");
 
     private final String packetName;

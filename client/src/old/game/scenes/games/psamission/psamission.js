@@ -10,7 +10,7 @@ import { MISSION_9 } from '../../../../../shared/game/scenes/games/psamission/mi
 import { MISSION_10 } from '../../../../../shared/game/scenes/games/psamission/mission10/mission.js';
 import { MISSION_11 } from '../../../../../shared/game/scenes/games/psamission/mission11/mission.js';
 import { PsaMissionScene } from '../../../../../shared/game/scenes/games/psamission/psaMission.js';
-import { sendPsaRewardPacket } from '../../../../network/packets/world/epfPacket.js';
+import { sendMissionRoomPacket, sendPsaRewardPacket } from '../../../../network/packets/world/epfPacket.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { getColorTint } from '../../../penguin/penguin.js';
 import { buyItem } from '../../prompt/buyItemHelper.js';
@@ -36,6 +36,10 @@ class OldPsaMissionScene extends PsaMissionScene {
 
 	buyItem(itemId) {
 		buyItem(itemId);
+	}
+
+	sendRoom(room) {
+		sendMissionRoomPacket(this.mission.number, room);
 	}
 
 	finish(medals) {

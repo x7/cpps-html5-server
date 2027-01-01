@@ -36,7 +36,7 @@ export class SpyDrillsScene extends MovieGameScene {
 
     sendRoll() {}
 
-    sendComplete() {}
+    sendDrillWon() {}
 
     leaveGame() {}
 

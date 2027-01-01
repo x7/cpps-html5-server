@@ -5,9 +5,12 @@ import org.awesome.database.operations.LogOperations;
 import org.awesome.game.anticheat.checks.CheckpointCheck;
 import org.awesome.game.anticheat.checks.DanceCheck;
 import org.awesome.game.anticheat.checks.DigCheck;
+import org.awesome.game.anticheat.checks.DrillCheck;
 import org.awesome.game.anticheat.checks.FireCheck;
 import org.awesome.game.anticheat.checks.HotelTaskCheck;
 import org.awesome.game.anticheat.checks.MascotCheck;
+import org.awesome.game.anticheat.checks.MissionCheck;
+import org.awesome.game.anticheat.checks.MissionItemCheck;
 import org.awesome.game.anticheat.checks.MovementCheck;
 import org.awesome.game.anticheat.checks.SaveCheck;
 import org.awesome.game.anticheat.checks.ScoreCheck;
@@ -29,7 +32,8 @@ public class AntiCheat {
     private final List<Check> checks = List.of(
         new CheckpointCheck(), new ScoreCheck(), new StampCheck(), new SaveCheck(), new MovementCheck(),
         new DigCheck(), new HotelTaskCheck(), new StageCrewCheck(), new SledCheck(), new DanceCheck(),
-        new TableCheck(), new FireCheck(), new WaterCheck(), new SnowCheck(), new MascotCheck()
+        new TableCheck(), new FireCheck(), new WaterCheck(), new SnowCheck(), new MascotCheck(),
+        new MissionCheck(), new MissionItemCheck(), new DrillCheck()
     );
     private boolean banned;
 

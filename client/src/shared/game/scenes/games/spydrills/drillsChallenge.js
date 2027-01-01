@@ -105,6 +105,7 @@ function showProgress(hub) {
     progress.child(`endgameAnim${round}`).gotoAndPlay(2);
     checkmark.gotoAndPlay(1);
     afterAnimation(hub, checkmark, () => {
+        hub.scene.sendDrillWon(hub.challenge.drills[round - 1]);
         if(isLast) {
             showChallengeWon(hub);
             return;
@@ -159,7 +160,6 @@ function showChallengeWon(hub) {
 
     bindButton(hub, end.child("buttonMenu"), () => hub.scene.leaveGame());
     bindButton(hub, end.child("buttonReplay"), () => showChallengeStart(hub, true));
-    hub.scene.sendComplete();
 }
 
 function showChallengeLost(hub) {
