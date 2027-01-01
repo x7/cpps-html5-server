@@ -1,7 +1,11 @@
 import drillLayouts from "../../../gamedata/games/spydrills/drillLayouts.json";
-import { Drill, shuffle } from "./drill.js";
+import { Drill, createNumbers, shuffle } from "./drill.js";
 
 export class CircuitMatch extends Drill {
+    createPuzzle() {
+        return { paths: shuffle(drillLayouts.circuits.map((circuit) => circuit.path)).slice(0, 5) };
+    }
+
     showInstructions() {
         this.stage.child("found_screen.start_btn").onRelease = () => this.startGame();
     }
@@ -13,7 +17,7 @@ export class CircuitMatch extends Drill {
         this.matched = 0;
         this.selected = null;
 
-        const picked = shuffle(drillLayouts.circuits).slice(0, 5);
+        const picked = this.puzzle.paths.map((path) => drillLayouts.circuits.find((circuit) => circuit.path === path));
         this.hud = this.attach("com.clubpenguin.hack.DefaultHudView", 380, 10);
         this.lights = [];
         for(let i = 0; i < picked.length; i++) {
@@ -69,6 +73,7 @@ export class CircuitMatch extends Drill {
         this.hud.child("viewSymbol").gotoAndStop(1);
         this.lights[this.matched].gotoAndStop("connected");
         this.matched++;
+        this.moves.push(first.path);
         if(this.matched === this.lights.length) {
             this.after(1000, () => this.succeed());
         }
@@ -108,6 +113,15 @@ const COLUMN_WIDTH = 80;
 const PLAYER_Y = 200;
 
 export class Firewall extends Drill {
+    createPuzzle() {
+        const rows = [];
+        for(let i = 0; i < ROWS; i++) {
+            rows.push(shuffle([2, 3, 4, 5, 6]));
+        }
+
+        return { rows: rows, picks: createNumbers(ROWS, 4) };
+    }
+
     showInstructions() {
         this.stage.child("introscreen.goThere_btn").onRelease = () => this.startGame();
     }
@@ -178,7 +192,7 @@ export class Firewall extends Drill {
         this.rowsMade++;
         const clip = this.wallHolder.attach("firerow", `row${this.rowsMade}`, this.rowsMade);
         clip.alpha = 0;
-        const symbols = shuffle([2, 3, 4, 5, 6]);
+        const symbols = this.puzzle.rows[this.rowsMade - 1];
         const walls = [];
         for(let i = 0; i < symbols.length; i++) {
             walls.push({ clip: this.attach("wall", COLUMN_WIDTH * (i + 1), 0, clip), symbol: symbols[i] });
@@ -187,6 +201,7 @@ export class Firewall extends Drill {
         this.rows.push({
             clip: clip,
             walls: walls,
+            startColumn: this.getPlayerColumn(),
             playerSymbol: this.pickPlayerSymbol(symbols),
             gravity: this.gravity,
             speed: 0,
@@ -198,8 +213,12 @@ export class Firewall extends Drill {
         });
     }
 
+    getPlayerColumn() {
+        return this.player.x / COLUMN_WIDTH - 1;
+    }
+
     pickPlayerSymbol(symbols) {
-        const above = symbols[this.player.x / COLUMN_WIDTH - 1];
+        const above = symbols[this.getPlayerColumn()];
         if(this.rowsMade === 1) {
             return above;
         }
@@ -211,7 +230,7 @@ export class Firewall extends Drill {
             }
         }
 
-        return shuffle(others)[0];
+        return others[this.puzzle.picks[this.rowsMade - 1]];
     }
 
     movePlayer() {
@@ -270,6 +289,7 @@ export class Firewall extends Drill {
     }
 
     hitPlayer(row) {
+        this.moves.push([row.startColumn, this.getPlayerColumn()]);
         const wall = this.findWallAbovePlayer(row);
         if(wall.symbol !== this.playerSymbol) {
             row.clip.y = PLAYER_Y - 24;

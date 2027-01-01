@@ -12,10 +12,18 @@ import org.awesome.websocket.packets.PacketTypes;
 public class SetFieldOpStatusPacket implements PacketHandler {
     @Override
     public void handle(Packet packet) {
-        switch(packet.getText("action")) {
-            case "accept" -> FieldOps.accept(packet.world(), packet.username(), packet.userId());
-            case "finish" -> FieldOps.finish(packet.world(), packet.username(), packet.userId());
-            default -> FieldOps.start(packet.world(), packet.username());
+        String action = packet.getText("action");
+        if(action.equals("start")) {
+            FieldOps.start(packet);
+            return;
+        }
+
+        if(action.equals("accept")) {
+            FieldOps.accept(packet.world(), packet.username(), packet.userId());
+        }
+
+        if(action.equals("finish")) {
+            FieldOps.finish(packet);
         }
 
         FieldOps.sendFieldOp(packet);

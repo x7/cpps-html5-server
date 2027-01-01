@@ -227,7 +227,7 @@ export function launchDrill(hub, name) {
     loadDrill(hub, name, (won) => endDrill(hub, won));
 }
 
-export function loadDrill(hub, name, onEnd) {
+export function loadDrill(hub, name, onEnd, puzzle) {
     const scene = hub.scene;
     closeDrill(hub);
     hub.drillName = name;
@@ -239,16 +239,16 @@ export function loadDrill(hub, name, onEnd) {
 
         hub.loading.visible = false;
         releaseGroups(scene, ["hub", name]);
-        startDrill(hub, name, onEnd);
+        startDrill(hub, name, onEnd, puzzle);
     });
 }
 
-function startDrill(hub, name, onEnd) {
+function startDrill(hub, name, onEnd, puzzle) {
     const stage = hub.root.createEmpty("drill", 11);
     stage.load(name);
     stage.setScale(hub.scaleX, hub.scaleY);
 
-    hub.drill = new DRILLS[name].Drill(hub.scene, stage, name, onEnd);
+    hub.drill = new DRILLS[name].Drill(hub.scene, stage, name, onEnd, puzzle);
     hub.drill.showInstructions();
     if(hub.mode === "challenge") {
         hub.drill.skipInstructions();

@@ -5,6 +5,7 @@ import org.awesome.database.operations.FieldOpOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.Player;
 import org.awesome.game.cardjitsu.AnimationWatch;
+import org.awesome.game.spydrills.DrillPuzzle;
 import org.awesome.game.spydrills.SpyDrills;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
@@ -23,7 +24,10 @@ public class FieldOps {
     private static final int SPOT_SIZE = 70;
     private static final LocalDate FIRST_WEEK = LocalDate.of(2026, 12, 27);
     private static final JsonNode data = JsonUtil.readGameData("old/field_ops.json");
-    private static final Map<String, Long> startTimes = new ConcurrentHashMap<>();
+    private static final Map<String, StartedGame> startedGames = new ConcurrentHashMap<>();
+
+    private record StartedGame(DrillPuzzle puzzle, long startedAt) {
+    }
 
     public static Map<String, Object> getFieldOp(GameWorld world, int userId) {
         int week = getWeek();
@@ -52,11 +56,16 @@ public class FieldOps {
     }
 
     public static void sendFieldOp(Packet packet) {
-        packet.reply("field_op", Map.of(
-            "fieldOp", getFieldOp(packet.world(), packet.userId()),
-            "medals", PenguinOperations.getEpfMedals(packet.schema(), packet.userId()),
-            "careerMedals", PenguinOperations.getEpfCareerMedals(packet.schema(), packet.userId())
-        ));
+        packet.reply("field_op", createStatus(packet));
+    }
+
+    private static Map<String, Object> createStatus(Packet packet) {
+        Map<String, Object> status = new HashMap<>();
+        status.put("fieldOp", getFieldOp(packet.world(), packet.userId()));
+        status.put("medals", PenguinOperations.getEpfMedals(packet.schema(), packet.userId()));
+        status.put("careerMedals", PenguinOperations.getEpfCareerMedals(packet.schema(), packet.userId()));
+
+        return status;
     }
 
     public static void accept(GameWorld world, String username, int userId) {
@@ -72,37 +81,49 @@ public class FieldOps {
         return FieldOpOperations.isInProgress(world.getSchema(), userId, getWeek());
     }
 
-    public static void start(GameWorld world, String username) {
-        startTimes.putIfAbsent(world.getUser(username), System.nanoTime());
+    // every try gets its own puzzle, the attempt number tells the client which one this is
+    public static void start(Packet packet) {
+        DrillPuzzle puzzle = DrillPuzzle.deal(getFieldOp(getWeek()).path("game").asText());
+        startedGames.put(packet.world().getUser(packet.username()), new StartedGame(puzzle, System.nanoTime()));
+
+        Map<String, Object> status = createStatus(packet);
+        status.put("puzzle", puzzle.toMessage());
+        status.put("attempt", packet.getNumber("attempt", 0));
+        packet.reply("field_op", status);
     }
 
-    public static String findProblem(GameWorld world, String username) {
-        Long startedAt = startTimes.get(world.getUser(username));
-        if(startedAt == null) {
+    public static String findProblem(Packet packet) {
+        StartedGame started = startedGames.get(packet.world().getUser(packet.username()));
+        if(started == null) {
             return "finished the field op without playing it";
         }
 
-        String game = getFieldOp(getWeek()).path("game").asText();
-        long seconds = AnimationWatch.getMillisSince(startedAt) / 1000;
+        String game = started.puzzle().drill();
+        long seconds = AnimationWatch.getMillisSince(started.startedAt()) / 1000;
         int shortestTime = SpyDrills.getSeconds(game);
+        if(seconds < shortestTime) {
+            return "finished " + game + " in " + seconds + " of at least " + shortestTime + " seconds";
+        }
 
-        return seconds >= shortestTime ? null : "finished " + game + " in " + seconds + " of at least " + shortestTime + " seconds";
+        JsonNode moves = JsonUtil.objectMapper.valueToTree(packet.data().get("moves"));
+
+        return started.puzzle().isSolvedBy(moves) ? null : "finished " + game + " without solving it";
     }
 
     public static void forget(GameWorld world, String username) {
-        startTimes.remove(world.getUser(username));
+        startedGames.remove(world.getUser(username));
     }
 
-    public static void finish(GameWorld world, String username, int userId) {
+    public static void finish(Packet packet) {
         int week = getWeek();
-        if(!isOnSpot(world, username, getFieldOp(week)) || findProblem(world, username) != null) {
+        if(!isOnSpot(packet.world(), packet.username(), getFieldOp(week)) || findProblem(packet) != null) {
             return;
         }
 
-        forget(world, username);
+        forget(packet.world(), packet.username());
 
-        if(FieldOpOperations.complete(world.getSchema(), userId, week)) {
-            EpfAgents.addMedals(world, username, userId, MEDALS);
+        if(FieldOpOperations.complete(packet.schema(), packet.userId(), week)) {
+            EpfAgents.addMedals(packet.world(), packet.username(), packet.userId(), MEDALS);
         }
     }
 

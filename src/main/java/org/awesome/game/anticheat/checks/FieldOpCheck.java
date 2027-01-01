@@ -17,6 +17,6 @@ public class FieldOpCheck extends FlagOnlyCheck {
 
     @Override
     protected String findProblem(Packet packet) {
-        return FieldOps.findProblem(packet.world(), packet.username());
+        return FieldOps.findProblem(packet);
     }
 }

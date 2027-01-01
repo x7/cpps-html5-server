@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import drillLayouts from "../../../gamedata/games/spydrills/drillLayouts.json";
 import { Drill, createDeck } from "./drill.js";
-import { COLUMNS, DIRECTIONS, ROWS, createMaze, hasWall, removeWall } from "./chipMazeMap.js";
+import { COLUMNS, DIRECTIONS, ROWS, createMaze, hasWall, readMaze, removeWall } from "./chipMazeMap.js";
 
 const CELL = 20;
 const TOP = 15;
@@ -13,6 +13,10 @@ const SIDEWAYS = ["left", "right"];
 const UPRIGHT = ["up", "down"];
 
 export class ChipMaze extends Drill {
+    createPuzzle() {
+        return createMaze();
+    }
+
     showInstructions() {
         this.display = this.stage.createEmpty("display", this.stage.nextLayer);
         this.display.y = TOP;
@@ -38,7 +42,8 @@ export class ChipMaze extends Drill {
         this.music?.stop();
         this.playSound("bkg_hum", { loop: true, volume: 0.25 });
 
-        this.maze = createMaze();
+        this.maze = this.puzzle.walls == null ? this.puzzle : readMaze(this.puzzle);
+        this.lastStop = 0;
         this.drawMaze();
         this.energy = 1;
         this.move = { x: 0, y: 0 };
@@ -163,6 +168,7 @@ export class ChipMaze extends Drill {
         }
 
         if(isOnCell) {
+            this.addStep(cell.y * COLUMNS + cell.x);
             this.checkKey(cell);
             this.checkCharger(cell);
             this.checkChips(cell);
@@ -172,6 +178,16 @@ export class ChipMaze extends Drill {
         if(canMove && this.isAlive && !this.ended) {
             this.playHazardSounds(cell);
         }
+    }
+
+    // going in circles doesnt matter, so only the way from the last stop is kept
+    addStep(step) {
+        const visited = this.moves.indexOf(step, this.lastStop);
+        if(visited !== -1) {
+            this.moves.length = visited;
+        }
+
+        this.moves.push(step);
     }
 
     movePlayer(cell, isOnCell) {
@@ -220,6 +236,7 @@ export class ChipMaze extends Drill {
         }
 
         this.isLocked = false;
+        this.lastStop = this.moves.length - 1;
         removeWall(this.maze, this.maze.lock.x, this.maze.lock.y, "down");
         this.key.gotoAndPlay("unlocked");
         this.playSound("key", { volume: 0.2 });
@@ -287,6 +304,7 @@ export class ChipMaze extends Drill {
         chip.clip.gotoAndPlay("charged");
         this.playSound("chip_done", { volume: 0.4 });
         this.charged++;
+        this.lastStop = this.moves.length - 1;
         if(this.charged === this.chips.length) {
             this.succeed();
         }

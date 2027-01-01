@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { Drill, shuffle } from "./drill.js";
+import { Drill, createNumbers, shuffle } from "./drill.js";
 
 const { Quadratic } = Phaser.Math.Easing;
 
@@ -8,8 +8,14 @@ const GRID_Y = 11;
 const SPACE = 40.6;
 const COLUMNS = 9;
 const ROWS = 6;
+const KILLS_NEEDED = 20;
+const MAX_ENEMIES = 5;
 
 export class GridCommand extends Drill {
+    createPuzzle() {
+        return { spots: createNumbers(KILLS_NEEDED + MAX_ENEMIES, 1000) };
+    }
+
     showInstructions() {
         this.stage.gotoAndStop("title");
         this.stage.child("play_clip.play_btn").onPress = () => this.startGame();
@@ -24,6 +30,7 @@ export class GridCommand extends Drill {
         this.enemyDelay = 3500;
         this.enemies = [];
         this.kills = 0;
+        this.enemyCount = 0;
         this.entry = {};
         this.shot = null;
 
@@ -172,6 +179,7 @@ export class GridCommand extends Drill {
 
     finishShot() {
         const enemy = this.findEnemy(this.shot.column, this.shot.row);
+        this.moves.push([this.shot.column, this.shot.row]);
         this.shot = null;
         this.crosshairs.alpha = 0;
         showLine(this.columnLines, null);
@@ -190,7 +198,7 @@ export class GridCommand extends Drill {
         this.enemies.splice(this.enemies.indexOf(enemy), 1);
         this.kills++;
         this.stage.child("progress_clip").gotoAndStop(this.kills + 1);
-        if(this.kills === 20) {
+        if(this.kills === KILLS_NEEDED) {
             this.succeed();
         }
     }
@@ -209,7 +217,10 @@ export class GridCommand extends Drill {
     }
 
     addEnemy() {
-        const spot = Phaser.Utils.Array.GetRandom(this.getFreeSpots());
+        const freeSpots = this.getFreeSpots();
+        const spot = freeSpots[this.puzzle.spots[this.enemyCount] % freeSpots.length];
+        this.enemyCount++;
+        this.moves.push("enemy");
         const clip = this.attach("badguy", getColumnX(spot.column), getRowY(spot.row));
         clip.setScale(2);
         clip.alpha = 0;
@@ -231,7 +242,7 @@ export class GridCommand extends Drill {
             return;
         }
 
-        if(this.time > this.nextEnemy && this.enemies.length < 5) {
+        if(this.time > this.nextEnemy && this.enemies.length < MAX_ENEMIES) {
             this.addEnemy();
         }
 
@@ -292,6 +303,10 @@ const DIRECTIONS = {
 };
 
 export class RadarStrike extends Drill {
+    createPuzzle() {
+        return { turns: createNumbers(TURNS_NEEDED, 3) };
+    }
+
     showInstructions() {
         this.display = this.stage.createEmpty("display", this.stage.nextLayer);
         this.tiles = [];
@@ -395,7 +410,7 @@ export class RadarStrike extends Drill {
             }
         }
 
-        this.answer = shuffle(answers)[0];
+        this.answer = answers[this.puzzle.turns[this.correct]];
     }
 
     scroll(distance, onDone) {
@@ -413,6 +428,7 @@ export class RadarStrike extends Drill {
         this.timer.stopped = true;
         this.arrow.gotoAndStop("none");
         this.direction = name;
+        this.moves.push(name);
         if(name !== this.answer) {
             this.shake(() => this.driveToTarget("lib_target_fail"));
             return;

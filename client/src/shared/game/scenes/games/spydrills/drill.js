@@ -2,17 +2,21 @@ import Phaser from "phaser";
 import { isKeyDown, playSound } from "../movie/movieGameHelper.js";
 
 export class Drill {
-    constructor(scene, stage, name, onEnd) {
+    constructor(scene, stage, name, onEnd, puzzle) {
         this.scene = scene;
         this.stage = stage;
         this.name = name;
         this.onEnd = onEnd;
+        this.puzzle = puzzle ?? this.createPuzzle();
+        this.moves = [];
         this.tickTime = 1000 / 24;
         this.ended = false;
         this.timers = [];
         this.tweens = [];
         this.listeners = [];
     }
+
+    createPuzzle() {}
 
     showInstructions() {}
 
@@ -158,7 +162,7 @@ export class Drill {
         }
 
         this.close();
-        this.onEnd(won);
+        this.onEnd(won, this.moves);
     }
 
     close() {
@@ -177,6 +181,15 @@ function removeStopped(parts) {
             parts.splice(i, 1);
         }
     }
+}
+
+export function createNumbers(count, limit) {
+    const numbers = [];
+    for(let i = 0; i < count; i++) {
+        numbers.push(Math.floor(Math.random() * limit));
+    }
+
+    return numbers;
 }
 
 export function shuffle(list) {

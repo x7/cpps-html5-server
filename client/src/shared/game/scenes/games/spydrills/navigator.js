@@ -13,6 +13,8 @@ const COMMAND_SPACE = 34.1;
 const SHOWN_COMMANDS = 5;
 const COMMANDS_X = -56.5;
 
+const CELL_TYPES = { w: "wall", t: "trap", g: "goal", s: "start", ".": "empty" };
+
 const NEIGHBOURS = [
     { column: 0, row: 1 },
     { column: 0, row: -1 },
@@ -21,6 +23,10 @@ const NEIGHBOURS = [
 ];
 
 export class Navigator extends Drill {
+    createPuzzle() {
+        return createMap();
+    }
+
     showInstructions() {
         this.attachEngageButton(this.stage.child("instruction"), () => this.startGame());
         this.grid = this.stage.child("grid");
@@ -41,9 +47,8 @@ export class Navigator extends Drill {
         this.runs = 0;
         this.goals = 0;
 
-        const map = createMap();
-        this.cells = map.cells;
-        this.position = { column: map.cells.length - 1, row: map.startRow };
+        this.cells = this.puzzle.columns?.map(readColumn) ?? this.puzzle.cells;
+        this.position = { column: COLUMNS - 1, row: this.puzzle.startRow };
         this.drawMap();
         this.bot.swapWith(this.grid);
         this.bot.angle = 270;
@@ -207,6 +212,7 @@ export class Navigator extends Drill {
     runCommand(index) {
         const command = this.commands[index];
         const clip = command.clip;
+        this.moves.push(command.name);
         if(index > 0 && this.commands[index - 1].clip.frame === 10) {
             this.commands[index - 1].clip.gotoAndStop("standby");
         }
@@ -310,6 +316,10 @@ export class Navigator extends Drill {
 
         this.setShelfEnabled(true);
     }
+}
+
+function readColumn(column) {
+    return [...column].map((letter) => ({ type: CELL_TYPES[letter] }));
 }
 
 function createMap() {

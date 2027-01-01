@@ -40,6 +40,15 @@ export function createMaze() {
     return maze;
 }
 
+export function readMaze(puzzle) {
+    const cells = puzzle.walls.map((row) => [...row].map((walls) => ({ walls: parseInt(walls, 16), obstacle: null })));
+    for(const [x, y] of puzzle.scenery) {
+        cells[y][x].obstacle = "scenery";
+    }
+
+    return { ...puzzle, cells: cells };
+}
+
 function createCells() {
     const cells = [];
     for(let y = 0; y < ROWS; y++) {
@@ -264,7 +273,8 @@ function openDeadEnds(maze) {
             continue;
         }
 
-        if(!isObstacle(maze, x + DIRECTIONS[exit].x, y + DIRECTIONS[exit].y)) {
+        const neighbour = getCell(maze, x + DIRECTIONS[exit].x, y + DIRECTIONS[exit].y);
+        if(neighbour != null && neighbour.obstacle == null) {
             removeWall(maze, x, y, exit);
             left--;
         }

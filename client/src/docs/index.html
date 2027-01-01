@@ -187,7 +187,7 @@ npm run dev</code></pre>
                     <tr><td>Database schema</td><td><code>modern</code></td><td><code>old</code></td></tr>
                 </table>
                 <p>What both use is in <code>client/src/shared</code> and <code>client/public/shared</code>. Code in <code>modern</code> and <code>old</code> can import from <code>shared</code>, never from each other.</p>
-                <p>On the server, <code>items.json</code>, <code>puffles.json</code>, <code>cards.json</code>, <code>emojis.json</code>, <code>minigames.json</code>, <code>redemption_books.json</code> and <code>treasure_book.json</code> are used by both islands. The other files in <code>game/data</code> have a second copy in <code>game/data/old</code>.</p>
+                <p>On the server, <code>items.json</code>, <code>puffles.json</code>, <code>cards.json</code>, <code>emojis.json</code>, <code>minigames.json</code>, <code>drill_puzzles.json</code>, <code>redemption_books.json</code> and <code>treasure_book.json</code> are used by both islands. The other files in <code>game/data</code> have a second copy in <code>game/data/old</code>.</p>
                 <p class="note">The server reads the game data when it starts, so restart it after you change a file. New items are added to the database and changed ones are updated. Taking one out of the file doesn't remove it from the database.</p>
 
                 <h3>Making art</h3>
@@ -557,11 +557,15 @@ git stash pop</code></pre>
                 <table>
                     <tr><th>Page</th><th>What it's for</th></tr>
                     <tr><td>Players</td><td>Find an account, see its chat, items and logins, and ban, kick, or change its coins, items and membership stripes. You can also verify its email here. Emails and IPs stay hidden until you press Show.</td></tr>
-                    <tr><td>Servers</td><td>Every server, its rooms and who's in them.</td></tr>
-                    <tr><td>Usernames</td><td>New usernames waiting to be accepted or denied.</td></tr>
+                    <tr><td>Live</td><td>Every server, its rooms and who's in them.</td></tr>
+                    <tr><td>Reports</td><td>Players reported by other players, with the chat from before it.</td></tr>
+                    <tr><td>Names</td><td>New usernames waiting to be accepted or denied.</td></tr>
+                    <tr><td>News</td><td>What players sent to the newspaper.</td></tr>
                     <tr><td>Chat</td><td>Live chat. Click a message to see what was said around it.</td></tr>
                     <tr><td>Log</td><td>What your moderators and the chat filter did.</td></tr>
                     <tr><td>Blog</td><td>Write, edit and delete the posts on the What's New page. Each island has its own. Only admins see it.</td></tr>
+                    <tr><td>Pins</td><td>Hide free pins in rooms for players to find. Only admins see it.</td></tr>
+                    <tr><td>Codes</td><td>Make the codes players type in Unlock Items Online. Only admins see it.</td></tr>
                     <tr><td>Staff</td><td>Add panel accounts. Only admins see it.</td></tr>
                 </table>
                 <p>A new penguin shows up as <code>P</code> and its ID, like <code>P123</code>, until someone accepts its username. On modern the player also sees their real username under it. On old a denied username just stays as <code>P123</code>. On modern the player has to pick a new one the next time they log in, and it goes back to the waiting list. The setting is <code>username_verified</code> in the <code>penguins</code> table: 0 is no, 1 is yes.</p>
@@ -677,26 +681,30 @@ export function receiveDiceRolledPacket(response) {
                 <table>
                     <tr><th>File</th><th>Where you see it</th><th>Frame name</th><th>Canvas</th></tr>
                     <tr><td><code>icons/99001.json</code></td><td>Inventory</td><td><code>icons/99001</code></td><td>320 x 320</td></tr>
-                    <tr><td><code>icons_large/99001.json</code></td><td>Buying it</td><td><code>icons/99001</code></td><td>640 x 640</td></tr>
+                    <tr><td><code>icons_large/99001.json</code></td><td>Buying it. Modern uses <code>icons</code> if it's missing</td><td><code>icons/99001</code></td><td>640 x 640</td></tr>
                     <tr><td><code>paper/99001.json</code></td><td>Player card</td><td><code>paper/99001</code></td><td>1000 x 1000</td></tr>
                     <tr><td><code>sprites/99001/99001.json</code></td><td>On the penguin</td><td><code>clothing/99001/0</code></td><td>552 x 552</td></tr>
                     <tr><td><code>photos/99001.webp</code></td><td>Backgrounds only</td><td>A plain image</td><td></td></tr>
                 </table>
                 <ul>
-                    <li>Pins and backgrounds don't need <code>paper</code> or <code>sprites</code>.</li>
-                    <li>Colours have no art. Add the colour's hex to <code>game/gamedata/interfaces/playerColors.json</code> in <code>client/src/modern</code>. On old it's in <code>game/penguin/penguin.js</code>.</li>
+                    <li>Pins, backgrounds and colours don't need <code>paper</code> or <code>sprites</code>.</li>
+                    <li>For a colour, also add its hex to <code>game/gamedata/interfaces/playerColors.json</code> in <code>client/src/modern</code>. On old it's in <code>game/penguin/penguin.js</code>.</li>
                     <li>Sprites need a frame for every pose the penguin has. The number after the ID is the pose, and <code>;1</code>, <code>;2</code> and so on are the steps of an animation, like <code>clothing/99001/28;17</code>. The easiest way is to copy the frame names of an item like <code>1004</code> and draw yours on the same canvas.</li>
                 </ul>
 
                 <h3>Selling it or giving it away</h3>
-                <p>Players can only get items that are in <code>item_whitelist.json</code>, one file for each island. Anything else shows "This item is not currently available." Put things players buy or pick up under <code>catalogs</code>, and prizes the server hands out, like ninja belts and EPF gear, under <code>rewards</code>. Igloo things, puffles and Card-Jitsu cards work the same way, in <code>igloo_whitelist.json</code>, <code>puffle_whitelist.json</code> and <code>card_whitelist.json</code>. Restart the server after changing one.</p>
+                <p>Players can only get items that are in <code>item_whitelist.json</code>, one file for each island. Anything else shows "This item is not currently available." Put things players buy or pick up in <code>items</code> under <code>catalogs</code>, and prizes the server hands out, like ninja belts, EPF gear and mascot gifts, in <code>items</code> under <code>rewards</code>. Igloo things, puffles and Card-Jitsu cards work the same way, in <code>igloo_whitelist.json</code>, <code>puffle_whitelist.json</code> and <code>card_whitelist.json</code>. Restart the server after changing one.</p>
                 <pre><code>"99001": "Straw Hat"</code></pre>
                 <p>In a catalogue, import <code>buyCatalogItem</code> from <code>catalogHelper</code> and call it from a button. It asks the player first, and the server checks the price:</p>
                 <pre><code>strawHatBuyButton.on("pointerup", () => {
     buyCatalogItem(99001);
 });</code></pre>
-                <p>A free pin hidden in a room works the same way, with a cost of 0. To give an item to one player, use Inventory on their page in the moderation panel.</p>
+                <p>To give an item to one player, use Inventory on their page in the moderation panel.</p>
                 <p class="note">Players can ask the server for anything under <code>catalogs</code>, even if no button sells it. Don't put something rare in there for 0 coins. Items from unlock codes or the moderation panel don't have to be in the file.</p>
+
+                <h3>Hiding a pin</h3>
+                <p>Free pins are hidden from the Pins page in the moderation panel, you don't have to change any files. Press Hide a pin, pick the pin and the room, click the spot and choose the first and last day. It shows up in the room by itself, goes away after the last day, and players walk over to it to pick it up.</p>
+                <p>To use your own pin, add it to <code>items.json</code> first with type 7, a cost of 0 and an ID above 548. Lower IDs are flags. It doesn't have to be in the whitelist. The stampbook shows the first day it was hidden as its release date, unless you add one to the item yourself, like <code>"released": "2012-05-17"</code>.</p>
             </section>
 
             <section id="mascots">
@@ -717,7 +725,7 @@ export function receiveDiceRolledPacket(response) {
                     <tr><td>The key</td><td>The username you log in with.</td></tr>
                     <tr><td><code>stamp</code></td><td>The stamp players get for meeting them. It has to be in <code>stamps.json</code> for the same island.</td></tr>
                     <tr><td><code>color</code></td><td>The ID of the penguin's colour.</td></tr>
-                    <tr><td><code>background</code></td><td>The background players get for free from the mascot's player card.</td></tr>
+                    <tr><td><code>background</code></td><td>The background players get for free from the mascot's player card, once they have the stamp. It has to be in <code>item_whitelist.json</code> for the same island, in <code>items</code> under <code>rewards</code>.</td></tr>
                     <tr><td><code>worn</code></td><td>What they're wearing: <code>head</code>, <code>face</code>, <code>neck</code>, <code>body</code>, <code>hand</code>, <code>feet</code>.</td></tr>
                     <tr><td><code>items</code></td><td>Everything they own. Include what they're wearing.</td></tr>
                     <tr><td><code>display</code></td><td>Optional. The name players see, if it isn't the username.</td></tr>
@@ -761,7 +769,7 @@ public class CaptainWaddleStamp extends MascotStamp {
                         <p>A class in <code>game/stamps/list</code> with <code>@RegisterStamp</code>. It decides when the stamp is earned. Add <code>old = false</code> or <code>modern = false</code> if it's only for one island.</p>
                     </li>
                     <li>
-                        <p>Its place in the stampbook, in <code>game/gamedata/interfaces/stamps.json</code> in the client. Its art goes in the <code>stampbook</code> and <code>stampearned</code> atlases in <code>assets/interfaces</code>.</p>
+                        <p>Its place in the stampbook, in <code>game/gamedata/interfaces/stamps.json</code> in the client. Put it in the <code>stamps</code> list of the group it belongs to:</p>
                         <pre><code>{
     "id": 9001,
     "name": "Captain Waddle",
@@ -769,6 +777,7 @@ public class CaptainWaddleStamp extends MascotStamp {
     "member": false,
     "rank": 2
 }</code></pre>
+                        <p>Its art is two 140 x 138 frames in the <code>stampbook</code> atlas in <code>assets/interfaces</code>: <code>stampbook/stamp/9001</code>, and <code>stampbook/stampLocked/9001</code> for players who don't have it yet. The Stamp Earned popup needs no art, it shows the badge of the stamp's group and <code>rank</code>.</p>
                     </li>
                 </ol>
 
@@ -813,6 +822,7 @@ public class FirstDanceStamp extends StampHandler {
                     <li>A trigger image for each door, which you don't see in the game.</li>
                 </ul>
                 <p class="note">If you move the walls of a room that's already in the game, delete its picture in <code>game/data/walls</code> (or <code>old/walls</code>). The anticheat uses it to catch players who walk through walls, and it would flag people for the old ones.</p>
+                <p>A new room works without that picture, the anticheat just doesn't check its walls. To turn that on, save the walking trigger as <code>game/data/walls/SnowMazeScene.png</code> (or <code>old/walls</code>) at half its size, 760 x 480, black where penguins can't walk and white where they can.</p>
 
                 <h3>3. Register it</h3>
                 <p>In <code>game/scenes/sceneNames.js</code>:</p>
@@ -827,6 +837,7 @@ public class FirstDanceStamp extends StampHandler {
 }]);</code></pre>
                 <p>On old, <code>onJoinRoomTrigger</code> takes the scene first: <code>onJoinRoomTrigger(this, SCENE_ROOM_SNOW_MAZE, 368, 640)</code>.</p>
                 <p>Remember a door in the new room that leads back out. For the map, copy how a room is done in <code>game/scenes/interfaces/map</code>.</p>
+                <p>The moderation panel shows an igloo for rooms it has no picture of. Save one as <code>client/src/admin/art/rooms/modern/snowmaze.webp</code> to see where you're hiding a pin. The file name is the room's <code>display_name</code> with only its letters, in lowercase.</p>
             </section>
 
             <section id="minigames">

@@ -26,16 +26,16 @@ export function receiveBuyEpfItemPacket(response) {
     receiveGearBought(getSceneManager().get(SCENE_INTERFACE_EPF_PHONE), parsePacket(response.body));
 }
 
-export function sendFieldOpPacket(action) {
-    sendGatewayPacket(PACKET_SET_FIELD_OP_STATUS, { "action": action });
+export function sendFieldOpPacket(action, data = {}) {
+    sendGatewayPacket(PACKET_SET_FIELD_OP_STATUS, { ...data, "action": action });
 }
 
 export function receiveFieldOpPacket(response) {
-    const { fieldOp, medals, careerMedals } = parsePacket(response.body);
+    const { fieldOp, medals, careerMedals, puzzle, attempt } = parsePacket(response.body);
     const client = ClientPenguin.getClient();
     client.setFieldOp(fieldOp);
     client.setEpfMedals(medals, careerMedals);
-    onFieldOpChanged();
+    onFieldOpChanged(puzzle, attempt);
 }
 
 export function sendRollDrillsPacket() {

@@ -87,7 +87,7 @@ function setClicksBlocked(scene, blocked) {
     scene.sceneManager.get(SCENE_INTERFACE).chatText.node.disabled = blocked;
 }
 
-export function onFieldOpChanged() {
+export function onFieldOpChanged(puzzle, attempt) {
     refreshEpfPhoneIcon();
     const sceneManager = getSceneManager();
     sceneManager.getCurrentScene().events.emit("field-op-changed");
@@ -98,7 +98,7 @@ export function onFieldOpChanged() {
     const game = sceneManager.get(SCENE_GAME_FIELD_OP);
     const { status } = ClientPenguin.getClient().getFieldOp();
     if(status === FIELD_OP_IN_PROGRESS && game.starting) {
-        game.startDrill();
+        game.receivePuzzle(puzzle, attempt);
         return;
     }
 

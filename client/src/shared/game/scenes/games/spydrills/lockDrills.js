@@ -8,6 +8,10 @@ const TUMBLERS_NEEDED = 10;
 const TUMBLER_SPACE = 185;
 
 export class Tumblers extends Drill {
+    createPuzzle() {
+        return { targets: drillLayouts.tumblers.map(pickTarget) };
+    }
+
     showInstructions() {
         this.screen = this.stage.child("gameScreen");
         this.screen.visible = false;
@@ -22,7 +26,6 @@ export class Tumblers extends Drill {
 
     createTumbler(settings, index) {
         const direction = settings.backwards === true ? -1 : 1;
-        const step = settings.quarters === true ? 90 : 30;
 
         return {
             clip: this.attach("Tumbler", index * TUMBLER_SPACE, 0, this.row),
@@ -30,7 +33,7 @@ export class Tumblers extends Drill {
             direction: direction,
             changesSpeed: settings.changesSpeed === true,
             turnsAround: settings.turnsAround === true,
-            target: Math.floor(Math.round(Math.random() * 360) / step) * step,
+            target: this.puzzle.targets[index],
             angle: 0,
             margin: 25
         };
@@ -82,6 +85,7 @@ export class Tumblers extends Drill {
         this.turning = false;
         const tumbler = this.tumblers[this.current];
         tumbler.clip.onPress = null;
+        this.moves.push(tumbler.angle);
         const distance = Math.abs(tumbler.target - tumbler.angle);
         const isCorrect = Math.min(distance, 360 - distance) < tumbler.margin / 2;
         this.showLights(isCorrect ? "correct" : "wrong");
@@ -190,6 +194,12 @@ export class Tumblers extends Drill {
     }
 }
 
+function pickTarget(settings) {
+    const step = settings.quarters === true ? 90 : 30;
+
+    return Math.floor(Math.round(Math.random() * 360) / step) * step;
+}
+
 function getMarginSize(tumblerNumber) {
     if(tumblerNumber >= 10) {
         return 3;
@@ -210,10 +220,20 @@ function getClosestTarget(angle, target) {
     return target === 360 && angle <= 30 ? 0 : target;
 }
 
+const LOOPS = 3;
 const HIT_ZONE = new Phaser.Geom.Rectangle(226.5, 20, 25, 87);
 const BEAT_ZONE = new Phaser.Geom.Rectangle(237, 20, 6.25, 87);
 
 export class RhythmLock extends Drill {
+    createPuzzle() {
+        const measures = [];
+        for(let i = 0; i < LOOPS; i++) {
+            measures.push(Phaser.Utils.Array.GetRandom(drillLayouts.rhythmLock.measures));
+        }
+
+        return { measures: measures };
+    }
+
     showInstructions() {
         this.instructions = this.attach("lib_screen_instruction");
         this.attachEngageButton(this.instructions, () => this.startGame());
@@ -223,13 +243,12 @@ export class RhythmLock extends Drill {
         this.flash = this.stage.child("borderFlash");
         this.flash.visible = false;
         this.loops = [];
-        for(let i = 0; i < 3; i++) {
-            this.loops.push(this.createLoop(this.stage.child(`rhythmLoop${i}`)));
+        for(let i = 0; i < LOOPS; i++) {
+            this.loops.push(this.createLoop(this.stage.child(`rhythmLoop${i}`), this.puzzle.measures[i]));
         }
     }
 
-    createLoop(clip) {
-        const measure = Phaser.Utils.Array.GetRandom(drillLayouts.rhythmLock.measures);
+    createLoop(clip, measure) {
         const beatsPerMinute = 120 / clip.scaleX;
         const loop = {
             clip: clip,
@@ -271,7 +290,7 @@ export class RhythmLock extends Drill {
         const isPlayers = part === 0 || part === 2;
         status.visible = mark === "x" && !isPlayers;
 
-        return { clip: clip, status: status, isPlayers: isPlayers, isHit: false };
+        return { clip: clip, status: status, isPlayers: isPlayers, isHit: false, number: place * 4 + part };
     }
 
     startGame() {
@@ -360,6 +379,7 @@ export class RhythmLock extends Drill {
 
     finishLoop(loop) {
         loop.stopped = true;
+        this.moves.push(loop.playerNotes.map((note) => note.number));
         for(const note of loop.notes) {
             note.status.gotoAndStop("complete");
         }

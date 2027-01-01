@@ -1,3 +1,4 @@
+import Phaser from 'phaser';
 import { SpyDrillsScene } from '../../../../../shared/game/scenes/games/spydrills/spydrills.js';
 import { closeDrill, createDrillStage, loadDrill } from '../../../../../shared/game/scenes/games/spydrills/drillsHub.js';
 import { sendFieldOpPacket } from '../../../../network/packets/world/epfPacket.js';
@@ -14,22 +15,32 @@ export class FieldOpGameScene extends SpyDrillsScene {
 		placeOnPhone(this, movieHolder);
 		this.hub = createDrillStage(this, movieHolder, phoneScreen.width / 2, phoneScreen.height / 2);
 		this.hub.loading.visible = true;
+		this.askPuzzle();
+	}
+
+	askPuzzle() {
 		this.starting = true;
-		sendFieldOpPacket("start");
+		this.attempt = Phaser.Math.Between(1, 1000000);
+		sendFieldOpPacket("start", { "attempt": this.attempt });
 	}
 
-	startDrill() {
+	receivePuzzle(puzzle, attempt) {
+		// an answer from before the phone was closed and opened again
+		if(attempt !== this.attempt) {
+			return;
+		}
+
 		this.starting = false;
-		loadDrill(this.hub, ClientPenguin.getClient().getFieldOp().game, (won) => this.endDrill(won));
+		loadDrill(this.hub, ClientPenguin.getClient().getFieldOp().game, (won, moves) => this.endDrill(won, moves), puzzle);
 	}
 
-	endDrill(won) {
+	endDrill(won, moves) {
 		if(!won) {
-			this.startDrill();
+			this.askPuzzle();
 			return;
 		}
 
 		closeDrill(this.hub);
-		sendFieldOpPacket("finish");
+		sendFieldOpPacket("finish", { "moves": moves });
 	}
 }

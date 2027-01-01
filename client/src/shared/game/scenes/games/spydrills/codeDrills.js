@@ -1,10 +1,14 @@
 import Phaser from "phaser";
 import drillLayouts from "../../../gamedata/games/spydrills/drillLayouts.json";
-import { Drill } from "./drill.js";
+import { Drill, createNumbers } from "./drill.js";
 
 const CODE_LENGTH = 4;
 
 export class CodeBreak extends Drill {
+    createPuzzle() {
+        return { code: createNumbers(CODE_LENGTH, 4).map((number) => number + 2) };
+    }
+
     showInstructions() {
         this.status = this.stage.child("board.status_txt");
         this.message = this.attach("message_start");
@@ -19,10 +23,7 @@ export class CodeBreak extends Drill {
         this.line = 0;
         this.checking = false;
         this.statusTimer = null;
-        this.code = [];
-        for(let i = 0; i < CODE_LENGTH; i++) {
-            this.code.push(Phaser.Math.Between(2, 5));
-        }
+        this.code = this.puzzle.code;
 
         this.hiddenCode = [];
         for(let i = 0; i < CODE_LENGTH; i++) {
@@ -89,6 +90,7 @@ export class CodeBreak extends Drill {
             return;
         }
 
+        this.moves.push(line.map((clip) => clip.frame));
         if(this.countRightSpots(line) === CODE_LENGTH) {
             this.unlock();
             return;
@@ -217,6 +219,10 @@ const ROUND_TIME = 6000;
 const CARDS = 20;
 
 export class CodeDecrypt extends Drill {
+    createPuzzle() {
+        return { matches: createNumbers(ROUNDS, CARDS) };
+    }
+
     showInstructions() {
         this.round = 0;
         this.instructions = this.attach("lib_screen_instruction");
@@ -245,7 +251,7 @@ export class CodeDecrypt extends Drill {
         const shapes = getShapes(this.round);
         const master = Phaser.Utils.Array.GetRandom(shapes);
         const wrongShapes = getWrongShapes(shapes, master);
-        const match = Math.floor(Math.random() * CARDS);
+        const match = this.puzzle.matches[this.round - 1];
         this.showMaster(master);
         this.cards = [];
         for(let i = 0; i < CARDS; i++) {
@@ -281,6 +287,7 @@ export class CodeDecrypt extends Drill {
         }
 
         this.picking = false;
+        this.moves.push(this.cards.indexOf(card));
         if(!card.isMatch) {
             this.fail();
             return;
