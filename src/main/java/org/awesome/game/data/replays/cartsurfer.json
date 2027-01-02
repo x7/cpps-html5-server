@@ -1,0 +1,43 @@
+{
+    "mines": [
+        ["straight", "straight", "rightCornerAhead", "rightCorner", "straight", "leftCornerAhead", "leftCorner", "straight", "straight", "rightCornerAhead", "rightCorner", "leftCornerAhead", "leftCorner", "straight", "straight", "straight", "rightCornerAhead", "rightCorner", "rightCornerAhead", "rightCorner", "straight", "straight", "leftCornerAhead", "leftCorner", "leftCornerAhead", "leftCorner", "straight", "straight", "mineEnd"],
+        ["straight", "straight", "leftCornerAhead", "leftCorner", "straight", "rightCornerAhead", "rightCorner", "leftCornerAhead", "leftCorner", "straight", "rightCornerAhead", "rightCorner", "straight", "straight", "straight", "rightCornerAhead", "rightCorner", "straight", "leftCornerAhead", "leftCorner", "rightCornerAhead", "rightCorner", "straight", "straight", "leftCornerAhead", "leftCorner", "straight", "straight", "mineEnd"],
+        ["straight", "straight", "straight", "leftCornerAhead", "leftCorner", "straight", "straight", "straight", "rightCornerAhead", "rightCorner", "straight", "rightCornerAhead", "rightCorner", "straight", "leftCornerAhead", "leftCorner", "rightCornerAhead", "rightCorner", "straight", "leftCornerAhead", "leftCorner", "straight", "rightCornerAhead", "rightCorner", "leftCornerAhead", "leftCorner", "straight", "straight", "mineEnd"],
+        ["straight", "straight", "leftCornerAhead", "leftCorner", "straight", "rightCornerAhead", "rightCorner", "straight", "straight", "rightCornerAhead", "rightCorner", "straight", "leftCornerAhead", "leftCorner", "straight", "rightCornerAhead", "rightCorner", "leftCornerAhead", "leftCorner", "leftCornerAhead", "leftCorner", "straight", "straight", "rightCornerAhead", "rightCorner", "rightCornerAhead", "rightCorner", "straight", "straight", "mineEnd"],
+        ["straight", "straight", "straight", "leftCornerAhead", "leftCorner", "rightCornerAhead", "rightCorner", "straight", "rightCornerAhead", "rightCorner", "straight", "straight", "leftCornerAhead", "leftCorner", "straight", "leftCornerAhead", "leftCorner", "rightCornerAhead", "rightCorner", "straight", "leftCornerAhead", "leftCorner", "straight", "straight", "rightCornerAhead", "rightCorner", "straight", "straight", "mineEnd"]
+    ],
+    "tracks": {
+        "straight": {"frames": 48, "events": {"48": "nextSeg"}},
+        "rightCorner": {"frames": 26, "events": {"11": "startCorner", "23": "stopCorner", "26": "nextSeg"}},
+        "leftCorner": {"frames": 26, "events": {"11": "startCorner", "23": "stopCorner", "26": "nextSeg"}},
+        "rightCornerAhead": {"frames": 48, "events": {"48": "nextSeg"}},
+        "leftCornerAhead": {"frames": 48, "events": {"48": "nextSeg"}},
+        "mineEnd": {"frames": 46, "events": {"28": "finish"}}
+    },
+    "carts": {
+        "riding": {"length": 20, "frames": 1, "events": {}},
+        "leanLeft": {"length": 40, "frames": 40, "events": {}},
+        "leanRight": {"length": 40, "frames": 40, "events": {}},
+        "startSurfing": {"length": 17, "frames": 17, "events": {"17": "stop"}},
+        "surfing": {"length": 180, "frames": 9, "events": {}},
+        "olie": {"length": 20, "frames": 20, "events": {"20": "stopTrick"}},
+        "slideLeft": {"length": 41, "frames": 41, "events": {"21": "cornerLoop"}},
+        "slideRight": {"length": 41, "frames": 41, "events": {"22": "cornerLoop"}},
+        "startWheelie": {"length": 25, "frames": 25, "events": {"25": "noStance"}},
+        "wheelie": {"length": 23, "frames": 23, "events": {}},
+        "backflip": {"length": 25, "frames": 25, "events": {"25": "stopTrick"}},
+        "grindLeft": {"length": 84, "frames": 28, "events": {"28": "stopTrick"}},
+        "grindRight": {"length": 108, "frames": 27, "events": {"27": "stopTrick"}},
+        "jumping": {"length": 100, "frames": 25, "events": {"21": "noStance"}},
+        "spinLeft": {"length": 21, "frames": 21, "events": {"17": "stopTrick"}},
+        "spinRight": {"length": 21, "frames": 21, "events": {"17": "stopTrick"}},
+        "flap": {"length": 60, "frames": 30, "events": {"27": "stopTrick"}},
+        "handstand": {"length": 24, "frames": 24, "events": {"17": "stopTrick"}},
+        "slam": {"length": 140, "frames": 7, "events": {"7": "stopTrick"}},
+        "running": {"length": 66, "frames": 22, "events": {"22": "stopTrick"}},
+        "leftCrash": {"length": 24, "frames": 24, "events": {"24": "stop"}},
+        "midCrash": {"length": 24, "frames": 24, "events": {"24": "stop"}},
+        "rightCrash": {"length": 24, "frames": 24, "events": {"24": "stop"}},
+        "enter": {"length": 28, "frames": 28, "events": {"28": "stop"}}
+    }
+}

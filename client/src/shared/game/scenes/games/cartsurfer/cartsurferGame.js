@@ -2,6 +2,7 @@ import mines from "../../../gamedata/games/cartsurfer/mines.json";
 import { checkMoveTime, finishTrick, handleAction, isMoveWobbling, resetStance, showPoints, stopMove } from "./cartsurferMoves.js";
 import { drawGame, getCart, getTrackItems, LAST_POINT_FRAME } from "./cartsurferView.js";
 import { countCorner, earnScoreStamps, newTrickCounts } from "./cartsurferStamps.js";
+import { recordEvent, recordStep } from "../../../minigames/gameRecorder.js";
 import { SPACE } from "../keys.js";
 
 const FRAME_DURATION = 1000 / 24;
@@ -20,11 +21,13 @@ const CART_CALLS = {
 };
 
 export function resetGameState(scene) {
+    const mine = Math.floor(Math.random() * mines.length);
     scene.gameState = {
         lives: 4,
         score: 0,
         shownScore: 0,
-        segments: mines[Math.floor(Math.random() * mines.length)],
+        mine: mine,
+        segments: mines[mine],
         currentSegment: 0,
         lastSafeSegment: 0,
         ride: null,
@@ -74,6 +77,7 @@ function startRide(scene) {
 }
 
 export function startPlaying(scene) {
+    recordEvent("start", scene.gameState.mine);
     startRide(scene);
     scene.startScreen.setVisible(false);
 }
@@ -99,6 +103,7 @@ export function setCartState({ gameState }, cartState) {
 export function handleKeyDown(scene, { keyCode }) {
     const state = scene.gameState;
     const isRestartReady = state.messageFrame >= 50 && state.messageFrame < 65;
+    recordEvent("down", keyCode);
     state.heldKeys.add(keyCode);
     if(keyCode === SPACE && isRestartReady) {
         state.messageFrame = 65;
@@ -115,6 +120,7 @@ export function handleKeyDown(scene, { keyCode }) {
 
 export function handleKeyUp(scene, { keyCode }) {
     const { heldKeys, isListening, ride } = scene.gameState;
+    recordEvent("up", keyCode);
     heldKeys.delete(keyCode);
     if(isListening && !ride.isCrashed) {
         stopMove(scene, ride);
@@ -306,6 +312,7 @@ function updateScore({ gameState, scoreFront, scoreBack }) {
 }
 
 function playFrame(scene) {
+    recordStep(0);
     playTrack(scene);
     playCart(scene);
     if(scene.gameState.isRiding) {

@@ -29,7 +29,7 @@ import { receiveUpdateTablePacket, TABLE_QUEUES } from "./world/tablePacket.js";
 import { receiveDanceContestPacket } from "./world/danceContestPacket.js";
 import { receivePuckPacket } from "./world/puckPacket.js";
 import { receiveDigCoinsPacket } from "./world/digCoinsPacket.js";
-import { receiveBuyEpfItemPacket, receiveDrillsRolledPacket, receiveFieldOpPacket } from "./world/epfPacket.js";
+import { receiveBuyEpfItemPacket, receiveDrillsRolledPacket, receiveDrillStartedPacket, receiveFieldOpPacket } from "./world/epfPacket.js";
 import { GAME_QUEUES } from "./world/gamePacket.js";
 import { MUSIC_QUEUES } from "./world/musicPacket.js";
 import { receiveFindBuddyPacket, receiveModeratorPlayerPacket, receiveIgnoreUpdatePacket, receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from "./friends/friendPacket.js";
@@ -102,6 +102,7 @@ const USER_PACKETS = {
     "dance_contest": receiveDanceContestPacket,
     "dig_coins": receiveDigCoinsPacket,
     "drills_rolled": receiveDrillsRolledPacket,
+    "drill_started": receiveDrillStartedPacket,
     "buy_epf_item": receiveBuyEpfItemPacket,
     "field_op": receiveFieldOpPacket,
     ...TABLE_QUEUES,

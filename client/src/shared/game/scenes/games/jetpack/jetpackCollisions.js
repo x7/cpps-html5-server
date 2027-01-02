@@ -2,6 +2,7 @@ import { hitTest, hitTestPoint } from "../movie/moviePlayer.js";
 import { getTimer, moveBy } from "./jetpackGame.js";
 import { FUEL_RANK_STAMPS, STAMPS } from "./jetpackEffects.js";
 import { canCollect, getCollectedTile, getWind, TILES } from "./jetpackMap.js";
+import { recordEvent } from "../../../minigames/gameRecorder.js";
 import { earnStamp } from "../../../minigames/gameStamps.js";
 import { trackEarned } from "../../../minigames/gameTracker.js";
 
@@ -48,6 +49,7 @@ export function collectPickup(scene, tile, row, column, tileClip, byPuffle) {
         return;
     }
 
+    recordEvent("pickup", row, column);
     tileClip?.gotoAndStop(getCollectedTile(tile));
     cellAt(scene, row, column).tile = getCollectedTile(tile);
     if(tile === TILES.fuel) {

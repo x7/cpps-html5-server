@@ -6,6 +6,7 @@ import { advanceLevel, startGame, updateGame, updateInstructions } from "./astro
 import { addBodyText, addZone, createMessage, playSound, pressClose, showScreen } from "./astrobarrierHelper.js";
 import { addDecor, createTarget, positionTarget } from "./astrobarrierTargets.js";
 import { checkMember } from "../../../membership/membership.js";
+import { recordEvent } from "../../../minigames/gameRecorder.js";
 
 export class AstroBarrierScene extends BaseScene {
     constructor(key) {
@@ -287,6 +288,7 @@ export class AstroBarrierScene extends BaseScene {
             }
 
             playSound(this, "startgame", 0.5);
+            recordEvent("continue");
             advanceLevel(this);
         });
 

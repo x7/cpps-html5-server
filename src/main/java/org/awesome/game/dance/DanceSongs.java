@@ -2,6 +2,7 @@ package org.awesome.game.dance;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.util.JsonUtil;
+import org.awesome.util.SeededRandom;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,16 +40,13 @@ public class DanceSongs {
     }
 
     private static class ExpertNotes {
-        private static final long MULTIPLIER = 48271;
-        private static final long MODULUS = Integer.MAX_VALUE;
-
         private final List<DanceNote> notes = new ArrayList<>();
         private final double beatLength;
-        private long state;
+        private final SeededRandom random;
 
         private ExpertNotes(double beatLength, int seed) {
             this.beatLength = beatLength;
-            this.state = seed;
+            this.random = new SeededRandom(seed);
         }
 
         private List<DanceNote> create(int songBeats) {
@@ -87,9 +85,9 @@ public class DanceSongs {
         }
 
         private void add(double beat, int maxBeats) {
-            double length = Math.floor(random() * maxBeats) * beatLength;
+            double length = Math.floor(random.next() * maxBeats) * beatLength;
             double time = beat * beatLength;
-            int type = (int) (random() * 4);
+            int type = (int) (random.next() * 4);
             DanceNote lastNote = notes.reversed().stream().filter(note -> note.type() == type).findFirst().orElse(null);
             if(lastNote == null || time > lastNote.time() + lastNote.length()) {
                 notes.add(new DanceNote(type, time, length));
@@ -97,13 +95,7 @@ public class DanceSongs {
         }
 
         private boolean isLucky(int sides) {
-            return (int) (random() * sides) == 0;
-        }
-
-        private double random() {
-            state = state * MULTIPLIER % MODULUS;
-
-            return (double) state / MODULUS;
+            return (int) (random.next() * sides) == 0;
         }
     }
 }

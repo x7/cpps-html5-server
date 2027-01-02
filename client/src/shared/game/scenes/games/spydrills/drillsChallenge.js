@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { afterAnimation, bindButton, disableButton, launchDrill, playHubSound, showScreen, showTitle } from "./drillsHub.js";
 
 const ROUND_COUNT = 3;
@@ -105,7 +106,7 @@ function showProgress(hub) {
     progress.child(`endgameAnim${round}`).gotoAndPlay(2);
     checkmark.gotoAndPlay(1);
     afterAnimation(hub, checkmark, () => {
-        hub.scene.sendDrillWon(hub.challenge.drills[round - 1]);
+        hub.scene.sendDrillWon(hub.challenge.drills[round - 1], hub.challenge.moves);
         if(isLast) {
             showChallengeWon(hub);
             return;
@@ -125,21 +126,46 @@ function resetProgress(progress) {
 }
 
 function startCountdown(hub) {
+    const challenge = hub.challenge;
+    challenge.isCountedDown = false;
+    challenge.puzzle = null;
+    challenge.attempt = Phaser.Math.Between(1, 1000000);
+    hub.scene.sendDrillStart(challenge.drills[challenge.round], challenge.attempt);
+
     const countdown = hub.screens.ChallengeProgressView.child("countdownAnim");
     countdown.gotoAndPlay(1);
     playHubSound(hub, "countdown", { loops: 3 });
     afterAnimation(hub, countdown, () => {
         countdown.gotoAndStop(1);
-        launchDrill(hub, hub.challenge.drills[hub.challenge.round]);
+        challenge.isCountedDown = true;
+        hub.loading.visible = true;
+        startRound(hub);
     });
 }
 
-export function finishDrill(hub, won) {
+export function receivePuzzle(hub, puzzle, attempt) {
+    if(hub.challenge == null || hub.challenge.attempt !== attempt) {
+        return;
+    }
+
+    hub.challenge.puzzle = puzzle;
+    startRound(hub);
+}
+
+function startRound(hub) {
+    const { drills, round, puzzle, isCountedDown } = hub.challenge;
+    if(puzzle != null && isCountedDown) {
+        launchDrill(hub, drills[round], puzzle);
+    }
+}
+
+export function finishDrill(hub, won, moves) {
     if(!won) {
         showChallengeLost(hub);
         return;
     }
 
+    hub.challenge.moves = moves;
     hub.challenge.round++;
     showProgress(hub);
 }

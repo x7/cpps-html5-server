@@ -2,6 +2,7 @@ import { createSound, loadGroups, playMusicClips, releaseGroups, stopAllSounds, 
 import { getLocaleText } from "../movie/moviePlayer.js";
 import { STAMPS } from "./jetpackEffects.js";
 import { checkMember } from "../../../membership/membership.js";
+import { recordEvent } from "../../../minigames/gameRecorder.js";
 import { earnStamp } from "../../../minigames/gameStamps.js";
 import { trackEarned } from "../../../minigames/gameTracker.js";
 
@@ -128,6 +129,7 @@ function clearLevel(scene, clip) {
     clip.child("interFace_mc").visible = false;
     state.fuelBonus = Math.floor(state.fuelTank / 2);
     state.totalCoins = state.fuelBonus + state.coins;
+    recordEvent("fuel", state.fuelBonus);
     trackEarned("fuel", state.fuelBonus);
 }
 
@@ -149,6 +151,7 @@ export function gameCompleteFrame(scene, clip) {
 export function superBonusFrame(scene, clip) {
     clip.stop();
     scene.gameState.totalCoins = 1000;
+    recordEvent("superBonus");
     trackEarned("superBonus", 1000);
 }
 

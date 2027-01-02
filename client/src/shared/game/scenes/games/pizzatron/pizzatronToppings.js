@@ -1,6 +1,7 @@
 import { playSound } from "../movie/movieGameHelper.js";
 import { hitTestPoint, random } from "../movie/moviePlayer.js";
 import { named, pick, vars } from "./pizzatronGame.js";
+import { recordEvent } from "../../../minigames/gameRecorder.js";
 import { earnStamp } from "../../../minigames/gameStamps.js";
 
 export const DROP_FIRST = 1001;
@@ -181,6 +182,7 @@ function pourSauce(game, sauce, pizza, mouse) {
         clearSplats(pizza.child(sauce.other));
     }
 
+    recordEvent("pour");
     game.splatN += 1;
     if(game.splatN > -2) {
         game.splatN = SPLAT_FIRST;
@@ -206,6 +208,7 @@ function useCheese(scene) {
     const pizza = named(scene, "pizza");
     if(hitTestPoint(pizza, mouse.x, mouse.y)) {
         pizza.child("cheese").gotoAndStop(pick(game, CHEESE.placed));
+        recordEvent("cheese");
         game.cheesePLACED = true;
         game.ingredient = "none";
         playSound(scene, "3");
@@ -252,6 +255,7 @@ function placeTopping(scene, game, pizza, label, number) {
         game.toppingsN = SPLAT_FIRST;
     }
 
+    recordEvent("topping", number);
     game.toppings[number - 1] += 1;
     game.ingredient = "none";
 }

@@ -1,4 +1,4 @@
-import { hitTestPoint, random } from "../movie/moviePlayer.js";
+import { hitTestPoint } from "../movie/moviePlayer.js";
 import { named, PIZZA_DEPTH, vars } from "./pizzatronGame.js";
 import { SPLAT_FIRST } from "./pizzatronToppings.js";
 import { earnStamp } from "../../../minigames/gameStamps.js";
@@ -46,7 +46,7 @@ export function makeOrder(scene) {
     const possible = game.candyMODE ? CANDY_ORDERS : Math.round(game.pizzasmade);
     game.possibleorders = Math.min(possible, game.maxpossibleorders);
     if(game.perfectpizza) {
-        game.order = random(game.possibleorders) + 1;
+        game.order = Math.floor(game.random() * game.possibleorders) + 1;
         game.perfectpizza = false;
     }
 
@@ -70,8 +70,8 @@ export function loadPizzas(scene) {
     }
 
     const pizza = named(scene, "pizza");
-    game.normalsaucePLACED = sauceCovers(scene, pizza, "sauce");
-    game.hotsaucePLACED = sauceCovers(scene, pizza, "hotsauce");
+    game.normalsaucePLACED = game.covered.sauce;
+    game.hotsaucePLACED = game.covered.hotsauce;
     if(pizza.x < 900) {
         pizza.x += game.pizzaspeed + game.speedboost;
         return;
@@ -93,6 +93,16 @@ function checkTopping(game, number) {
     game.speedboost += 1;
 
     return false;
+}
+
+export function findCovered(scene, game) {
+    const pizza = named(scene, "pizza");
+    const isLoading = game.gameMODE === "loadpizzas";
+
+    return {
+        sauce: isLoading && sauceCovers(scene, pizza, "sauce"),
+        hotsauce: isLoading && sauceCovers(scene, pizza, "hotsauce")
+    };
 }
 
 function sauceCovers(scene, pizza, layerName) {

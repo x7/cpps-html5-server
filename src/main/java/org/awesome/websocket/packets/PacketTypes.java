@@ -124,6 +124,7 @@ public enum PacketTypes {
     GET_SHARED_TRACKS("get_shared_tracks"),
     GET_DANCE_CLUB_PLAYLIST("get_dance_club_playlist"),
     ROLL_DRILLS("roll_drills"),
+    START_DRILL("start_drill"),
     FINISH_DRILL("finish_drill"),
     GET_EPF_PHONE("get_epf_phone"),
     BUY_EPF_ITEM("buy_epf_item"),

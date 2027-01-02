@@ -1,3 +1,5 @@
+import { clearMoves, takeMoves } from "./gameRecorder.js";
+
 const CHECKPOINT_TIME = 5000;
 
 let earned = {};
@@ -8,6 +10,7 @@ let sendPacket = null;
 export function startTracking(scene, send) {
     stopTracking();
     earned = {};
+    clearMoves();
     startedAt = performance.now();
     sendPacket = send;
     timer = setInterval(sendCheckpoint, CHECKPOINT_TIME);
@@ -31,6 +34,6 @@ export function trackEarned(type, points, count = 1) {
 
 export function sendCheckpoint() {
     if(timer != null) {
-        sendPacket(Math.floor((performance.now() - startedAt) / 1000), earned);
+        sendPacket(Math.floor((performance.now() - startedAt) / 1000), earned, takeMoves());
     }
 }

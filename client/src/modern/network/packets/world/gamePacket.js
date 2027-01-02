@@ -16,8 +16,8 @@ export function sendGameOverPacket(score) {
     sendGatewayPacket(PACKET_GAME_OVER, { "score": score });
 }
 
-export function sendGameCheckpointPacket(played, earned) {
-    sendGatewayPacket(PACKET_GAME_CHECKPOINT, { "played": played, "earned": earned });
+export function sendGameCheckpointPacket(played, earned, moves) {
+    sendGatewayPacket(PACKET_GAME_CHECKPOINT, { "played": played, "earned": earned, "moves": moves });
 }
 
 export function sendGetGameSavePacket(game) {

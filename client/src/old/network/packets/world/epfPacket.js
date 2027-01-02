@@ -1,4 +1,4 @@
-import { PACKET_BUY_EPF_ITEM, PACKET_FINISH_DRILL, PACKET_GET_EPF_PHONE, PACKET_MISSION_ROOM, PACKET_PSA_REWARD, PACKET_ROLL_DRILLS, PACKET_SET_FIELD_OP_STATUS } from "../../packetTypes.js";
+import { PACKET_BUY_EPF_ITEM, PACKET_FINISH_DRILL, PACKET_GET_EPF_PHONE, PACKET_MISSION_ROOM, PACKET_PSA_REWARD, PACKET_ROLL_DRILLS, PACKET_START_DRILL, PACKET_SET_FIELD_OP_STATUS } from "../../packetTypes.js";
 import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
 import { getSceneManager } from "../../../main.js";
 import { SCENE_GAME_SPY_DRILLS, SCENE_INTERFACE_EPF_PHONE } from "../../../game/scenes/sceneNames.js";
@@ -42,8 +42,17 @@ export function sendRollDrillsPacket() {
     sendGatewayPacket(PACKET_ROLL_DRILLS);
 }
 
-export function sendFinishDrillPacket(drill) {
-    sendGatewayPacket(PACKET_FINISH_DRILL, { "drill": drill });
+export function sendStartDrillPacket(drill, attempt) {
+    sendGatewayPacket(PACKET_START_DRILL, { "drill": drill, "attempt": attempt });
+}
+
+export function receiveDrillStartedPacket(response) {
+    const { puzzle, attempt } = parsePacket(response.body);
+    getSceneManager().get(SCENE_GAME_SPY_DRILLS)?.receivePuzzle(puzzle, attempt);
+}
+
+export function sendFinishDrillPacket(drill, moves) {
+    sendGatewayPacket(PACKET_FINISH_DRILL, { "drill": drill, "moves": moves });
 }
 
 export function receiveDrillsRolledPacket(response) {

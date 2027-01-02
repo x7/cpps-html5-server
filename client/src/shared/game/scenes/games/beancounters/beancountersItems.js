@@ -17,8 +17,8 @@ function lowerAirborne(game) {
     game.airborne = Math.max(0, game.airborne - 1);
 }
 
-function pickRandom(list) {
-    return list[Math.floor(Math.random() * list.length)];
+function pickRandom({ random }, list) {
+    return list[Math.floor(random() * list.length)];
 }
 
 function spawnItem(scene, type, flight, frame) {
@@ -33,15 +33,15 @@ function spawnItem(scene, type, flight, frame) {
 }
 
 function getBagColor(game) {
-    if(Math.random() <= 0.7) {
-        return pickRandom(game.targetColors);
+    if(game.random() <= 0.7) {
+        return pickRandom(game, game.targetColors);
     }
 
     if(game.otherColors.length === 0) {
         return 0xffffff;
     }
 
-    return pickRandom(game.otherColors);
+    return pickRandom(game, game.otherColors);
 }
 
 function spawnBag(scene, roll) {
@@ -93,12 +93,12 @@ function spawnShield(scene) {
 
 export function spawnItems(scene) {
     const game = scene.gameState;
-    const chance = Math.round(Math.random() * game.bagActivity);
+    const chance = Math.round(game.random() * game.bagActivity);
     if(chance > 2 || game.pengFrame > HOLD_FRAME_LIMIT || game.airborne >= game.maxAirborne) {
         return;
     }
 
-    const roll = Math.round(Math.random() * (game.mode === 1 ? 7 : 8));
+    const roll = Math.round(game.random() * (game.mode === 1 ? 7 : 8));
     if(roll <= 3) {
         spawnBag(scene, roll);
     }
@@ -251,7 +251,7 @@ function catchItem(scene, item) {
     }
 
     if(item.type === "shield") {
-        game.shieldTime = 0;
+        game.shieldTicks = 0;
         game.shieldActive = true;
         playSound(scene, "sound_powerUpPickUp", 1);
         updatePenguin(scene);

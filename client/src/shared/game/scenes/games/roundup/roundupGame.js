@@ -1,16 +1,19 @@
 import Phaser from 'phaser';
 import levelData from '../../../gamedata/games/roundup/levels.json';
 import { hitMask, showScreen, toBoard, toScreen } from './roundupHelper.js';
+import { recordEvent, recordStep } from "../../../minigames/gameRecorder.js";
 import { trackEarned } from "../../../minigames/gameTracker.js";
 
 const FRAME_DURATION = 1000 / 24;
+const FRAMES_PER_SECOND_LEFT = 12;
 
 export function startRound(scene) {
     clearPets(scene);
 
     const colors = Phaser.Utils.Array.Shuffle([...Phaser.Utils.Array.GetRandom(levelData.lineups)]);
     scene.pets = colors.map((color, index) => createPet(scene, color, levelData.startPositions[index], index));
-    scene.startTime = scene.time.now;
+    recordEvent("round", ...colors);
+    scene.playedFrames = 0;
     scene.unplayedTime = 0;
     scene.playing = true;
 
@@ -72,7 +75,11 @@ export function updateRound(scene, delta) {
 
 function movePets(scene) {
     const pointer = scene.input.activePointer;
-    const mouse = toBoard(pointer.x, pointer.y);
+    const pointerX = Math.round(pointer.x);
+    const pointerY = Math.round(pointer.y);
+    const mouse = toBoard(pointerX, pointerY);
+    recordStep([pointerX, pointerY]);
+    scene.playedFrames++;
     for(const pet of scene.pets) {
         if(!pet.isEscaped) {
             movePet(scene, pet, mouse);
@@ -142,7 +149,7 @@ function findDirection(angle) {
 function updateScore(scene) {
     const escaped = scene.pets.filter((pet) => pet.isEscaped).length;
     const captured = scene.pets.filter((pet) => pet.isCaptured).length;
-    const seconds = levelData.timeLimitSeconds - Math.floor((scene.time.now - scene.startTime) / 500);
+    const seconds = levelData.timeLimitSeconds - Math.floor(scene.playedFrames / FRAMES_PER_SECOND_LEFT);
     const clockFrame = Math.min(Math.floor((levelData.timeLimitSeconds - seconds) / 10 + 1), 13);
 
     scene.escapedText.setText(String(escaped));

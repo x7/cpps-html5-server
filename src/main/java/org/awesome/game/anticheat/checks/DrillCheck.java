@@ -16,6 +16,6 @@ public class DrillCheck extends Check {
             return null;
         }
 
-        return SpyDrills.findProblem(packet.world(), packet.username(), packet.getText("drill"));
+        return SpyDrills.findProblem(packet.world(), packet.username(), packet.getText("drill"), packet.data().get("moves"));
     }
 }

@@ -3,6 +3,7 @@ import { DIRECTIONS, drawBlock, drawPlayer, drawTile, playSound, recordMotion, s
 import { buildLevel, HIDDEN_POSITION, openSecretArea, resetLevel, setBlock, setPlayer, setTile, TILES, UNDER_KEY } from "./thiniceLevel.js";
 import { isMember } from "../../../membership/membership.js";
 import { earnStamp } from "../../../minigames/gameStamps.js";
+import { recordStep } from "../../../minigames/gameRecorder.js";
 import { trackEarned } from "../../../minigames/gameTracker.js";
 
 const directionNames = Object.keys(DIRECTIONS);
@@ -393,6 +394,7 @@ function playFrame(scene) {
         return;
     }
 
+    recordStep(directionNames.indexOf(heldDirection));
     findWalls(scene);
     if(enterWarp(scene) || enterExit(scene)) {
         return;

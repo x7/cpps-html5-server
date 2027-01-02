@@ -70,6 +70,7 @@ export const PACKET_SET_FIELD_OP_STATUS = "old_set_field_op_status";
 export const PACKET_MISSION_ROOM = "old_mission_room";
 export const PACKET_PSA_REWARD = "old_psa_reward";
 export const PACKET_ROLL_DRILLS = "old_roll_drills";
+export const PACKET_START_DRILL = "old_start_drill";
 export const PACKET_FINISH_DRILL = "old_finish_drill";
 export const PACKET_VISIT_SENSEI = "old_visit_sensei";
 export const PACKET_JOIN_SENSEI = "old_join_sensei";

@@ -915,6 +915,7 @@ export class SnowTossScene extends BaseScene {
                 </ul>
 
                 <p class="note">The anticheat compares the score with what was tracked. If the score is higher, or points came in faster than <code>earnings</code> allows, the player gets no coins and a flag, and 3 flags is a permanent ban. Set the limits for the best player you can imagine, and check the server log for "was flagged for" while you test.</p>
+                <p class="note">Astro Barrier, Bean Counters, Cart Surfer, Jet Pack Adventure, Pizzatron 3000, Puffle Roundup and Thin Ice are also played again on the server, which only pays the score it gets itself. If you change the rules, levels or sizes of one of them, change its class in <code>game/minigames/replay</code> and its file in <code>game/data/replays</code> the same way, or players lose coins. Your own games don't need this.</p>
 
                 <h3>3. Register it</h3>
                 <p>In <code>game/scenes/sceneNames.js</code>:</p>

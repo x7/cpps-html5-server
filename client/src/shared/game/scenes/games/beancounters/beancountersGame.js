@@ -4,6 +4,8 @@ import { updateReturnBag, clearCandyStack, playSound } from "./beancountersHelpe
 import { isRoundOver, updateTryAgain, updateHud, showGroups } from "./beancountersHud.js";
 import { smoothItems, spawnItems, updateEffects, updateItems, clearItems } from "./beancountersItems.js";
 import { GROUNDED, HOLD_FRAME_LIMIT, knockOut, movePenguin, updatePenguin, updateShield } from "./beancountersPenguin.js";
+import { recordEvent, recordStep } from "../../../minigames/gameRecorder.js";
+import { createSeededRandom, pickSeed } from "../../../minigames/seededRandom.js";
 
 const TICK_DURATION = 1000 / 24;
 const TRUCK_RETURNS_FRAME = 56;
@@ -20,7 +22,6 @@ export function updateGame(scene, delta) {
     }
 
     const game = scene.gameState;
-    updateShield(scene, delta);
     movePenguin(scene);
 
     game.unplayedTime += delta;
@@ -34,6 +35,8 @@ export function updateGame(scene, delta) {
 
 function updateTick(scene) {
     const game = scene.gameState;
+    recordStep(game.pengX);
+    updateShield(scene);
     if(game.pengFrame === 5 || game.pengFrame === 6) {
         game.cryTick++;
         updatePenguin(scene);
@@ -146,21 +149,21 @@ function toTint(name) {
     return parseInt(colorData.wheel[name].slice(1), 16);
 }
 
-function getTargetColors(colorSet) {
+function getTargetColors(colorSet, random) {
     if(colorSet === "monochrome") {
-        return [toTint(wheelNames[Math.ceil(Math.random() * 11)])];
+        return [toTint(wheelNames[Math.ceil(random() * 11)])];
     }
 
     const colors = colorData.sets[colorSet];
     const isGrouped = colorSet === "complementary" || colorSet === "analogous";
 
-    return (isGrouped ? colors[Math.ceil(Math.random() * 5)] : colors).map(toTint);
+    return (isGrouped ? colors[Math.ceil(random() * 5)] : colors).map(toTint);
 }
 
 function setupColors(scene, colorSet) {
     const game = scene.gameState;
     const wheelColors = wheelNames.map(toTint);
-    game.targetColors = getTargetColors(colorSet);
+    game.targetColors = getTargetColors(colorSet, game.random);
     game.otherColors = [];
     wheelColors.forEach((color, index) => {
         scene.colorSignSections[index].visible = game.targetColors.includes(color);
@@ -168,7 +171,7 @@ function setupColors(scene, colorSet) {
 
     const unusedColors = wheelColors.filter((color) => !game.targetColors.includes(color));
     while(game.otherColors.length < game.targetColors.length && unusedColors.length > 0) {
-        const index = Math.floor(Math.random() * unusedColors.length);
+        const index = Math.floor(game.random() * unusedColors.length);
         game.otherColors.push(...unusedColors.splice(index, 1));
     }
 
@@ -241,7 +244,7 @@ export function newGameState() {
         shieldCount: 0,
         shieldMax: 0,
         shieldActive: false,
-        shieldTime: 0,
+        shieldTicks: 0,
         fishCount: 0,
         fishMax: 2,
         hazardsOut: {},
@@ -271,7 +274,9 @@ export function startGame(scene, mode, difficulty) {
     clearCandyStack(scene);
 
     const isCandy = mode === 2;
-    scene.gameState = { ...newGameState(), mode: mode, difficulty: difficulty, prefix: isCandy ? "candy_" : "" };
+    const seed = pickSeed();
+    recordEvent("start", mode, difficulty, seed);
+    scene.gameState = { ...newGameState(), random: createSeededRandom(seed), mode: mode, difficulty: difficulty, prefix: isCandy ? "candy_" : "" };
     scene.playing = true;
     scene.player = isCandy ? scene.candyPengSprite : scene.pengSprite;
     scene.truck = isCandy ? scene.candyTruckSprite : scene.truckSprite;

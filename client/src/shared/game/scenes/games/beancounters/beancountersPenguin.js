@@ -7,6 +7,7 @@ export const PENGUIN_START_X = 783;
 export const PENGUIN_Y = 691;
 export const HOLD_FRAME_LIMIT = 6;
 export const GROUNDED = 1000;
+const TICKS_PER_SECOND = 24;
 const CRY_FRAMES = { 5: 6, 6: 4 };
 
 function setShieldTint({ player }, isTinted) {
@@ -39,14 +40,15 @@ export function updatePenguin(scene) {
     });
 }
 
-export function updateShield(scene, delta) {
+export function updateShield(scene) {
     const game = scene.gameState;
     if(!game.shieldActive) {
         return;
     }
 
-    game.shieldTime += delta / 1000;
-    const timeLeft = 15 - Math.ceil(game.shieldTime);
+    game.shieldTicks++;
+    const shieldTime = game.shieldTicks / TICKS_PER_SECOND;
+    const timeLeft = 15 - Math.ceil(shieldTime);
     if(timeLeft <= 0 || game.tryAgainFrame > 0 || game.levelUpFrame > 0) {
         game.shieldActive = false;
         updatePenguin(scene);
@@ -54,13 +56,13 @@ export function updateShield(scene, delta) {
     }
 
     if(timeLeft <= 5) {
-        setShieldTint(scene, game.shieldTime % 1 < 0.5);
+        setShieldTint(scene, shieldTime % 1 < 0.5);
     }
 }
 
 export function movePenguin(scene) {
     const game = scene.gameState;
-    const x = Phaser.Math.Clamp(scene.input.activePointer.x, 380, 1110);
+    const x = Math.round(Phaser.Math.Clamp(scene.input.activePointer.x, 380, 1110));
     if(game.pengFrame > HOLD_FRAME_LIMIT || isRoundOver(scene) || x === game.pengX) {
         return;
     }

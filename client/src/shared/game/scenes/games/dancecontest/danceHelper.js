@@ -45,16 +45,6 @@ export function startMusic(scene, isFirst) {
     });
 }
 
-export function createSeededRandom(seed) {
-    let state = seed;
-
-    return () => {
-        state = state * 48271 % 0x7fffffff;
-
-        return state / 0x7fffffff;
-    };
-}
-
 export function getBeatLength({ millisPerBar }) {
     return millisPerBar / BEATS_PER_BAR;
 }

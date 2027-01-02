@@ -15,6 +15,7 @@ import org.awesome.game.anticheat.checks.MascotCheck;
 import org.awesome.game.anticheat.checks.MissionCheck;
 import org.awesome.game.anticheat.checks.MissionItemCheck;
 import org.awesome.game.anticheat.checks.MovementCheck;
+import org.awesome.game.anticheat.checks.ReplayCheck;
 import org.awesome.game.anticheat.checks.SaveCheck;
 import org.awesome.game.anticheat.checks.ScoreCheck;
 import org.awesome.game.anticheat.checks.SledCheck;
@@ -39,7 +40,7 @@ public class AntiCheat {
         new DigCheck(), new HotelTaskCheck(), new StageCrewCheck(), new SledCheck(), new DanceCheck(),
         new TableCheck(), new FireCheck(), new WaterCheck(), new SnowCheck(), new MascotCheck(),
         new MissionCheck(), new MissionItemCheck(), new DrillCheck(), new CardJitsuCheck(), new FieldOpCheck(),
-        new WallCheck(), new SnowballCheck(), new AnimationCheck()
+        new WallCheck(), new SnowballCheck(), new AnimationCheck(), new ReplayCheck()
     );
     private boolean banned;
 
@@ -51,8 +52,12 @@ public class AntiCheat {
 
         for(Check check : checks) {
             String reason = check.watches(type) ? check.inspect(packet) : null;
-            if(reason != null) {
-                flag(packet.player(), check, reason);
+            if(reason == null) {
+                continue;
+            }
+
+            flag(packet.player(), check, reason);
+            if(check.blocks()) {
                 return false;
             }
         }

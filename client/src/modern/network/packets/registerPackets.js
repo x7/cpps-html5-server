@@ -38,7 +38,7 @@ import { INTRO_QUESTS_QUEUES } from "./quests/introQuestsPacket.js";
 import { SAFETY_QUIZ_QUEUES } from "./quests/safetyQuizPacket.js";
 import { GAME_QUEUES } from "./world/gamePacket.js";
 import { MUSIC_QUEUES } from "./world/musicPacket.js";
-import { receiveBuyEpfItemPacket, receiveDrillsRolledPacket } from "./world/drillsPacket.js";
+import { receiveBuyEpfItemPacket, receiveDrillsRolledPacket, receiveDrillStartedPacket } from "./world/drillsPacket.js";
 
 const ROOM_PACKETS = {
     "player_chat": receiveChatPacket,
@@ -100,6 +100,7 @@ const USER_PACKETS = {
     "dance_contest": receiveDanceContestPacket,
     "dig_coins": receiveDigCoinsPacket,
     "drills_rolled": receiveDrillsRolledPacket,
+    "drill_started": receiveDrillStartedPacket,
     "buy_epf_item": receiveBuyEpfItemPacket,
     ...TABLE_QUEUES,
     ...GAME_QUEUES,

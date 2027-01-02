@@ -4,6 +4,7 @@ import { updateHazards, updateTiles } from "./jetpackMap.js";
 import { moveBy } from "./jetpackGame.js";
 import { DOWN, LEFT, RIGHT, UP } from "../keys.js";
 import { STAMPS } from "./jetpackEffects.js";
+import { recordStep } from "../../../minigames/gameRecorder.js";
 import { earnStamp } from "../../../minigames/gameStamps.js";
 
 function followWithCamera(scene, player) {
@@ -16,6 +17,8 @@ function followWithCamera(scene, player) {
 
 export function playerEnterFrame(scene, player) {
     const state = scene.gameState;
+    const { tileSize } = state.world;
+    recordStep([Math.floor(player.x / tileSize), Math.floor(player.y / tileSize)]);
     followWithCamera(scene, player);
     if(state.hitTop === false) {
         state.yMove = state.gravity - state.upSpeed;

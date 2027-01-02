@@ -5,6 +5,7 @@ import org.awesome.database.operations.PenguinOperations;
 import org.awesome.database.operations.StampOperations;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
+import org.awesome.game.minigames.replay.GameReplay;
 import org.awesome.game.waddles.WaddleManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
@@ -35,7 +36,9 @@ public class MinigameManager {
         }
 
         Player player = room.getPlayer(username);
-        sessions.put(world.getUser(username), new GameSession(gameId, room.getRoomName(), (int) player.getX(), (int) player.getY(), new GameTrack(getGame(gameId))));
+        PenguinData penguin = PenguinOperations.getPenguinByUsername(world.getSchema(), username);
+        GameReplay replay = GameReplay.create(gameId, penguin != null && penguin.isMember());
+        sessions.put(world.getUser(username), new GameSession(gameId, room.getRoomName(), (int) player.getX(), (int) player.getY(), new GameTrack(getGame(gameId)), replay));
         LeaveRoomPacket.leaveRoom(server, room, username);
     }
 
@@ -54,7 +57,8 @@ public class MinigameManager {
         }
 
         sessions.put(world.getUser(username), session.payOut());
-        awardCoins(world, username, getCoins(session, score), stampGroup, session.earnedStamps(), false);
+        int playedScore = session.replay() == null ? score : Math.min(score, session.replay().getScore());
+        awardCoins(world, username, getCoins(session, playedScore), stampGroup, session.earnedStamps(), false);
     }
 
     public static int getCoins(GameSession session, int score) {

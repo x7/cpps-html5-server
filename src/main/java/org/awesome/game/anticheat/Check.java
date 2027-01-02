@@ -27,6 +27,11 @@ public abstract class Check {
         return packetType == type;
     }
 
+    // false lets the packet through anyway
+    protected boolean blocks() {
+        return true;
+    }
+
     protected boolean forgivesFlags() {
         return true;
     }

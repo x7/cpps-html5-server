@@ -222,9 +222,9 @@ function isPlaying(hub) {
     return hub.drill != null || hub.loading.visible;
 }
 
-export function launchDrill(hub, name) {
+export function launchDrill(hub, name, puzzle) {
     showScreen(hub, null, false);
-    loadDrill(hub, name, (won) => endDrill(hub, won));
+    loadDrill(hub, name, (won, moves) => endDrill(hub, won, moves), puzzle);
 }
 
 export function loadDrill(hub, name, onEnd, puzzle) {
@@ -267,13 +267,13 @@ export function closeDrill(hub) {
     hub.drillName = null;
 }
 
-function endDrill(hub, won) {
+function endDrill(hub, won, moves) {
     const name = hub.drillName;
     closeDrill(hub);
     hub.drillName = name;
     playHubSound(hub, won ? "success" : "fail");
     if(hub.mode === "challenge") {
-        finishDrill(hub, won);
+        finishDrill(hub, won, moves);
         return;
     }
 

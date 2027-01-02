@@ -6,6 +6,7 @@ import { buildHazards, buildTiles } from "./jetpackMap.js";
 import { bonusText, checkLoadFrame, coinStamp, crashSceneFrame, createSounds, gameCompleteFrame, gameOverFrame, instructionsFrame, levelCompleteFrame, loadedFrame, menuFrame, messageDone, preloadFrame, startMusic, superBonusFrame, tallyCoins, tallyContinue, tallyFuel, tallyTotal, titleFrame } from "./jetpackMenus.js";
 import { fuelGaugeEnterFrame, playerEnterFrame } from "./jetpackPlayer.js";
 import { setupPuffle } from "./jetpackPuffle.js";
+import { recordEvent } from "../../../minigames/gameRecorder.js";
 import { trackEarned } from "../../../minigames/gameTracker.js";
 
 const CRASH_ROOMS = {
@@ -65,6 +66,7 @@ function createWorld(scene, clip) {
 function levelFrame(scene, clip) {
     const state = scene.gameState;
     clip.stop();
+    recordEvent("level", state.levelNum);
     stopMusic(scene);
     startMusic(scene);
     state.world = createWorld(scene, state.world.clip);

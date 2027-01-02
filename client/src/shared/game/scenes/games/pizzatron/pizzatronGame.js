@@ -1,9 +1,11 @@
 import symbols from "../../../gamedata/games/pizzatron/symbols.json";
 import { playSound, startMovie, stopSound, playMusicClips } from "../movie/movieGameHelper.js";
 import { getLocaleText, resolvePath } from "../movie/moviePlayer.js";
-import { CANDY_ORDERS, checkEnd, loadPizzas, makeOrder, placePizza, removePizza, updateOrderMarks } from "./pizzatronOrders.js";
+import { CANDY_ORDERS, checkEnd, findCovered, loadPizzas, makeOrder, placePizza, removePizza, updateOrderMarks } from "./pizzatronOrders.js";
 import { CANDY_BINS, DROP_FIRST, DROP_LAST, moveDrops, overflowSauce, pickIngredient, updateBase, updateStrength, useIngredient } from "./pizzatronToppings.js";
+import { recordEvent, recordStep } from "../../../minigames/gameRecorder.js";
 import { earnStamp } from "../../../minigames/gameStamps.js";
+import { createSeededRandom, pickSeed } from "../../../minigames/seededRandom.js";
 
 export const PIZZA_DEPTH = 1;
 
@@ -97,6 +99,9 @@ function gameFrame(scene, clip) {
 
     const game = clip.vars;
     Object.assign(game, structuredClone(scene.ui.startState));
+    const seed = pickSeed();
+    recordEvent("start", game.candyMODE ? 1 : 0, seed);
+    game.random = createSeededRandom(seed);
     game.thrown = new Set();
     game.drops = {};
     for(let number = DROP_FIRST; number <= DROP_LAST; number++) {
@@ -160,6 +165,8 @@ function gameLoop(scene) {
     hand.x = mouse.x;
     hand.y = mouse.y;
 
+    game.covered = findCovered(scene, game);
+    recordStep(game.covered.sauce * 1 + game.covered.hotsauce * 2);
     MODES[game.gameMODE](scene);
     useIngredient(scene, game.ingredient);
     game.coins = game.score + game.tips;

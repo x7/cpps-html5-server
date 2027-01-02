@@ -1,7 +1,8 @@
 import { getClip } from "../timeline/player/missingClip.js";
 import { getText } from "../timeline/timelineGameHelper.js";
 import { getJudgesOpinion, getRandomTipText, startSong } from "./danceGame.js";
-import { createSeededRandom, getTimer } from "./danceHelper.js";
+import { getTimer } from "./danceHelper.js";
+import { createSeededRandom } from "../../../minigames/seededRandom.js";
 import { loadMenu, updateSpeechBubble } from "./danceMenus.js";
 import { setMultiplayerScoreVisibility } from "./danceNotes.js";
 

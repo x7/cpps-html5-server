@@ -1,4 +1,5 @@
 import levelData from "../../../gamedata/games/thinice/levels.json";
+import { recordEvent } from "../../../minigames/gameRecorder.js";
 import { drawBlock, drawPlayer, drawTile, playIgnite, showScreen, toScreen, updateHud } from "./thiniceHelper.js";
 
 const levels = levelData.levels;
@@ -125,6 +126,7 @@ export function buildLevel(scene, isNewLevel) {
     const level = levels[game.level - 1];
     if(isNewLevel) {
         game.layout = Math.floor(Math.random() * 2);
+        recordEvent("level", game.layout);
     }
 
     if(game.layout >= level.layouts.length) {
@@ -214,6 +216,7 @@ export function resetLevel(scene) {
         return;
     }
 
+    recordEvent("reset");
     scene.gameState.tries++;
     buildLevel(scene, false);
 }

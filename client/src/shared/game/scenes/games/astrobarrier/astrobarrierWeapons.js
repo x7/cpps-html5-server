@@ -36,16 +36,16 @@ export function setupWeapons(scene, { turretDirection }) {
     }
 }
 
-export function moveShip({ gameState, keys, ship }) {
+export function moveShip({ gameState, pressed, ship }) {
     if(gameState.shipDestroyed) {
         return;
     }
 
-    if((keys.left.isDown || keys.a.isDown) && gameState.shipX > 48) {
+    if(pressed.left && gameState.shipX > 48) {
         gameState.shipX -= 5;
     }
 
-    if((keys.right.isDown || keys.d.isDown) && gameState.shipX < 352) {
+    if(pressed.right && gameState.shipX < 352) {
         gameState.shipX += 5;
     }
 
@@ -63,7 +63,7 @@ export function updateTurret({ turret, level, gameState }) {
 
 export function fireShot(scene) {
     const { gameState, shot, turret, turretShot } = scene;
-    if(!scene.keys.space.isDown || shot.flying || gameState.levelCleared) {
+    if(!scene.pressed.space || shot.flying || gameState.levelCleared) {
         return;
     }
 

@@ -39,10 +39,16 @@ public class SpyDrills {
         return Map.of("drills", challenge, "medals", medals);
     }
 
-    public static String findProblem(GameWorld world, String username, String drill) {
+    public static DrillPuzzle startDrill(GameWorld world, String username, String drill) {
         DrillChallenge challenge = challenges.get(world.getUser(username));
 
-        return challenge == null ? "won " + drill + " without a challenge" : challenge.win(drill);
+        return challenge == null ? null : challenge.start(drill);
+    }
+
+    public static String findProblem(GameWorld world, String username, String drill, Object moves) {
+        DrillChallenge challenge = challenges.get(world.getUser(username));
+
+        return challenge == null ? "won " + drill + " without a challenge" : challenge.win(drill, JsonUtil.objectMapper.valueToTree(moves));
     }
 
     public static void payChallenge(GameWorld world, String username, int userId) {

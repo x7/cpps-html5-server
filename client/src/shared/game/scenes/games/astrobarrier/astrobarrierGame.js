@@ -5,6 +5,7 @@ import { recordMotion, restoreMotion, smoothMotion, getPathTicks, buildLevel, fi
 import { fireShot, moveShip, moveShot, moveTurretShot, setupWeapons, stopShot, updateTurret } from "./astrobarrierWeapons.js";
 import { checkMember } from "../../../membership/membership.js";
 import { earnStamp } from "../../../minigames/gameStamps.js";
+import { recordEvent, recordStep } from "../../../minigames/gameRecorder.js";
 import { trackEarned } from "../../../minigames/gameTracker.js";
 
 const MEMBER_LEVEL = 5;
@@ -20,6 +21,7 @@ const PERFECT_STAMPS = {
 
 const { levels } = levelData;
 const FRAME_DURATION = 1000 / 24;
+const SKIP_KEYS = ["one", "two", "three"];
 const isPressed = Phaser.Input.Keyboard.JustDown;
 
 function newGameState() {
@@ -51,6 +53,7 @@ function newGameState() {
 
 export function startGame(scene) {
     playSound(scene, "startgame", 0.5);
+    recordEvent("start");
     scene.gameState = newGameState();
     scene.shot = { flying: false, x: 0, y: 0 };
     scene.turretShot = { flying: false, x: 0, y: 0 };
@@ -312,7 +315,7 @@ function checkProgress(scene) {
 
 function updateMessage(scene) {
     const { gameState } = scene;
-    const enterPressed = isPressed(scene.keys.enter);
+    const enterPressed = scene.pressed.enter;
     if(gameState.message === "member") {
         if(enterPressed && checkMember(scene, "game_astrobarrier")) {
             advanceLevel(scene);
@@ -344,7 +347,7 @@ function updateIntro(scene) {
         gameState.ammo = gameState.shots;
     }
 
-    if(isPressed(scene.keys.enter)) {
+    if(scene.pressed.enter) {
         enterLevel(scene, `level${gameState.level}`);
         return;
     }
@@ -353,13 +356,26 @@ function updateIntro(scene) {
 }
 
 function checkLevelSkip(scene) {
-    const keys = [scene.keys.one, scene.keys.two, scene.keys.three];
-    const pressed = keys.findIndex((key) => isPressed(key));
-    if(pressed < 0 || !checkMember(scene, "game_astrobarrier")) {
+    const { skip } = scene.pressed;
+    if(skip === 0 || !checkMember(scene, "game_astrobarrier")) {
         return;
     }
 
-    jumpToLevel(scene, (pressed + 1) * 10);
+    jumpToLevel(scene, skip * 10);
+}
+
+function readKeys(scene) {
+    const { left, right, a, d, space, enter } = scene.keys;
+    const pressed = {
+        left: left.isDown || a.isDown,
+        right: right.isDown || d.isDown,
+        space: space.isDown,
+        enter: isPressed(enter),
+        skip: SKIP_KEYS.findIndex((key) => isPressed(scene.keys[key])) + 1
+    };
+
+    scene.pressed = pressed;
+    recordStep(pressed.left * 1 + pressed.right * 2 + pressed.space * 4 + pressed.enter * 8 + pressed.skip * 16);
 }
 
 function playFrame(scene) {
@@ -368,6 +384,7 @@ function playFrame(scene) {
         return;
     }
 
+    readKeys(scene);
     if(screen === "message") {
         updateMessage(scene);
         updateHud(scene);

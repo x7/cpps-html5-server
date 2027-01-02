@@ -1,0 +1,56 @@
+{
+    "colors": ["redViolet", "violet", "blueViolet", "blue", "blueGreen", "green", "yellowGreen", "yellow", "yellowOrange", "orange", "redOrange", "red"],
+    "sets": {
+        "complementary": [["red", "yellowGreen"], ["redViolet", "yellowGreen"], ["yellow", "violet"], ["blueViolet", "yellowOrange"], ["blue", "orange"], ["redOrange", "blueGreen"]],
+        "analogous": [["redOrange", "red", "redViolet"], ["blueViolet", "blue", "blueGreen"], ["yellowGreen", "yellow", "yellowOrange"], ["yellowOrange", "orange", "redOrange"], ["redViolet", "violet", "blueViolet"], ["blueGreen", "green", "yellowGreen"]],
+        "warm": ["yellow", "yellowOrange", "orange", "redOrange", "red", "redViolet"],
+        "cool": ["violet", "blueViolet", "blue", "blueGreen", "green", "yellowGreen"],
+        "primary": ["red", "blue", "yellow"],
+        "secondary": ["green", "violet", "orange"],
+        "tertiary": ["redViolet", "redOrange", "blueGreen", "blueViolet", "yellowGreen", "yellowOrange"]
+    },
+    "normal": [
+        {"bagsToUnload": 20, "points": {"caught": 2, "stacked": 3}},
+        {"bagsToUnload": 30, "points": {"caught": 4, "stacked": 6}},
+        {"bagsToUnload": 40, "points": {"caught": 6, "stacked": 9}},
+        {"bagsToUnload": 50, "points": {"caught": 8, "stacked": 12}},
+        {"bagsToUnload": 60, "points": {"caught": 10, "stacked": 15}}
+    ],
+    "hard": [
+        {"colors": "monochrome", "bagsToUnload": 20, "shields": 0, "points": {"caught": 4, "stacked": 10.5, "wrongReturned": 2.5, "wrongStacked": -2.5}},
+        {"colors": "monochrome", "bagsToUnload": 30, "shields": 1, "points": {"caught": 10, "stacked": 15, "wrongReturned": 5, "wrongStacked": -5}},
+        {"colors": "complementary", "bagsToUnload": 40, "shields": 1, "points": {"caught": 15, "stacked": 22.5, "wrongReturned": 7.5, "wrongStacked": -7.5}},
+        {"colors": "complementary", "bagsToUnload": 50, "shields": 2, "points": {"caught": 20, "stacked": 30, "wrongReturned": 10, "wrongStacked": -10}},
+        {"colors": "complementary", "bagsToUnload": 60, "shields": 2, "points": {"caught": 25, "stacked": 37.5, "wrongReturned": 12.5, "wrongStacked": -12.5}}
+    ],
+    "expert": [
+        {"colors": "complementary", "bagsToUnload": 20, "shields": 0, "points": {"caught": 6, "stacked": 9, "wrongReturned": 3, "wrongStacked": -3}},
+        {"colors": "complementary", "bagsToUnload": 30, "shields": 1, "points": {"caught": 12, "stacked": 18, "wrongReturned": 6, "wrongStacked": -6}},
+        {"colors": "analogous", "bagsToUnload": 40, "shields": 2, "points": {"caught": 18, "stacked": 27, "wrongReturned": 9, "wrongStacked": -9}},
+        {"colors": "analogous", "bagsToUnload": 50, "shields": 2, "points": {"caught": 24, "stacked": 36, "wrongReturned": 12, "wrongStacked": -12}},
+        {"colors": "analogous", "bagsToUnload": 60, "shields": 2, "points": {"caught": 30, "stacked": 45, "wrongReturned": 15, "wrongStacked": -15}}
+    ],
+    "extreme": [
+        {"colors": "primary", "bagsToUnload": 20, "shields": 0, "points": {"caught": 10, "stacked": 15, "wrongReturned": 5, "wrongStacked": -5}},
+        {"colors": "secondary", "bagsToUnload": 30, "shields": 1, "points": {"caught": 20, "stacked": 30, "wrongReturned": 10, "wrongStacked": -10}},
+        {"colors": "cool", "bagsToUnload": 40, "shields": 2, "points": {"caught": 30, "stacked": 45, "wrongReturned": 15, "wrongStacked": -15}},
+        {"colors": "warm", "bagsToUnload": 50, "shields": 3, "points": {"caught": 40, "stacked": 60, "wrongReturned": 20, "wrongStacked": -20}},
+        {"colors": "tertiary", "bagsToUnload": 60, "shields": 3, "points": {"caught": 50, "stacked": 75, "wrongReturned": 25, "wrongStacked": -25}}
+    ],
+    "hazards": [
+        {"type": "anvil", "fromLevel": 2, "penguinFrame": 8},
+        {"type": "fish", "fromLevel": 3, "penguinFrame": 9},
+        {"type": "flower", "fromLevel": 4, "penguinFrame": 10}
+    ],
+    "flights": {
+        "bag0": {"landFrame": 30, "path": [[1382, 274], [1331, 252], [1283, 232], [1236, 216], [1192, 203], [1151, 192], [1112, 185], [1076, 179], [1044, 176], [1014, 175], [987, 175], [969, 176], [947, 178], [924, 181], [897, 186], [868, 194], [838, 205], [805, 219], [771, 238], [737, 262], [704, 291], [671, 325], [640, 364], [611, 408], [584, 457], [560, 510], [538, 566], [519, 626], [502, 690], [487, 756], [490, 839]]},
+        "bag1": {"landFrame": 21, "path": [[1374, 476], [1350, 394], [1326, 327], [1302, 273], [1278, 232], [1254, 206], [1234, 195], [1222, 195], [1214, 196], [1200, 205], [1182, 223], [1165, 251], [1148, 287], [1133, 330], [1118, 379], [1104, 434], [1090, 497], [1076, 565], [1063, 640], [1050, 722], [1037, 810], [1044, 863]]},
+        "bag2": {"landFrame": 27, "path": [[1374, 516], [1347, 459], [1320, 409], [1292, 364], [1264, 323], [1236, 288], [1208, 259], [1180, 236], [1152, 218], [1126, 207], [1102, 201], [1077, 199], [1048, 203], [1016, 213], [983, 231], [951, 256], [921, 286], [891, 321], [863, 360], [835, 403], [808, 449], [782, 499], [757, 552], [732, 609], [707, 668], [682, 731], [658, 797], [664, 834]]},
+        "bag3": {"landFrame": 32, "path": [[1400, 668], [1347, 593], [1296, 526], [1246, 466], [1198, 412], [1151, 365], [1105, 324], [1061, 290], [1019, 263], [980, 243], [945, 229], [914, 221], [889, 217], [869, 216], [855, 216], [841, 217], [823, 220], [802, 225], [778, 234], [752, 247], [725, 266], [697, 290], [670, 320], [643, 354], [618, 394], [594, 438], [570, 486], [549, 538], [528, 594], [508, 654], [490, 717], [472, 784], [443, 868]]},
+        "anvil": {"landFrame": 0, "path": [[1392, 622], [1348, 515], [1306, 426], [1266, 354], [1228, 298], [1192, 261], [1160, 242], [1138, 240], [1126, 242], [1110, 250], [1093, 266], [1077, 289], [1062, 317], [1050, 349], [1038, 386], [1027, 427], [1017, 472], [1008, 521], [999, 574], [992, 631], [984, 691], [978, 756], [972, 824], [972, 865]]},
+        "fish": {"landFrame": 0, "path": [[1409, 540], [1348, 471], [1290, 411], [1234, 359], [1179, 316], [1127, 280], [1078, 253], [1032, 233], [991, 221], [956, 215], [927, 213], [906, 214], [891, 215], [881, 216], [868, 219], [852, 223], [834, 228], [814, 236], [792, 248], [768, 262], [743, 280], [718, 302], [693, 328], [668, 358], [643, 392], [619, 429], [596, 469], [574, 513], [552, 560], [531, 611], [510, 664], [491, 720], [469, 791], [452, 852], [450, 916]]},
+        "flower": {"landFrame": 0, "path": [[1380, 610], [1340, 555], [1303, 505], [1266, 462], [1227, 427], [1190, 400], [1154, 378], [1122, 361], [1094, 348], [1070, 339], [1050, 335], [1034, 334], [1024, 334], [1015, 336], [1004, 338], [990, 342], [974, 349], [957, 359], [939, 373], [921, 390], [902, 411], [884, 436], [865, 463], [846, 495], [829, 530], [813, 568], [797, 610], [783, 656], [771, 704], [756, 690], [746, 743], [767, 841]]},
+        "oneup": {"landFrame": 0, "path": [[1390, 385], [1365, 358], [1340, 332], [1315, 308], [1290, 285], [1264, 265], [1238, 246], [1212, 230], [1185, 217], [1158, 206], [1130, 200], [1103, 197], [1077, 198], [1053, 203], [1026, 214], [1000, 230], [975, 252], [953, 277], [932, 306], [913, 338], [896, 371], [881, 407], [866, 445], [853, 484], [841, 525], [829, 567], [819, 611], [809, 656], [800, 703], [791, 751], [784, 801], [776, 852], [770, 904], [763, 958], [758, 1013], [752, 1070]]},
+        "shield": {"landFrame": 0, "path": [[1389, 407], [1364, 379], [1339, 354], [1314, 329], [1289, 307], [1263, 286], [1237, 268], [1211, 252], [1184, 238], [1157, 228], [1129, 221], [1102, 218], [1081, 216], [1056, 222], [1030, 233], [1004, 249], [979, 270], [956, 296], [936, 325], [917, 356], [900, 390], [884, 426], [870, 463], [857, 502], [845, 543], [833, 586], [823, 630], [813, 675], [804, 722], [795, 770], [788, 820], [780, 870], [773, 923], [767, 976], [761, 1032], [752, 1091]]}
+    }
+}

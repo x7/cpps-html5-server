@@ -1,5 +1,6 @@
 import { isRoundOver, updateHud } from "./beancountersHud.js";
 import { HOLD_FRAME_LIMIT, updatePenguin } from "./beancountersPenguin.js";
+import { recordEvent } from "../../../minigames/gameRecorder.js";
 import { trackEarned } from "../../../minigames/gameTracker.js";
 
 export function addImage(scene, parent, frame, x, y) {
@@ -77,6 +78,7 @@ export function throwBag(scene) {
         return;
     }
 
+    recordEvent("throw", game.pengX);
     game.pengFrame--;
     playSound(scene, "sound_beanbagPlace", 0.25);
 

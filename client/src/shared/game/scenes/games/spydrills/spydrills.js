@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 import { MovieGameScene } from "../movie/movieGameScene.js";
-import { revealChallenge } from "./drillsChallenge.js";
+import { receivePuzzle, revealChallenge } from "./drillsChallenge.js";
 import { createHub, updateHub } from "./drillsHub.js";
 
 const KEY_CODES = Phaser.Input.Keyboard.KeyCodes;
@@ -36,6 +36,8 @@ export class SpyDrillsScene extends MovieGameScene {
 
     sendRoll() {}
 
+    sendDrillStart() {}
+
     sendDrillWon() {}
 
     leaveGame() {}
@@ -52,6 +54,12 @@ export class SpyDrillsScene extends MovieGameScene {
     receiveChallenge(drills, medals) {
         if(this.hub != null && !this.closed) {
             revealChallenge(this.hub, drills, medals);
+        }
+    }
+
+    receivePuzzle(puzzle, attempt) {
+        if(this.hub != null && !this.closed) {
+            receivePuzzle(this.hub, puzzle, attempt);
         }
     }
 }
