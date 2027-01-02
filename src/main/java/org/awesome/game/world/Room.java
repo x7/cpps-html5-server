@@ -1,6 +1,7 @@
 package org.awesome.game.world;
 
 import org.awesome.dto.Player;
+import org.awesome.game.hockey.PuckGame;
 
 import java.util.List;
 import java.util.Set;
@@ -18,7 +19,7 @@ public class Room {
     private final int[] spawn;
     private final List<int[]> doorSpawns;
     private final Set<String> wallMaps = ConcurrentHashMap.newKeySet();
-    private volatile Puck puck;
+    private PuckGame puckGame;
 
     public Room(String roomName, String displayName, boolean available, boolean solo, boolean memberOnly, boolean construction, int maxPlayers, int[] spawn, List<int[]> doorSpawns) {
         this.roomName = roomName;
@@ -82,12 +83,13 @@ public class Room {
         wallMaps.add("igloo_" + building);
     }
 
-    public Puck getPuck() {
-        return puck;
-    }
+    // null in rooms without a puck
+    public synchronized PuckGame getPuckGame(GameWorld world) {
+        if(puckGame == null) {
+            puckGame = PuckGame.create(world, roomName);
+        }
 
-    public void setPuck(Puck puck) {
-        this.puck = puck;
+        return puckGame;
     }
 
     public void addPlayer(Player player) {

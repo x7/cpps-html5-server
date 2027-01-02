@@ -5,6 +5,9 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class Player {
+    public record WalkStart(double x, double y, double clock) {
+    }
+
     private final String username;
     private final String displayName;
     private double x;
@@ -12,6 +15,8 @@ public class Player {
     // where they are right now, x and y are where they are walking to
     private double standingX;
     private double standingY;
+    // null when a kick has to wait for the next walk
+    private WalkStart walkStart;
     private final Set<Integer> pressedSwitches = ConcurrentHashMap.newKeySet();
     private int color;
     private final boolean member;
@@ -56,6 +61,21 @@ public class Player {
     public void standAt(double x, double y) {
         standingX = x;
         standingY = y;
+    }
+
+    public void startWalk(double fromX, double fromY, double clock) {
+        standAt(fromX, fromY);
+        walkStart = new WalkStart(fromX, fromY, clock);
+    }
+
+    // players are sent to the client, so this can't be a getter
+    public WalkStart findWalkStart() {
+        return walkStart;
+    }
+
+    // one kick for every walk
+    public void useUpWalk() {
+        walkStart = null;
     }
 
     public boolean isStandingIn(double left, double top, double right, double bottom) {

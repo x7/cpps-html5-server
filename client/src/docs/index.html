@@ -187,7 +187,7 @@ npm run dev</code></pre>
                     <tr><td>Database schema</td><td><code>modern</code></td><td><code>old</code></td></tr>
                 </table>
                 <p>What both use is in <code>client/src/shared</code> and <code>client/public/shared</code>. Code in <code>modern</code> and <code>old</code> can import from <code>shared</code>, never from each other.</p>
-                <p>On the server, <code>items.json</code>, <code>puffles.json</code>, <code>cards.json</code>, <code>emojis.json</code>, <code>minigames.json</code>, <code>drill_puzzles.json</code>, <code>redemption_books.json</code> and <code>treasure_book.json</code> are used by both islands. The other files in <code>game/data</code> have a second copy in <code>game/data/old</code>.</p>
+                <p>On the server, <code>items.json</code>, <code>puffles.json</code>, <code>cards.json</code>, <code>emojis.json</code>, <code>minigames.json</code>, <code>drill_puzzles.json</code>, <code>redemption_books.json</code>, <code>rinks.json</code> and <code>treasure_book.json</code> are used by both islands. The other files in <code>game/data</code> have a second copy in <code>game/data/old</code>.</p>
                 <p class="note">The server reads the game data when it starts, so restart it after you change a file. New items are added to the database and changed ones are updated. Taking one out of the file doesn't remove it from the database.</p>
 
                 <h3>Making art</h3>
@@ -822,6 +822,7 @@ public class FirstDanceStamp extends StampHandler {
                     <li>A trigger image for each door, which you don't see in the game.</li>
                 </ul>
                 <p class="note">If you move the walls of a room that's already in the game, delete its picture in <code>game/data/walls</code> (or <code>old/walls</code>). The anticheat uses it to catch players who walk through walls, and it would flag people for the old ones.</p>
+                <p class="note">The Ice Rink and the Stadium also have their boards, nets and puck in <code>game/data/rinks.json</code>, so the server knows where the puck is. If you move any of those in the room, change them there too, or kicks stop working.</p>
                 <p>A new room works without that picture, the anticheat just doesn't check its walls. To turn that on, save the walking trigger as <code>game/data/walls/SnowMazeScene.png</code> (or <code>old/walls</code>) at half its size, 760 x 480, black where penguins can't walk and white where they can.</p>
 
                 <h3>3. Register it</h3>

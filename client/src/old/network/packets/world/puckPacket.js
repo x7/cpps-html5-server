@@ -1,4 +1,5 @@
 import { PACKET_GET_PUCK, PACKET_PUCK_MOVE } from "../../packetTypes.js";
+import { getGameClock } from "../../../../shared/game/penguin/walkReport.js";
 import { ClientPenguin } from "../../../game/penguin/clientPenguin.js";
 import { getRoom, parsePacket, sendGatewayPacket } from "../packetUtil.js";
 
@@ -14,5 +15,11 @@ export function sendGetPuckPacket() {
 }
 
 export function sendPuckMovePacket(x, y, speedX, speedY) {
-    sendGatewayPacket(PACKET_PUCK_MOVE, { "x": x, "y": y, "speedX": speedX, "speedY": speedY });
+    sendGatewayPacket(PACKET_PUCK_MOVE, {
+        "x": x,
+        "y": y,
+        "speedX": speedX,
+        "speedY": speedY,
+        "clock": getGameClock(ClientPenguin.getClient())
+    });
 }

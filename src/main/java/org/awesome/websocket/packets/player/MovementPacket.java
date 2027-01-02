@@ -26,7 +26,7 @@ public class MovementPacket implements PacketHandler {
             return;
         }
 
-        player.standAt(packet.getDecimal("fromX"), packet.getDecimal("fromY"));
+        player.startWalk(packet.getDecimal("fromX"), packet.getDecimal("fromY"), packet.getDecimal("clock"));
         player.setX(x);
         player.setY(y);
         player.setPose(pose);

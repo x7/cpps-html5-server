@@ -12,6 +12,7 @@ import org.awesome.game.anticheat.checks.FieldOpCheck;
 import org.awesome.game.anticheat.checks.FireCheck;
 import org.awesome.game.anticheat.checks.GameStampCheck;
 import org.awesome.game.anticheat.checks.HotelTaskCheck;
+import org.awesome.game.anticheat.checks.KickCheck;
 import org.awesome.game.anticheat.checks.MascotCheck;
 import org.awesome.game.anticheat.checks.MissionCheck;
 import org.awesome.game.anticheat.checks.MissionItemCheck;
@@ -42,7 +43,7 @@ public class AntiCheat {
         new TableCheck(), new FireCheck(), new WaterCheck(), new SnowCheck(), new MascotCheck(),
         new MissionCheck(), new MissionItemCheck(), new DrillCheck(), new CardJitsuCheck(), new FieldOpCheck(),
         new WallCheck(), new SnowballCheck(), new AnimationCheck(), new ReplayCheck(),
-        new GameStampCheck()
+        new GameStampCheck(), new KickCheck()
     );
     private boolean banned;
 

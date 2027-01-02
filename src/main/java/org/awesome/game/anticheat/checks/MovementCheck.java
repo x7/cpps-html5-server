@@ -58,31 +58,47 @@ public class MovementCheck extends WalkCheck {
     }
 
     private String checkWalk(Packet packet, Room room, Point2D claimed, double seconds) {
-        boolean skating = RINK.equals(room.getRoomName());
-        double speed = skating ? SKATING_SPEED : getWalkSpeed(packet.world());
+        boolean skating = isSkating(room);
         double distance = position.distance(claimed);
         boolean moving = target != null && position.distance(target) > 1;
-        double spare = skating && moving ? SLIDE_PIXELS : SPARE_PIXELS;
+        double spare = moving ? getSparePixels(room) : SPARE_PIXELS;
         double offPath = target == null ? distance : Line2D.ptSegDist(position.getX(), position.getY(), target.getX(), target.getY(), claimed.getX(), claimed.getY());
         if(offPath > spare) {
             return String.format(Locale.ROOT, "%.0f pixels away from where they should be", offPath);
         }
 
         double passed = seconds - lastClock;
-        if(distance > speed * passed * (1 + TOLERANCE) + SPARE_PIXELS) {
+        if(distance > getMaxDistance(packet.world(), room, passed)) {
             return String.format(Locale.ROOT, "too fast, walked %.0f pixels in %.1f seconds", distance, passed);
         }
 
         double walked = packet.getNumber("time", 0) / 1000.0;
-        if(!skating && distance < speed * walked * (1 - TOLERANCE) - SPARE_PIXELS) {
+        if(!skating && distance < getSpeed(packet.world(), room) * walked * (1 - TOLERANCE) - SPARE_PIXELS) {
             return String.format(Locale.ROOT, "too slow, walked %.0f pixels in %.1f seconds", distance, walked);
         }
 
         return null;
     }
 
-    private static double getWalkSpeed(GameWorld world) {
+    private static boolean isSkating(Room room) {
+        return RINK.equals(room.getRoomName());
+    }
+
+    private static double getSpeed(GameWorld world, Room room) {
+        if(isSkating(room)) {
+            return SKATING_SPEED;
+        }
+
         return world == GameWorld.OLD ? OLD_SPEED : MODERN_SPEED;
+    }
+
+    public static double getMaxDistance(GameWorld world, Room room, double seconds) {
+        return getSpeed(world, room) * seconds * (1 + TOLERANCE) + SPARE_PIXELS;
+    }
+
+    // how far they can be off the line they walk on
+    public static double getSparePixels(Room room) {
+        return isSkating(room) ? SLIDE_PIXELS : SPARE_PIXELS;
     }
 
     // lag makes the game clock look late, only a sped up game gets ahead of the server
