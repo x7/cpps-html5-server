@@ -1,3 +1,5 @@
+import { sendCheckpoint } from "./gameTracker.js";
+
 const sentStamps = new Set();
 let stampDeps = null;
 
@@ -19,5 +21,7 @@ export function earnStamp(id) {
     }
 
     sentStamps.add(id);
+    // the server needs the game data first to see that the stamp was earned
+    sendCheckpoint();
     stampDeps.sendEarnStamp(id);
 }

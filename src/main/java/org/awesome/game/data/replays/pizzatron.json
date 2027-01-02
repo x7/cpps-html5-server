@@ -1,4 +1,16 @@
 {
+    "stamps": {
+        "candy": 394,
+        "foodFiasco": 392,
+        "candyPerfect": 410,
+        "streaks": {"20": 396, "30": 406, "40": 408},
+        "orders": [
+            {"order": 6, "candy": false, "stamp": 398},
+            {"order": 8, "candy": false, "stamp": 402},
+            {"order": 9, "candy": true, "stamp": 400},
+            {"order": 8, "candy": true, "stamp": 404}
+        ]
+    },
     "speeds": [
         {"max": -2, "normal": 1, "candy": 2},
         {"max": -1, "normal": 2, "candy": 3},

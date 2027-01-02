@@ -25,6 +25,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class MinigameManager {
     public static final int NO_SCORE = -1;
     private static final int SPARE_COINS = 20;
+    private static final int PUFFLE_HAND_ITEMS = 750;
     private static final JsonNode minigames = JsonUtil.readGameData("minigames.json");
     private static final Map<String, GameSession> sessions = new ConcurrentHashMap<>();
 
@@ -37,9 +38,21 @@ public class MinigameManager {
 
         Player player = room.getPlayer(username);
         PenguinData penguin = PenguinOperations.getPenguinByUsername(world.getSchema(), username);
-        GameReplay replay = GameReplay.create(gameId, penguin != null && penguin.isMember());
-        sessions.put(world.getUser(username), new GameSession(gameId, room.getRoomName(), (int) player.getX(), (int) player.getY(), new GameTrack(getGame(gameId)), replay));
-        LeaveRoomPacket.leaveRoom(server, room, username);
+        boolean puffle = hasPuffle(player, getGame(gameId).path("puffle").asInt());
+        GameReplay replay = GameReplay.create(gameId, penguin != null && penguin.isMember(), puffle);
+        sessions.put(world.getUser(username), new GameSession(gameId, room.getRoomName(), (int) player.getX(), (int) player.getY(), puffle, new GameTrack(getGame(gameId)), replay));
+        LeaveRoomPacket.leaveForGame(server, room, username);
+    }
+
+    // old puffles are walked as a hand item
+    private static boolean hasPuffle(Player player, int type) {
+        if(type == 0) {
+            return false;
+        }
+
+        Object walking = player.getPuffle() == null ? null : player.getPuffle().get("type");
+
+        return Integer.valueOf(type).equals(walking) || player.getItems().getOrDefault("hand", 0) == PUFFLE_HAND_ITEMS + type;
     }
 
     public static void gameOver(GameWorld world, String username, int score) {
@@ -91,13 +104,25 @@ public class MinigameManager {
 
     public static void earnStamp(GameWorld world, String username, int stampId) {
         GameSession session = getSession(world, username);
-        if(session == null || !getGameStamps(world, getGame(session.game()).path("stampGroup").asInt()).contains(stampId)) {
+        if(session == null || !isGameStamp(world, session, stampId) || findStampProblem(world, username, session, stampId) != null) {
             return;
         }
 
         if(world.getStampManager().giveStamp(world, username, stampId)) {
             session.earnedStamps().add(stampId);
         }
+    }
+
+    public static boolean isGameStamp(GameWorld world, GameSession session, int stampId) {
+        return getGameStamps(world, getGame(session.game()).path("stampGroup").asInt()).contains(stampId);
+    }
+
+    public static String findStampProblem(GameWorld world, String username, GameSession session, int stampId) {
+        if(session.replay() != null) {
+            return session.replay().hasStamp(stampId) ? null : "didn't do what it needs";
+        }
+
+        return StampRules.findProblem(world, username, session, minigames.path("stampRules").path(String.valueOf(stampId)));
     }
 
     public static void awardCoins(GameWorld world, String username, int coins, int stampGroup, List<Integer> earnedStamps, boolean table) {

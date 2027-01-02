@@ -24,6 +24,12 @@ public class LeaveRoomPacket implements PacketHandler {
         leaveRoom(packet.server(), packet.server().getRoomManager().getRoom(packet.getText("room_id")), packet.username());
     }
 
+    // they have to be able to come back, even if the room fills up
+    public static void leaveForGame(Server server, Room room, String username) {
+        leaveRoom(server, room, username);
+        server.getRoomManager().keepSpot(username);
+    }
+
     public static void leaveRoom(Server server, Room room, String username) {
         Player player = room == null ? null : room.getPlayer(username);
         if(player == null) {

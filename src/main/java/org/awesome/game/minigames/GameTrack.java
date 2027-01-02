@@ -100,6 +100,14 @@ public class GameTrack {
         return points / pointsPerScore + 1;
     }
 
+    public synchronized int countEarned(String type) {
+        return earned.getOrDefault(type, Earning.NONE).count();
+    }
+
+    public synchronized int getPoints(String type) {
+        return earned.getOrDefault(type, Earning.NONE).points();
+    }
+
     // saved progress can only use up what was earned in this game
     public synchronized boolean spend(String type, int amount) {
         int total = spent.getOrDefault(type, 0) + amount;

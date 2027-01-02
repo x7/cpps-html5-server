@@ -3,6 +3,8 @@ package org.awesome.game.minigames.replay;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.util.JsonUtil;
 
+import java.util.HashSet;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 // plays a game again with the inputs the client recorded, every run has to stay in step with its game in the client
@@ -11,6 +13,7 @@ public abstract class GameReplay {
 
     private final long startedAt = System.nanoTime();
     private final double stepsPerSecond;
+    private final Set<Integer> stamps = new HashSet<>();
     private long steps;
     private boolean stopped;
 
@@ -18,13 +21,13 @@ public abstract class GameReplay {
         this.stepsPerSecond = stepsPerSecond;
     }
 
-    public static GameReplay create(int gameId, boolean member) {
+    public static GameReplay create(int gameId, boolean member, boolean puffle) {
         return switch(gameId) {
             case 900 -> new AstroRun(member);
             case 901 -> new BeansRun();
             case 902 -> new RoundupRun();
-            case 905 -> new CartRun();
-            case 906 -> new JetpackRun();
+            case 905 -> new CartRun(puffle);
+            case 906 -> new JetpackRun(puffle);
             case 909 -> new ThinIceRun(member);
             case 910 -> new PizzatronRun();
             default -> null;
@@ -39,6 +42,16 @@ public abstract class GameReplay {
 
     public synchronized int getScore() {
         return findScore();
+    }
+
+    public synchronized boolean hasStamp(int stampId) {
+        return stamps.contains(stampId);
+    }
+
+    protected void addStamp(Integer stampId) {
+        if(stampId != null) {
+            stamps.add(stampId);
+        }
     }
 
     public synchronized String play(Object data) {

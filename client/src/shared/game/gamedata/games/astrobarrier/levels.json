@@ -1282,7 +1282,7 @@
             "id": "level31",
             "shots": 5,
             "hits": 3,
-            "turretDirection": "up",
+            "turretDirection": "right",
             "decor": [
                 {"art": "trackStraightBold", "x": 340, "y": 144, "angle": 90},
                 {"art": "trackStraightBold", "x": 100, "y": 104},
@@ -1317,7 +1317,7 @@
             "id": "level32",
             "shots": 7,
             "hits": 3,
-            "turretDirection": "up",
+            "turretDirection": "down",
             "decor": [
                 {"art": "trackStraightThick", "x": 336, "y": 164},
                 {"art": "trackStraightThick", "x": 64, "y": 280, "angle": 180},
@@ -1349,7 +1349,7 @@
             "id": "level33",
             "shots": 5,
             "hits": 2,
-            "turretDirection": "down",
+            "turretDirection": "left",
             "decor": [
                 {"art": "trackStraightBold", "x": 68, "y": 144, "angle": 90},
                 {"art": "trackCornerShort", "x": 226, "y": 192, "angle": 90}
@@ -1378,7 +1378,7 @@
             "id": "level34",
             "shots": 5,
             "hits": 3,
-            "turretDirection": "down",
+            "turretDirection": "left",
             "decor": [
                 {"art": "trackLoop", "x": 116, "y": 270},
                 {"art": "trackLoop", "x": 116, "y": 158},
@@ -1427,7 +1427,7 @@
             "id": "level35",
             "shots": 6,
             "hits": 4,
-            "turretDirection": "up",
+            "turretDirection": "down",
             "decor": [
                 {"art": "trackStraight", "x": 200, "y": 404},
                 {"art": "trackStraight", "x": 200, "y": 264},
@@ -1460,7 +1460,7 @@
             "id": "level36",
             "shots": 6,
             "hits": 4,
-            "turretDirection": "left",
+            "turretDirection": "down",
             "decor": [
                 {"art": "trackCorner", "x": 168, "y": 128},
                 {"art": "trackCornerShort", "x": 148, "y": 314},
@@ -1498,7 +1498,7 @@
             "id": "level37",
             "shots": 6,
             "hits": 4,
-            "turretDirection": "up",
+            "turretDirection": "down",
             "decor": [
                 {"art": "trackBracket", "x": 92, "y": 208},
                 {"art": "trackBracket", "x": 308, "y": 208, "angle": 180}
@@ -1539,7 +1539,7 @@
             "id": "level38",
             "shots": 5,
             "hits": 2,
-            "turretDirection": "up",
+            "turretDirection": "down",
             "decor": [
                 {"art": "trackStraightBold", "x": 208, "y": 96}
             ],
@@ -1561,7 +1561,7 @@
             "id": "level39",
             "shots": 9,
             "hits": 5,
-            "turretDirection": "left",
+            "turretDirection": "down",
             "decor": [
                 {"art": "trackStraight", "x": 200, "y": 168},
                 {"art": "trackCornerDown", "x": 130, "y": 344},
@@ -1615,7 +1615,7 @@
             "id": "level40",
             "shots": 9,
             "hits": 7,
-            "turretDirection": "up",
+            "turretDirection": "right",
             "decor": [
                 {"art": "trackCornerDown", "x": 146, "y": 248},
                 {"art": "trackCornerDown", "x": 254, "y": 248, "angle": 180, "flip": true},
@@ -2004,7 +2004,6 @@
             "shots": 10,
             "hits": 1,
             "turretDirection": "right",
-            "turretMove": "followShip",
             "decor": [
                 {"art": "trackCupThick", "x": 200, "y": 156, "angle": 180}
             ],
@@ -2121,6 +2120,7 @@
             "shots": 4,
             "hits": 4,
             "turretDirection": "right",
+            "turretMove": "followShipDown",
             "decor": [
                 {"art": "trackHook", "x": 310, "y": 134, "angle": 180},
                 {"art": "trackLoop", "x": 240, "y": 250},
@@ -2171,7 +2171,7 @@
             "shots": 7,
             "hits": 2,
             "turretDirection": "down",
-            "turretMove": "followShipDown",
+            "turretMove": "followShip",
             "decor": [
                 {"art": "trackStraight", "x": 200, "y": 384}
             ],
@@ -2188,7 +2188,8 @@
             "id": "secret2-6",
             "shots": 7,
             "hits": 5,
-            "turretDirection": "right",
+            "turretDirection": "left",
+            "turretMove": "circle",
             "decor": [
                 {"art": "trackDiagonal", "x": 142, "y": 306, "angle": 180},
                 {"art": "trackStraightBold", "x": 100, "y": 264},
@@ -2281,8 +2282,7 @@
             "id": "secret2-9",
             "shots": 2,
             "hits": 4,
-            "turretDirection": "left",
-            "turretMove": "circle",
+            "turretDirection": "up",
             "decor": [
                 {"art": "trackStraight", "x": 200, "y": 128},
                 {"art": "trackStraightBold", "x": 100, "y": 284},

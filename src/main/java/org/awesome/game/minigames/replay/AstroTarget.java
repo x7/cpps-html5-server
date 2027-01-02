@@ -18,10 +18,12 @@ class AstroTarget {
     private final boolean moving;
     private final double angle;
     private int[] direction = TURRET_DIRECTIONS[0];
+    private int shotAngle;
     private int pathTick = 1;
     double x;
     double y;
     int frame = 1;
+    private int shownFrame = 1;
     boolean hit;
     boolean stopped;
     boolean opening;
@@ -48,6 +50,12 @@ class AstroTarget {
     void aim(String name) {
         frame = TURRET_FRAMES.get(name);
         direction = TURRET_DIRECTIONS[frame - 1];
+        shotAngle = (frame - 1) * 90;
+        shownFrame = frame;
+    }
+
+    int getShotAngle() {
+        return shotAngle;
     }
 
     void moveShot(double[] shot) {
@@ -67,7 +75,13 @@ class AstroTarget {
         }
     }
 
+    // a target that was just hit keeps its old size until the next step
     void animate() {
+        playFrame();
+        shownFrame = frame;
+    }
+
+    private void playFrame() {
         if(moving && !stopped) {
             pathTick = pathTick % getPathTicks() + 1;
             followPath();
@@ -134,7 +148,7 @@ class AstroTarget {
     }
 
     SpriteBounds getBounds() {
-        return getBounds(art, frame, x, y, angle);
+        return getBounds(art, shownFrame, x, y, angle);
     }
 
     static SpriteBounds getBounds(String art, int frame, double x, double y, double angle) {

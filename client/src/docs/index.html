@@ -812,7 +812,7 @@ public class FirstDanceStamp extends StampHandler {
     "spawn_y": 620,
     "door_spawns": [[368, 640], [1240, 660]]
 }</code></pre>
-                <p>Players start at <code>spawn_x</code>, <code>spawn_y</code>. <code>door_spawns</code> are the spots they can arrive at through a door. Set <code>available</code> to <code>false</code> to close a room. Rooms are 1520 x 960.</p>
+                <p>Players start at <code>spawn_x</code>, <code>spawn_y</code>. <code>door_spawns</code> are the spots they can arrive at through a door. Set <code>available</code> to <code>false</code> to close a room. <code>max_players</code> is how many players fit, anyone after that sees "Sorry this room is currently full". Rooms are 1520 x 960.</p>
 
                 <h3>2. Make the scene</h3>
                 <p>Copy a small room like <code>client/src/modern/game/scenes/world/rooms/shipnest</code> to <code>rooms/snowmaze/snowmaze.js</code>, and put the art in <code>client/public/modern/assets/world/rooms/snowmaze</code>. A room has:</p>
@@ -860,6 +860,7 @@ public class FirstDanceStamp extends StampHandler {
                     <tr><td><code>maxCoinsPerMinute</code></td><td>The most coins the game can pay for each minute played.</td></tr>
                     <tr><td><code>pointsPerScore</code></td><td>Optional. Use it if the score you send is smaller than the points you track. With <code>10</code>, 500 tracked points allow a score of 50.</td></tr>
                     <tr><td><code>stampGroup</code></td><td>Optional. The game's list of stamps, from <code>groups</code> at the bottom of the same file. Players with all of them get double coins.</td></tr>
+                    <tr><td><code>stampRules</code></td><td>Optional, next to <code>games</code>. The least a player has to do for a stamp, like <code>"1201": {"seconds": 30, "count": {"click": 20}}</code>. <code>count</code> and <code>points</code> use the names from <code>earnings</code>. Without a rule, anyone in the game can claim the stamp.</td></tr>
                     <tr><td><code>savesProgress</code></td><td>Optional. <code>true</code> lets the game keep progress for each penguin. Read it with <code>await loadProgress(this)</code> and save it with <code>saveProgress(this, { level: 2 })</code>, both from <code>gameHelper.js</code>.</td></tr>
                 </table>
 

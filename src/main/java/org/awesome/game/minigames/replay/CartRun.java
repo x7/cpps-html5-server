@@ -24,6 +24,10 @@ public class CartRun extends GameReplay {
         "flap", 50, "running", 80, "grind", 80, "slide", 40, "lean", 10
     );
 
+    private static final Map<Integer, Integer> SCORE_STAMPS = Map.of(1500, 206, 2500, 208, 3500, 210);
+    private static final Map<String, Integer> WOBBLE_FRAMES = Map.of("grind", 18, "slide", 22, "lean", 28);
+    private static final Set<String> TRICKS_IN_CART = Set.of("backflip", "spin", "flap", "slam", "grind");
+
     private enum Kind { MOVE, TRICK, STANCE, NO_STANCE }
 
     private record Action(Kind kind, String name, String cart) {
@@ -59,7 +63,16 @@ public class CartRun extends GameReplay {
         )
     );
 
+    private final boolean puffle;
     private final Set<Integer> heldKeys = new HashSet<>();
+    private final Set<String> tricksDone = new HashSet<>();
+    private int tricksInCart;
+    private int tricksOutside;
+    private int tricksWithPuffle;
+    private int flipsInRow;
+    private int grindCorners;
+    private int surfCorners;
+    private boolean wobbling;
     private JsonNode segments = data.path("mines").path(0);
     private int currentSegment;
     private int lastSafeSegment;
@@ -82,6 +95,7 @@ public class CartRun extends GameReplay {
     private boolean crashed;
     private boolean moving;
     private String trick;
+    private String trickKey;
     private String lastTrick;
     private String move;
     private String stance = "none";
@@ -89,8 +103,9 @@ public class CartRun extends GameReplay {
     private int moveFrames;
     private int bonusPoints;
 
-    public CartRun() {
+    public CartRun(boolean puffle) {
         super(STEPS_PER_SECOND);
+        this.puffle = puffle;
     }
 
     @Override
@@ -122,6 +137,7 @@ public class CartRun extends GameReplay {
         lastTrick = null;
         keyDown = null;
         bonusPoints = 0;
+        wobbling = false;
         currentSegment = lastSafeSegment;
         listening = true;
         riding = true;
@@ -201,7 +217,10 @@ public class CartRun extends GameReplay {
                 moving = true;
                 move = action.name();
             }
-            case TRICK -> trick = action.name();
+            case TRICK -> {
+                trick = action.name();
+                trickKey = keyDown;
+            }
             case STANCE -> stance = action.name();
             case NO_STANCE -> resetStance();
         }
@@ -220,9 +239,13 @@ public class CartRun extends GameReplay {
         }
 
         if(moving) {
+            countMove(lastMove);
+            recoverFromWobble();
             endMove();
             setCart(getStanceCart());
         }
+
+        wobbling = false;
 
         if(lastMove != null && MOVES_ENDING_STANCE.contains(lastMove)) {
             resetStance();
@@ -238,8 +261,60 @@ public class CartRun extends GameReplay {
         score += trick.equals(lastTrick) ? points / 2 : points;
         stance = trick.equals("olie") || trick.equals("handstand") ? "surfing" : "none";
         lastTrick = trick;
+        countTrick(trick);
+        recoverFromWobble();
+        wobbling = false;
         trick = null;
         setCart(getStanceCart());
+    }
+
+    private void countTrick(String name) {
+        flipsInRow = name.equals("backflip") ? flipsInRow + 1 : 0;
+        addStamp(flipsInRow >= 20 ? 224 : null);
+        countDifferentTrick(name.equals("spin") ? trickKey + name : name);
+        countPlace(name);
+    }
+
+    private void countMove(String name) {
+        if("left".equals(keyDown) || "right".equals(keyDown)) {
+            countDifferentTrick(keyDown + name);
+        }
+
+        if(name.equals("lean")) {
+            return;
+        }
+
+        flipsInRow = 0;
+        countPlace(name);
+    }
+
+    private void countDifferentTrick(String name) {
+        tricksDone.add(name);
+        addStamp(tricksDone.size() >= 14 ? 218 : null);
+    }
+
+    private void countPlace(String name) {
+        boolean isInCart = TRICKS_IN_CART.contains(name);
+        tricksInCart += isInCart ? 1 : 0;
+        tricksOutside += isInCart ? 0 : 1;
+        tricksWithPuffle += puffle ? 1 : 0;
+        addStamp(tricksInCart >= 10 ? 214 : null);
+        addStamp(tricksOutside >= 10 ? 216 : null);
+        addStamp(tricksWithPuffle >= 20 ? 226 : null);
+    }
+
+    private void countCorner() {
+        grindCorners += "grind".equals(move) ? 1 : 0;
+        surfCorners += stance.equals("surfing") ? 1 : 0;
+        addStamp(grindCorners == 8 ? 220 : null);
+        addStamp(surfCorners == 8 ? 222 : null);
+    }
+
+    private void recoverFromWobble() {
+        if(wobbling) {
+            addStamp(212);
+            addStamp(puffle ? 228 : null);
+        }
     }
 
     @Override
@@ -256,6 +331,7 @@ public class CartRun extends GameReplay {
         playCart();
         if(riding) {
             updateRide();
+            SCORE_STAMPS.forEach((needed, stamp) -> addStamp(score >= needed ? stamp : null));
         }
 
         playMessages();
@@ -295,6 +371,7 @@ public class CartRun extends GameReplay {
             return;
         }
 
+        countCorner();
         if("grind".equals(move) || "slide".equals(move)) {
             bonusPoints = CORNER_POINTS;
             return;
@@ -331,8 +408,11 @@ public class CartRun extends GameReplay {
             return;
         }
 
+        wobbling |= moving && moveFrames >= WOBBLE_FRAMES.get(move);
+
         String cornerKey = segments.path(currentSegment).asText().equals("rightCorner") ? "right" : "left";
         if(corner && (trick != null || !cornerKey.equals(keyDown))) {
+            flipsInRow = 0;
             crash("midCrash");
         }
     }

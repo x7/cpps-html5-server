@@ -2,10 +2,10 @@ import { moveSprite, playSound } from "./astrobarrierHelper.js";
 import { findTarget, positionTarget } from "./astrobarrierTargets.js";
 
 const DIRECTIONS = {
-    up: { x: 0, y: -1 },
-    right: { x: 1, y: 0 },
-    down: { x: 0, y: 1 },
-    left: { x: -1, y: 0 }
+    up: { x: 0, y: -1, angle: 0 },
+    right: { x: 1, y: 0, angle: 90 },
+    down: { x: 0, y: 1, angle: 180 },
+    left: { x: -1, y: 0, angle: 270 }
 };
 
 const TURRET_FRAMES = { up: 1, right: 2, down: 3, left: 4 };
@@ -113,8 +113,9 @@ export function moveTurretShot({ turret, turretShot, turretBullet }) {
         Object.assign(turretShot, turret.position);
     }
 
+    const direction = DIRECTIONS[turret.direction];
+    turretBullet.setAngle(direction.angle);
     if(turretShot.flying && !turret.destroyed) {
-        const direction = DIRECTIONS[turret.direction];
         turretShot.x += direction.x * 30;
         turretShot.y += direction.y * 30;
     }

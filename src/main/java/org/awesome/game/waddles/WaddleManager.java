@@ -239,7 +239,7 @@ public class WaddleManager {
             }
 
             String username = players.get(seat).get("username").toString();
-            LeaveRoomPacket.leaveRoom(server, server.getRoomManager().getPlayerRoom(username), username);
+            LeaveRoomPacket.leaveForGame(server, server.getRoomManager().getPlayerRoom(username), username);
             Messenger.sendToPlayer(server.getWorld(), username, "start_waddle", Map.of("waddle", waddleId, "game", game, "seat", seat, "mode", mode, "players", players));
         }
     }

@@ -5,6 +5,8 @@ import org.awesome.util.JsonUtil;
 import org.awesome.util.SeededRandom;
 
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 // same rules as pizzatronOrders.js. where the sauce and toppings land comes from the client, everything else is worked out here
 public class PizzatronRun extends GameReplay {
@@ -13,6 +15,8 @@ public class PizzatronRun extends GameReplay {
     private static final int CANDY_ORDERS = 24;
     private static final int MAX_ORDERS = 40;
     private static final int MAX_FAILURES = 5;
+    private static final int FAILURES_FOR_STAMP = 3;
+    private static final int ORDERS_FOR_STAMP = 3;
     private static final int TOPPINGS = 4;
     private static final int PIZZA_START = -240;
     private static final int PIZZA_END = 900;
@@ -23,6 +27,7 @@ public class PizzatronRun extends GameReplay {
     private enum Mode { MAKE_ORDER, LOAD_PIZZAS, REMOVE_PIZZA, PLACE_PIZZA }
 
     private final int[] toppings = new int[TOPPINGS];
+    private final Map<Integer, Integer> ordersServed = new HashMap<>();
     private SeededRandom random;
     private Mode mode = Mode.MAKE_ORDER;
     private JsonNode order;
@@ -58,6 +63,7 @@ public class PizzatronRun extends GameReplay {
     protected void event(String name, JsonNode move) {
         if(name.equals("start") && random == null) {
             candy = move.path(1).asInt() == 1;
+            addStamp(candy ? findStamp("candy") : null);
             random = new SeededRandom(Math.clamp(move.path(2).asInt(), 1, Integer.MAX_VALUE - 1));
         }
 
@@ -166,9 +172,11 @@ public class PizzatronRun extends GameReplay {
             pizzasMade++;
             coins += candy ? 10 : 5;
             coins += findTip();
+            earnPizzaStamps();
         }
 
         failures += perfect ? 0 : 1;
+        addStamp(failures == FAILURES_FOR_STAMP ? findStamp("foodFiasco") : null);
         sauce = false;
         hotsauce = false;
         cheese = false;
@@ -176,6 +184,26 @@ public class PizzatronRun extends GameReplay {
         speedBoost = 0;
         Arrays.fill(toppings, 0);
         mode = Mode.PLACE_PIZZA;
+    }
+
+    private static Integer findStamp(String... path) {
+        JsonNode stamp = data.path("stamps");
+        for(String key : path) {
+            stamp = stamp.path(key);
+        }
+
+        return stamp.isInt() ? stamp.asInt() : null;
+    }
+
+    private void earnPizzaStamps() {
+        addStamp(findStamp("streaks", String.valueOf(streak)));
+        addStamp(candy && streak == MAX_ORDERS ? findStamp("candyPerfect") : null);
+
+        int served = ordersServed.merge(orderNumber, 1, Integer::sum);
+        for(JsonNode row : data.path("stamps").path("orders")) {
+            boolean isOrder = row.path("order").asInt() == orderNumber && row.path("candy").asBoolean() == candy;
+            addStamp(isOrder && served == ORDERS_FOR_STAMP ? row.path("stamp").asInt() : null);
+        }
     }
 
     private int findTip() {

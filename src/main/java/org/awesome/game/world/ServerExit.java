@@ -32,6 +32,7 @@ public class ServerExit {
         }
 
         roomManager.setIglooOpen(username, false);
+        roomManager.forgetSpot(username);
         WaddleManager.leaveWaddle(world, username);
         WaddleManager.leaveGame(world, username);
         TableManager.leaveTable(world, username);

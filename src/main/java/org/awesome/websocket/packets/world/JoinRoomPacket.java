@@ -15,6 +15,7 @@ import org.awesome.game.epf.EpfAgents;
 import org.awesome.game.epf.FieldOps;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.friends.FriendManager;
+import org.awesome.game.mascots.MascotManager;
 import org.awesome.game.mascots.MascotMeetings;
 import org.awesome.game.minigames.MinigameManager;
 import org.awesome.game.puffles.PuffleManager;
@@ -51,6 +52,11 @@ public class JoinRoomPacket implements PacketHandler {
         String roomName = findRoomName(packet);
         Room room = roomName == null ? null : server.getRoomManager().getOrCreateRoom(roomName);
         ErrorKey error = checkRoom(world, room, penguin);
+        if(error == null && !canJoinFullRoom(world, room, penguin)) {
+            room = server.getRoomManager().findFreeRoom(room, packet.username());
+            error = room == null ? ErrorKey.ROOM_FULL : null;
+        }
+
         if(error != null) {
             packet.reply("join_room", Map.of("packet", "join_room", "success", false, "errorKey", error.getKey()));
             return;
@@ -93,6 +99,13 @@ public class JoinRoomPacket implements PacketHandler {
         String prefix = RoomManager.isIgloo(roomName) ? RoomManager.IGLOO_PREFIX : RoomManager.BACKYARD_PREFIX;
 
         return prefix + owner.getUsername();
+    }
+
+    private boolean canJoinFullRoom(GameWorld world, Room room, PenguinData penguin) {
+        String username = penguin.getUsername();
+        boolean isOwner = RoomManager.isPlayerRoom(room.getRoomName()) && RoomManager.getRoomOwner(room.getRoomName()).equals(username);
+
+        return isOwner || MascotManager.isMascot(world, username) || PenguinOperations.isModerator(world.getSchema(), username);
     }
 
     private ErrorKey checkRoom(GameWorld world, Room room, PenguinData penguin) {

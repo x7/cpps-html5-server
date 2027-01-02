@@ -17,9 +17,14 @@ public class RoomManager {
     public static final String IGLOO_PREFIX = "igloo:";
     public static final String BACKYARD_PREFIX = "backyard:";
 
+    // where players end up when Town is full as they log in
+    private static final List<String> START_ROOMS = List.of("TownScene", "PlazaScene", "SnowFortsScene", "SkiVillageScene", "DocksScene", "BeachScene", "ForestScene", "CoveScene");
+
     private final JsonNode roomConfigs;
     private final Map<String, Room> rooms = new ConcurrentHashMap<>();
     private final Set<String> openIgloos = ConcurrentHashMap.newKeySet();
+    private final Set<String> inGames = ConcurrentHashMap.newKeySet();
+    private final Map<String, String> heldSpots = new ConcurrentHashMap<>();
 
     RoomManager(JsonNode roomConfigs) {
         this.roomConfigs = roomConfigs;
@@ -51,7 +56,7 @@ public class RoomManager {
         boolean memberOnly = roomConfig.path("member_only").asBoolean();
         boolean construction = roomConfig.path("construction").asBoolean();
 
-        return new Room(roomName, roomConfig.get("display_name").asText(), roomConfig.get("available").asBoolean(), solo, memberOnly, construction, spawn, readPoints(roomConfig.path("door_spawns")));
+        return new Room(roomName, roomConfig.get("display_name").asText(), roomConfig.get("available").asBoolean(), solo, memberOnly, construction, roomConfig.get("max_players").asInt(), spawn, readPoints(roomConfig.path("door_spawns")));
     }
 
     static String getConfigName(String roomName) {
@@ -87,9 +92,52 @@ public class RoomManager {
         return roomName.substring(roomName.indexOf(':') + 1);
     }
 
+    public void keepSpot(String username) {
+        inGames.add(username);
+    }
+
+    public void forgetSpot(String username) {
+        inGames.remove(username);
+        heldSpots.remove(username);
+    }
+
+    // holds a spot until they are in, null when the player has to stay where they are
+    public synchronized Room findFreeRoom(Room room, String username) {
+        Room freeRoom = canJoin(room, username) ? room : findStartRoom(username);
+        if(freeRoom != null) {
+            heldSpots.put(username, freeRoom.getRoomName());
+        }
+
+        return freeRoom;
+    }
+
+    private boolean canJoin(Room room, String username) {
+        Room currentRoom = getPlayerRoom(username);
+        boolean alreadyInside = currentRoom != null && currentRoom.getRoomName().equals(room.getRoomName());
+
+        return alreadyInside || inGames.contains(username) || !isFull(room);
+    }
+
+    private Room findStartRoom(String username) {
+        if(getPlayerRoom(username) != null) {
+            return null;
+        }
+
+        return START_ROOMS.stream().map(this::getOrCreateRoom).filter(room -> room != null && room.isAvailable() && !isFull(room)).findFirst().orElse(null);
+    }
+
+    private boolean isFull(Room room) {
+        String roomName = room.getRoomName();
+        Room liveRoom = rooms.getOrDefault(roomName, room);
+        long spots = heldSpots.values().stream().filter(roomName::equals).count();
+
+        return liveRoom.getPlayers().size() + spots >= room.getMaxPlayers();
+    }
+
     public synchronized Room addPlayer(Room room, Player player) {
         Room liveRoom = rooms.computeIfAbsent(room.getRoomName(), roomName -> room);
         liveRoom.addPlayer(player);
+        forgetSpot(player.getUsername());
 
         return liveRoom;
     }

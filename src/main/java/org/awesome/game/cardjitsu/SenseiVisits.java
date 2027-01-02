@@ -32,7 +32,7 @@ public class SenseiVisits {
         }
 
         visits.put(server.getWorld().getUser(username), new Visit(game, room.getPlayer(username)));
-        LeaveRoomPacket.leaveRoom(server, room, username);
+        LeaveRoomPacket.leaveForGame(server, room, username);
     }
 
     public static void end(GameWorld world, String username) {

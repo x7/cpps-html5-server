@@ -14,18 +14,20 @@ public class Room {
     private final boolean solo;
     private final boolean memberOnly;
     private final boolean construction;
+    private final int maxPlayers;
     private final int[] spawn;
     private final List<int[]> doorSpawns;
     private final Set<String> wallMaps = ConcurrentHashMap.newKeySet();
     private volatile Puck puck;
 
-    public Room(String roomName, String displayName, boolean available, boolean solo, boolean memberOnly, boolean construction, int[] spawn, List<int[]> doorSpawns) {
+    public Room(String roomName, String displayName, boolean available, boolean solo, boolean memberOnly, boolean construction, int maxPlayers, int[] spawn, List<int[]> doorSpawns) {
         this.roomName = roomName;
         this.displayName = displayName;
         this.available = available;
         this.solo = solo;
         this.memberOnly = memberOnly;
         this.construction = construction;
+        this.maxPlayers = maxPlayers;
         this.spawn = spawn;
         this.doorSpawns = doorSpawns;
         if(!RoomManager.isIgloo(roomName)) {
@@ -51,6 +53,10 @@ public class Room {
 
     public boolean isUnderConstruction() {
         return construction;
+    }
+
+    public int getMaxPlayers() {
+        return maxPlayers;
     }
 
     public int[] getSpawn(Integer x, Integer y) {

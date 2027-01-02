@@ -3,6 +3,10 @@ package org.awesome.game.minigames.replay;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.util.JsonUtil;
 
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
 // same rules as thiniceGame.js and thiniceLevel.js
 public class ThinIceRun extends GameReplay {
     private static final JsonNode data = JsonUtil.readGameData("replays/thinice.json");
@@ -17,6 +21,14 @@ public class ThinIceRun extends GameReplay {
     private static final int DOWN = 1;
     private static final int[][] DIRECTIONS = { { 0, -1 }, { 0, 1 }, { -1, 0 }, { 1, 0 } };
     private static final String BAG_LETTERS = "ABCDEFGHIJKLMNOPQR";
+
+    private static final Map<Integer, Integer> BAG_STAMPS = Map.of(1, 63, 3, 64, 6, 65, 10, 67, 33, 70);
+    private static final int ICE_FOR_STAMP = 480;
+    // level: where its block has to end up
+    private static final Map<Integer, int[]> BLOCK_GOALS = Map.of(
+        13, new int[] { 276, 180 }, 14, new int[] { 204, 372 }, 15, new int[] { 180, 276 }, 16, new int[] { 372, 372 },
+        17, new int[] { 348, 84 }, 18, new int[] { 180, 108 }, 19, new int[] { 324, 132 }
+    );
 
     private static final int EMPTY = 0;
     private static final int ICE = 2;
@@ -40,6 +52,7 @@ public class ThinIceRun extends GameReplay {
     private final int[] block = new int[2];
     private final int[] blockTarget = new int[2];
     private final int[][] warps = new int[2][2];
+    private final Set<Integer> blocksPlaced = new HashSet<>();
     private int[][] map;
     private int level = 1;
     private int layout;
@@ -52,6 +65,9 @@ public class ThinIceRun extends GameReplay {
     private int melted;
     private int bags;
     private int solved;
+    private int totalBags;
+    private int iceMelted;
+    private int totalIceMelted;
     private int tries = 1;
     private int keys;
     private int moveCooldown;
@@ -118,6 +134,7 @@ public class ThinIceRun extends GameReplay {
         slideCooldown = Math.max(0, slideCooldown - 1);
         moveTowards(player, target);
         moveBlock();
+        checkBlockGoal();
         shownScore = savedScore + melted + bags * 100;
         updateCountdown();
     }
@@ -150,6 +167,7 @@ public class ThinIceRun extends GameReplay {
         keys = 0;
         melted = 0;
         bags = 0;
+        iceMelted = 0;
     }
 
     private static int[] toPixels(JsonNode spot) {
@@ -274,13 +292,17 @@ public class ThinIceRun extends GameReplay {
             savedScore += tries == 1 ? melted * 2 : melted;
         }
 
+        totalBags += bags;
+        totalIceMelted += iceMelted;
         melted = 0;
         bags = 0;
+        iceMelted = 0;
         tries = 1;
         waiting = true;
         if(level == lastLevel) {
             over = true;
             savedScore += solved == levels.size() ? countdown * 6 : 0;
+            addStamp(solved == levels.size() ? 71 : null);
             shownScore = savedScore;
 
             return true;
@@ -297,6 +319,7 @@ public class ThinIceRun extends GameReplay {
         if(currentTile == COIN_BAG) {
             map[tileY][tileX] = ICE;
             bags++;
+            addStamp(BAG_STAMPS.get(totalBags + bags));
         }
 
         int tileUnderKey = switch(currentTile) {
@@ -330,10 +353,13 @@ public class ThinIceRun extends GameReplay {
         if(currentTile == ICE || currentTile == THICK_ICE) {
             map[tileY][tileX] = currentTile == ICE ? WATER : ICE;
             melted++;
+            iceMelted += currentTile == ICE ? 1 : 0;
+            addStamp(totalIceMelted + iceMelted == ICE_FOR_STAMP ? 68 : null);
         }
 
         if(getNeighbor(DOWN) == SECRET_SWITCH) {
             openSecretArea();
+            addStamp(66);
         }
     }
 
@@ -380,6 +406,16 @@ public class ThinIceRun extends GameReplay {
         if(block[0] < HIDDEN) {
             moveTowards(block, blockTarget);
         }
+    }
+
+    private void checkBlockGoal() {
+        int[] goalSpot = BLOCK_GOALS.get(level);
+        if(goalSpot == null || block[0] != goalSpot[0] || block[1] != goalSpot[1]) {
+            return;
+        }
+
+        blocksPlaced.add(level);
+        addStamp(blocksPlaced.size() == BLOCK_GOALS.size() ? 69 : null);
     }
 
     private void slideBlock() {

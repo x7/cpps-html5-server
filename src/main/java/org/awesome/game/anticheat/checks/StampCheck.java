@@ -8,8 +8,8 @@ import org.awesome.websocket.packets.PacketTypes;
 import java.time.Duration;
 
 public class StampCheck extends Check {
-    private final RateLimit burstLimit = new RateLimit(8, Duration.ofSeconds(10));
-    private final RateLimit longLimit = new RateLimit(20, Duration.ofMinutes(5));
+    private final RateLimit burstLimit = new RateLimit(12, Duration.ofSeconds(10));
+    private final RateLimit longLimit = new RateLimit(40, Duration.ofMinutes(5));
 
     public StampCheck() {
         super("Stamps", PacketTypes.EARN_STAMP, 5);

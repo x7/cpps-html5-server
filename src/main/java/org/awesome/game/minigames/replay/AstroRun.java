@@ -23,6 +23,13 @@ public class AstroRun extends GameReplay {
     private static final double SHIP_Y = 459.9;
     private static final String EXPERT_LEVEL = "secret2-10";
     private static final int EXPERT_HITS = 5;
+    private static final int EXPERT_START = 45;
+    private static final int LIVES_FOR_STAMP = 8;
+    private static final Map<Integer, Integer> LEVEL_STAMPS = Map.of(5, 51, 40, 53);
+    // level: stamp, most shots
+    private static final Map<Integer, int[]> PERFECT_STAMPS = Map.of(
+        5, new int[] { 52, 15 }, 10, new int[] { 57, 32 }, 20, new int[] { 58, 71 }, 30, new int[] { 60, 112 }
+    );
 
     private enum Screen { PLAYING, INTRO, MESSAGE, END }
     private enum Message { NONE, RESTART, NEXT, MEMBER }
@@ -52,6 +59,10 @@ public class AstroRun extends GameReplay {
     private int ammo;
     private int hits;
     private int shipX;
+    private int totalShots;
+    private int extraLives;
+    private boolean restarted;
+    private boolean foundSecret;
     private boolean shotFlying;
     private boolean turretShotFlying;
     private boolean shipDestroyed;
@@ -85,6 +96,10 @@ public class AstroRun extends GameReplay {
         lives = 2;
         score = 0;
         savedScore = 0;
+        totalShots = 0;
+        extraLives = 0;
+        restarted = false;
+        foundSecret = false;
         enterLevel("level1");
     }
 
@@ -170,6 +185,7 @@ public class AstroRun extends GameReplay {
         if(message == Message.RESTART) {
             score = savedScore;
             lives--;
+            restarted = true;
             enterLevel(levelId);
             return;
         }
@@ -215,6 +231,7 @@ public class AstroRun extends GameReplay {
         boolean wasFirstSet = secretSet == 1;
         secretSet = 0;
         level = wasFirstSet ? 16 : 31;
+        addStamp(wasFirstSet ? 56 : null);
 
         return wasFirstSet ? "intro16" : "level31";
     }
@@ -244,6 +261,7 @@ public class AstroRun extends GameReplay {
         }
 
         ammo--;
+        totalShots += screen == Screen.PLAYING ? 1 : 0;
         shotFlying = true;
         if(turret != null && !turret.destroyed && !turretShotFlying) {
             turretShotFlying = true;
@@ -289,9 +307,12 @@ public class AstroRun extends GameReplay {
 
         SpriteBounds bullet = AstroTarget.getBounds("bullet", 2, shot[0], shot[1], 0);
         boolean isBlocked = hitTargets(bullet, false);
-        if(!hitSecret(bullet, 1) && isBlocked) {
-            shotFlying = false;
+        if(hitSecret(bullet, 1)) {
+            foundSecret = true;
+            return;
         }
+
+        shotFlying = !isBlocked;
     }
 
     private void checkTurretShot() {
@@ -299,9 +320,10 @@ public class AstroRun extends GameReplay {
             return;
         }
 
-        SpriteBounds bullet = AstroTarget.getBounds("turretBullet", 1, turretShot[0], turretShot[1], 0);
+        SpriteBounds bullet = AstroTarget.getBounds("turretBullet", 1, turretShot[0], turretShot[1], turret.getShotAngle());
         boolean isBlocked = hitTargets(bullet, true);
         if(hitSecret(bullet, 2)) {
+            addStamp(54);
             return;
         }
 
@@ -342,19 +364,19 @@ public class AstroRun extends GameReplay {
 
     private boolean hitTargets(SpriteBounds bullet, boolean byTurret) {
         List<AstroTarget> hitList = targets.stream().filter(target -> target.canBeHit(byTurret) && bullet.overlaps(target.getBounds())).toList();
-        hitList.forEach(this::hitTarget);
+        hitList.forEach(target -> hitTarget(target, byTurret));
 
         return !hitList.isEmpty();
     }
 
-    private void hitTarget(AstroTarget target) {
+    private void hitTarget(AstroTarget target, boolean byTurret) {
         switch(target.type) {
             case "target" -> scoreHit(target, 2, 10);
             case "slide" -> scoreHit(target, 2, 25);
             case "bonus" -> scoreHit(target, 2, 500);
             case "yellow" -> hitYellow(target);
-            case "extraLife" -> hitExtraLife(target);
-            case "orangeSwitch" -> hitSwitch(target);
+            case "extraLife" -> hitExtraLife(target, byTurret);
+            case "orangeSwitch" -> hitSwitch(target, byTurret);
             case "turret" -> {
                 target.destroyed = true;
                 target.frame = 5;
@@ -387,17 +409,24 @@ public class AstroRun extends GameReplay {
         score += 25;
     }
 
-    private void hitExtraLife(AstroTarget target) {
+    private void hitExtraLife(AstroTarget target, boolean byTurret) {
         if(target.hit || hits > 0) {
             scoreHit(target, 2, 25);
             return;
         }
 
         lives++;
+        extraLives++;
+        addStamp(byTurret ? 55 : null);
+        addStamp(extraLives == LIVES_FOR_STAMP ? 61 : null);
         scoreHit(target, 3, 100);
     }
 
-    private void hitSwitch(AstroTarget target) {
+    private void hitSwitch(AstroTarget target, boolean byTurret) {
+        if(!byTurret && screen == Screen.PLAYING) {
+            totalShots--;
+        }
+
         if(target.frame == 2) {
             return;
         }
@@ -418,6 +447,8 @@ public class AstroRun extends GameReplay {
         }
 
         if(levelId.equals(EXPERT_LEVEL) && hits == EXPERT_HITS) {
+            addStamp(foundSecret && levelsStarted == EXPERT_START ? 62 : null);
+            addStamp(59);
             winGame();
             return;
         }
@@ -432,7 +463,18 @@ public class AstroRun extends GameReplay {
         }
     }
 
+    private void earnLevelStamps() {
+        if(level != levelsStarted) {
+            return;
+        }
+
+        int[] perfect = PERFECT_STAMPS.get(level);
+        addStamp(LEVEL_STAMPS.get(level));
+        addStamp(perfect != null && totalShots <= perfect[1] && !restarted ? perfect[0] : null);
+    }
+
     private void clearLevel() {
+        earnLevelStamps();
         levelCleared = true;
         score += Math.max(ammo, 0) * 10;
         ammo = 0;
